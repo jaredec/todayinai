@@ -1,1 +1,10 @@
-[]
+[
+  {
+    "url": "https://www.pppl.gov/events/2026/discovering-counterexamples-grads-conjecture-using-ai",
+    "title": "Counterexamples to Grad's conjecture",
+    "note": "Princeton Plasma Physics Lab reports AI-assisted discovery of counterexamples to Grad's 1967 conjecture that smooth MHD equilibria (steady incompressible Euler flows) require constant pressure or symmetry.",
+    "urgent": true,
+    "source": "search: AI found counterexample conjecture",
+    "foundAt": "2026-11-29T08:50:07.782Z"
+  }
+]
