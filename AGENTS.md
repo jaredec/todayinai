@@ -46,3 +46,5 @@ Events live in `data/breakthroughs.json` and `data/releases.json`. `data/meta.js
 ## Automation
 
 `.github/workflows/today.yml` keeps the Today page current. Every hour the finder (`scripts/automation/finder.ts`) screens free feeds and a few DeepSeek searches with DeepSeek Flash and queues leads on the `finder` branch, which holds only its state and never deploys. When leads are waiting, at most every few hours and a few times a day, Claude checks them by the instructions in `.github/curate.md` and the workflow publishes the result; every evening Claude also runs a sweep of its own. Repository variables tune it: `PUBLISH_MODE` (`pr`, the default, opens a pull request; `push` publishes straight to main), `CURATE_MODEL`, `MAX_RUNS_PER_DAY` and `MIN_GAP_HOURS`. Each new entry gets a draft post in `posts/queue.json`, which goes out to X at most one an hour once the X secrets are set.
+
+The owner doesn't review content. Decide what belongs, and whether something is a breakthrough, yourself by these rules and by how experts and the press received it; never ask him. Resolve open "Needs a look" issues the same way and close them with a one-line reason.
