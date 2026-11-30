@@ -22,5 +22,13 @@
     "urgent": false,
     "source": "search: AI-assisted proof arXiv",
     "foundAt": "2026-11-30T14:17:25.841Z"
+  },
+  {
+    "url": "https://scottaaronson.blog/?p=10405",
+    "title": "Aaronson discloses previously embargoed results",
+    "note": "Scott Aaronson's blog post 'Now It Can Be Told' appears to lift an embargo on results he could not previously discuss; content unverified, but his blog has been the venue for AI-assisted result announcements.",
+    "urgent": false,
+    "source": "Hacker News",
+    "foundAt": "2026-11-30T19:17:35.295Z"
   }
 ]
