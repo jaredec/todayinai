@@ -1,4 +1,5 @@
 name: Heartbeat
+run-name: Heartbeat (stays running ~6 hours, starting a check every hour)
 
 # GitHub drops most hourly cron runs, so this job keeps time itself: it starts Today in AI at :17 every hour,
 # a sweep at 18:17 and 02:17 UTC, and hands off to a fresh copy of itself before the 6-hour job limit.
