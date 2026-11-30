@@ -89,6 +89,7 @@ jobs:
         with:
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           github_token: ${{ secrets.GITHUB_TOKEN }}
+          allowed_bots: github-actions
           prompt: |
             Follow .github/curate.md. Mode: ${{ steps.prep.outputs.mode }}. Today is ${{ steps.prep.outputs.day }} (US Eastern).
           claude_args: |
