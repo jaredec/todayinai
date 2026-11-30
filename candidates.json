@@ -6,5 +6,13 @@
     "urgent": false,
     "source": "arXiv",
     "foundAt": "2026-11-30T07:17:26.076Z"
+  },
+  {
+    "url": "https://www.nature.com/articles/s41467-026-79591-6",
+    "title": "Amyloid-like short peptide assembly codes",
+    "note": "A predictive computational platform, experimentally validated, identifies sequence codes governing amyloid-like short-peptide assembly — a new designed-and-tested biology result.",
+    "urgent": false,
+    "source": "search: AI biology discovery protein",
+    "foundAt": "2026-11-30T13:17:34.047Z"
   }
 ]
