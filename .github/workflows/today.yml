@@ -1,11 +1,8 @@
 name: Today in AI
 
-# Hourly: the finder screens new leads; when enough is waiting, Claude checks them and publishes; one draft post goes out.
-# Evenings: Claude also runs a full sweep of its own.
+# Started hourly by heartbeat.yml: the finder screens new leads; when enough is waiting, Claude checks them and
+# publishes; one draft post goes out. Twice a day Claude also runs a full sweep of its own.
 on:
-  schedule:
-    - cron: "17 * * * *"
-    - cron: "37 0 * * *"
   workflow_dispatch:
     inputs:
       mode:
@@ -25,11 +22,11 @@ permissions:
   id-token: write
 
 env:
-  SWEEP: ${{ github.event.schedule == '37 0 * * *' || inputs.mode == 'sweep' }}
+  SWEEP: ${{ inputs.mode == 'sweep' }}
 
 jobs:
   find:
-    if: ${{ !(github.event.schedule == '37 0 * * *' || inputs.mode == 'sweep') }}
+    if: ${{ inputs.mode != 'sweep' }}
     runs-on: ubuntu-latest
     timeout-minutes: 15
     outputs:
@@ -65,7 +62,7 @@ jobs:
 
   curate:
     needs: find
-    if: ${{ always() && (needs.find.outputs.curate == 'true' || github.event.schedule == '37 0 * * *' || inputs.mode == 'sweep') }}
+    if: ${{ always() && (needs.find.outputs.curate == 'true' || inputs.mode == 'sweep') }}
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:

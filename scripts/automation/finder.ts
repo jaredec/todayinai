@@ -54,6 +54,8 @@ const RSS = [
   ["Google DeepMind", "https://deepmind.google/blog/rss.xml"],
   ["Google Research", "https://research.google/blog/rss/"],
   ["Google AI blog", "https://blog.google/technology/ai/rss/"],
+  ["Vibe Math Lab", "https://vibemathlab.com/feed.xml"],
+  ["AI Proved What?", "https://aiprovedwhat.com/updates/feed.xml"],
 ] as const;
 
 const REPOS = [

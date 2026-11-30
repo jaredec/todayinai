@@ -1,0 +1,44 @@
+name: Heartbeat
+
+# GitHub drops most hourly cron runs, so this job keeps time itself: it starts Today in AI at :17 every hour,
+# a sweep at 18:17 and 02:17 UTC, and hands off to a fresh copy of itself before the 6-hour job limit.
+# The schedule only restarts the chain if a handoff ever fails; concurrency keeps it to one at a time.
+on:
+  schedule:
+    - cron: "47 */6 * * *"
+  workflow_dispatch:
+
+concurrency:
+  group: heartbeat
+  cancel-in-progress: false
+
+permissions:
+  actions: write
+  contents: read
+
+jobs:
+  beat:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - name: Start a run every hour
+        run: |
+          deadline=$(( $(date +%s) + 340 * 60 ))
+          while true; do
+            now=$(date +%s)
+            next=$(( now / 3600 * 3600 + 17 * 60 ))
+            [ "$next" -le "$now" ] && next=$(( next + 3600 ))
+            [ "$next" -ge "$deadline" ] && break
+            sleep $(( next - now ))
+            case "$(date -u +%H)" in
+              18|02) mode=sweep ;;
+              *) mode=find ;;
+            esac
+            gh workflow run today.yml -f mode=$mode && echo "$(date -u +%H:%M) started $mode"
+          done
+      - name: Hand off
+        if: always()
+        run: gh workflow run heartbeat.yml
