@@ -14,5 +14,13 @@
     "urgent": false,
     "source": "search: AI biology discovery protein",
     "foundAt": "2026-11-30T13:17:34.047Z"
+  },
+  {
+    "url": "https://scixplorer.org/abs/2026arXiv260621167W/abstract",
+    "title": "AI-assisted CertiGC proof completion",
+    "note": "Experience report on Codex-assisted completion and stabilization of a substantial Rocq proof development extending the verified CertiGC generational garbage collector to a mutable setting.",
+    "urgent": false,
+    "source": "search: AI-assisted proof arXiv",
+    "foundAt": "2026-11-30T14:17:25.841Z"
   }
 ]
