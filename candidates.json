@@ -1,1 +1,10 @@
-[]
+[
+  {
+    "url": "https://vibemathlab.com/news/k-means-plus-plus-exact-approximation-ratio-2026-12",
+    "title": "Exact k-means++ approximation ratio",
+    "note": "Vibe Math Lab reports AI agent teams settling the exact worst-case approximation ratio of k-means++ (open since 2007) with a Lean-checked proof, narrowing a long-standing constant to a single value.",
+    "urgent": false,
+    "source": "Vibe Math Lab",
+    "foundAt": "2026-12-01T20:17:23.379Z"
+  }
+]
