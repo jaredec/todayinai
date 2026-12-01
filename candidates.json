@@ -22,5 +22,21 @@
     "urgent": false,
     "source": "Vibe Math Lab",
     "foundAt": "2026-12-01T22:17:26.859Z"
+  },
+  {
+    "url": "https://vibemathlab.com/news/axiom-lean-proof-classification-finite-simple-groups-cfsg-2026-10",
+    "title": "Computer-checked proof of the classification of finite simple groups",
+    "note": "Axiom reports a complete Lean formalization (~43M lines) of the CFSG, produced by AI agent swarms over 24 days, plus problems found in the underlying papers.",
+    "urgent": true,
+    "source": "Vibe Math Lab",
+    "foundAt": "2026-12-01T23:17:27.930Z"
+  },
+  {
+    "url": "https://vibemathlab.com/news/openai-unique-games-conjecture-proof-moshkovitz-2026-12",
+    "title": "Proof of the Unique Games Conjecture",
+    "note": "OpenAI posted a 58-page proof of Khot's 2002 Unique Games Conjecture with Lean formalization, and specialist Dana Moshkovitz writes that the conjecture was proved.",
+    "urgent": true,
+    "source": "Vibe Math Lab",
+    "foundAt": "2026-12-01T23:17:27.930Z"
   }
 ]
