@@ -6,5 +6,13 @@
     "urgent": false,
     "source": "Vibe Math Lab",
     "foundAt": "2026-12-01T20:17:23.379Z"
+  },
+  {
+    "url": "https://vibemathlab.com/news/erdos-problem-1052-unitary-perfect-cube-case-lean-2026-12",
+    "title": "Special cases of Erdős Problem 1052",
+    "note": "Mason Hargrave proves several special cases of Erdős Problem 1052, including the unitary-perfect cube case, with the cleanest result formalized in Lean without extra assumptions; the full problem remains open.",
+    "urgent": false,
+    "source": "Vibe Math Lab",
+    "foundAt": "2026-12-01T21:17:25.712Z"
   }
 ]
