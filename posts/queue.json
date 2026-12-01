@@ -1,12 +1,7 @@
-[
-  {
-    "id": "2026-11-24-fourier-transform-complexity",
-    "title": "Fourier transform complexity",
-    "text": "The fewest steps needed to compute a Fourier transform of N numbers grow like N times the square root of log N, fewer than the fast Fourier transform's N log N.\n\nSolved by OpenAI"
-  },
-  {
-    "id": "2026-11-30-ring-lwe-and-module-lwe",
-    "title": "Ring-LWE and Module-LWE",
-    "text": "Quantum computers can solve Ring-LWE and Module-LWE, the lattice problems behind standard post-quantum encryption, in quasi-polynomial time.\n\nSolved by Anthropic"
-  }
-]
+{
+  "2026-11-24": ["Matrix multiplication exponent", "Smale's ninth problem", "Hadwiger's covering conjecture in 3D", "Sunflower conjecture", "Fourier transform complexity"],
+  "2026-11-25": ["Integer factoring", "Discrete logarithms", "Hyperlinear and sofic groups", "Log-rank conjecture", "Dual-target peptides"],
+  "2026-11-27": ["An–Tung–Zhang conjecture"],
+  "2026-11-29": ["Extended Riemann hypothesis for totally real and CM fields"],
+  "2026-11-30": ["Ring-LWE and Module-LWE"]
+}

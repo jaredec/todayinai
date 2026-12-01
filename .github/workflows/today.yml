@@ -1,7 +1,7 @@
 name: Today in AI
 
 # Started hourly by heartbeat.yml: the finder screens new leads; when enough is waiting, Claude checks them and
-# publishes; one draft post goes out. Twice a day Claude also runs a full sweep of its own.
+# publishes; each morning the previous day goes out to X as one post. Twice a day Claude also runs a full sweep of its own.
 on:
   workflow_dispatch:
     inputs:
@@ -142,7 +142,7 @@ jobs:
     needs: [find, curate]
     if: ${{ always() && vars.POST_TO_X == 'on' }}
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v7
         with:
