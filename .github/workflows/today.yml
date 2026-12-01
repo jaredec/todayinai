@@ -140,7 +140,7 @@ jobs:
 
   post:
     needs: [find, curate]
-    if: ${{ always() }}
+    if: ${{ always() && vars.POST_TO_X == 'on' }}
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
