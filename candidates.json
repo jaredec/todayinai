@@ -1,1 +1,18 @@
-[]
+[
+  {
+    "url": "http://arxiv.org/abs/2611.40306v1",
+    "title": "Manturov connected-sum conjecture counterexample",
+    "note": "GPT-6 Astra suggested an explicit Gauss word giving a counterexample to Manturov's connected-sum conjecture for virtual knots, with the counterexample verified using Turaev's primitive based matrices.",
+    "urgent": false,
+    "source": "arXiv",
+    "foundAt": "2026-12-01T05:17:30.032Z"
+  },
+  {
+    "url": "http://arxiv.org/abs/2611.40024v1",
+    "title": "Least-squares algorithms discovered by language models",
+    "note": "A language-model-driven search discovers practical least-squares algorithms that outperform standard implementations on real-world inputs.",
+    "urgent": false,
+    "source": "arXiv",
+    "foundAt": "2026-12-01T05:17:30.032Z"
+  }
+]
