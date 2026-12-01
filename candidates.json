@@ -14,5 +14,13 @@
     "urgent": false,
     "source": "arXiv",
     "foundAt": "2026-12-01T05:17:30.032Z"
+  },
+  {
+    "url": "http://arxiv.org/abs/2611.40689v1",
+    "title": "LLM-guided discovery of battery electrolyte additives",
+    "note": "A team reports FLEX, an expert-guided LLM closed loop that screened 24,327 fluorinated candidates and used experimental feedback to select and test high-voltage lithium-metal battery additives.",
+    "urgent": false,
+    "source": "arXiv",
+    "foundAt": "2026-12-01T06:17:20.058Z"
   }
 ]
