@@ -1,1 +1,10 @@
-[]
+[
+  {
+    "url": "https://vibemathlab.com/news/riemann-hypothesis-written-proof-baiying-liu-2026-12",
+    "title": "Complete written proof of the Riemann hypothesis",
+    "note": "Baiying Liu (Purdue) posts a 603-page arXiv paper giving a full, human-readable proof of the Riemann hypothesis, built on the AI-assisted proof announced by Levent Alpöge; a written companion to the result already logged.",
+    "urgent": true,
+    "source": "Vibe Math Lab",
+    "foundAt": "2026-12-01T15:17:26.096Z"
+  }
+]
