@@ -1,1 +1,10 @@
-[]
+[
+  {
+    "url": "https://www.lesnumeriques.com/intelligence-artificielle/en-un-week-end-l-ia-fait-tomber-2616-problemes-de-maths-restes-sans-reponse-le-coup-de-genie-d-un-etudiant-francais-n269051.html",
+    "title": "2,616 open math problems reportedly settled by agent swarm",
+    "note": "A French student reportedly ran ~300 Claude/ChatGPT/Gemini agents over a weekend on unsolved problems with machine-checked proofs, claiming 2,616 resolved — only news coverage found, so the underlying proof site/repository still needs to be located and verified.",
+    "urgent": false,
+    "source": "search: Gemini solves open problem",
+    "foundAt": "2026-12-01T12:17:22.343Z"
+  }
+]
