@@ -14,5 +14,13 @@
     "urgent": false,
     "source": "Vibe Math Lab",
     "foundAt": "2026-12-01T21:17:25.712Z"
+  },
+  {
+    "url": "https://vibemathlab.com/news/axiom-eleven-lean-proofs-leaneval-weil-conjectures-2026-12",
+    "title": "Computer-checked Lean proofs of eleven landmark theorems (Weil conjectures, Faltings, Ore)",
+    "note": "Axiom posts complete Lean formalizations of eleven already-proved theorems — including the Weil conjectures, Faltings's theorem on rational points and the Ore conjecture — all machine-checked, a first for several of them.",
+    "urgent": false,
+    "source": "Vibe Math Lab",
+    "foundAt": "2026-12-01T22:17:26.859Z"
   }
 ]
