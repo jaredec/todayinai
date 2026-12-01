@@ -101,14 +101,14 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           PUBLISH_MODE: ${{ vars.PUBLISH_MODE || 'pr' }}
         run: |
-          if git diff --quiet -- data posts; then echo "No changes."; exit 0; fi
+          if git diff --quiet -- data posts && [ -z "$(git ls-files --others --exclude-standard public/logos)" ]; then echo "No changes."; exit 0; fi
           npx tsx scripts/automation/stamp.ts
           npm run validate-data
           npm run build
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           head -n1 .finder/summary.md > "$RUNNER_TEMP/msg" 2>/dev/null || echo "Update the Today page" > "$RUNNER_TEMP/msg"
-          git add data posts
+          git add data posts public/logos
           git commit -qF "$RUNNER_TEMP/msg"
           if [ "$PUBLISH_MODE" = push ]; then
             git push -q origin HEAD:main
