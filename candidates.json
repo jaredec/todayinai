@@ -1,1 +1,10 @@
-[]
+[
+  {
+    "url": "https://vubtomorrow.be/en/vub-data-analytics-lab-resolves-ran-and-tengs-conjecture-using-commercial-ai-system",
+    "title": "Ran–Teng conjecture",
+    "note": "VUB’s Data Analytics Lab reports that ChatGPT-5.2 Thinking produced a proof of the Ran–Teng conjecture.",
+    "urgent": false,
+    "source": "search: AI-assisted proof arXiv",
+    "foundAt": "2026-12-01T08:17:29.311Z"
+  }
+]
