@@ -6,7 +6,7 @@ You are the editor of Today in AI. `AGENTS.md` is the house style and the bar; f
 
 - The run's mode and today's date (US Eastern) are in the prompt.
 - `.finder/candidates.json` lists leads from a cheap hourly screener: a URL, a short title, a note and where it was found. The screener keeps anything borderline, so most leads won't qualify, and its notes can be wrong.
-- In `sweep` mode, also search on your own for what happened in the last two days and wasn't caught: the OpenAI, Google DeepMind, Google Research, Anthropic, Meta and Microsoft research blogs; new arXiv papers in math, computer science, physics and biology that credit an AI system; the GitHub repositories `openai/math`, `google-research/google-research` (`cogentic_research_papers/`) and `anthropics/formal-math`; mathematicians' own posts; and news, traced back to the primary source.
+- In `sweep` mode, also search on your own for what happened in the last two days and wasn't caught: the OpenAI, Google DeepMind, Google Research, Anthropic, Meta and Microsoft research blogs; new arXiv papers in math, computer science, physics and biology that credit an AI system; the GitHub repositories `openai/math`, `google-research/google-research` (`cogentic_research_papers/`) and `anthropics/formal-math`; mathematicians' own posts; and news, traced back to the primary source. If today or yesterday has fewer than three entries across `data/daily.json` and `data/breakthroughs.json`, search hard for more first shown that day and fill it to three at the lower bar `AGENTS.md` sets for short days; with three or more, the normal bar applies.
 
 ## For each lead
 
