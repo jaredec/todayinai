@@ -23,13 +23,7 @@ export async function Week({ meta, daily, breakthroughs }: { meta: Meta; daily: 
   return (
     <section id="week">
       <p>
-        A running log of the most ambitious things AI did this past week.
-        {items.some((e) => e.breakthrough) && (
-          <>
-            {" "}
-            <Star className="key" /> = breakthrough
-          </>
-        )}
+        A running log of the most ambitious things AI did this past week. <Star className="key" /> = breakthrough
       </p>
       <ul>
         {days.flatMap((date) =>
