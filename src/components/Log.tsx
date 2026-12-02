@@ -1,4 +1,3 @@
-import { Calendar } from "@/components/Calendar";
 import type { Daily } from "@/lib/data";
 import { formatDay, toDay, type AiEvent } from "@/lib/metrics";
 
@@ -13,23 +12,17 @@ export function log(daily: Daily[], breakthroughs: AiEvent[]) {
 }
 
 /**
- * The Today page: the seven days ending on the newest day with entries, as one long scroll, or a single day picked
- * from the calendar.
+ * The Today page: the seven days ending on the newest day with entries, as one long scroll, or with `date` the single
+ * day that each X post screenshots.
  */
 export function Log({ date, items, days }: { date?: string; items: Item[]; days: string[] }) {
   const shown = date ? [date] : days.filter((d) => toDay(d) > toDay(days[0]) - 7);
 
   return (
     <section id="today">
-      <div className="intro">
-        <p>
-          Everything notable AI did each day.{" "}
-          <span className="nowrap">
-            <Star className="key" /> = breakthrough
-          </span>
-        </p>
-        <Calendar key={date ?? "week"} date={date} days={days} />
-      </div>
+      <p>
+        A running log of the most ambitious things AI did this past week. <Star className="key" /> = breakthrough
+      </p>
       {shown.map((d) => (
         <div key={d}>
           <h3>{formatDay(toDay(d), { weekday: "long", month: "short", day: "numeric" })}</h3>
