@@ -1,10 +1,1 @@
-[
-  {
-    "url": "https://github.com/anthropics/formal-math/commit/9d13dac5bac6f5906b044da4b0d7fb114271117b",
-    "title": "Invariant subspace problem counterexample",
-    "note": "Anthropic posts a paper by Claude, with Lean 4 formalization, claiming a bounded operator on l^2 with no non-trivial closed invariant subspace.",
-    "urgent": true,
-    "source": "GitHub anthropics/formal-math",
-    "foundAt": "2026-12-02T19:17:38.967Z"
-  }
-]
+[]
