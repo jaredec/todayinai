@@ -79,6 +79,8 @@ async function render(page: Page, day: string, titles: string[]) {
     for (const t of titles) {
       const li = lis.find((l) => l.querySelector(":scope > b")?.textContent === `${t}.`)!.cloneNode(true) as HTMLElement;
       li.style.marginBottom = "14px";
+      const i = li.querySelector(":scope > i")!;
+      i.textContent = i.textContent;
       ul.appendChild(li);
     }
     const foot = document.createElement("p");
