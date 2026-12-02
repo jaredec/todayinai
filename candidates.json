@@ -1,1 +1,10 @@
-[]
+[
+  {
+    "url": "http://arxiv.org/abs/2612.01515v1",
+    "title": "LLM agents calibrate superconducting qubits",
+    "note": "The qibocal-mcp team shows LLM agents using an MCP server for Qibocal performing a supervised full-chip recalibration of a five-qubit chip, reaching errors per Clifford near 10^-3.",
+    "urgent": false,
+    "source": "arXiv",
+    "foundAt": "2026-12-02T15:17:21.529Z"
+  }
+]
