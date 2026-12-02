@@ -22,5 +22,5 @@ export default async function Page({ params }: PageProps<"/day/[date]">) {
   const { date } = await params;
   const { items, days: all } = days();
   if (!all.includes(date)) notFound();
-  return <Log view="day" date={date} items={items} days={all} />;
+  return <Log date={date} items={items} days={all} />;
 }

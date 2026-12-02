@@ -4,5 +4,5 @@ import { loadDataset } from "@/lib/data";
 export default function Page() {
   const { daily, tracks } = loadDataset();
   const { items, days } = log(daily, tracks.breakthroughs);
-  return <Log view="week" items={items} days={days} />;
+  return <Log items={items} days={days} />;
 }

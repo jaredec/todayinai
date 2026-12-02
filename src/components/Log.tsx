@@ -1,7 +1,5 @@
-import Link from "next/link";
-import { DayNav } from "@/components/DayNav";
+import { Calendar } from "@/components/Calendar";
 import type { Daily } from "@/lib/data";
-import { dayHref } from "@/lib/days";
 import { formatDay, toDay, type AiEvent } from "@/lib/metrics";
 
 type Item = { date: string; title: string; org: string; why: string; url?: string; breakthrough?: boolean };
@@ -14,35 +12,27 @@ export function log(daily: Daily[], breakthroughs: AiEvent[]) {
   return { items, days };
 }
 
-const long = (date: string) => formatDay(toDay(date), { weekday: "long", month: "long", day: "numeric", year: "numeric" });
-
 /**
- * The Today page: by default the seven days ending on the newest day with entries, one long scroll; or a single day.
- * The view toggle and day controls sit in the same row in both, so they never move.
+ * The Today page: the seven days ending on the newest day with entries, as one long scroll, or a single day picked
+ * from the calendar.
  */
-export function Log({ view, date, items, days }: { view: "week" | "day"; date?: string; items: Item[]; days: string[] }) {
-  const shown = view === "day" ? [date!] : days.filter((d) => toDay(d) > toDay(days[0]) - 7);
-  const earlier = view === "week" ? days[shown.length] : undefined;
+export function Log({ date, items, days }: { date?: string; items: Item[]; days: string[] }) {
+  const shown = date ? [date] : days.filter((d) => toDay(d) > toDay(days[0]) - 7);
 
   return (
-    <section id="today" className={view}>
-      <p>
-        Everything notable AI did each day. <Star className="key" /> = breakthrough
-      </p>
-      <div className="viewbar">
-        <div className="views">
-          <Link href="/" aria-current={view === "week" ? "page" : undefined}>
-            Week
-          </Link>
-          <Link href={dayHref(days[0])} aria-current={view === "day" ? "page" : undefined}>
-            Day
-          </Link>
-        </div>
-        <DayNav key={date ?? "week"} date={date} days={days} />
+    <section id="today">
+      <div className="intro">
+        <p>
+          Everything notable AI did each day.{" "}
+          <span className="nowrap">
+            <Star className="key" /> = breakthrough
+          </span>
+        </p>
+        <Calendar key={date ?? "week"} date={date} days={days} />
       </div>
       {shown.map((d) => (
         <div key={d}>
-          <h3>{long(d)}</h3>
+          <h3>{formatDay(toDay(d), { weekday: "long", month: "short", day: "numeric" })}</h3>
           <ul>
             {items
               .filter((e) => e.date === d)
@@ -65,11 +55,6 @@ export function Log({ view, date, items, days }: { view: "week" | "day"; date?: 
           </ul>
         </div>
       ))}
-      {earlier && (
-        <p className="earlier">
-          <Link href={dayHref(earlier)}>Earlier days →</Link>
-        </p>
-      )}
     </section>
   );
 }

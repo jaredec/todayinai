@@ -136,33 +136,19 @@ li {
   color: var(--faint);
 }
 
-#today .viewbar {
+#today .intro {
   display: flex;
-  align-items: center;
+  align-items: baseline;
   justify-content: space-between;
-  margin: 14px 0 4px;
+  gap: 16px;
 }
 
-.views {
-  display: flex;
-  padding: 2px;
-  border-radius: 8px;
-  background: #f0f0f0;
+#today .intro p {
+  margin-top: 0;
 }
 
-.views a,
-.views a:visited {
-  padding: 3px 12px;
-  border-radius: 6px;
-  color: var(--ink);
-  text-decoration: none;
-}
-
-.views a[aria-current] {
-  background: var(--bg);
-  color: var(--strong);
-  font-weight: bold;
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+#today .nowrap {
+  white-space: nowrap;
 }
 
 /* Each day's date stays at the top while its entries scroll past. */
@@ -171,59 +157,27 @@ li {
   top: 0;
   z-index: 5;
   margin: 0;
-  padding: 12px 0 8px;
+  padding: 10px 0 6px;
   background: var(--bg);
+  font-family: var(--sans);
+  font-size: 1em;
+  font-weight: normal;
+  color: #888;
 }
 
-#today .earlier {
-  margin-top: 8px;
-}
-
-.daynav > span.gone {
-  visibility: hidden;
-}
-
-.daynav {
+.calendar {
   position: relative;
-  display: flex;
   flex: none;
-  gap: 2px;
 }
 
-.daynav > a,
-.daynav > button,
-.daynav > span,
+.calendar > button,
 .cal .head button {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 26px;
-  height: 26px;
-  border-radius: 6px;
-  color: var(--ink);
+  color: var(--link);
 }
 
-.daynav > a:hover,
-.daynav > button:hover,
-.daynav > button[aria-expanded="true"],
-.cal .head button:hover:enabled {
-  background: #f0f0f0;
-}
-
-.daynav > span,
 .cal .head button:disabled {
-  color: #d4d4d4;
+  color: #ccc;
   cursor: default;
-}
-
-.daynav svg {
-  width: 16px;
-  height: 16px;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 2;
-  stroke-linecap: round;
-  stroke-linejoin: round;
 }
 
 .cal {
@@ -231,62 +185,49 @@ li {
   top: calc(100% + 6px);
   right: 0;
   z-index: 30;
-  width: 224px;
+  width: 210px;
   padding: 10px;
   background: var(--bg);
   border: 1px solid #e4e4e4;
-  border-radius: 8px;
-  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
 }
 
 .cal .head {
   display: flex;
-  align-items: center;
   justify-content: space-between;
   margin-bottom: 6px;
-  font-weight: bold;
   color: var(--strong);
 }
 
 .cal .grid {
   display: grid;
   grid-template-columns: repeat(7, 1fr);
-  gap: 2px;
   text-align: center;
+  line-height: 26px;
 }
 
 .cal .grid > * {
-  height: 28px;
-  line-height: 28px;
-  border-radius: 6px;
   font-style: normal;
+  font-weight: normal;
 }
 
 .cal .grid b {
   color: var(--faint);
   font-size: 11px;
-  font-weight: normal;
 }
 
 .cal .grid a,
 .cal .grid a:visited {
   color: var(--link);
-  font-weight: bold;
   text-decoration: none;
 }
 
-.cal .grid a:hover {
-  background: #f0f0f0;
-}
-
-.cal .grid a[aria-current],
-.cal .grid a[aria-current]:visited {
-  background: var(--strong);
-  color: #fff;
+.cal .grid a[aria-current] {
+  color: var(--strong);
+  font-weight: bold;
 }
 
 .cal .grid span {
-  color: #c8c8c8;
+  color: #ccc;
 }
 
 #today > p:first-child,
