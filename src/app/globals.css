@@ -136,20 +136,6 @@ li {
   color: var(--faint);
 }
 
-/* Each day's date stays at the top while its entries scroll past. */
-#today h3 {
-  position: sticky;
-  top: 0;
-  z-index: 5;
-  margin: 0;
-  padding: 10px 0 6px;
-  background: var(--bg);
-  font-family: var(--sans);
-  font-size: 1em;
-  font-weight: normal;
-  color: #888;
-}
-
 #today > p:first-child,
 #breakthroughs > p:first-child,
 #problems > p:first-child {

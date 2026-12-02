@@ -23,31 +23,29 @@ export function Log({ date, items, days }: { date?: string; items: Item[]; days:
       <p>
         A running log of the most ambitious things AI did this past week. <Star className="key" /> = breakthrough
       </p>
-      {shown.map((d) => (
-        <div key={d}>
-          <h3>{formatDay(toDay(d), { weekday: "long", month: "short", day: "numeric" })}</h3>
-          <ul>
-            {items
-              .filter((e) => e.date === d)
-              .map((e) => (
-                <li key={e.title} className={e.breakthrough ? "star" : undefined}>
-                  {e.breakthrough && <Star />}
-                  <b>{e.title}.</b> {e.why}{" "}
-                  <i>
-                    {e.url ? (
-                      <a href={e.url} target="_blank" rel="noopener noreferrer">
-                        {e.org}
-                      </a>
-                    ) : (
-                      e.org
-                    )}
-                    .
-                  </i>
-                </li>
-              ))}
-          </ul>
-        </div>
-      ))}
+      <ul>
+        {shown.flatMap((d) =>
+          items
+            .filter((e) => e.date === d)
+            .map((e) => (
+              <li key={e.title} className={e.breakthrough ? "star" : undefined}>
+                {e.breakthrough && <Star />}
+                <b>{e.title}.</b> {e.why}{" "}
+                <i>
+                  {formatDay(toDay(e.date), { month: "short", day: "numeric" })},{" "}
+                  {e.url ? (
+                    <a href={e.url} target="_blank" rel="noopener noreferrer">
+                      {e.org}
+                    </a>
+                  ) : (
+                    e.org
+                  )}
+                  .
+                </i>
+              </li>
+            )),
+        )}
+      </ul>
     </section>
   );
 }
