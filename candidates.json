@@ -46,5 +46,13 @@
     "urgent": false,
     "source": "Vibe Math Lab",
     "foundAt": "2026-12-02T00:17:30.740Z"
+  },
+  {
+    "url": "https://vibemathlab.com/news/collatz-conjecture-m-cycles-130-density-claim-2026-12",
+    "title": "Collatz cycle lower bound",
+    "note": "Brian Daley posted a paper claiming any Collatz cycle must have at least 131 low points, raising the published bound of 92; an unrefereed partial result.",
+    "urgent": false,
+    "source": "Vibe Math Lab",
+    "foundAt": "2026-12-02T01:17:24.446Z"
   }
 ]
