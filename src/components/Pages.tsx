@@ -52,7 +52,7 @@ export function Pages({ children }: { children: ReactNode }) {
         </div>
         <div className="links" id="page-links">
           {PAGES.map((p) => (
-            <Link key={p.href} href={p.href} aria-current={p.href === pathname ? "page" : undefined} onClick={() => setOpen(false)}>
+            <Link key={p.href} href={p.href} aria-current={p.href === pathname || (p.href === "/" && pathname.startsWith("/day/")) ? "page" : undefined} onClick={() => setOpen(false)}>
               {p.label}
             </Link>
           ))}

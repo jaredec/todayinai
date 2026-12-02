@@ -1,7 +1,8 @@
-import { Week } from "@/components/Week";
+import { Day, log } from "@/components/Day";
 import { loadDataset } from "@/lib/data";
 
 export default function Page() {
-  const { meta, daily, tracks } = loadDataset();
-  return <Week meta={meta} daily={daily} breakthroughs={tracks.breakthroughs} />;
+  const { daily, tracks } = loadDataset();
+  const { items, days } = log(daily, tracks.breakthroughs);
+  return <Day date={days[0]} items={items} days={days} />;
 }

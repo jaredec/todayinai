@@ -1,6 +1,6 @@
 /**
  * Each morning, posts the previous US Eastern day to X: its top five entries, ranked in posts/queue.json with
- * breakthroughs first, as a screenshot of those bullets from the live Today page, with the date as the text.
+ * breakthroughs first, as a screenshot of those bullets from the day's live page, with the date as the text.
  * Records the day on the `finder` branch so it posts once. `--day YYYY-MM-DD` picks a day and skips the clock;
  * `--dry`, or missing X secrets, saves the image as post.png instead of posting.
  */
@@ -59,10 +59,10 @@ function topEntries(day: string) {
 }
 
 /** Waits up to five minutes for a fresh deploy to show every entry, then screenshots just those bullets. */
-async function render(page: Page, titles: string[]) {
+async function render(page: Page, day: string, titles: string[]) {
   for (let tries = 0; ; tries++) {
-    await page.goto(SITE, { waitUntil: "networkidle" });
-    const shown = await page.$$eval("#week li > b", (bs) => bs.map((b) => b.textContent));
+    await page.goto(`${SITE}day/${day}`, { waitUntil: "networkidle" });
+    const shown = await page.$$eval("#today li > b", (bs) => bs.map((b) => b.textContent));
     const missing = titles.filter((t) => !shown.includes(`${t}.`));
     if (!missing.length) break;
     if (tries >= 10) return null;
@@ -70,7 +70,7 @@ async function render(page: Page, titles: string[]) {
     await page.waitForTimeout(30_000);
   }
   await page.evaluate((titles) => {
-    const lis = [...document.querySelectorAll("#week li")];
+    const lis = [...document.querySelectorAll("#today li")];
     const card = document.createElement("div");
     card.id = "card";
     card.style.cssText = "position:absolute;top:0;left:0;width:640px;padding:44px 48px 36px;background:#fff;z-index:9999;font-size:17px;line-height:1.5";
@@ -79,15 +79,13 @@ async function render(page: Page, titles: string[]) {
     for (const t of titles) {
       const li = lis.find((l) => l.querySelector(":scope > b")?.textContent === `${t}.`)!.cloneNode(true) as HTMLElement;
       li.style.marginBottom = "14px";
-      const i = li.querySelector(":scope > i")!;
-      i.textContent = i.textContent!.replace(/^[A-Z][a-z]{2} \d+, /, "");
       ul.appendChild(li);
     }
     const foot = document.createElement("p");
     foot.textContent = "todayinai.org";
     foot.style.cssText = "margin:20px 0 0;color:#999;font-size:14px";
     card.append(ul, foot);
-    document.querySelector("#week")!.appendChild(card);
+    document.querySelector("#today")!.appendChild(card);
   }, titles);
   return page.locator("#card").screenshot();
 }
@@ -107,7 +105,7 @@ async function main() {
 
   const browser = await chromium.launch({ channel: "chrome" });
   const page = await browser.newPage({ viewport: { width: 1400, height: 3000 }, deviceScaleFactor: 2 });
-  const image = await render(page, entries.map((e) => e.title));
+  const image = await render(page, day, entries.map((e) => e.title));
   await browser.close();
   if (!image) return console.log("The site doesn't show every entry yet; trying next run.");
 

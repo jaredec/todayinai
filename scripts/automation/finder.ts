@@ -177,8 +177,8 @@ async function judge(items: Item[], recentEntries: string[], pending: Candidate[
   const system = [
     "You screen news for Today in AI, a site that logs what AI itself achieved each day. Here is its bar:",
     bar(),
-    "Keep only items that might clear this bar: a new result, discovery, real-world first or record, or a notable thing an agent did on its own.",
-    "Drop model launches, products, funding, policy, opinion, tutorials, benchmarks, and anything already on the site or already pending. But keep a launch or product post that reports a new result found with it and checked in the lab or by experts, such as a drug, material, proof or discovery; the result is what counts.",
+    "Keep only items that might clear this bar: a new result, discovery, real-world first or record, or a notable thing an agent did on its own, including small ones known mainly to specialists.",
+    "Drop model launches, products, funding, policy, opinion, tutorials, benchmarks, and anything already on the site or already pending. But keep a launch or product post that reports a new result found with it, such as a drug, material, proof or discovery; the result is what counts.",
     "When unsure, keep it; a careful editor checks every item you keep. Mark urgent only for something that could be a historic breakthrough.",
     'Reply with JSON: {"candidates":[{"url":"...","title":"short subject","note":"one line on what was shown and by whom","urgent":false}]}. Use an empty list when nothing qualifies.',
   ].join("\n\n");
