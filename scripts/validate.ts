@@ -28,6 +28,7 @@ for (const track of TRACKS) {
     if (untracked.some(([a, b]) => day >= a && day <= b)) problems.push(`${where}: inside an untracked range`);
     if (track === "breakthroughs" && !e.field) problems.push(`${where}: needs a "field"`);
     if (track === "breakthroughs" && !e.icon) problems.push(`${where}: needs an "icon"`);
+    if (track === "breakthroughs" && !e.url) problems.push(`${where}: needs a "url" to its paper or announcement`);
     if (e.icon && !existsSync(`public/logos/bt-${e.icon}.svg`)) problems.push(`${where}: no public/logos/bt-${e.icon}.svg`);
     if (e.icon && icons.has(e.icon)) problems.push(`${where}: icon "${e.icon}" is already used`);
     if (e.icon) icons.add(e.icon);
