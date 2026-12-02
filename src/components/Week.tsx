@@ -2,35 +2,23 @@ import { cacheLife } from "next/cache";
 import type { Daily } from "@/lib/data";
 import { formatDay, toDay, type AiEvent, type Meta } from "@/lib/metrics";
 
-type Item = { date: string; title: string; org: string; why: string; url?: string; added: string; breakthrough?: boolean };
+type Item = { date: string; title: string; org: string; why: string; url?: string; breakthrough?: boolean };
 
-const etDay = (time: Date) => toDay(time.toLocaleDateString("en-CA", { timeZone: "America/New_York" }));
-
-/**
- * Everything added in the seven days ending today in US time (or ending at the last addition if none are that recent),
- * newest addition first, so a late find lands on top as a new bullet instead of reshuffling the list.
- * Breakthroughs without an `added` time predate the page.
- */
+/** Everything from the seven days ending today in US time (or the last update if older), newest first, excluding seven days ago. */
 export async function Week({ meta, daily, breakthroughs }: { meta: Meta; daily: Daily[]; breakthroughs: AiEvent[] }) {
   "use cache";
   cacheLife("hours");
 
   const all: Item[] = [
-    ...breakthroughs.flatMap((b) => (b.added ? [{ ...b, added: b.added, breakthrough: true }] : [])),
-    ...daily.map((d) => ({ ...d, added: d.added ?? meta.updated })),
+    ...breakthroughs.map((b) => ({ ...b, breakthrough: true })),
+    ...daily,
   ];
-  const addedDay = (e: Item) => etDay(new Date(e.added));
-  const nowDay = etDay(new Date());
-  const lastDay = Math.max(...all.map(addedDay));
-  const end = lastDay > nowDay - 7 ? nowDay : lastDay;
-  const items = all
-    .filter((e) => addedDay(e) > end - 7 && addedDay(e) <= end)
-    .sort(
-      (a, b) =>
-        Date.parse(b.added) - Date.parse(a.added) ||
-        Number(!!b.breakthrough) - Number(!!a.breakthrough) ||
-        toDay(b.date) - toDay(a.date),
-    );
+  const updatedDay = toDay(meta.updated.slice(0, 10));
+  const nowDay = toDay(new Date().toLocaleDateString("en-CA", { timeZone: "America/New_York" }));
+  const candidate = Math.max(updatedDay, nowDay);
+  const inWindow = (end: number) => all.filter((e) => toDay(e.date) > end - 7 && toDay(e.date) <= end);
+  const items = inWindow(candidate).length > 0 ? inWindow(candidate) : inWindow(updatedDay);
+  const days = [...new Set(items.map((e) => e.date))].sort().reverse();
 
   return (
     <section id="week">
@@ -44,23 +32,27 @@ export async function Week({ meta, daily, breakthroughs }: { meta: Meta; daily: 
         )}
       </p>
       <ul>
-        {items.map((e) => (
-          <li key={e.title} className={e.breakthrough ? "star" : undefined}>
-            {e.breakthrough && <Star />}
-            <b>{e.title}.</b> {e.why}{" "}
-            <i>
-              {formatDay(toDay(e.date), { month: "short", day: "numeric" })},{" "}
-              {e.url ? (
-                <a href={e.url} target="_blank" rel="noopener noreferrer">
-                  {e.org}
-                </a>
-              ) : (
-                e.org
-              )}
-              .
-            </i>
-          </li>
-        ))}
+        {days.flatMap((date) =>
+          items
+            .filter((e) => e.date === date)
+            .map((e) => (
+              <li key={e.title} className={e.breakthrough ? "star" : undefined}>
+                {e.breakthrough && <Star />}
+                <b>{e.title}.</b> {e.why}{" "}
+                <i>
+                  {formatDay(toDay(e.date), { month: "short", day: "numeric" })},{" "}
+                  {e.url ? (
+                    <a href={e.url} target="_blank" rel="noopener noreferrer">
+                      {e.org}
+                    </a>
+                  ) : (
+                    e.org
+                  )}
+                  .
+                </i>
+              </li>
+            )),
+        )}
       </ul>
     </section>
   );

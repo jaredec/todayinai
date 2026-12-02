@@ -9,8 +9,6 @@ import { makeSeries, type AiEvent, type Meta, type Series, type Track } from "./
 import { loadTakeoff, type Takeoff } from "./takeoff";
 
 const isoDate = z.string().regex(/^\d{4}-\d{2}-\d{2}$/);
-/** When an entry first went on the Today page, which lists entries newest-added first; set by `npm run stamp`. */
-const added = z.iso.datetime({ offset: true }).optional();
 
 export const eventsSchema = z.array(
   z.object({
@@ -21,7 +19,6 @@ export const eventsSchema = z.array(
     field: z.enum(FIELDS).optional(),
     icon: z.string().regex(/^[a-z0-9-]+$/).optional(),
     url: z.url().optional(),
-    added,
   }),
 );
 
@@ -34,7 +31,6 @@ export const dailySchema = z.array(
     why: z.string().min(1),
     field: z.enum(DAILY_FIELDS),
     url: z.url(),
-    added,
   }),
 );
 export type Daily = z.infer<typeof dailySchema>[number];
