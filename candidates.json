@@ -1,1 +1,26 @@
-[]
+[
+  {
+    "url": "https://vibemathlab.com/news/openrsi-physics-gell-mann-brueckner-electron-gas-lean-2026-12",
+    "title": "Gell-Mann–Brueckner formula proof",
+    "note": "The OpenRSI Foundation says one of its AI agents produced a complete Lean-checked proof of the Gell-Mann–Brueckner formula; no physicist has yet checked it.",
+    "urgent": false,
+    "source": "Vibe Math Lab",
+    "foundAt": "2026-12-02T06:17:19.856Z"
+  },
+  {
+    "url": "https://vibemathlab.com/news/chocolate-numbers-conjecture-every-prime-lean-2026-12",
+    "title": "Chocolate numbers conjecture",
+    "note": "An AI-written Lean proof settles the 2015 chocolate-bar / chocolate-numbers conjecture, covering all cases, according to Vibe Math Lab.",
+    "urgent": false,
+    "source": "Vibe Math Lab",
+    "foundAt": "2026-12-02T06:17:19.856Z"
+  },
+  {
+    "url": "https://vibemathlab.com/news/minh-conjecture-edge-ideals-regularity-chatgpt-lean-2026-12",
+    "title": "Minh's conjecture",
+    "note": "Hao Chen and Yulin Hu posted a proof of Minh's conjecture, found with substantial help from ChatGPT-6.2 Astra and a code model, with a Lean version of the full theorem.",
+    "urgent": false,
+    "source": "Vibe Math Lab",
+    "foundAt": "2026-12-02T06:17:19.856Z"
+  }
+]
