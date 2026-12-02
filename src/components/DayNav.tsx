@@ -7,13 +7,17 @@ import { dayHref } from "@/lib/days";
 
 const WEEKDAYS = ["S", "M", "T", "W", "T", "F", "S"];
 
-/** Arrows to the days on either side and a month calendar of the days with entries, in a fixed spot above the list. */
-export function DayNav({ date, days }: { date: string; days: string[] }) {
+/**
+ * Arrows to the days on either side and a month calendar of the days with entries, in a fixed spot above the list.
+ * Without a `date` (the week view) the arrows keep their space but hide, so the calendar stays put.
+ */
+export function DayNav({ date, days }: { date?: string; days: string[] }) {
   const router = useRouter();
-  const i = days.indexOf(date);
-  const [older, newer] = [days[i + 1], days[i - 1]];
+  const i = date ? days.indexOf(date) : -1;
+  const [older, newer] = date ? [days[i + 1], days[i - 1]] : [];
+  const start = (date ?? days[0]).slice(0, 7);
   const [open, setOpen] = useState(false);
-  const [month, setMonth] = useState(date.slice(0, 7));
+  const [month, setMonth] = useState(start);
   const box = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -21,7 +25,7 @@ export function DayNav({ date, days }: { date: string; days: string[] }) {
       if (ev.key === "Escape") return setOpen(false);
       if (ev.metaKey || ev.ctrlKey || ev.altKey || (ev.target as HTMLElement).isContentEditable) return;
       const to = ev.key === "ArrowLeft" ? older : ev.key === "ArrowRight" ? newer : undefined;
-      if (to) router.push(dayHref(to, days));
+      if (to) router.push(dayHref(to));
     };
     document.addEventListener("keydown", onKey);
     return () => document.removeEventListener("keydown", onKey);
@@ -44,13 +48,14 @@ export function DayNav({ date, days }: { date: string; days: string[] }) {
 
   return (
     <div className="daynav" ref={box}>
-      <Arrow to={older && dayHref(older, days)} label="Previous day" path="m15 18-6-6 6-6" />
+      <Arrow to={older && dayHref(older)} label="Previous day" path="m15 18-6-6 6-6" hidden={!date} />
+      <Arrow to={newer && dayHref(newer)} label="Next day" path="m9 18 6-6-6-6" hidden={!date} />
       <button
         type="button"
         aria-label="Calendar"
         aria-expanded={open}
         onClick={() => {
-          setMonth(date.slice(0, 7));
+          setMonth(start);
           setOpen(!open);
         }}
       >
@@ -59,7 +64,6 @@ export function DayNav({ date, days }: { date: string; days: string[] }) {
           <path d="M16 2v4M8 2v4M3 10h18" />
         </svg>
       </button>
-      <Arrow to={newer && dayHref(newer, days)} label="Next day" path="m9 18 6-6-6-6" />
       {open && (
         <div className="cal">
           <div className="head">
@@ -75,7 +79,7 @@ export function DayNav({ date, days }: { date: string; days: string[] }) {
               !d ? (
                 <i key={n} />
               ) : days.includes(d) ? (
-                <Link key={d} href={dayHref(d, days)} aria-current={d === date ? "date" : undefined} onClick={() => setOpen(false)}>
+                <Link key={d} href={dayHref(d)} aria-current={d === date ? "date" : undefined} onClick={() => setOpen(false)}>
                   {Number(d.slice(8))}
                 </Link>
               ) : (
@@ -98,18 +102,18 @@ function cells(month: string) {
 }
 
 /** An arrow that keeps its place when there is nowhere to go. */
-function Arrow({ to, label, path }: { to?: string; label: string; path: string }) {
+function Arrow({ to, label, path, hidden }: { to?: string; label: string; path: string; hidden?: boolean }) {
   const icon = (
     <svg viewBox="0 0 24 24" aria-hidden="true">
       <path d={path} />
     </svg>
   );
-  return to ? (
+  return to && !hidden ? (
     <Link href={to} aria-label={label}>
       {icon}
     </Link>
   ) : (
-    <span className="off" aria-hidden="true">
+    <span className={hidden ? "gone" : "off"} aria-hidden="true">
       {icon}
     </span>
   );

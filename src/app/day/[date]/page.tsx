@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
-import { notFound, redirect } from "next/navigation";
-import { Day, log } from "@/components/Day";
+import { notFound } from "next/navigation";
+import { Log, log } from "@/components/Log";
 import { loadDataset } from "@/lib/data";
 import { formatDay, toDay } from "@/lib/metrics";
 
@@ -22,6 +22,5 @@ export default async function Page({ params }: PageProps<"/day/[date]">) {
   const { date } = await params;
   const { items, days: all } = days();
   if (!all.includes(date)) notFound();
-  if (date === all[0]) redirect("/");
-  return <Day date={date} items={items} days={all} />;
+  return <Log view="day" date={date} items={items} days={all} />;
 }

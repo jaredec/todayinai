@@ -136,15 +136,51 @@ li {
   color: var(--faint);
 }
 
-#today .dayhead {
+#today .viewbar {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin: 18px 0 8px;
+  margin: 14px 0 4px;
 }
 
-#today .dayhead h3 {
+.views {
+  display: flex;
+  padding: 2px;
+  border-radius: 8px;
+  background: #f0f0f0;
+}
+
+.views a,
+.views a:visited {
+  padding: 3px 12px;
+  border-radius: 6px;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.views a[aria-current] {
+  background: var(--bg);
+  color: var(--strong);
+  font-weight: bold;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+/* Each day's date stays at the top while its entries scroll past. */
+#today h3 {
+  position: sticky;
+  top: 0;
+  z-index: 5;
   margin: 0;
+  padding: 12px 0 8px;
+  background: var(--bg);
+}
+
+#today .earlier {
+  margin-top: 8px;
+}
+
+.daynav > span.gone {
+  visibility: hidden;
 }
 
 .daynav {
