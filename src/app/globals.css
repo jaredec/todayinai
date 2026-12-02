@@ -136,13 +136,121 @@ li {
   color: var(--faint);
 }
 
-#today p.days {
+#today .dayhead {
   display: flex;
-  margin-top: 20px;
+  align-items: center;
+  justify-content: space-between;
+  margin: 18px 0 8px;
 }
 
-#today p.days .newer {
-  margin-left: auto;
+#today .dayhead h3 {
+  margin: 0;
+}
+
+.daynav {
+  position: relative;
+  display: flex;
+  flex: none;
+  gap: 2px;
+}
+
+.daynav > a,
+.daynav > button,
+.daynav > span,
+.cal .head button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 6px;
+  color: var(--ink);
+}
+
+.daynav > a:hover,
+.daynav > button:hover,
+.daynav > button[aria-expanded="true"],
+.cal .head button:hover:enabled {
+  background: #f0f0f0;
+}
+
+.daynav > span,
+.cal .head button:disabled {
+  color: #d4d4d4;
+  cursor: default;
+}
+
+.daynav svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.cal {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  z-index: 30;
+  width: 224px;
+  padding: 10px;
+  background: var(--bg);
+  border: 1px solid #e4e4e4;
+  border-radius: 8px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+}
+
+.cal .head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 6px;
+  font-weight: bold;
+  color: var(--strong);
+}
+
+.cal .grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 2px;
+  text-align: center;
+}
+
+.cal .grid > * {
+  height: 28px;
+  line-height: 28px;
+  border-radius: 6px;
+  font-style: normal;
+}
+
+.cal .grid b {
+  color: var(--faint);
+  font-size: 11px;
+  font-weight: normal;
+}
+
+.cal .grid a,
+.cal .grid a:visited {
+  color: var(--link);
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.cal .grid a:hover {
+  background: #f0f0f0;
+}
+
+.cal .grid a[aria-current],
+.cal .grid a[aria-current]:visited {
+  background: var(--strong);
+  color: #fff;
+}
+
+.cal .grid span {
+  color: #c8c8c8;
 }
 
 #today > p:first-child,

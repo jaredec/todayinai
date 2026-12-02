@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { DayNav } from "@/components/DayNav";
 import type { Daily } from "@/lib/data";
 import { formatDay, toDay, type AiEvent } from "@/lib/metrics";
 
@@ -12,21 +12,17 @@ export function log(daily: Daily[], breakthroughs: AiEvent[]) {
   return { items, days };
 }
 
-/** The newest day lives at the home page; older days at /day/YYYY-MM-DD. */
-export const dayHref = (date: string, days: string[]) => (date === days[0] ? "/" : `/day/${date}`);
-
-/** One day's log, with links to the days on either side. */
+/** One day's log, with its date and the controls to move between days above it. */
 export function Day({ date, items, days }: { date: string; items: Item[]; days: string[] }) {
-  const i = days.indexOf(date);
-  const [newer, older] = [days[i - 1], days[i + 1]];
-  const short = (d: string) => formatDay(toDay(d), { weekday: "long", month: "short", day: "numeric" });
-
   return (
     <section id="today">
       <p>
         Everything notable AI did each day. <Star className="key" /> = breakthrough
       </p>
-      <h3>{formatDay(toDay(date), { weekday: "long", month: "long", day: "numeric", year: "numeric" })}</h3>
+      <div className="dayhead">
+        <h3>{formatDay(toDay(date), { weekday: "long", month: "long", day: "numeric", year: "numeric" })}</h3>
+        <DayNav key={date} date={date} days={days} />
+      </div>
       <ul>
         {items
           .filter((e) => e.date === date)
@@ -47,14 +43,6 @@ export function Day({ date, items, days }: { date: string; items: Item[]; days: 
             </li>
           ))}
       </ul>
-      <p className="days">
-        {older && <Link href={dayHref(older, days)}>← {short(older)}</Link>}
-        {newer && (
-          <Link className="newer" href={dayHref(newer, days)}>
-            {short(newer)} →
-          </Link>
-        )}
-      </p>
     </section>
   );
 }
