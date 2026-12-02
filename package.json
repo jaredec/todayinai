@@ -8,7 +8,8 @@
     "start": "next start",
     "lint": "eslint",
     "typecheck": "next typegen && tsc --noEmit",
-    "validate-data": "tsx scripts/validate.ts"
+    "validate-data": "tsx scripts/validate.ts",
+    "stamp": "tsx scripts/automation/stamp.ts"
   },
   "dependencies": {
     "next": "16.4.6",
