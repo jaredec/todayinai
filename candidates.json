@@ -6,5 +6,13 @@
     "urgent": false,
     "source": "search: AI designed drug clinical result",
     "foundAt": "2026-12-03T07:17:26.580Z"
+  },
+  {
+    "url": "https://vibemathlab.com/news/cohen-lenstra-5-torsion-deepmind-gemini-pagano-2026-12",
+    "title": "Cohen–Lenstra 5-torsion case",
+    "note": "Google DeepMind reports that Gemini agents with Carlo Pagano proved the 5-torsion case of the 1984 Cohen–Lenstra prediction for imaginary quadratic fields.",
+    "urgent": false,
+    "source": "Vibe Math Lab",
+    "foundAt": "2026-12-03T09:17:28.743Z"
   }
 ]
