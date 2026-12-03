@@ -3,9 +3,12 @@ import { formatDay, toDay, type AiEvent } from "@/lib/metrics";
 
 type Item = { date: string; title: string; org: string; why: string; url?: string; breakthrough?: boolean };
 
-/** Every entry with breakthroughs first, and the days since the Today page began that have any, newest first. */
+/** Every entry with breakthroughs first, newest first within each day, and the days since the Today page began that have any, newest first. */
 export function log(daily: Daily[], breakthroughs: AiEvent[]) {
-  const items: Item[] = [...breakthroughs.map((b) => ({ ...b, breakthrough: true })), ...daily];
+  const items: Item[] = [
+    ...breakthroughs.map((b) => ({ ...b, breakthrough: true })).reverse(),
+    ...[...daily].reverse(),
+  ];
   const first = daily.map((e) => e.date).sort()[0];
   const days = [...new Set(items.map((e) => e.date))].filter((d) => d >= first).sort().reverse();
   return { items, days };
