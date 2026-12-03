@@ -1,1 +1,10 @@
-[]
+[
+  {
+    "url": "http://arxiv.org/abs/2612.03968v1",
+    "title": "Agent-found primordial black hole inflation models",
+    "note": "AgenticEvolve LLM agents autonomously searched and constructed single-field inflation models that yield primordial-black-hole dark matter while fitting CMB constraints, a model-building result in early-universe cosmology.",
+    "urgent": false,
+    "source": "arXiv",
+    "foundAt": "2026-12-03T04:17:22.803Z"
+  }
+]
