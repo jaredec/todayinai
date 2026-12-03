@@ -1,10 +1,1 @@
-[
-  {
-    "url": "https://www.ncsti.gov.cn/kjdt/kjrd/rgzn_kjrd/202612/t20261203_267179.html",
-    "title": "RFdiffusion3 all-atom enzyme design",
-    "note": "David Baker's lab (UW Institute for Protein Design) reports RFdiffusion3, an all-atom diffusion model that builds catalytic and binding sites at atomic precision and de novo designed two active enzymes, including a phosphotriesterase with a six-residue active site; published in Science (this link is coverage of the paper).",
-    "urgent": false,
-    "source": "search: AI biology discovery protein",
-    "foundAt": "2026-12-03T16:17:30.212Z"
-  }
-]
+[]
