@@ -1,10 +1,1 @@
-[
-  {
-    "url": "https://an.dywa.ng/ecc.html",
-    "title": "AI rediscovery of an NSA-known elliptic-curve attack",
-    "note": "Blog analysis arguing an AI agent independently reconstructed a cryptanalytic attack on elliptic-curve cryptography that the NSA reportedly knew since 2015; worth checking whether the result is genuine and agent-derived.",
-    "urgent": false,
-    "source": "Hacker News",
-    "foundAt": "2026-12-04T17:18:03.798Z"
-  }
-]
+[]
