@@ -6,5 +6,13 @@
     "urgent": false,
     "source": "arXiv",
     "foundAt": "2026-12-04T04:17:27.230Z"
+  },
+  {
+    "url": "https://link.springer.com/content/pdf/10.1186/s13321-026-01153-1_reference.pdf",
+    "title": "Antibiotic class space exploration",
+    "note": "eSynth/eFilter computationally enumerate over 1.4M penicillin derivatives and flag a dozen predicted high-potential candidates; computational only, no synthesis or testing reported.",
+    "urgent": false,
+    "source": "search: AI discovered new antibiotic",
+    "foundAt": "2026-12-04T06:17:28.019Z"
   }
 ]
