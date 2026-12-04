@@ -60,6 +60,7 @@ const RSS = [
 
 const REPOS = [
   ["openai/math", ""],
+  ["google-deepmind/superhuman", ""],
   ["google-research/google-research", "cogentic_research_papers"],
   ["anthropics/formal-math", ""],
 ] as const;
@@ -86,7 +87,7 @@ async function arxiv(): Promise<Item[]> {
     title: clean(tag(e, "title")),
     source: "arXiv",
     date: tag(e, "published"),
-    summary: clean(tag(e, "summary")).slice(0, 600),
+    summary: clean(tag(e, "summary")).slice(0, 2000),
   }));
 }
 

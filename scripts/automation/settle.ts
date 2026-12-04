@@ -10,9 +10,10 @@ writeCandidates(readCandidates().filter((c) => !keys.has(urlKey(c.url))));
 const now = new Date();
 const status = readStatus();
 const today = etDay(now);
+const runs = status.curateDay === today ? (status.curateRuns ?? 0) : 0;
 writeStatus({
   lastCurate: now.toISOString(),
   curateDay: today,
-  curateRuns: (status.curateDay === today ? (status.curateRuns ?? 0) : 0) + 1,
+  curateRuns: process.env.SWEEP === "true" ? runs : runs + 1,
 });
 console.log(`Settled ${handled.length} candidates.`);
