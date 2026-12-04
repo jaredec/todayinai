@@ -1,1 +1,10 @@
-[]
+[
+  {
+    "url": "http://arxiv.org/abs/2612.05976v1",
+    "title": "Bergman invariant subspaces with infinite-dimensional gaps",
+    "note": "Paper constructs nested closed invariant subspaces of the Bergman space with infinite-dimensional quotient and no intermediate invariant subspace, using the finite-block method of Claude (Anthropic), whose proof is included.",
+    "urgent": false,
+    "source": "arXiv",
+    "foundAt": "2026-12-04T04:17:27.230Z"
+  }
+]
