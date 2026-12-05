@@ -1,1 +1,11 @@
-[]
+[
+  {
+    "url": "https://github.com/google-deepmind/cryptids/pull/54",
+    "title": "Smallest Turing machine whose halting ZF can't prove (Gemini 4 Neon, 173 states)",
+    "note": "Primary source: https://github.com/google-deepmind/cryptids/pull/54 (background: https://wiki.bbchallenge.org/wiki/Logical_independence) X post: https://x.com/hhm/status/2129116112684212688 Hernan Moraldo (Google DeepMind) says Gemini 4 Neon autonomously built a 173-state, 2-symbol Turing machine ",
+    "detail": "Primary source: https://github.com/google-deepmind/cryptids/pull/54 (background: https://wiki.bbchallenge.org/wiki/Logical_independence)\n\nX post: https://x.com/hhm/status/2129116112684212688\n\nHernan Moraldo (Google DeepMind) says Gemini 4 Neon autonomously built a 173-state, 2-symbol Turing machine that halts iff ZF is inconsistent (so ZF can't prove it never halts), with a Lean 4 proof. It cut James Chang's 192-state machine and beat the then-public record of 180 (PR also cites a 185-state direct bound). Note: per his follow-up (https://x.com/hhm/status/2129117212934111711), a machine built from it has since reached 172 states: https://github.com/FireflySentinel/busy-beaver-llm-experiment/tree/main/ZF172\n\nFirst posted: PR opened Dec 2, 2026, 2:45 PM ET, merged Dec 3, 11:33 AM ET; X post Dec 5, 2:30 AM ET.",
+    "urgent": false,
+    "source": "X via Grok Bot",
+    "foundAt": "2026-12-05T08:17:42.971Z"
+  }
+]
