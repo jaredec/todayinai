@@ -9,6 +9,7 @@ export type Candidate = {
   title: string;
   note: string;
   source: string;
+  detail?: string;
   foundAt: string;
   urgent: boolean;
 };

@@ -105,16 +105,38 @@ async function rss(): Promise<Item[]> {
   return out;
 }
 
-async function repos(): Promise<Item[]> {
+/** A commit's message plus the files it added, as raw links Claude can open; big commit pages don't render. */
+async function repos(seen: Record<string, string>): Promise<Item[]> {
   const headers: Record<string, string> = { accept: "application/vnd.github+json" };
   if (process.env.GITHUB_TOKEN) headers.authorization = `Bearer ${process.env.GITHUB_TOKEN}`;
   const out: Item[] = [];
   for (const [repo, dir] of REPOS) {
     try {
       const url = `https://api.github.com/repos/${repo}/commits?since=${since.toISOString()}&per_page=30${dir ? `&path=${dir}` : ""}`;
-      const commits = (await (await get(url, headers)).json()) as { html_url: string; commit: { message: string; author: { date: string } } }[];
-      for (const c of commits)
-        out.push({ url: c.html_url, title: `${repo}: ${c.commit.message.split("\n")[0]}`, source: `GitHub ${repo}`, date: c.commit.author.date, summary: c.commit.message.slice(0, 400) });
+      const commits = (await (await get(url, headers)).json()) as { sha: string; html_url: string; commit: { message: string; author: { date: string } } }[];
+      for (const c of commits) {
+        let files = "";
+        if (!seen[urlKey(c.html_url)]) {
+          const changed: { filename: string; status: string }[] = [];
+          for (let page = 1; page <= 10; page++) {
+            const detail = (await (await get(`https://api.github.com/repos/${repo}/commits/${c.sha}?per_page=300&page=${page}`, headers)).json()) as { files?: { filename: string; status: string }[] };
+            changed.push(...(detail.files ?? []));
+            if ((detail.files ?? []).length < 300) break;
+          }
+          const docs = changed.filter((f) => f.status === "added" && /\.(md|pdf)$/i.test(f.filename) && !/\/build\//.test(f.filename) && (!dir || f.filename.startsWith(dir)));
+          files = [...docs.filter((f) => /\.md$/i.test(f.filename)), ...docs.filter((f) => /\.pdf$/i.test(f.filename))]
+            .slice(0, 12)
+            .map((f) => `https://raw.githubusercontent.com/${repo}/${c.sha}/${f.filename.split("/").map(encodeURIComponent).join("/")}`)
+            .join("\n");
+        }
+        out.push({
+          url: c.html_url,
+          title: `${repo}: ${c.commit.message.split("\n")[0]}`,
+          source: `GitHub ${repo}`,
+          date: c.commit.author.date,
+          summary: `${c.commit.message.slice(0, 400)}${files ? `\nAdded files:\n${files}` : ""}`,
+        });
+      }
     } catch (e) {
       console.warn(`github ${repo}: ${(e as Error).message}`);
     }
@@ -207,18 +229,21 @@ async function judge(items: Item[], recentEntries: string[], pending: Candidate[
   const byUrl = new Map(items.map((i) => [urlKey(i.url), i]));
   return (parsed.candidates ?? [])
     .filter((c) => c.url && byUrl.has(urlKey(c.url)))
-    .map((c) => ({ url: c.url, title: c.title, note: c.note, urgent: !!c.urgent, source: byUrl.get(urlKey(c.url))!.source, foundAt: now.toISOString() }));
+    .map((c) => {
+      const item = byUrl.get(urlKey(c.url))!;
+      return { url: c.url, title: c.title, note: c.note, urgent: !!c.urgent, source: item.source, detail: item.summary, foundAt: now.toISOString() };
+    });
 }
 
 async function main() {
-  const results = await Promise.allSettled([arxiv(), rss(), repos(), hackerNews(), search()]);
+  const seen = readSeen();
+  const results = await Promise.allSettled([arxiv(), rss(), repos(seen), hackerNews(), search()]);
   const items: Item[] = [];
   for (const r of results) {
     if (r.status === "fulfilled") items.push(...r.value);
     else console.warn(r.reason);
   }
 
-  const seen = readSeen();
   const site = onSite();
   const fresh = new Map<string, Item>();
   for (const i of items) {
