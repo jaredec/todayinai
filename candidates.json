@@ -1,1 +1,11 @@
-[]
+[
+  {
+    "url": "https://vibemathlab.com/news/anthropic-openai-joint-statement-cryptography-weaknesses-2026-12",
+    "title": "Weaknesses in internet cryptography",
+    "note": "Anthropic and OpenAI jointly state that researchers at each, while testing unreleased models, separately found weaknesses in cryptography protecting the internet; specific schemes and details are withheld pending disclosure.",
+    "urgent": true,
+    "source": "Vibe Math Lab",
+    "detail": "On December 5, 2026, Anthropic and OpenAI posted the same short statement on both of their websites, titled \"Joint statement from Anthropic and OpenAI on recent advances in cryptography\". It opens: \"In recent months, while testing unreleased models, researchers at Anthropic and OpenAI separately found weaknesses in some of the cryptography that protects the internet. The weaknesses are in the unde",
+    "foundAt": "2026-12-05T19:18:01.940Z"
+  }
+]
