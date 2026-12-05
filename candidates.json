@@ -1,1 +1,11 @@
-[]
+[
+  {
+    "url": "https://github.com/openai/math/tree/3344da59991ed94f9ba711217b29c1d760badfa6/preprints/Strict-hot-spots-and-absence-of-interior-critical-points-on-smooth-simply-connected-planar-domains-September-24-2026",
+    "title": "OpenAI proof of strict hot spots for smooth simply connected planar domains (Burdzy's conjecture)",
+    "note": "Primary source: https://github.com/openai/math/tree/3344da59991ed94f9ba711217b29c1d760badfa6/preprints/Strict-hot-spots-and-absence-of-interior-critical-points-on-smooth-simply-connected-planar-domains-September-24-2026 X post: https://x.com/GanachainLabs/status/2129246292031537217 OpenAI's AI-gen",
+    "detail": "Primary source: https://github.com/openai/math/tree/3344da59991ed94f9ba711217b29c1d760badfa6/preprints/Strict-hot-spots-and-absence-of-interior-critical-points-on-smooth-simply-connected-planar-domains-September-24-2026\n\nX post: https://x.com/GanachainLabs/status/2129246292031537217\n\nOpenAI's AI-generated manuscript in the openai/math repo gives a proof that, on smooth simply connected planar domains, the second Neumann eigenfunction has no interior critical points and attains its max/min strictly on the boundary (the hot spots conjecture for simply connected domains, as posed by Burdzy in 2004, here for smooth boundaries). Surfaced by a Ganachain explainer essay (a third party, not affiliated with OpenAI).\n\nFirst posted: preprint dated September 24, 2026 in openai/math; X post Dec 5, 2026, 11:07 AM ET.",
+    "urgent": false,
+    "source": "X via Grok Bot",
+    "foundAt": "2026-12-05T16:18:01.121Z"
+  }
+]
