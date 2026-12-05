@@ -2,7 +2,10 @@ name: Today in AI
 
 # Started hourly by heartbeat.yml: the finder screens new leads; when enough is waiting, Claude checks them and
 # publishes; each morning the previous day goes out to X as one post. Twice a day Claude also runs a full sweep of its own.
+# An "Urgent lead:" issue from the owner (filed by a Grok Bot watching X) starts a run at once.
 on:
+  issues:
+    types: [opened]
   workflow_dispatch:
     inputs:
       mode:
@@ -26,7 +29,7 @@ env:
 
 jobs:
   find:
-    if: ${{ inputs.mode != 'sweep' }}
+    if: ${{ inputs.mode != 'sweep' && (github.event_name != 'issues' || (github.event.issue.user.login == github.repository_owner && startsWith(github.event.issue.title, 'Urgent lead:'))) }}
     runs-on: ubuntu-latest
     timeout-minutes: 15
     outputs:
@@ -141,7 +144,7 @@ jobs:
 
   post:
     needs: [find, curate]
-    if: ${{ always() && vars.POST_TO_X == 'on' }}
+    if: ${{ always() && github.event_name != 'issues' && vars.POST_TO_X == 'on' }}
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:

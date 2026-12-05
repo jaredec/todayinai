@@ -1,6 +1,7 @@
 /**
  * The hourly finder: pulls what's new from free feeds and a few DeepSeek searches, has DeepSeek Flash keep only
- * items that might clear the Today page's bar, and queues them on the `finder` branch for Claude to check.
+ * items that might clear the Today page's bar, and queues them on the `finder` branch for Claude to check, along
+ * with leads a Grok Bot finds on X, which skip the screen.
  * Without DEEPSEEK_API_KEY it only prints what the free feeds returned.
  */
 import { readFileSync } from "node:fs";
@@ -144,6 +145,49 @@ async function repos(seen: Record<string, string>): Promise<Item[]> {
   return out;
 }
 
+/**
+ * Leads a Grok Bot files from X as issues titled "Lead: …" or "Urgent lead: …" in this repository. Only issues
+ * opened by the repository's owner count, since anyone can open one.
+ */
+async function botLeads(): Promise<{ issue: number; candidate: Candidate }[]> {
+  const repo = process.env.GITHUB_REPOSITORY;
+  if (!repo) return [];
+  const headers: Record<string, string> = { accept: "application/vnd.github+json" };
+  if (process.env.GITHUB_TOKEN) headers.authorization = `Bearer ${process.env.GITHUB_TOKEN}`;
+  const issues = (await (await get(`https://api.github.com/repos/${repo}/issues?state=open&creator=${repo.split("/")[0]}&per_page=50`, headers)).json()) as {
+    number: number;
+    html_url: string;
+    title: string;
+    body: string | null;
+    pull_request?: unknown;
+  }[];
+  return issues
+    .filter((i) => !i.pull_request && /^(urgent )?lead:/i.test(i.title))
+    .map((i) => {
+      const body = i.body ?? "";
+      const links = body.match(/https?:\/\/[^\s)>\]]+/g) ?? [];
+      return {
+        issue: i.number,
+        candidate: {
+          url: links.find((u) => !/(^|\.)(x|twitter)\.com\//.test(u)) ?? links[0] ?? i.html_url,
+          title: i.title.replace(/^(urgent )?lead:\s*/i, ""),
+          note: body.slice(0, 300).replace(/\s+/g, " "),
+          detail: body.slice(0, 2000),
+          urgent: /^urgent/i.test(i.title),
+          source: "X via Grok Bot",
+          foundAt: now.toISOString(),
+        },
+      };
+    });
+}
+
+async function closeIssue(issue: number) {
+  const repo = process.env.GITHUB_REPOSITORY!;
+  const headers = { accept: "application/vnd.github+json", authorization: `Bearer ${process.env.GITHUB_TOKEN}`, "content-type": "application/json" };
+  await fetch(`https://api.github.com/repos/${repo}/issues/${issue}/comments`, { method: "POST", headers, body: JSON.stringify({ body: "Queued for the next curate run." }) });
+  await fetch(`https://api.github.com/repos/${repo}/issues/${issue}`, { method: "PATCH", headers, body: JSON.stringify({ state: "closed", state_reason: "completed" }) });
+}
+
 async function hackerNews(): Promise<Item[]> {
   const res = (await (await get("https://hn.algolia.com/api/v1/search?tags=front_page&hitsPerPage=80")).json()) as {
     hits: { title: string; url?: string; objectID: string; created_at: string }[];
@@ -264,14 +308,22 @@ async function main() {
   const found: Candidate[] = [];
   for (let n = 0; n < list.length; n += 60) found.push(...(await judge(list.slice(n, n + 60), site.recent, pending)));
 
+  const bot = await botLeads().catch((e) => (console.warn(`bot leads: ${(e as Error).message}`), []));
   const pendingKeys = new Set(pending.map((c) => urlKey(c.url)));
-  const added = found.filter((c) => !pendingKeys.has(urlKey(c.url)));
+  const added: Candidate[] = [];
+  for (const c of [...bot.map((b) => b.candidate), ...found]) {
+    const key = urlKey(c.url);
+    if (pendingKeys.has(key) || site.urls.has(key)) continue;
+    pendingKeys.add(key);
+    added.push(c);
+  }
   const candidates = [...pending, ...added];
   for (const key of fresh.keys()) seen[key] = now.toISOString();
   const cutoff = now.getTime() - SEEN_DAYS * 864e5;
   for (const [key, at] of Object.entries(seen)) if (Date.parse(at) < cutoff) delete seen[key];
   writeSeen(seen);
   writeCandidates(candidates);
+  for (const b of bot) await closeIssue(b.issue);
   for (const c of added) console.log(`+ ${c.urgent ? "[urgent] " : ""}${c.title}: ${c.note}\n  ${c.url}`);
 
   const status = readStatus();
