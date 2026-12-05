@@ -1,1 +1,11 @@
-[]
+[
+  {
+    "url": "https://github.com/openai/math/tree/main/preprints/Polynomial-monopole-degrees-and-infinitely-many-exotic-four-spheres-December-4-2026",
+    "title": "Infinitely many exotic four-spheres (OpenAI family 381 companion papers)",
+    "note": "Primary source: https://github.com/openai/math/tree/main/preprints/Polynomial-monopole-degrees-and-infinitely-many-exotic-four-spheres-December-4-2026 (also https://github.com/openai/math/tree/main/preprints/The-exact-Yamabe-invariant-of-an-exotic-four-sphere-December-4-2026 and https://github.com/o",
+    "detail": "Primary source: https://github.com/openai/math/tree/main/preprints/Polynomial-monopole-degrees-and-infinitely-many-exotic-four-spheres-December-4-2026 (also https://github.com/openai/math/tree/main/preprints/The-exact-Yamabe-invariant-of-an-exotic-four-sphere-December-4-2026 and https://github.com/openai/math/tree/main/preprints/The-connected-sum-monoid-of-smooth-homotopy-four-spheres-December-4-2026; family summary: https://github.com/openai/math/blob/main/CONTENTS.md#family-381)\n\nX post: https://x.com/danintheory/status/2129019545725829150\n\nBeyond the SPC4 disproof and smooth unknotting entries already on the site, an internal OpenAI model's companion papers claim S^4 has infinitely many pairwise nondiffeomorphic smoothings (Yamabe invariant at most -8√2π), one exotic sphere with Yamabe invariant exactly -8√2π, and that the connected-sum monoid of smooth homotopy 4-spheres is not finitely generated. Note: posters checking the repo (e.g. https://x.com/lyraxana/status/2129043942922404302) say the Lean files cover one exotic sphere via monopoles but not the Khovanov or infinitude parts. Possibly better folded into the existing Dec 4 entry than added separately.\n\nFirst posted: Dec 4, 2026 (openai/math update); Dan Roberts (OpenAI) X post at 8:06 PM ET, Dec 4.",
+    "urgent": false,
+    "source": "X via Grok Bot",
+    "foundAt": "2026-12-05T04:18:05.081Z"
+  }
+]
