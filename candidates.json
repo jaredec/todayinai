@@ -51,5 +51,23 @@
     "urgent": false,
     "source": "X via Grok Bot",
     "foundAt": "2026-12-05T21:18:02.858Z"
+  },
+  {
+    "url": "https://github.com/lnv-louis/math/blob/b377bff370fb733cf7c9255a5529f8aaf358d735/programs/herzog-schonheim/paper/hs40319.pdf",
+    "title": "Herzog–Schönheim conjecture (Erdős #274) verified for all non-solvable groups up to order 40,319 by AI agents",
+    "note": "Primary source: https://github.com/lnv-louis/math/blob/b377bff370fb733cf7c9255a5529f8aaf358d735/programs/herzog-schonheim/paper/hs40319.pdf (paper; repo github.com/lnv-louis/math, with a Lean core) X post: https://x.com/lnv007/status/2129064989168427099 Louis (@lnv007) says his AI agents (Devin and",
+    "detail": "Primary source: https://github.com/lnv-louis/math/blob/b377bff370fb733cf7c9255a5529f8aaf358d735/programs/herzog-schonheim/paper/hs40319.pdf (paper; repo github.com/lnv-louis/math, with a Lean core)\nX post: https://x.com/lnv007/status/2129064989168427099\n\nLouis (@lnv007) says his AI agents (Devin and Claude) proved the 1974 Herzog–Schönheim conjecture for every non-solvable group up to order 40,319 (2,535 cases, 0 counterexamples), up from the earlier bound of order 1,440 by Margolis–Schnabel; key theorems are Lean-checked, and a second independent implementation rechecked every case. Not yet refereed.\n\nFirst posted: Dec 4, 2026, 11:07 PM ET.",
+    "urgent": false,
+    "source": "X via Grok Bot",
+    "foundAt": "2026-12-05T22:18:00.859Z"
+  },
+  {
+    "url": "https://rotem.ai/public/a32-12-15-643/",
+    "title": "A(32,12,15) ≥ 643 plus three more constant-weight code records (Nimo's agent)",
+    "note": "Primary source: https://rotem.ai/public/a32-12-15-643/ (code files, SHA-256 hashes and a verification script) X post: https://x.com/nimorotem/status/2129325667242447184 (follow-up with links: https://x.com/nimorotem/status/2129329619056893970) Nimo (@nimorotem) says his AI agent pushed the binary c",
+    "detail": "Primary source: https://rotem.ai/public/a32-12-15-643/ (code files, SHA-256 hashes and a verification script)\nX post: https://x.com/nimorotem/status/2129325667242447184 (follow-up with links: https://x.com/nimorotem/status/2129329619056893970)\n\nNimo (@nimorotem) says his AI agent pushed the binary constant-weight code record to A(32,12,15) ≥ 643, past the OpenAI Dot's 642 (#27) and his own 641 (#24), by local search from OpenAI's 642-word five-fold symmetric code. The same page also lists A(32,12,13) ≥ 441 (table: 439), A(30,12,15) ≥ 305 (304) and A(30,12,14) ≥ 290 (289). Not yet independently checked.\n\nFirst posted: Dec 5, 2026, 4:22 PM ET.",
+    "urgent": false,
+    "source": "X via Grok Bot",
+    "foundAt": "2026-12-05T22:18:00.859Z"
   }
 ]
