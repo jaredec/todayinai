@@ -14,7 +14,7 @@
   {"field": "math", "title": "Landau–Siegel zeros", "status": "Solved", "by": [{"name": "OpenAI", "url": "https://github.com/openai/math/blob/main/preprints/Uniform-exclusion-of-Landau-Siegel-zeros-October-1-2026/paper.pdf"}]},
   {"field": "math", "title": "One-way functions"},
   {"field": "math", "title": "Matrix multiplication exponent", "status": "Solved", "by": [{"name": "OpenAI", "url": "https://github.com/openai/math/blob/main/preprints/The-matrix-multiplication-exponent-is-nine-fourths-November-24-2026/paper.pdf"}]},
-  {"field": "math", "title": "Smooth 4D Poincaré conjecture"},
+  {"field": "math", "title": "Smooth 4D Poincaré conjecture", "status": "Disproved", "by": [{"name": "OpenAI", "url": "https://github.com/openai/math/blob/main/preprints/Exotic-four-spheres-detected-by-Khovanov-homology-December-4-2026/paper.pdf"}]},
   {"field": "math", "title": "VP versus VNP", "status": "Solved", "by": [{"name": "OpenAI", "url": "https://github.com/openai/math/blob/main/preprints/Paths-trees-and-grids-separate-Valiants-hierarchy-November-24-2026/paper.pdf"}, {"name": "Anthropic", "url": "https://github.com/anthropics/formal-math/tree/main/vp-vnp"}]},
   {"field": "math", "title": "Unique games conjecture", "status": "Solved", "by": [{"name": "OpenAI", "url": "https://github.com/openai/math/blob/main/preprints/The-Unique-Games-Theorem-September-23-2026/paper.pdf"}]},
   {"field": "math", "title": "Exponential Time Hypothesis", "status": "Disproved", "by": [{"name": "OpenAI", "url": "https://github.com/openai/math/blob/main/preprints/The-Exponential-Time-Hypothesis-is-False-October-25-2026/paper.pdf"}, {"name": "Anthropic", "url": "https://github.com/anthropics/formal-math/tree/main/eth"}]},
