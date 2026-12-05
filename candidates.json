@@ -1,18 +1,1 @@
-[
-  {
-    "url": "https://github.com/openai/math/commit/14ea6cac63e09eabec378c78c21b8c106640cc33",
-    "title": "Exotic four-spheres",
-    "note": "OpenAI added six manuscripts on exotic four-spheres plus Lean formalizations to its math repository.",
-    "urgent": true,
-    "source": "GitHub openai/math",
-    "foundAt": "2026-12-05T01:17:53.190Z"
-  },
-  {
-    "url": "https://echo.ls/dots-cwc/",
-    "title": "Unprompted discovery by OpenAI Dot",
-    "note": "A user reports that their OpenAI Dot agent made a discovery without being asked; details are in the linked post.",
-    "urgent": false,
-    "source": "Hacker News",
-    "foundAt": "2026-12-05T01:17:53.190Z"
-  }
-]
+[]
