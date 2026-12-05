@@ -69,5 +69,14 @@
     "urgent": false,
     "source": "X via Grok Bot",
     "foundAt": "2026-12-05T22:18:00.859Z"
+  },
+  {
+    "url": "https://github.com/rotcev/the-25-team-proof",
+    "title": "Covering number C(14,6,3) = 25 settled with an AI-assisted Lean proof (old lotto problem)",
+    "note": "Primary source: https://github.com/rotcev/the-25-team-proof (Lean 4 proof, certificates and check script) X post: https://x.com/writetowerlang/status/2129343999467217253 A Lean 4 proof, developed with AI help (repo by GitHub user rotcev, shared by @writetowerlang), shows that 24 teams of six can't ",
+    "detail": "Primary source: https://github.com/rotcev/the-25-team-proof (Lean 4 proof, certificates and check script)\nX post: https://x.com/writetowerlang/status/2129343999467217253\n\nA Lean 4 proof, developed with AI help (repo by GitHub user rotcev, shared by @writetowerlang), shows that 24 teams of six can't cover every trio among 14 people. With the 25-team construction known since 1995, that settles C(14,6,3) = 25, which the La Jolla Covering Repository had listed as 24–25. It also gives 108 ≤ C(16,8,5) ≤ 114 as a corollary. Not peer reviewed.\n\nFirst posted: Dec 5, 2026, 5:35 PM ET.",
+    "urgent": false,
+    "source": "X via Grok Bot",
+    "foundAt": "2026-12-05T23:18:09.629Z"
   }
 ]
