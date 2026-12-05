@@ -1,14 +1,25 @@
 import type { Daily } from "@/lib/data";
 import { formatDay, toDay, type AiEvent } from "@/lib/metrics";
 
-type Item = { date: string; title: string; org: string; why: string; url?: string; breakthrough?: boolean };
+type Item = { date: string; title: string; org: string; why: string; url?: string; added?: string; breakthrough?: boolean };
 
-/** Every entry with breakthroughs first, newest first within each day, and the days since the Today page began that have any, newest first. */
+/**
+ * Every entry newest day first, and within a day newest announced first: the day's entries in reverse file order, with
+ * each breakthrough placed after the last entry added before it (or at the top when it has no `added`, from before
+ * the Today page began). Also the days since the Today page began that have any, newest first.
+ */
 export function log(daily: Daily[], breakthroughs: AiEvent[]) {
-  const items: Item[] = [
-    ...breakthroughs.map((b) => ({ ...b, breakthrough: true })).reverse(),
-    ...[...daily].reverse(),
-  ];
+  const time = (e: Item, missing: number) => (e.added ? Date.parse(e.added) : missing);
+  const dates = [...new Set([...daily, ...breakthroughs].map((e) => e.date))].sort().reverse();
+  const items: Item[] = dates.flatMap((d) => {
+    const day: Item[] = daily.filter((e) => e.date === d);
+    for (const b of breakthroughs.filter((e) => e.date === d)) {
+      const t = time(b, Infinity);
+      const at = day.reduce((at, e, i) => (time(e, -Infinity) <= t ? i + 1 : at), 0);
+      day.splice(at, 0, { ...b, breakthrough: true });
+    }
+    return day.reverse();
+  });
   const first = daily.map((e) => e.date).sort()[0];
   const days = [...new Set(items.map((e) => e.date))].filter((d) => d >= first).sort().reverse();
   return { items, days };

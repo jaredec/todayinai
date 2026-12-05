@@ -19,6 +19,7 @@ export const eventsSchema = z.array(
     field: z.enum(FIELDS).optional(),
     icon: z.string().regex(/^[a-z0-9-]+$/).optional(),
     url: z.url().optional(),
+    added: z.iso.datetime({ offset: true }).optional(),
   }),
 );
 
@@ -31,6 +32,8 @@ export const dailySchema = z.array(
     why: z.string().min(1),
     field: z.enum(DAILY_FIELDS),
     url: z.url(),
+    /** When it went on the page, set by `npm run stamp`; each day shows its newest first. */
+    added: z.iso.datetime({ offset: true }).optional(),
   }),
 );
 export type Daily = z.infer<typeof dailySchema>[number];
