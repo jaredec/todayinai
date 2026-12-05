@@ -1,1 +1,28 @@
-[]
+[
+  {
+    "url": "https://x.com/nimorotem/status/2129259780527301087",
+    "title": "Agent unprompted pushes constant-weight code record to A(32,12,15) ≥ 641",
+    "note": "X post: https://x.com/nimorotem/status/2129259780527301087 (no paper or repository linked; the post attaches the code and a verification script) Nimo (@nimorotem, founder of Nemo Power Tools) says his AI agent read Greg Brockman's post about the OpenAI Dot's 633-word code (see #13) and, unprompted,",
+    "detail": "X post: https://x.com/nimorotem/status/2129259780527301087 (no paper or repository linked; the post attaches the code and a verification script)\n\nNimo (@nimorotem, founder of Nemo Power Tools) says his AI agent read Greg Brockman's post about the OpenAI Dot's 633-word code (see #13) and, unprompted, used a GPU cluster to find a 641-word binary constant-weight code of length 32, weight 15, minimum distance 12. That beats the Dot's 633 and the 630 in Brouwer's table. Grok's replies in the thread check the script and arithmetic but haven't independently run it, so it isn't confirmed.\n\nFirst posted: Dec 5, 2026, 12:01 PM ET.",
+    "urgent": false,
+    "source": "X via Grok Bot",
+    "foundAt": "2026-12-05T20:18:03.962Z"
+  },
+  {
+    "url": "https://x.com/LuminaBench/status/2129297126135877762",
+    "title": "Upper bound for constant-weight code A(24,8,6) lowered from 92 to 88 with GPT-6.2 Astra and Gemini 4 Neon, Lean-verified",
+    "note": "X post: https://x.com/LuminaBench/status/2129297126135877762 (no paper or repository linked; result was sent to Andries Brouwer for checking) @LuminaBench reports using GPT-6.2 Astra and Gemini 4 Neon to prove, with a Lean 4 verification, that A(24,8,6) ≤ 88, lowering the upper bound in Brouwer's t",
+    "detail": "X post: https://x.com/LuminaBench/status/2129297126135877762 (no paper or repository linked; result was sent to Andries Brouwer for checking)\n\n@LuminaBench reports using GPT-6.2 Astra and Gemini 4 Neon to prove, with a Lean 4 verification, that A(24,8,6) ≤ 88, lowering the upper bound in Brouwer's table from 92 and narrowing the open range from 78–92 to 78–88. This is self-reported (\"I might have just beat a standing record\") and not yet confirmed by Brouwer.\n\nFirst posted: Dec 5, 2026, 2:29 PM ET.",
+    "urgent": false,
+    "source": "X via Grok Bot",
+    "foundAt": "2026-12-05T20:18:03.962Z"
+  },
+  {
+    "url": "https://www.int08h.com/post/how-cooked-are-your-keys/",
+    "title": "P-256 key weakness analysis",
+    "note": "Blog post arguing P-256 keys are 'probably cooked'; unclear whether this reports a demonstrated cryptanalytic result (and whether AI produced it) or is analysis/opinion — needs editor verification.",
+    "urgent": false,
+    "source": "Hacker News",
+    "foundAt": "2026-12-05T20:18:03.962Z"
+  }
+]
