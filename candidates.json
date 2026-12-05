@@ -7,5 +7,14 @@
     "urgent": false,
     "source": "X via Grok Bot",
     "foundAt": "2026-12-05T08:17:42.971Z"
+  },
+  {
+    "url": "https://echo.ls/dots-cwc/",
+    "title": "OpenAI Dot unprompted beats constant-weight code record, A(32,12,15) ≥ 633",
+    "note": "Primary source: https://echo.ls/dots-cwc/ X post: https://x.com/gdb/status/2129079697212629083 (Greg Brockman; earliest share I found: https://x.com/slaplot/status/2129034364571017281) The echo.ls author's OpenAI Dot had been set up only to monitor updates on problems of interest. On its own it bu",
+    "detail": "Primary source: https://echo.ls/dots-cwc/\n\nX post: https://x.com/gdb/status/2129079697212629083 (Greg Brockman; earliest share I found: https://x.com/slaplot/status/2129034364571017281)\n\nThe echo.ls author's OpenAI Dot had been set up only to monitor updates on problems of interest. On its own it built a 633-word constant-weight code for A(32,12,15), starting from Drake Stapleton's 630-word seed (Dec 2) and beating the 630 in Brouwer's table, using about 12 seconds of hosted CPU. The author rebuilt the code and verified it independently. It raises the lower bound and doesn't prove 633 is optimal.\n\nFirst posted: Dot sent the result Dec 4, 2026, 4:00 PM (author's local time, per the blog). Earliest X post Dec 4, 9:05 PM ET; Brockman's post Dec 5, 12:05 AM ET.",
+    "urgent": false,
+    "source": "X via Grok Bot",
+    "foundAt": "2026-12-05T09:17:56.834Z"
   }
 ]
