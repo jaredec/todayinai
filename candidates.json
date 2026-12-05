@@ -1,1 +1,56 @@
-[]
+[
+  {
+    "url": "https://github.com/anotb/erdos-687-log-gain/",
+    "title": "Jacobsthal / Erdős #687 bound improved past OpenAI's, with Codex, Claude and Gemini (Lean-verified)",
+    "note": "Primary source: https://github.com/anotb/erdos-687-log-gain/ X post: https://x.com/Anot/status/2129214571843862855 Rahil Banthia, with OpenAI Codex, Claude and Gemini 4 Neon assisting, proves h(k) << k²/(log k)^(1/8) for the Jacobsthal function and Y(x) << x²/(log x)^(2+1/8) for Erdős #687. That i",
+    "detail": "Primary source: https://github.com/anotb/erdos-687-log-gain/\n\nX post: https://x.com/Anot/status/2129214571843862855\n\nRahil Banthia, with OpenAI Codex, Claude and Gemini 4 Neon assisting, proves h(k) << k²/(log k)^(1/8) for the Jacobsthal function and Y(x) << x²/(log x)^(2+1/8) for Erdős #687. That improves on OpenAI's k²/(log log 3k)² bound, with Lean 4 proofs. The full problem is still open.\n\nFirst posted: X post Dec 5, 2026, 9:01 AM ET (repo created Dec 3, 2026, 7:34 PM ET).",
+    "urgent": false,
+    "source": "X via Grok Bot",
+    "foundAt": "2026-12-05T14:17:41.384Z"
+  },
+  {
+    "url": "https://github.com/anotb/a5-matrix-multiplication-obstructions/",
+    "title": "No A5-symmetric 4x4 complex matrix multiplication beats 48 products (AI-assisted, Lean-verified)",
+    "note": "Primary source: https://github.com/anotb/a5-matrix-multiplication-obstructions/ X post: https://x.com/Anot/status/2129214571843862855 Rahil Banthia, with Codex, Claude and Gemini assisting, proves that every exact standard-diagonal A5-invariant decomposition of 4x4 complex matrix multiplication ne",
+    "detail": "Primary source: https://github.com/anotb/a5-matrix-multiplication-obstructions/\n\nX post: https://x.com/Anot/status/2129214571843862855\n\nRahil Banthia, with Codex, Claude and Gemini assisting, proves that every exact standard-diagonal A5-invariant decomposition of 4x4 complex matrix multiplication needs at least 48 products, with Lean proofs. That rules out a main search family for a 47-product algorithm, though general rank 47 over C is still open.\n\nFirst posted: X post Dec 5, 2026, 9:01 AM ET.",
+    "urgent": false,
+    "source": "X via Grok Bot",
+    "foundAt": "2026-12-05T14:17:41.384Z"
+  },
+  {
+    "url": "https://github.com/anotb/erdos-696-palomar/",
+    "title": "Erdős #696 disproof completed in Lean with AI help (missing analytic theorems proved)",
+    "note": "Primary source: https://github.com/anotb/erdos-696-palomar/ (Palomar entry: https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-05-000053&version=1) X post: https://x.com/Anot/status/2129214571843862855 Rahil Banthia, with Codex, Claude and Gemini assisting, proved the three analytic theore",
+    "detail": "Primary source: https://github.com/anotb/erdos-696-palomar/ (Palomar entry: https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-05-000053&version=1)\n\nX post: https://x.com/Anot/status/2129214571843862855\n\nRahil Banthia, with Codex, Claude and Gemini assisting, proved the three analytic theorems that David Turturean's Lean disproof of Erdős #696 had left as axioms. The full result (h(n) ~ ½ log* n, H(n) ~ log* n, H/h → 2 in natural density) now compiles in Lean 4 under standard axioms.\n\nFirst posted: X post Dec 5, 2026, 9:01 AM ET.",
+    "urgent": false,
+    "source": "X via Grok Bot",
+    "foundAt": "2026-12-05T14:17:41.384Z"
+  },
+  {
+    "url": "https://github.com/max-otc/crx-erdos-881",
+    "title": "Erdős Problem 881 disproved by Claude, counterexample verified in Lean",
+    "note": "Primary source: https://github.com/max-otc/crx-erdos-881 X post: https://x.com/GuillaumeAIinSF/status/2129212995351789789 Claude models, in a research process run by Max Guillabert's company CRX, found and wrote in Lean a counterexample of order 17 to Erdős Problem 881: removing infinitely many el",
+    "detail": "Primary source: https://github.com/max-otc/crx-erdos-881\n\nX post: https://x.com/GuillaumeAIinSF/status/2129212995351789789\n\nClaude models, in a research process run by Max Guillabert's company CRX, found and wrote in Lean a counterexample of order 17 to Erdős Problem 881: removing infinitely many elements from a minimal basis of order k doesn't always leave a basis of order k+1. The repo says C. Camelo checked the proof by hand on Dec 3.\n\nFirst posted: repo last updated Dec 4, 2026, 11:59 AM ET; X post Dec 5, 2026, 8:54 AM ET.",
+    "urgent": false,
+    "source": "X via Grok Bot",
+    "foundAt": "2026-12-05T14:17:41.384Z"
+  },
+  {
+    "url": "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-05-000026&version=1",
+    "title": "Erdős Problem 1173 disproved under GCH (Erdős–Hajnal free-set question), Lean-verified",
+    "note": "Primary source: https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-05-000026&version=1 (Lean proof, repo divij-mot/erdos1173); claim filed at https://github.com/google-deepmind/formal-conjectures/issues/9292 X post: https://x.com/choblin29/status/2129207590840107315 Alex Gomez and Divij Mo",
+    "detail": "Primary source: https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-05-000026&version=1 (Lean proof, repo divij-mot/erdos1173); claim filed at https://github.com/google-deepmind/formal-conjectures/issues/9292\n\nX post: https://x.com/choblin29/status/2129207590840107315\n\nAlex Gomez and Divij Motwani show that under GCH there is a set mapping on ω_{ω+1} with no free set of size ℵ_{ω+1}, answering Erdős–Hajnal's 1974 question (Erdős Problem 1173) in the negative, with a Lean 4 proof. The X post says a custom AI autoresearch system did the formalization; the primary sources don't say what part AI played, so check that before using it.\n\nFirst posted: Palomar entry Dec 5, 2026, 1:16 AM ET; X post Dec 5, 2026, 8:33 AM ET.",
+    "urgent": false,
+    "source": "X via Grok Bot",
+    "foundAt": "2026-12-05T14:17:41.384Z"
+  },
+  {
+    "url": "https://biospace.com/press-releases/establishing-local-r-d-loop-in-abu-dhabi-insilico-medicine-completes-first-in-human-dosing-for-ism9528",
+    "title": "Insilico's AI-designed non-opioid painkiller ISM9528 completes first-in-human dosing",
+    "note": "Primary source: https://biospace.com/press-releases/establishing-local-r-d-loop-in-abu-dhabi-insilico-medicine-completes-first-in-human-dosing-for-ism9528 (trial NCT07932041: https://clinicaltrials.gov/study/NCT07932041) X post: https://x.com/SISpotlight/status/2129207667889480186 Insilico Medicin",
+    "detail": "Primary source: https://biospace.com/press-releases/establishing-local-r-d-loop-in-abu-dhabi-insilico-medicine-completes-first-in-human-dosing-for-ism9528 (trial NCT07932041: https://clinicaltrials.gov/study/NCT07932041)\n\nX post: https://x.com/SISpotlight/status/2129207667889480186\n\nInsilico Medicine designed ISM9528, a non-opioid oral pain drug, with its generative AI tools (PandaOmics for the target, Chemistry42 for the molecule). It was dosed in its first human, CEO Alex Zhavoronkov, at single doses of 25, 45 and 90 mg; exposure rose with dose and the half-life was about 9 hours. Per the X post, his pain threshold under electrical stimulation rose from 22 to 90 mA. That was one volunteer, and efficacy still needs full trials.\n\nFirst posted: press release Dec 2, 2026 (exact time not given); X post Dec 5, 2026, 8:34 AM ET.",
+    "urgent": false,
+    "source": "X via Grok Bot",
+    "foundAt": "2026-12-05T14:17:41.384Z"
+  }
+]
