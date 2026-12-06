@@ -1,1 +1,11 @@
-[]
+[
+  {
+    "url": "https://pubs.rsc.org/en/content/articlepdf/2026/dd/d6dd00232c",
+    "title": "Autonomous neutron spectroscopy",
+    "note": "Ratcliff II (NIST) and colleagues present TAS-AI, a controller that autonomously performs signal detection, Hamiltonian inference and parameter refinement on triple-axis neutron spectroscopy, selected by an Akaike-information criterion.",
+    "urgent": false,
+    "source": "search: AI physics discovery paper",
+    "detail": "Authors: William Ratcliff II, \\(^{1\\ast}\\) ORCID 0000- 0001- 8956- 3851  \n\\(^{1}\\) NIST Center for Neutron Research, National Institute of Standards and Technology, Gaithersburg, MD 20899, USA  \n## Abstract  \nAutonomous neutron spectroscopy must solve three distinct tasks: detection (where is the signal?), inference (which Hamiltonian governs it?), and refinement (what are the parameters?). No single controller solves all three equally well.... TAS- AI reaches a decisive Akaike- information- cri",
+    "foundAt": "2026-12-06T13:18:08.755Z"
+  }
+]
