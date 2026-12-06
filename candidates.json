@@ -78,5 +78,23 @@
     "urgent": false,
     "source": "X via Grok Bot",
     "foundAt": "2026-12-05T23:18:09.629Z"
+  },
+  {
+    "url": "https://doi.org/10.13140/RG.2.2.20043.43046",
+    "title": "AI agents (GPT-6.2 SOL) claim Hodge conjecture test case for elliptic–elliptic surfaces, plus non-CM Mumford fourfold cases",
+    "note": "Primary source: https://doi.org/10.13140/RG.2.2.20043.43046 (note) and https://github.com/ContinuumCoder/Experiments-on-the-Hodge-conjecture-beyond-CM (manuscripts and a partial Lean formalization) X post: https://x.com/zdenzelzheng/status/2129370842928964059 Denzel Zheng (@zdenzelzheng) says AI ag",
+    "detail": "Primary source: https://doi.org/10.13140/RG.2.2.20043.43046 (note) and https://github.com/ContinuumCoder/Experiments-on-the-Hodge-conjecture-beyond-CM (manuscripts and a partial Lean formalization)\nX post: https://x.com/zdenzelzheng/status/2129370842928964059\n\nDenzel Zheng (@zdenzelzheng) says AI agents using GPT-6.2 SOL proved a key test case of the Hodge conjecture: every elliptic–elliptic surface hides a K3 surface at the level of transcendental Chow motives, a test case from Greer (2024), extending Buskin's 2019 theorem. The repo also claims rational Hodge conjecture cases for non-CM Mumford fourfolds and for powers of generalized Kummer and O'Grady varieties. These are self-published and not refereed; the Lean check covers only one example, starting from stated classical inputs.\n\nFirst posted: Dec 5, 2026, 7:22 PM ET.",
+    "urgent": false,
+    "source": "X via Grok Bot",
+    "foundAt": "2026-12-06T01:18:01.820Z"
+  },
+  {
+    "url": "https://vibemathlab.com/news/von-neumann-poker-28-problems-claude-2026-12",
+    "title": "28 open problems in von Neumann's poker model",
+    "note": "Jaakko Kulhia and Jari Kuikanmäki posted a 168-page preprint claiming Claude answered 28 open questions on von Neumann's poker model, some open since the 1944 book.",
+    "urgent": false,
+    "source": "Vibe Math Lab",
+    "detail": "Game theory began as a book about, among other things, poker. In Theory of Games and Economic Behavior (1944), John von Neumann and Oskar Morgenstern worked out how to play a stripped-down version of the game perfectly, and found that the best play includes bluffing on purpose. On December 4, 2026, Jaakko Kulhia and Jari Kuikanmäki posted a 168-page preprint that claims answers to 28 open question",
+    "foundAt": "2026-12-06T01:18:01.820Z"
   }
 ]
