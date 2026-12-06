@@ -314,9 +314,10 @@ async function main() {
   const bot = await botLeads().catch((e) => (console.warn(`bot leads: ${(e as Error).message}`), []));
   const pendingKeys = new Set(pending.map((c) => urlKey(c.url)));
   const added: Candidate[] = [];
-  for (const c of [...bot.map((b) => b.candidate), ...found]) {
+  // The owner's leads skip the site check: one often points at a paper already listed for a new result inside it.
+  for (const [c, own] of [...bot.map((b) => [b.candidate, true] as const), ...found.map((c) => [c, false] as const)]) {
     const key = urlKey(c.url);
-    if (pendingKeys.has(key) || site.urls.has(key)) continue;
+    if (pendingKeys.has(key) || (!own && site.urls.has(key))) continue;
     pendingKeys.add(key);
     added.push(c);
   }
@@ -332,7 +333,8 @@ async function main() {
   const status = readStatus();
   const runsToday = status.curateDay === etDay(now) ? (status.curateRuns ?? 0) : 0;
   const hoursSince = status.lastCurate ? (now.getTime() - Date.parse(status.lastCurate)) / 36e5 : Infinity;
-  const due = candidates.length > 0 && runsToday < MAX_RUNS_PER_DAY && (hoursSince >= MIN_GAP_HOURS || candidates.some((c) => c.urgent));
+  const urgent = candidates.some((c) => c.urgent);
+  const due = candidates.length > 0 && (urgent || (runsToday < MAX_RUNS_PER_DAY && hoursSince >= MIN_GAP_HOURS));
   setOutput("curate", due ? "true" : "false");
   setOutput("pending", String(candidates.length));
 }
