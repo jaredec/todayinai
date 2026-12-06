@@ -1,1 +1,20 @@
-[]
+[
+  {
+    "url": "https://github.com/Javiops/open-lemma/tree/main/lean/Problems/A2605_20831_01",
+    "title": "Willemson's Pythagorean-walks conjecture proved by Claude Code in Lean (Closed Math)",
+    "note": "Primary source: https://github.com/Javiops/open-lemma/tree/main/lean/Problems/A2605_20831_01 (Lean proof; paper arXiv:2605.20831, https://arxiv.org/abs/2605.20831; audit https://github.com/Javiops/open-lemma/blob/main/docs/audits/2026-12-06-merged-results.md) X post: https://x.com/jagmimagines/stat",
+    "detail": "Primary source: https://github.com/Javiops/open-lemma/tree/main/lean/Problems/A2605_20831_01 (Lean proof; paper arXiv:2605.20831, https://arxiv.org/abs/2605.20831; audit https://github.com/Javiops/open-lemma/blob/main/docs/audits/2026-12-06-merged-results.md)\n\nX post: https://x.com/jagmimagines/status/2129701950165778865\n\nSolver Xm3Ga, using Claude Code, proved Conjecture 1 of Jan Willemson's \"Pythagorean walks on Z^2\" (the only points at distance 3 from the origin in the integer-distance graph are (1,0), (2,0), (2,1) and their symmetric images, via a Pell-equation construction); the Lean proof builds with standard axioms, the statement was formalized twice and checked equivalent, no prior resolution was found, and the paper notes leading AI models had made no progress on it.\n\nFirst posted: Dec 6, 2026, 3:20 PM ET (merged to open-lemma); on X at 5:18 PM ET.",
+    "urgent": false,
+    "source": "X via Grok Bot",
+    "foundAt": "2026-12-06T23:18:01.867Z"
+  },
+  {
+    "url": "https://view.asiae.co.kr/article/2026120410523935384",
+    "title": "AI-decoded brain signals let paralyzed patient communicate 180,000 sentences",
+    "note": "Korean science feature reports a US team's AI brain-signal decoder enabling a paralyzed patient to produce ~180,000 sentences and use a computer at home; retrospective overview, primary source needs confirming.",
+    "urgent": false,
+    "source": "search: AI real-world first record",
+    "detail": "# [사이언스스코프]생각이 말이 되는 시대…뇌를 읽는 AI는 어디까지 왔나\n## 마비 환자, 뇌 신호로 18만 문장 전달…집에서 컴퓨터도 조작\n美 연구진 \"실험실 넘어 일상으로\"…\n뇌에서 발생하는 신경 신호를 인공지능(AI)으로 해독해 음성과 얼굴 움직임을 구현하는 기술이다.\n뇌에 이식한 전극이 말을 하려는 순간 발생하는 신경 신호를 포착하고 인공지능(AI)이 이를 언어로 바꿨다.\n2026년은 뇌·컴퓨터 인터페이스(BCI·Brain-Computer Interface)가 실험실을 벗어나 환자의 일상으로 들어온 해로 평가된다. 뇌 신호를 문장으로 변환하는 정확도가 높아졌고, 환자가 연구진의 도움 없이 가정에서 장기간 기기를 사용하는 성과도 나왔다.\n에드워드 창(Edward Chang) 미국 샌프란시스코 캘리포니아대(UCSF) 신경외과 교수는 아시아경제와의 이메일 인터뷰에서 \"올해 가장 큰 변화는 개념검증 단계에서 벗어나 환자가 일상생활에서 독립적으로 사용하는 단계로 이동했다는 것\"이라고",
+    "foundAt": "2026-12-06T23:18:01.867Z"
+  }
+]
