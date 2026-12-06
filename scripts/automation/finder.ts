@@ -154,15 +154,16 @@ async function botLeads(): Promise<{ issue: number; candidate: Candidate }[]> {
   if (!repo) return [];
   const headers: Record<string, string> = { accept: "application/vnd.github+json" };
   if (process.env.GITHUB_TOKEN) headers.authorization = `Bearer ${process.env.GITHUB_TOKEN}`;
-  const issues = (await (await get(`https://api.github.com/repos/${repo}/issues?state=open&creator=${repo.split("/")[0]}&per_page=50`, headers)).json()) as {
+  const issues = (await (await get(`https://api.github.com/repos/${repo}/issues?state=open&creator=${repo.split("/")[0]}&per_page=100`, headers)).json()) as {
     number: number;
     html_url: string;
     title: string;
     body: string | null;
+    labels: { name: string }[];
     pull_request?: unknown;
   }[];
   return issues
-    .filter((i) => !i.pull_request && /^(urgent )?lead:/i.test(i.title))
+    .filter((i) => !i.pull_request && /^(urgent )?lead:/i.test(i.title) && !i.labels.some((l) => l.name === QUEUED))
     .map((i) => {
       const body = i.body ?? "";
       const links = body.match(/https?:\/\/[^\s)>\]]+/g) ?? [];
@@ -181,11 +182,13 @@ async function botLeads(): Promise<{ issue: number; candidate: Candidate }[]> {
     });
 }
 
-async function closeIssue(issue: number) {
+const QUEUED = "queued";
+
+/** Labels a lead issue as queued. Commenting on it or closing it would email its author, the owner, every time. */
+async function markQueued(issue: number) {
   const repo = process.env.GITHUB_REPOSITORY!;
   const headers = { accept: "application/vnd.github+json", authorization: `Bearer ${process.env.GITHUB_TOKEN}`, "content-type": "application/json" };
-  await fetch(`https://api.github.com/repos/${repo}/issues/${issue}/comments`, { method: "POST", headers, body: JSON.stringify({ body: "Queued for the next curate run." }) });
-  await fetch(`https://api.github.com/repos/${repo}/issues/${issue}`, { method: "PATCH", headers, body: JSON.stringify({ state: "closed", state_reason: "completed" }) });
+  await fetch(`https://api.github.com/repos/${repo}/issues/${issue}/labels`, { method: "POST", headers, body: JSON.stringify({ labels: [QUEUED] }) });
 }
 
 async function hackerNews(): Promise<Item[]> {
@@ -323,7 +326,7 @@ async function main() {
   for (const [key, at] of Object.entries(seen)) if (Date.parse(at) < cutoff) delete seen[key];
   writeSeen(seen);
   writeCandidates(candidates);
-  for (const b of bot) await closeIssue(b.issue);
+  for (const b of bot) await markQueued(b.issue);
   for (const c of added) console.log(`+ ${c.urgent ? "[urgent] " : ""}${c.title}: ${c.note}\n  ${c.url}`);
 
   const status = readStatus();
