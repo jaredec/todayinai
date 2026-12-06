@@ -25,5 +25,39 @@
     "urgent": false,
     "source": "X via Grok Bot",
     "foundAt": "2026-12-06T15:17:58.086Z"
+  },
+  {
+    "url": "https://trureturing.org/research/oeis-a175406-log-two-floor-refutation/",
+    "title": "AI refutes 2012 OEIS A175406 floor-formula conjecture at n ≈ 1.12 quadrillion (Lean-checked)",
+    "note": "Primary source: https://trureturing.org/research/oeis-a175406-log-two-floor-refutation/ (dossier with Lean certificate); OEIS entry https://oeis.org/A175406 X post: https://x.com/OmegaDesci/status/2129621685221671222 An autonomous AI system run by the Omega Institute / trureturing project found an",
+    "detail": "Primary source: https://trureturing.org/research/oeis-a175406-log-two-floor-refutation/ (dossier with Lean certificate); OEIS entry https://oeis.org/A175406\n\nX post: https://x.com/OmegaDesci/status/2129621685221671222\n\nAn autonomous AI system run by the Omega Institute / trureturing project found and proved in Lean 4 an explicit counterexample, n = 1121626023352383, to Charles R. Greathouse IV's 2012 conjecture that A175406 (the greatest k with (1+1/n)^k ≤ 2) equals floor((n + 1/2) log 2); the formula is off by one there, a margin too small for 64-bit floating point to see.\n\nFirst posted: 11:59 AM ET, Dec 6, 2026 (dossier says the search record dates to Sep 13, 2026).",
+    "urgent": false,
+    "source": "X via Grok Bot",
+    "foundAt": "2026-12-06T17:17:47.715Z"
+  },
+  {
+    "url": "https://github.com/Thormatt/eleven-eleven-five",
+    "title": "Last open case of x¹¹ + y¹¹ = z⁵ closed in Lean by Claude and Codex agents",
+    "note": "Primary source: https://github.com/Thormatt/eleven-eleven-five (Lean 4/Mathlib proof; Palomar registry PALOMAR-2026-12-05-000059, DOI 10.5281/zenodo.24851522) X post: https://x.com/aimathdaily/status/2129614007904469238 AI agents (Claude and Codex, per the X post; repo by GitHub user Thormatt) pro",
+    "detail": "Primary source: https://github.com/Thormatt/eleven-eleven-five (Lean 4/Mathlib proof; Palomar registry PALOMAR-2026-12-05-000059, DOI 10.5281/zenodo.24851522)\n\nX post: https://x.com/aimathdaily/status/2129614007904469238\n\nAI agents (Claude and Codex, per the X post; repo by GitHub user Thormatt) proved in Lean the residual case left open by Chen–Koutsianas and Billerey–Chen–Dieulefait–Freitas (primitive solutions with 10 | ab force 11 | a+b), checked by three kernels; together with those two unformalized papers this gives no nontrivial primitive solutions to x¹¹ + y¹¹ = z⁵. Note: Manvir Jaswal's unrefereed Oct 2026 preprint sketches the same route and claims the full equation by another argument.\n\nFirst posted: repo created Dec 2, 2026 (11:33 AM ET), registered on Palomar Dec 5; this X post 11:28 AM ET, Dec 6, 2026.",
+    "urgent": false,
+    "source": "X via Grok Bot",
+    "foundAt": "2026-12-06T17:17:47.715Z"
+  },
+  {
+    "url": "https://hy.tencent.ai/research/hymath?langVersion=en",
+    "title": "65 open math problems solved (Tencent Hunyuan)",
+    "note": "Tencent reports its Hunyuan math effort solved 65 previously unsolved problems using open-weight models and published reasoning traces; may overlap the pending Hy4/HyProver 64/140 result, so dedupe against it.",
+    "urgent": false,
+    "source": "Hacker News",
+    "foundAt": "2026-12-06T17:17:47.715Z"
+  },
+  {
+    "url": "https://www.dogatekin.com/blog/zurich-cryptogram/",
+    "title": "Zürich law-firm window cryptogram cracked",
+    "note": "Blog post on cracking the cryptogram displayed in a Zürich law firm's window; confirm AI did the solve and whether it is a genuine long-standing puzzle before keeping.",
+    "urgent": false,
+    "source": "Hacker News",
+    "foundAt": "2026-12-06T17:17:47.715Z"
   }
 ]
