@@ -1,1 +1,37 @@
-[]
+[
+  {
+    "url": "https://x.com/morganb/status/2129386119594676268",
+    "title": "Grok agent finds 14 exact La Jolla covering numbers with Lean proofs, incl. C(73,13,2)=39 (Morgan Brown)",
+    "note": "Primary source: none yet (author says the repo will be shared soon) X post: https://x.com/morganb/status/2129386119594676268 Morgan Brown says he set a Grok agent loose on the La Jolla Covering Repository and it returned 14 exact covering numbers he couldn't find proven elsewhere, including C(73,13",
+    "detail": "Primary source: none yet (author says the repo will be shared soon)\nX post: https://x.com/morganb/status/2129386119594676268\n\nMorgan Brown says he set a Grok agent loose on the La Jolla Covering Repository and it returned 14 exact covering numbers he couldn't find proven elsewhere, including C(73,13,2)=39 where a 1989 theorem reached 38, with every proof checked in Lean. Unverified until the repo is out.\n\nFirst posted: Dec 5, 2026, 8:23 PM ET.",
+    "urgent": false,
+    "source": "X via Grok Bot",
+    "foundAt": "2026-12-06T03:08:03.332Z"
+  },
+  {
+    "url": "https://hexagonmath.org/2612.00504v2",
+    "title": "Fröberg's conjecture proved in four variables, AI-generated paper with Lean proof (Vlado Vojdanovski)",
+    "note": "Primary source: https://hexagonmath.org/2612.00504v2 (paper) and https://github.com/Vlado-V/froberg-four-variables (Lean 4 + Mathlib formalization, repo created Dec 4, 2026, 11:12 PM ET) X post: https://x.com/mushanchu1/status/2129386569018884551 (links: https://x.com/mushanchu1/status/2129386694533",
+    "detail": "Primary source: https://hexagonmath.org/2612.00504v2 (paper) and https://github.com/Vlado-V/froberg-four-variables (Lean 4 + Mathlib formalization, repo created Dec 4, 2026, 11:12 PM ET)\nX post: https://x.com/mushanchu1/status/2129386569018884551 (links: https://x.com/mushanchu1/status/2129386694533394773)\n\nVlado Vojdanovski posted a proof, with a Lean formalization, of Fröberg's 1985 conjecture on the Hilbert series of general homogeneous forms in four variables, for arbitrary degrees (the three-variable case was settled in the 1980s). Per the X post, the paper says it was mainly AI-generated, and the Palomar formal-proof registry lists it. Not peer reviewed; only the four-variable case, not the full conjecture.\n\nFirst posted on X: Dec 5, 2026, 8:24 PM ET.",
+    "urgent": false,
+    "source": "X via Grok Bot",
+    "foundAt": "2026-12-06T03:08:03.332Z"
+  },
+  {
+    "url": "https://vibemathlab.com/news/subconscious-cusps-dense-primes-lean-2026-12",
+    "title": "Dense subsets of the primes paper with 175 Lean theorems",
+    "note": "Subconscious-hosted DeepSeek-v4.1-Flash-Marathon agent swarm with Claude Opus 5.5 posted a 57-page paper on cusps of dense prime subsets, formalizing 175 theorems in Lean and claiming a correction to a 2026 bound.",
+    "urgent": false,
+    "source": "Vibe Math Lab",
+    "detail": "On December 3, 2026, Subconscious, a startup that hosts open-weight AI models for long-running agents, posted a 57-page mathematics paper titled \"On the Number of Cusps of Dense Subsets of the Primes\". The title page lists its authors as \"Deepseek-v4.1-Flash-Marathon and Opus 5.5\": a swarm of agents running DeepSeek's openly released model, working with Anthropic's Claude Opus 5.5. Hongyin Luo, th",
+    "foundAt": "2026-12-06T03:08:03.332Z"
+  },
+  {
+    "url": "https://oleksgorpynich.com/blog/claude-drone",
+    "title": "Claude flies a $100 drone",
+    "note": "A blogger gave Claude a cheap drone and instructions, and the agent autonomously piloted it in the physical world.",
+    "urgent": false,
+    "source": "Hacker News",
+    "foundAt": "2026-12-06T03:08:03.332Z"
+  }
+]
