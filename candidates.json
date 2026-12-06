@@ -1,1 +1,29 @@
-[]
+[
+  {
+    "url": "https://www.anthropic.com/research/discovering-cryptographic-weaknesses",
+    "title": "Claude Mythos Preview halves HAWK key strength (HAWK withdrawn from NIST) + 200–800× faster reduced-round AES attack",
+    "note": "Primary source: https://www.anthropic.com/research/discovering-cryptographic-weaknesses (papers: https://eprint.iacr.org/2026/1593.pdf for HAWK; code: https://github.com/anthropics/cryptography-research-demo/tree/main/HAWK) X post: https://x.com/AnthropicAI/status/2082153297670992134 (papers thread",
+    "detail": "Primary source: https://www.anthropic.com/research/discovering-cryptographic-weaknesses (papers: https://eprint.iacr.org/2026/1593.pdf for HAWK; code: https://github.com/anthropics/cryptography-research-demo/tree/main/HAWK)\n\nX post: https://x.com/AnthropicAI/status/2082153297670992134 (papers thread: https://x.com/AnthropicAI/status/2082153309553463600)\n\nWorking semi-autonomously in a multi-agent harness for ~60 hours, Claude Mythos Preview (with Anthropic's Zygimantas Straznickas and Steve Weis) found a nontrivial automorphism in HAWK's key lattice that reduces key recovery to SVP in dimension n/2+1, cutting HAWK-256 from 2^64 to 2^38 (recovered end-to-end in hours) and HAWK-512 from 2^150 to 2^108; the HAWK team withdrew it from NIST's additional-signatures process. Separately, in a week Mythos sped up an attack on a reduced-round AES by 200–800×.\n\nFirst posted: July 28, 2026, 1:16 PM ET (older result; not on todayinai.org as of Dec 6).",
+    "urgent": false,
+    "source": "X via Grok Bot",
+    "foundAt": "2026-12-06T19:17:52.597Z"
+  },
+  {
+    "url": "https://czupor.me/research/problem-455/",
+    "title": "Codex-assisted Lean proofs of four ProofAtlas Top 500 open problems (Ábel Czupor)",
+    "note": "Primary sources (author's papers + Lean): - #455 Tarski's finite basis problem for finite semigroups (undecidable): https://czupor.me/research/problem-455/ and https://czupor.me/research/finite-semigroup-identity-bases/ - #389 Densest k-Subgraph constant-factor NP-hardness, no ETH: https://czupor.me",
+    "detail": "Primary sources (author's papers + Lean):\n- #455 Tarski's finite basis problem for finite semigroups (undecidable): https://czupor.me/research/problem-455/ and https://czupor.me/research/finite-semigroup-identity-bases/\n- #389 Densest k-Subgraph constant-factor NP-hardness, no ETH: https://czupor.me/research/problem-389/\n- #449 2021 KPZ fixed-point uniqueness conjecture disproved (two answers, 1/4 and 1/8): https://czupor.me/research/problem-449/\n- #470 Arveson–Douglas, scalar homogeneous case: https://czupor.me/research/arveson-douglas/\n\nX post: https://x.com/LechMazur/status/2129635861532664065 (author's own posts, e.g. https://x.com/AbelCzupor/status/2126003061365895274)\n\nÁbel Czupor published Lean-checked proofs, made with OpenAI Codex (and ChatGPT on Arveson–Douglas), for four problems from the ProofAtlas Top 500 Open Problems list; the Tarski proof passed Lean on Left to Solve. Author calls them candidates open for specialist review.\n\nFirst posted: 9:20 PM ET, Nov 25, 2026 (#455); #389 and #449/#470 followed Nov 26–28; Lech Mazur's roundup 12:55 PM ET, Dec 6, 2026.",
+    "urgent": false,
+    "source": "X via Grok Bot",
+    "foundAt": "2026-12-06T19:17:52.597Z"
+  },
+  {
+    "url": "https://saweis.net/posts/rsa-896.html",
+    "title": "RSA-896 factored with Claude, new public RSA factoring record (Steve Weis)",
+    "note": "Primary source: https://saweis.net/posts/rsa-896.html X post: https://x.com/sweis/status/2101484464807596264 Steve Weis (Anthropic) factored the 896-bit, 270-digit RSA-896 challenge number, the largest RSA challenge number publicly factored (previous record RSA-260, 862 bits, Sep 3), using Claude ",
+    "detail": "Primary source: https://saweis.net/posts/rsa-896.html\n\nX post: https://x.com/sweis/status/2101484464807596264\n\nSteve Weis (Anthropic) factored the 896-bit, 270-digit RSA-896 challenge number, the largest RSA challenge number publicly factored (previous record RSA-260, 862 bits, Sep 3), using Claude to port CADO-NFS to GPUs and run it on up to 2,048 GPUs for about 10 days (~30 GPU-years). Note: classical number field sieve, no new algorithm; Claude's role was porting and running the software.\n\nFirst posted: 9:31 PM ET, Sep 19, 2026.",
+    "urgent": false,
+    "source": "X via Grok Bot",
+    "foundAt": "2026-12-06T19:17:52.597Z"
+  }
+]
