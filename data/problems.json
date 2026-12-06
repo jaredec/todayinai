@@ -67,7 +67,7 @@
   {"field": "math", "title": "Ramsey number R(5,5)"},
   {"field": "math", "title": "Hadamard conjecture"},
   {"field": "math", "title": "Log-rank conjecture"},
-  {"field": "math", "title": "Superlinear circuit lower bounds"},
+  {"field": "math", "title": "Superlinear circuit lower bounds", "status": "Solved", "by": [{"name": "OpenAI", "url": "https://github.com/openai/math/blob/main/preprints/The-matrix-multiplication-exponent-is-nine-fourths-November-24-2026/paper.pdf"}]},
   {"field": "math", "title": "Explicit rigid matrices"},
   {"field": "math", "title": "Polynomial Hirsch conjecture", "status": "Disproved", "by": [{"name": "OpenAI", "url": "https://github.com/openai/math/blob/main/preprints/Superpolynomial-graph-diameter-of-simple-polytopes-November-24-2026/paper.pdf"}]},
   {"field": "math", "title": "Satisfiability threshold conjecture", "status": "Solved", "by": [{"name": "Gaia Carenini", "url": "https://eccc.weizmann.ac.il/report/2026/229/"}, {"name": "OpenAI", "url": "https://github.com/openai/math/blob/main/preprints/A-Limiting-Satisfiability-Threshold-for-Every-Fixed-Clause-Size-September-25-2026/article.pdf"}]},
