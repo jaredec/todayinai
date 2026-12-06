@@ -51,5 +51,14 @@
     "source": "search: AI designed drug clinical result",
     "detail": "今天，我们将分享Lisa Boardman博士昨天在CGA上展示的FAP新数据，以及我们的肿瘤项目REC-1245的最新进展和各项合作取得的进展。...要开创用AI制药的新蓝图，我们相信必须在一个引擎中串联三大核心能力：发现新颖生物学、针对挑战性靶点设计差异化分子，以及生成对患者有意义的临床证据。...我们为自己设定的更高标准是可重复性——不是一个靶点、一个分子或一个临床结果，而是能够在多个项目中反复做到这一点。...我们现在已有两个首创项目的积极临床数据。在FAP的REC-4881中，我们看到了息肉负荷的深度降低，且在停药后持续存在。 现在我们还在整个胃肠道看到活性，以及较大高风险息肉的减少。...在REC-1245中，我们在经过大量预治疗的癌症患者中看到了部分缓解，两例确认和一例确认的PR。在该项目中，我们的AI平台指导了全部三项决策——从关于 pursue 哪个靶点的生物学洞察，到如何设计分子，再到研究哪些患者。...然后谈到新颖因果生物学，我们利用自己生成的数据构建专有生物学图谱，并识别可能驱动疾病的靶点。...这就是我们开始看到的可重复性——同一个引擎覆盖新颖靶点、产出新分子",
     "foundAt": "2026-12-06T04:17:55.345Z"
+  },
+  {
+    "url": "https://github.com/jbrukh/thomasse-path-conjecture",
+    "title": "Thomassé's directed path conjecture (Oberwolfach 2005) proved with GPT-6.2 Astra, Lean-verified (Jake Brukhman)",
+    "note": "Primary source: https://github.com/jbrukh/thomasse-path-conjecture (paper PDF, TeX and Lean verification) X post: https://x.com/jbrukh/status/2129447208583864740 Jake Brukhman, with help from GPT-6.2 Astra, gives an elementary proof, checked in Lean, that every finite oriented graph with minimum ou",
+    "detail": "Primary source: https://github.com/jbrukh/thomasse-path-conjecture (paper PDF, TeX and Lean verification)\nX post: https://x.com/jbrukh/status/2129447208583864740\n\nJake Brukhman, with help from GPT-6.2 Astra, gives an elementary proof, checked in Lean, that every finite oriented graph with minimum outdegree d ≥ 1 has a directed path of length 2d (sharp), answering the question Stéphan Thomassé posed at Oberwolfach in 2005. Not peer reviewed.\n\nFirst posted: Dec 6, 2026, 12:25 AM ET.",
+    "urgent": false,
+    "source": "X via Grok Bot",
+    "foundAt": "2026-12-06T06:18:01.134Z"
   }
 ]
