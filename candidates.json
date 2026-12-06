@@ -1,1 +1,29 @@
-[]
+[
+  {
+    "url": "https://github.com/Tencent-Hunyuan/Hyra-results/tree/main/AI4Science/Results%20of%20benchmark%20HYM140",
+    "title": "Tencent Hunyuan's Hy4 + HyProver solve 64 of 140 literature open problems (incl. Hammer X-ray case)",
+    "note": "Primary source: https://github.com/Tencent-Hunyuan/Hyra-results/tree/main/AI4Science/Results%20of%20benchmark%20HYM140 (solutions + raw traces); blog https://hy.tencent.ai/research/hymath?langVersion=en X post: https://x.com/TencentHunyuan/status/2128698884457402507 Tencent Hunyuan says its open-w",
+    "detail": "Primary source: https://github.com/Tencent-Hunyuan/Hyra-results/tree/main/AI4Science/Results%20of%20benchmark%20HYM140 (solutions + raw traces); blog https://hy.tencent.ai/research/hymath?langVersion=en\n\nX post: https://x.com/TencentHunyuan/status/2128698884457402507\n\nTencent Hunyuan says its open-weight Hy4 model solved 52 of 140 previously unsolved problems it collected from the research literature (HYM140), and its HyProver agent swarm with Hy4 solved 12 more, including long-standing problems in convex geometry and PDEs (reported to include a decades-old leftover case of Hammer's point-source X-ray problem); all raw traces published. Company claim; individual solutions not yet independently reviewed.\n\nFirst posted: 10:52 PM ET, Dec 3, 2026.",
+    "urgent": false,
+    "source": "X via Grok Bot",
+    "foundAt": "2026-12-06T15:17:58.086Z"
+  },
+  {
+    "url": "https://bermudascope.ai/en/",
+    "title": "105 new best-known MIPLIB solutions found by Alibaba's BermudaScope (Qwen)",
+    "note": "Primary source: https://bermudascope.ai/en/ X post: https://x.com/42HOWRobotics/status/2128804238545535352 Alibaba says its Qwen-based BermudaScope research system, writing its own algorithms and choosing open-source tools, improved the best-known solution on 105 instances of the MIPLIB open optim",
+    "detail": "Primary source: https://bermudascope.ai/en/\n\nX post: https://x.com/42HOWRobotics/status/2128804238545535352\n\nAlibaba says its Qwen-based BermudaScope research system, writing its own algorithms and choosing open-source tools, improved the best-known solution on 105 instances of the MIPLIB open optimization benchmark (including a 300,000-variable mine-scheduling task), over 5x more than frontier models paired with commercial solvers. Company claim; no instance list published yet.\n\nFirst posted: Dec 4, 2026 (Alibaba announcement; earliest X post seen 1:12 AM ET Dec 4, https://x.com/Wnglingdadiao/status/2128734144205291662).",
+    "urgent": false,
+    "source": "X via Grok Bot",
+    "foundAt": "2026-12-06T15:17:58.086Z"
+  },
+  {
+    "url": "https://github.com/BermudaScope-AI/MajdaGradientBlowup",
+    "title": "Counterexample to a ~20-year-old gradient estimate tied to Majda's conjecture (Alibaba BermudaScope, Lean)",
+    "note": "Primary source: https://github.com/BermudaScope-AI/MajdaGradientBlowup (paper PDF + Lean 4 formalization); also https://bermudascope.ai/en/ X post: https://x.com/2logics/status/2128968941082915064 Alibaba's Qwen-based BermudaScope system constructed and proved a counterexample showing a bounded so",
+    "detail": "Primary source: https://github.com/BermudaScope-AI/MajdaGradientBlowup (paper PDF + Lean 4 formalization); also https://bermudascope.ai/en/\n\nX post: https://x.com/2logics/status/2128968941082915064\n\nAlibaba's Qwen-based BermudaScope system constructed and proved a counterexample showing a bounded solution of a 1D linearly degenerate hyperbolic conservation-law system whose spatial gradient blows up in finite time, refuting a gradient-estimate question from a 2009 paper on Majda's 1984 conjecture (open ~20 years); mathematicians specified the question, the system did the construction and proofs. Note: covers bounded C¹ data only; Majda's original Sobolev formulation remains open.\n\nFirst posted: Dec 4, 2026 (Alibaba announcement, Beijing time); this X post 4:45 PM ET Dec 4, 2026. Repo created Dec 1, 2026.",
+    "urgent": false,
+    "source": "X via Grok Bot",
+    "foundAt": "2026-12-06T15:17:58.086Z"
+  }
+]
