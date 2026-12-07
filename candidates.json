@@ -16,5 +16,14 @@
     "source": "search: AI real-world first record",
     "detail": "# [사이언스스코프]생각이 말이 되는 시대…뇌를 읽는 AI는 어디까지 왔나\n## 마비 환자, 뇌 신호로 18만 문장 전달…집에서 컴퓨터도 조작\n美 연구진 \"실험실 넘어 일상으로\"…\n뇌에서 발생하는 신경 신호를 인공지능(AI)으로 해독해 음성과 얼굴 움직임을 구현하는 기술이다.\n뇌에 이식한 전극이 말을 하려는 순간 발생하는 신경 신호를 포착하고 인공지능(AI)이 이를 언어로 바꿨다.\n2026년은 뇌·컴퓨터 인터페이스(BCI·Brain-Computer Interface)가 실험실을 벗어나 환자의 일상으로 들어온 해로 평가된다. 뇌 신호를 문장으로 변환하는 정확도가 높아졌고, 환자가 연구진의 도움 없이 가정에서 장기간 기기를 사용하는 성과도 나왔다.\n에드워드 창(Edward Chang) 미국 샌프란시스코 캘리포니아대(UCSF) 신경외과 교수는 아시아경제와의 이메일 인터뷰에서 \"올해 가장 큰 변화는 개념검증 단계에서 벗어나 환자가 일상생활에서 독립적으로 사용하는 단계로 이동했다는 것\"이라고",
     "foundAt": "2026-12-06T23:18:01.867Z"
+  },
+  {
+    "url": "https://cs.stanford.edu/~knuth/papers/claude-cycles.pdf",
+    "title": "Claude Opus 4.6 solved Knuth's Hamiltonian-cycle decomposition problem (\"Claude's Cycles\")",
+    "note": "Primary source: https://cs.stanford.edu/~knuth/papers/claude-cycles.pdf (Knuth, \"Claude's Cycles\", 28 Feb 2026, rev. 14 Apr 2026); Lean formalization https://github.com/kim-em/KnuthClaudeLean X post: https://x.com/NstrBianca/status/2129728810748924400 Claude Opus 4.6, prompted by Filip Stappers, f",
+    "detail": "Primary source: https://cs.stanford.edu/~knuth/papers/claude-cycles.pdf (Knuth, \"Claude's Cycles\", 28 Feb 2026, rev. 14 Apr 2026); Lean formalization https://github.com/kim-em/KnuthClaudeLean\n\nX post: https://x.com/NstrBianca/status/2129728810748924400\n\nClaude Opus 4.6, prompted by Filip Stappers, found a construction that splits the arcs of the directed m×m×m torus into three Hamiltonian cycles for every odd m, solving an open problem Donald Knuth had worked on for weeks for The Art of Computer Programming; Knuth then proved it, and it was later formalized in Lean.\n\nFirst posted: Feb 28, 2026 (date of Knuth's note; exact time not given). X post: Dec 6, 2026, 7:04 PM ET.\n\nNote: older result, surfaced by a Dec 6 recap post; not found in daily.json, breakthroughs.json, problems.json, or existing issues.",
+    "urgent": false,
+    "source": "X via Grok Bot",
+    "foundAt": "2026-12-07T00:17:55.334Z"
   }
 ]
