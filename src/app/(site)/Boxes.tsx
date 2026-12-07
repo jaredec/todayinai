@@ -3,8 +3,8 @@ import type { ReactNode } from "react";
 import { loadDataset, loadSeries } from "@/lib/data";
 import { formatDay, toDay } from "@/lib/metrics";
 import { loadMarkets } from "@/lib/markets";
-import { loadTakeoff, readIndex, zoneFor } from "@/lib/takeoff";
-import { Dial } from "./Dial";
+import { loadTakeoff, readIndex } from "@/lib/takeoff";
+import { Dial, halfFor } from "./Dial";
 import { Model } from "./Model";
 import { SCIENCES } from "./sciences";
 import s from "./today.module.css";
@@ -98,9 +98,13 @@ export function Ribbon() {
     breakthroughs: loadSeries("breakthroughs"),
     releases: loadSeries("releases"),
   });
-  const zone = zoneFor(score);
+  const half = halfFor(score);
   const { source, url, date } = takeoff.sentiment;
-  const [excited, both, concerned] = shares([takeoff.sentiment.excited, takeoff.sentiment.both, takeoff.sentiment.concerned]);
+  const [excited, both, concerned] = shares([
+    takeoff.sentiment.excited,
+    takeoff.sentiment.both,
+    takeoff.sentiment.concerned,
+  ]);
   const markets = loadMarkets();
   return (
     <section className={s.ribbon} aria-label="AI at a glance">
@@ -142,8 +146,8 @@ export function Ribbon() {
         <div className={s.dial}>
           <Dial score={score} />
           <p>
-            <b style={{ color: `color-mix(in srgb, ${zone.color} 72%, #000)` }}>{zone.name}</b>
-            <span>{zone.means.replace(", and the work done by AI,", "")}</span>
+            <b>{half.name}</b>
+            <span>{half.means}</span>
           </p>
         </div>
       </div>
@@ -153,23 +157,25 @@ export function Ribbon() {
             Public sentiment on AI
           </a>
         </h2>
-        <span className={s.mix} aria-hidden="true">
-          <span style={{ flex: excited }} data-tone="up" />
-          <span style={{ flex: both }} />
-          <span style={{ flex: concerned }} data-tone="down" />
-        </span>
-        <span className={s.shares}>
-          <span className={s.moved} data-up>
-            {excited}% positive
+        <div className={s.feel}>
+          <span className={s.mix} aria-hidden="true">
+            <span style={{ flex: excited }} data-tone="up" />
+            <span style={{ flex: both }} />
+            <span style={{ flex: concerned }} data-tone="down" />
           </span>
-          <span className={s.moved}>{both}% neutral</span>
-          <span className={s.moved} data-up={false}>
-            {concerned}% negative
+          <span className={s.shares}>
+            <span className={s.moved} data-up>
+              {excited}% positive
+            </span>
+            <span className={s.moved}>{both}% neutral</span>
+            <span className={s.moved} data-up={false}>
+              {concerned}% negative
+            </span>
           </span>
-        </span>
-        <span className={s.asof}>
-          {source}, {formatDay(toDay(date), { month: "short", year: "numeric" })}
-        </span>
+          <span className={s.asof}>
+            {source}, {formatDay(toDay(date), { month: "short", year: "numeric" })}
+          </span>
+        </div>
       </div>
     </section>
   );

@@ -471,6 +471,8 @@ img.photo,
 }
 
 .ribbon > div {
+  display: grid;
+  grid-template-rows: auto 64px;
   min-width: 0;
   padding: 0 28px;
   border-left: 1px solid #ebebeb;
@@ -499,16 +501,21 @@ img.photo,
 
 .quotes {
   display: grid;
-  gap: 3px;
+  align-content: space-between;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
+.quotes li {
+  margin: 0;
+  padding: 0;
+}
+
 .quotes li > * {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto 56px;
-  gap: 16px;
+  column-gap: 16px;
   color: #111;
   text-decoration: none;
   font-variant-numeric: tabular-nums;
@@ -534,7 +541,7 @@ img.photo,
 
 .dial svg {
   flex: none;
-  width: 96px;
+  height: 64px;
 }
 
 .dial p {
@@ -546,17 +553,24 @@ img.photo,
 .dial b {
   font-size: 15px;
   font-weight: 650;
+  color: #111;
 }
 
 .dial p span {
   color: #666;
 }
 
+.feel {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
 .mix {
   display: flex;
   gap: 2px;
   height: 8px;
-  margin: 4px 0 8px;
+  margin-top: 5px;
   overflow: hidden;
   border-radius: 4px;
 }
@@ -580,8 +594,6 @@ img.photo,
 }
 
 .asof {
-  display: block;
-  margin-top: 6px;
   font-size: 12px;
   color: #888;
 }
