@@ -10,6 +10,7 @@ export const metadata: Metadata = {
   description,
   openGraph: { title, description },
   twitter: { card: "summary_large_image", title, description },
+  formatDetection: { telephone: false, date: false, address: false, email: false },
 };
 
 export const viewport: Viewport = {
