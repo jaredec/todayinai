@@ -12,7 +12,7 @@ import { Stories } from "./Stories";
 import s from "./today.module.css";
 
 /**
- * AI at a glance: the index, public sentiment and AI stocks across the top, one day's top stories, the day's own first in order of how much X
+ * AI at a glance: the index, public sentiment and the markets across the top, one day's top stories, the day's own first in order of how much X
  * discussed them, the log of what AI itself achieved and the stories of the six days before, with the latest
  * breakthroughs, frontier releases and progress on the open problems beside them. Beside the date, arrows step to the day before and after, and a calendar opens to any day.
  */

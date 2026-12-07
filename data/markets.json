@@ -1,11 +1,37 @@
 {
-  "stocks": {
-    "source": "Yahoo Finance",
-    "name": "Global X Artificial Intelligence & Technology ETF",
-    "symbol": "AIQ",
-    "url": "https://finance.yahoo.com/quote/AIQ/",
-    "date": "2026-12-04",
-    "close": 56.31,
-    "change": -2.7
-  }
+  "source": "Yahoo Finance",
+  "url": "https://finance.yahoo.com/markets/",
+  "groups": [
+    {
+      "label": "Hyperscalers",
+      "name": "Microsoft, Amazon, Alphabet, Meta and Oracle, averaged",
+      "symbols": [
+        "MSFT",
+        "AMZN",
+        "GOOGL",
+        "META",
+        "ORCL"
+      ],
+      "date": "2026-12-04",
+      "change": -3.4
+    },
+    {
+      "label": "Semiconductors",
+      "name": "PHLX Semiconductor Index",
+      "symbols": [
+        "^SOX"
+      ],
+      "date": "2026-12-04",
+      "change": -6.4
+    },
+    {
+      "label": "S&P 500",
+      "name": "S&P 500",
+      "symbols": [
+        "^GSPC"
+      ],
+      "date": "2026-12-04",
+      "change": -1.5
+    }
+  ]
 }

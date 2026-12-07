@@ -94,7 +94,7 @@ export function Pulse() {
   });
   const { source, url, date } = takeoff.sentiment;
   const [excited, both, concerned] = shares([takeoff.sentiment.excited, takeoff.sentiment.both, takeoff.sentiment.concerned]);
-  const stocks = loadMarkets().stocks;
+  const markets = loadMarkets();
   return (
     <>
       <span>
@@ -119,18 +119,33 @@ export function Pulse() {
           {concerned}% negative
         </span>
       </a>
-      <a
-        href={stocks.url}
-        target="_blank"
-        rel="noreferrer"
-        title={`${stocks.name} (${stocks.symbol}) at the ${day(stocks.date)} close, $${stocks.close.toFixed(2)}`}
-      >
-        <span className={s.category}>AI stocks</span>
-        <span className={s.moved} data-up={stocks.change >= 0}>
-          {stocks.change >= 0 ? "+" : "−"}
-          {Math.abs(stocks.change).toFixed(1)}%
-        </span>
-      </a>
+      {markets.groups.map((g) => {
+        const title = `${g.name}, ${g.change < 0 ? "down" : "up"} at the ${day(g.date)} close (${markets.source})`;
+        const figure = (
+          <>
+            <span className={s.category}>{g.label}</span>
+            <span className={s.moved} data-up={g.change >= 0}>
+              {g.change >= 0 ? "+" : "−"}
+              {Math.abs(g.change).toFixed(1)}%
+            </span>
+          </>
+        );
+        return g.symbols.length === 1 ? (
+          <a
+            key={g.label}
+            href={`https://finance.yahoo.com/quote/${encodeURIComponent(g.symbols[0])}/`}
+            target="_blank"
+            rel="noreferrer"
+            title={title}
+          >
+            {figure}
+          </a>
+        ) : (
+          <span key={g.label} title={title}>
+            {figure}
+          </span>
+        );
+      })}
     </>
   );
 }
