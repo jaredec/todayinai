@@ -1,7 +1,8 @@
 name: Today in AI
 
 # Started hourly by heartbeat.yml: the finder screens new leads; when enough is waiting, Claude checks them and
-# publishes; each morning the previous day goes out to X as one post. Twice a day Claude also runs a full sweep of its own.
+# publishes; each morning the previous day goes out to X as one post. Twice a day Claude also runs a full sweep of its own,
+# and the Models page is rebuilt from the benchmarks.
 # An "Urgent lead:" issue from the owner (filed by a Grok Bot watching X) starts a run at once.
 on:
   issues:
@@ -105,14 +106,16 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           PUBLISH_MODE: ${{ vars.PUBLISH_MODE || 'pr' }}
         run: |
+          if [ "$SWEEP" = true ]; then npm run models || echo "::warning::Couldn't refresh the Models page"; fi
           if git diff --quiet -- data posts && [ -z "$(git ls-files --others --exclude-standard public/logos)" ]; then echo "No changes."; exit 0; fi
+          npx tsx scripts/automation/images.ts
           npx tsx scripts/automation/stamp.ts
           npm run validate-data
           npm run build
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           head -n1 .finder/summary.md > "$RUNNER_TEMP/msg" 2>/dev/null || echo "Update the Today page" > "$RUNNER_TEMP/msg"
-          git add data posts public/logos
+          git add data posts public/logos public/news
           git commit -qF "$RUNNER_TEMP/msg"
           if [ "$PUBLISH_MODE" = push ]; then
             git push -q origin HEAD:main

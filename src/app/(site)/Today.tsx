@@ -70,7 +70,7 @@ export function Today({ days, boards, side }: { days: Day[]; boards: Standing[];
         <div className={s.ticker}>
           <div>
             {boards.map((b) => (
-              <Link key={b.category} href={`/preview/models#${b.category.toLowerCase()}`}>
+              <Link key={b.category} href={`/models#${b.category.toLowerCase()}`}>
                 <span className={s.category}>{b.category}</span>
                 <Model lab={b.rows[0].lab} model={b.rows[0].model} />
                 <span className={s.lead}>{b.rows[0].shown}</span>

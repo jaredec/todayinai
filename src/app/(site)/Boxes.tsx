@@ -125,10 +125,10 @@ function Sentiment({ source, url, date, excited, both, concerned }: Takeoff["sen
 
 export function LatestBreakthroughs() {
   return (
-    <Box title="Breakthroughs" href="/preview/breakthroughs">
+    <Box title="Breakthroughs" href="/breakthroughs">
       {latest(loadDataset().tracks.breakthroughs).map((b) => (
         <li key={b.title}>
-          <Link className={s.name} href="/preview/breakthroughs">
+          <Link className={s.name} href="/breakthroughs">
             {b.title}
           </Link>
           <span className={s.when}>{day(b.date)}</span>
@@ -169,7 +169,7 @@ export function Progress({ title, href }: { title: string; href?: string }) {
           <Meter
             key={f.id}
             label={f.label}
-            href={`/preview/problems#${f.id}`}
+            href={`/problems#${f.id}`}
             value={solved}
             max={all.length}
             figure={`${solved}/${all.length}`}

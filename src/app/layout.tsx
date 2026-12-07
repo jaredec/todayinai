@@ -1,9 +1,8 @@
 import type { Metadata, Viewport } from "next";
-import { Pages } from "@/components/Pages";
 import "./globals.css";
 
 const title = "Today in AI";
-const description = "Ambitious things AI accomplished, breakthroughs that changed what felt possible and great open problems coming within reach.";
+const description = "What AI did today, the models in front and the open problems it's closing in on.";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://todayinai.org"),
@@ -21,9 +20,7 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en">
-      <body>
-        <Pages>{children}</Pages>
-      </body>
+      <body>{children}</body>
     </html>
   );
 }

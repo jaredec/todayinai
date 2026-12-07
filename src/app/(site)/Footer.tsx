@@ -7,10 +7,10 @@ import s from "./today.module.css";
 const X = "https://x.com/solvedbyai";
 
 const PAGES = [
-  { href: "/preview", label: "Today" },
-  { href: "/preview/models", label: "Models" },
-  { href: "/preview/breakthroughs", label: "Breakthroughs" },
-  { href: "/preview/problems", label: "Open problems" },
+  { href: "/", label: "Today" },
+  { href: "/models", label: "Models" },
+  { href: "/breakthroughs", label: "Breakthroughs" },
+  { href: "/problems", label: "Open problems" },
 ];
 
 /** The site's map at the foot of every page: what it is, where to follow it, its pages, its sources, when it last changed. */
@@ -28,11 +28,11 @@ export function Footer() {
     { heading: "Today in AI", links: PAGES },
     {
       heading: "Models",
-      links: benchmarks.map((b) => ({ href: `/preview/models#${b.category.toLowerCase()}`, label: b.category })),
+      links: benchmarks.map((b) => ({ href: `/models#${b.category.toLowerCase()}`, label: b.category })),
     },
     {
       heading: "Open problems",
-      links: SCIENCES.map((f) => ({ href: `/preview/problems#${f.id}`, label: f.label })),
+      links: SCIENCES.map((f) => ({ href: `/problems#${f.id}`, label: f.label })),
     },
     { heading: "Sources", links: benchmarks.map((b) => ({ href: b.url, label: b.name, out: true })) },
   ];
@@ -41,7 +41,7 @@ export function Footer() {
     <footer className={s.footer}>
       <div className={s.footInner}>
         <div className={s.footAbout}>
-          <Link href="/preview" className={s.footBrand}>
+          <Link href="/" className={s.footBrand}>
             <Star className={s.logo} />
             Today in AI
           </Link>

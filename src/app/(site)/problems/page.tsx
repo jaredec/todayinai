@@ -1,8 +1,12 @@
 import { readFileSync } from "node:fs";
 import path from "node:path";
-import { Problems } from "@/components/Problems";
+import type { Metadata } from "next";
 import { loadDataset } from "@/lib/data";
 import { creditMarks } from "@/lib/logos";
+import { Shell } from "../Shell";
+import { Ranking } from "./Ranking";
+
+export const metadata: Metadata = { title: "Open problems · Today in AI" };
 
 export default function Page() {
   const { problems } = loadDataset();
@@ -16,9 +20,9 @@ export default function Page() {
     .join("");
 
   return (
-    <>
+    <Shell>
       <style>{css}</style>
-      <Problems problems={problems} />
-    </>
+      <Ranking problems={problems} />
+    </Shell>
   );
 }

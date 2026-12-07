@@ -4,7 +4,7 @@ import { Shell } from "../Shell";
 import s from "../today.module.css";
 import { List } from "./List";
 
-export const metadata: Metadata = { title: "Preview · Breakthroughs · Today in AI", robots: { index: false } };
+export const metadata: Metadata = { title: "Breakthroughs · Today in AI" };
 
 export default function Page() {
   const breakthroughs = [...loadDataset().tracks.breakthroughs]

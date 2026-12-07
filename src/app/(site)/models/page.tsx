@@ -3,7 +3,7 @@ import { loadModels } from "@/lib/data";
 import { Shell } from "../Shell";
 import { Board } from "./Board";
 
-export const metadata: Metadata = { title: "Preview · Models · Today in AI", robots: { index: false } };
+export const metadata: Metadata = { title: "Models · Today in AI" };
 
 export default function Page() {
   return (

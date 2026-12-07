@@ -1,17 +1,17 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Star } from "@/components/Star";
 import { MenuIcon } from "./icons";
 import s from "./today.module.css";
 
 const PAGES = [
-  { href: "/preview", label: "Today" },
-  { href: "/preview/models", label: "Models" },
-  { href: "/preview/breakthroughs", label: "Breakthroughs" },
-  { href: "/preview/problems", label: "Open problems" },
+  { href: "/", label: "Today" },
+  { href: "/models", label: "Models" },
+  { href: "/breakthroughs", label: "Breakthroughs" },
+  { href: "/problems", label: "Open problems" },
 ] as const;
 
 /**
@@ -21,8 +21,15 @@ const PAGES = [
  */
 export function Shell({ top, side, children }: { top?: ReactNode; side?: ReactNode; children: ReactNode }) {
   const pathname = usePathname();
+  const router = useRouter();
   const [menu, setMenu] = useState(false);
   const bar = useRef<HTMLElement>(null);
+
+  // The first site's links pointed at /#breakthroughs and /#problems.
+  useEffect(() => {
+    const old = PAGES.find((p) => p.href !== "/" && `#${p.href.slice(1)}` === location.hash);
+    if (old) router.replace(old.href);
+  }, [router]);
 
   useEffect(() => {
     if (!menu) return;
@@ -41,7 +48,7 @@ export function Shell({ top, side, children }: { top?: ReactNode; side?: ReactNo
     <div className={s.page}>
       <header className={s.bar} ref={bar}>
         <div className={s.inner}>
-          <Link href="/preview" className={s.brand}>
+          <Link href="/" className={s.brand}>
             <Star className={s.logo} label="Today in AI" />
           </Link>
           <nav className={s.nav} data-open={menu}>

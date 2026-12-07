@@ -1,5 +1,5 @@
 import { existsSync } from "node:fs";
-import { loadDataset } from "../src/lib/data";
+import { loadDataset, loadDiscussions } from "../src/lib/data";
 import { creditMarks, logosFor, SCIENCES } from "../src/lib/logos";
 import { TRACKS, toDay } from "../src/lib/metrics";
 
@@ -65,6 +65,10 @@ for (const p of openProblems) {
       problems.push(`problems: ${p.title}: no mark for "${c.with}"; add one to src/lib/logos.ts`);
 }
 
+for (const story of loadDiscussions())
+  for (const u of story.updates)
+    if (u.image && !existsSync(`public${u.image.src}`))
+      problems.push(`discussions: ${story.title} ${u.date}: no image at public${u.image.src}`);
 if (problems.length) {
   console.error(problems.join("\n"));
   process.exit(1);

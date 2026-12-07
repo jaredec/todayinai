@@ -66,8 +66,18 @@ export const discussionsSchema = z.array(
           url: z.url(),
           /** Its place among the day's AI topics most discussed on X, 1 first. */
           rank: z.int().positive().optional(),
-          /** The story's image, saved in `public/news`, picked as `.github/curate.md` says. */
-          image: z.object({ src: z.string().regex(/^\/news\//), alt: z.string() }).optional(),
+          /**
+           * The story's image, saved in `public/news`, picked as `.github/curate.md` says; `from` is where it came
+           * from, for `scripts/automation/images.ts` to fetch, and `tile` sets a mark on a plain tile.
+           */
+          image: z
+            .object({
+              src: z.string().regex(/^\/news\/[\w-]+\.(jpg|png)$/),
+              alt: z.string(),
+              from: z.url().optional(),
+              tile: z.boolean().optional(),
+            })
+            .optional(),
         }),
       )
       .min(1),

@@ -39,8 +39,6 @@ export function Pages({ children }: { children: ReactNode }) {
     };
   }, [open]);
 
-  if (pathname.startsWith("/preview")) return children;
-
   return (
     <div className="page">
       <nav className="pages" ref={nav} data-open={open || undefined}>
