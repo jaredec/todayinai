@@ -1,1 +1,11 @@
-[]
+[
+  {
+    "url": "https://lifeboat.com/blog/2026/12/erdos-1173-solved-negative-answer-under-gch#respond",
+    "title": "Erdős problem 1173",
+    "note": "Alex Gomez and Divij Motwani (UC Berkeley EECS) formally disprove Erdős and Hajnal's 1974 problem #1173 under GCH with an AI-assisted formal proof, giving a negative answer to the 52-year-old question.",
+    "urgent": false,
+    "source": "search: AI found counterexample conjecture",
+    "detail": "# Erdős 1173: solved, negative answer under GCH\n52-year-old open problem posed by Paul Erdős and András Hajnal in 1974 has just been resolved—and it was disproved using an AI-assisted formal proof system.\nResearchers Alex Gomez and Divij Motwani (UC Berkeley EECS) registered a formal counterexample answering Erdős Problem #1173 in the negative under the Generalized Continuum Hypothesis (GCH).\nWhat the problem was actually asking:\nConsider taking a vast infinite set and assigning each element a s",
+    "foundAt": "2026-12-07T06:18:02.320Z"
+  }
+]
