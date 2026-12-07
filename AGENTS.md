@@ -14,7 +14,7 @@ This repo used to be Capsule. Capsule now lives in `jaredec/capsule` (its own Ve
 
 The site is Today in AI, live at todayinai.org (with www redirecting to it), linked from the jaredconnolly.com homepage. It used to be whataididtoday.com, which redirects every path to todayinai.org (`redirects` in `next.config.ts`).
 
-The site lives in `src/app/(site)`: a light, plain page with few words and no labels above headings, its pages across the top and a filled footer below. The front page shows each day's top stories and what AI achieved that day (the Today page) under a strip that scrolls across the top with the index, public sentiment and each benchmark's leader, with a sidebar of the latest breakthroughs and releases and progress on the open problems; Models, Breakthroughs and Open problems are each one centered column. `/day/YYYY-MM-DD` keeps the first design for the morning X post's screenshot.
+The site lives in `src/app/(site)`: a light, plain page with few words and no labels above headings, its pages across the top and a filled footer below. The front page shows each day's top stories and what AI achieved that day (the Today page) under a strip that scrolls across the top with the index, public sentiment and AI stocks, with a sidebar of the latest breakthroughs and releases and progress on the open problems; Models, Breakthroughs and Open problems are each one centered column. `/day/YYYY-MM-DD` keeps the first design for the morning X post's screenshot.
 
 ## Models
 
@@ -36,7 +36,7 @@ The Singularity Index is our own 0–100 estimate, built like CNN's Fear & Greed
 
 On the hidden Index page, "Drivers" and "Constraints" are one short line each on what is pushing the pace each way right now (`forces` in `data/takeoff.json`, plus the breakthrough and release counts): brief, neutral phrases joined by semicolons, each stored with its source, link and date though the page doesn't show them. Replace stale ones as news changes, keep both sides honest, and never invent one.
 
-The sourced figures live in `data/takeoff.json`, copied from each source's latest update with its date and link. Update them when a source publishes, never estimate them. For Metaculus, record the date you read the median and keep a reading from about a year earlier in `before`. Public sentiment is Pew Research Center's yearly question on whether AI in daily life makes Americans more excited or more concerned (`sentiment`), replaced when Pew publishes a new reading.
+The sourced figures live in `data/takeoff.json`, copied from each source's latest update with its date and link. Update them when a source publishes, never estimate them. For Metaculus, record the date you read the median and keep a reading from about a year earlier in `before`. Public sentiment is Pew Research Center's yearly question on whether AI in daily life makes Americans more excited or more concerned (`sentiment`), replaced when Pew publishes a new reading. AI stocks is how the Global X Artificial Intelligence & Technology ETF (AIQ) moved at the last market close, from Yahoo Finance (`data/markets.json`, rebuilt by `npm run markets`, which the twice-daily sweep runs).
 
 ## Curating events
 

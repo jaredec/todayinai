@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { standings } from "@/lib/standings";
 import { logDays } from "@/lib/today";
 import { LatestBreakthroughs, Progress, Pulse, Releases, Side } from "./Boxes";
 import { Today } from "./Today";
@@ -10,7 +9,6 @@ export default function Page() {
   return (
     <Today
       days={logDays()}
-      boards={standings(1)}
       pulse={<Pulse />}
       side={
         <Side>

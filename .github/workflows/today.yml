@@ -112,6 +112,7 @@ jobs:
           PUBLISH_MODE: ${{ vars.PUBLISH_MODE || 'pr' }}
         run: |
           if [ "$SWEEP" = true ]; then npm run models || echo "::warning::Couldn't refresh the Models page"; fi
+          if [ "$SWEEP" = true ]; then npm run markets || echo "::warning::Couldn't refresh AI stocks"; fi
           if git diff --quiet -- data posts && [ -z "$(git ls-files --others --exclude-standard public/logos)" ]; then echo "No changes."; exit 0; fi
           npx tsx scripts/automation/images.ts
           npx tsx scripts/automation/stamp.ts

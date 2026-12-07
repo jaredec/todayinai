@@ -1,0 +1,11 @@
+{
+  "stocks": {
+    "source": "Yahoo Finance",
+    "name": "Global X Artificial Intelligence & Technology ETF",
+    "symbol": "AIQ",
+    "url": "https://finance.yahoo.com/quote/AIQ/",
+    "date": "2026-12-04",
+    "close": 56.31,
+    "change": -2.7
+  }
+}

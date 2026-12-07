@@ -2,6 +2,7 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { loadDataset, loadSeries } from "@/lib/data";
 import { formatDay, toDay } from "@/lib/metrics";
+import { loadMarkets } from "@/lib/markets";
 import { loadTakeoff, readIndex } from "@/lib/takeoff";
 import { Model } from "./Model";
 import { SCIENCES } from "./sciences";
@@ -81,7 +82,8 @@ export function Pulse() {
     breakthroughs: loadSeries("breakthroughs"),
     releases: loadSeries("releases"),
   });
-  const { source, url, date, excited, concerned } = takeoff.sentiment;
+  const { source, url, date, excited, both, concerned } = takeoff.sentiment;
+  const stocks = loadMarkets().stocks;
   return (
     <>
       <span>
@@ -101,8 +103,21 @@ export function Pulse() {
         <span className={s.moved} data-up>
           {excited}% positive
         </span>
+        <span className={s.moved}>{both}% neutral</span>
         <span className={s.moved} data-up={false}>
           {concerned}% negative
+        </span>
+      </a>
+      <a
+        href={stocks.url}
+        target="_blank"
+        rel="noreferrer"
+        title={`${stocks.name} (${stocks.symbol}) at the ${day(stocks.date)} close, $${stocks.close.toFixed(2)}`}
+      >
+        <span className={s.category}>AI stocks</span>
+        <span className={s.moved} data-up={stocks.change >= 0}>
+          {stocks.change >= 0 ? "+" : "−"}
+          {Math.abs(stocks.change).toFixed(1)}%
         </span>
       </a>
     </>

@@ -1,13 +1,10 @@
 "use client";
 
-import Link from "next/link";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Star } from "@/components/Star";
 import { formatDay, toDay } from "@/lib/metrics";
-import type { Move, Standing } from "@/lib/standings";
 import type { Day, Update } from "@/lib/today";
 import { Calendar } from "./Calendar";
-import { Model } from "./Model";
 import { CalendarIcon, Chevron } from "./icons";
 import { Shell } from "./Shell";
 import { Source } from "./Source";
@@ -15,18 +12,16 @@ import { Stories } from "./Stories";
 import s from "./today.module.css";
 
 /**
- * AI at a glance: the leader on each benchmark across the top, one day's top stories, the day's own first in order of how much X
+ * AI at a glance: the index, public sentiment and AI stocks across the top, one day's top stories, the day's own first in order of how much X
  * discussed them, the log of what AI itself achieved and the stories of the six days before, with the latest
  * breakthroughs, frontier releases and progress on the open problems beside them. Beside the date, arrows step to the day before and after, and a calendar opens to any day.
  */
 export function Today({
   days,
-  boards,
   pulse,
   side,
 }: {
   days: Day[];
-  boards: Standing[];
   pulse: ReactNode;
   side: ReactNode;
 }) {
@@ -79,17 +74,9 @@ export function Today({
       top={
         <div className={s.ticker}>
           <div>
-            {[false, true].map((copy) => (
-              <div key={String(copy)} inert={copy} aria-hidden={copy || undefined}>
+            {[0, 1, 2, 3].map((copy) => (
+              <div key={copy} inert={copy > 0} aria-hidden={copy > 0 || undefined}>
                 {pulse}
-                {boards.map((b) => (
-                  <Link key={b.category} href={`/models#${b.category.toLowerCase()}`}>
-                    <span className={s.category}>{b.category}</span>
-                    <Model lab={b.rows[0].lab} model={b.rows[0].model} />
-                    <span className={s.lead}>{b.rows[0].shown}</span>
-                    <Moved move={b.rows[0].move} since={b.since} />
-                  </Link>
-                ))}
               </div>
             ))}
           </div>
@@ -167,24 +154,6 @@ export function Today({
         </section>
       )}
     </Shell>
-  );
-}
-
-/** Places gained or lost since `since`, or new to the board. */
-function Moved({ move, since }: { move?: Move; since?: string }) {
-  if (move === undefined || move === 0) return null;
-  const when = since && `since ${formatDay(toDay(since), { month: "short", day: "numeric" })}`;
-  if (move === "new")
-    return (
-      <span className={s.moved} title={`New ${when}`}>
-        new
-      </span>
-    );
-  return (
-    <span className={s.moved} data-up={move > 0} title={`${move > 0 ? "Up" : "Down"} ${Math.abs(move)} ${when}`}>
-      {move > 0 ? "▲" : "▼"}
-      {Math.abs(move)}
-    </span>
   );
 }
 
