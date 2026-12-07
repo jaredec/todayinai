@@ -165,7 +165,8 @@
       "2026-12-01",
       "2026-12-02",
       "2026-12-03",
-      "2026-12-04"
+      "2026-12-04",
+      "2026-12-07"
     ],
     "updates": [
       {
@@ -256,6 +257,19 @@
         "image": {
           "src": "/news/2026-12-04-limits-on-superintelligence.jpg",
           "alt": "\"Frontier Model Forum\" in white on green."
+        }
+      },
+      {
+        "date": "2026-12-07",
+        "why": "Anthropic CEO Dario Amodei says neither Anthropic nor the US AI industry should pause alone, but both should join a verifiable global pause that included China; he calls one very unlikely, and expects a slowdown from export controls and security to buy a year or two.",
+        "org": "Anthropic",
+        "url": "https://x.com/DarioAmodei/status/2129780817027379486",
+        "headline": "Dario Amodei says Anthropic would join a verifiable global pause",
+        "rank": 1,
+        "image": {
+          "src": "/news/2026-12-07-limits-on-superintelligence.jpg",
+          "alt": "Dario Amodei's profile photo on X.",
+          "from": "https://pbs.twimg.com/profile_images/2015835742577012736/uOwdzrEz_400x400.jpg"
         }
       }
     ]
@@ -1491,6 +1505,28 @@
         "image": {
           "src": "/news/2026-11-28-spacex-compute.jpg",
           "alt": "A rocket on its launch tower against the sun, Elon Musk's profile photo."
+        }
+      }
+    ]
+  },
+  {
+    "title": "Vance on the AFT-Anthropic deal",
+    "topic": "policy",
+    "days": [
+      "2026-12-07"
+    ],
+    "updates": [
+      {
+        "date": "2026-12-07",
+        "headline": "JD Vance attacks the teachers unions' Anthropic classroom deal",
+        "why": "Vice President JD Vance says the teachers unions that pushed a \"tablet for every child\" policy are now trying to force a left-wing worldview into classrooms through superintelligence, and cites it as a reason for school choice.",
+        "org": "JD Vance",
+        "url": "https://x.com/JDVance/status/2129996267795206495",
+        "rank": 2,
+        "image": {
+          "src": "/news/2026-12-07-vance-on-the-aft-anthropic-deal.jpg",
+          "alt": "JD Vance's profile photo on X.",
+          "from": "https://pbs.twimg.com/profile_images/1817220042578173953/5r-Qpvgt_400x400.jpg"
         }
       }
     ]
