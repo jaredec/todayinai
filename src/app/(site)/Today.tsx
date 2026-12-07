@@ -111,10 +111,16 @@ export function Today({ days, boards, side }: { days: Day[]; boards: Standing[];
       )}
       {feats.length > 0 && (
         <section key={`log${date}`} className={s.news}>
-          <h2 className={s.heading}>Advancements</h2>
-          <ul className={s.headlines}>
+          <h2 className={s.heading}>What AI did</h2>
+          <ul className={`${s.headlines} ${s.feats}`}>
             {feats.map((f) => (
-              <Headline key={f.title} item={f} fallback={f.title} star={f.breakthrough} />
+              <Headline
+                key={f.title}
+                item={f}
+                fallback={f.title}
+                star={f.breakthrough}
+                byline={[f.org, f.field && f.field[0].toUpperCase() + f.field.slice(1)].filter(Boolean).join(" · ")}
+              />
             ))}
           </ul>
         </section>
@@ -172,18 +178,23 @@ function Headline({
   fallback,
   dated,
   star,
+  byline,
 }: {
   item: Update;
   fallback: string;
   dated?: boolean;
   star?: boolean;
+  byline?: string;
 }) {
   const [shown, setShown] = useState(false);
   return (
     <li>
       {star && <Star className={s.mark} />}
       <button type="button" className={s.row} aria-expanded={shown} onClick={() => setShown(!shown)}>
-        <span>{item.headline ?? fallback}</span>
+        <span>
+          {item.headline ?? fallback}
+          {byline && <span className={s.byline}>{byline}</span>}
+        </span>
       </button>
       {shown && item.image && <img className={s.photo} src={item.image.src} alt={item.image.alt} />}
       {shown && (

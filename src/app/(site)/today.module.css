@@ -423,6 +423,24 @@ img.photo,
   margin: 0;
 }
 
+.feats li + li {
+  margin-top: 10px;
+}
+
+.feats .row {
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.feats .row .byline {
+  display: block;
+  font-weight: 400;
+}
+
+.feats .mark {
+  top: 5px;
+}
+
 .mark {
   position: absolute;
   top: 7px;

@@ -8,6 +8,7 @@ export type Feat = {
   headline?: string;
   org: string;
   why: string;
+  field?: string;
   url?: string;
   breakthrough: boolean;
 };
