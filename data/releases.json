@@ -70,5 +70,6 @@
   { "date": "2026-11-10", "title": "Gemini 4 Carbon", "org": "Google", "why": "Google's strongest model, built for long-running engineering and science work." },
   { "date": "2026-11-16", "title": "Qwen4-Max", "org": "Alibaba", "why": "Alibaba's most capable Qwen model, with 2.4 trillion parameters and a one-million-token context.", "url": "https://www.alibabagroup.com/en-US/document-2060139246777270272" },
   { "date": "2026-11-17", "title": "GPT-6.2 Astra", "org": "OpenAI", "why": "OpenAI's new frontier model, the first to cross its own high-risk line for AI improving itself." },
-  { "date": "2026-11-23", "title": "GLM-5.4", "org": "Zhipu AI", "why": "Z.ai's new flagship, the first to run the same layers twice to reason more deeply.", "url": "https://z.ai/blog/glm-5.4" }
+  { "date": "2026-11-23", "title": "GLM-5.4", "org": "Zhipu AI", "why": "Z.ai's new flagship, the first to run the same layers twice to reason more deeply.", "url": "https://z.ai/blog/glm-5.4" },
+  { "date": "2026-12-01", "title": "Ergo", "org": "Amazon", "why": "Amazon's new flagship, an open-weights model built for coding and agent work that runs at over 400 tokens a second.", "url": "https://www.aboutamazon.com/amazon-ergo" }
 ]

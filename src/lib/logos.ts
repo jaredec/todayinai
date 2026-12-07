@@ -34,7 +34,7 @@ export type DailyField = (typeof DAILY_FIELDS)[number];
 
 /** Lab marks in public/logos, for releases. Real marks only. */
 export const LOGOS = [
-  "anthropic", "claude", "copilot", "deepmind", "deepseek", "gemini", "gemma", "google", "grok", "ibm", "kimi",
+  "amazon", "anthropic", "claude", "copilot", "deepmind", "deepseek", "gemini", "gemma", "google", "grok", "ibm", "kimi",
   "meta", "microsoft", "midjourney", "mistral", "openai", "qwen", "stability", "xai", "zhipu",
 ] as const;
 export type Logo = (typeof LOGOS)[number];
@@ -67,6 +67,7 @@ const BY_ORG: Record<string, Logo[]> = {
   "Moonshot AI": ["kimi"],
   "Zhipu AI": ["zhipu"],
   "Stability AI": ["stability"],
+  Amazon: ["amazon"],
 };
 
 /** Real marks for labs whose mark only comes as a PNG, so aren't in LOGOS. */
