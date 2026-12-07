@@ -98,7 +98,7 @@ jobs:
           prompt: |
             Follow .github/curate.md. Mode: ${{ steps.prep.outputs.mode }}. Today is ${{ steps.prep.outputs.day }} (US Eastern).
           claude_args: |
-            --model ${{ vars.CURATE_MODEL || 'claude-opus-5-5' }}
+            --model ${{ (env.SWEEP == 'true' || github.event_name == 'issues') && (vars.CURATE_MODEL || 'claude-opus-5-5') || (vars.LEAD_MODEL || 'claude-sonnet-5-5') }}
             --max-turns 150
             --allowedTools "Read,Edit,Write,Glob,Grep,WebSearch,WebFetch,Bash(npm run validate-data)"
       - name: Publish
