@@ -150,7 +150,7 @@ export function Ribbon() {
             Public sentiment on AI
           </a>
         </h2>
-        <Trend history={takeoff.sentiment.history} />
+        <Trend source={source} history={history} />
       </div>
     </section>
   );

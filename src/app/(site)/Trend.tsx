@@ -19,7 +19,7 @@ const LINES = [
 ] as const;
 
 /** How Americans' feelings about AI have moved across every Pew reading: one line each, labeled with the latest share. */
-export function Trend({ history }: { history: Takeoff["sentiment"]["history"] }) {
+export function Trend({ source, history }: { source: string; history: Takeoff["sentiment"]["history"] }) {
   const month = (f: string) => Number(f.slice(0, 4)) + (Number(f.slice(5, 7)) - 1) / 12;
   const [first, last] = [month(history[0].fielded), month(history[history.length - 1].fielded)];
   const points = history.map((h) => {
@@ -32,20 +32,27 @@ export function Trend({ history }: { history: Takeoff["sentiment"]["history"] })
   for (let i = 1; i < labels.length; i++) labels[i].at = Math.max(labels[i].at, labels[i - 1].at + 30);
   return (
     <div className={s.trend}>
-      <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-        {LINES.map((l) => (
-          <polyline
-            key={l.key}
-            points={points.map((p) => `${p.x},${y(p[l.key])}`).join(" ")}
-            fill="none"
-            stroke={l.color}
-            strokeWidth={1.75}
-            strokeLinejoin="round"
-            strokeLinecap="round"
-            vectorEffect="non-scaling-stroke"
-          />
-        ))}
-      </svg>
+      <div className={s.plot} aria-hidden="true">
+        <svg viewBox="0 0 100 100" preserveAspectRatio="none">
+          {LINES.map((l) => (
+            <polyline
+              key={l.key}
+              points={points.map((p) => `${p.x},${y(p[l.key])}`).join(" ")}
+              fill="none"
+              stroke={l.color}
+              strokeWidth={1.75}
+              strokeLinejoin="round"
+              strokeLinecap="round"
+              vectorEffect="non-scaling-stroke"
+            />
+          ))}
+        </svg>
+        {LINES.flatMap((l) =>
+          points.map((p) => (
+            <span key={`${l.key}${p.x}`} style={{ left: `${p.x}%`, top: `${y(p[l.key])}%`, background: l.color }} />
+          )),
+        )}
+      </div>
       <span className={s.ends}>
         {labels.map((l) => (
           <span key={l.key} className={s.moved} data-up={l.up} style={{ top: `${l.at}%` }}>
@@ -55,6 +62,7 @@ export function Trend({ history }: { history: Takeoff["sentiment"]["history"] })
       </span>
       <span className={s.years}>
         <span>{history[0].fielded.slice(0, 4)}</span>
+        <span>{source}</span>
         <span>{history[history.length - 1].fielded.slice(0, 4)}</span>
       </span>
     </div>
