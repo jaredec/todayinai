@@ -6,6 +6,7 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       { source: "/models", destination: "/leaderboard", permanent: true },
+      { source: "/days", destination: "/archive", permanent: true },
       {
         source: "/:path*",
         has: [{ type: "host", value: "(www\\.)?whataididtoday\\.com" }],

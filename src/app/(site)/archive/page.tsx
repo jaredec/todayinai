@@ -3,7 +3,7 @@ import { logDays } from "@/lib/today";
 import { LatestBreakthroughs, Progress, Releases, Side } from "../Boxes";
 import { Today } from "../Today";
 
-export const metadata: Metadata = { title: "Past days · Today in AI" };
+export const metadata: Metadata = { title: "Archive · Today in AI" };
 
 export default function Page() {
   return (

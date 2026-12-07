@@ -47,7 +47,7 @@ export function Dial({ score }: { score: number }) {
         />
       ))}
       <polygon points={needlePoints(CX, CY, R - 4, score / 100, 2.6)} fill="#111" />
-      <circle cx={CX} cy={CY} r={14} fill="#faf9f6" stroke="#d9d9d5" />
+      <circle cx={CX} cy={CY} r={14} fill="#fff" stroke="#d9d9d5" />
       <text
         x={CX}
         y={CY + 0.5}

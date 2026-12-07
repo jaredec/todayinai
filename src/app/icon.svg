@@ -1,4 +1,13 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
-  <rect width="32" height="32" rx="6" fill="#fff"/>
-  <path transform="translate(4 5)" d="M12.6 1.8Q15.4 10.8 19.2 21.2Q10.2 16.4 2.2 9.8Q12.4 10.6 22 8.4Q13.2 15.6 4.8 20.6Q8.4 10.4 13.4 1.2" fill="none" stroke="#111" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2400 2400">
+  <defs>
+    <linearGradient id="trail" x1="1459" y1="0" x2="2219" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </linearGradient>
+    <mask id="bars" maskUnits="userSpaceOnUse" x="-400" y="-1600" width="3600" height="1800"><rect x="-400" y="-1456" width="3600" height="123" fill="#fff" /><rect x="-400" y="-1266" width="3600" height="123" fill="#fff" /><rect x="-400" y="-1075" width="3600" height="123" fill="#fff" /><rect x="-400" y="-885" width="3600" height="123" fill="#fff" /><rect x="-400" y="-694" width="3600" height="123" fill="#fff" /><rect x="-400" y="-504" width="3600" height="123" fill="#fff" /><rect x="-400" y="-313" width="3600" height="123" fill="#fff" /><rect x="-400" y="-123" width="3600" height="123" fill="#fff" /></mask>
+  </defs>
+  <rect width="2400" height="2400" rx="180" fill="#1d3461"/>
+  <g transform="translate(185 1797) scale(0.82) skewX(-10)" mask="url(#bars)">
+    <path d="M361 0V-205L513 -237V-1184H288L279 -1027H14V-1456H1367V-1027H1099L1091 -1184H864V-237L1016 -205V0Z" fill="#fff"/>
+    <rect x="1459" y="-1180" width="760" height="900" fill="url(#trail)"/>
+  </g>
 </svg>

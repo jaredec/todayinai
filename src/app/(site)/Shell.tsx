@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import { Star } from "@/components/Star";
+import { Logo } from "@/components/Logo";
 import { MenuIcon } from "./icons";
 import s from "./today.module.css";
 
@@ -49,10 +49,7 @@ export function Shell({ top, side, children }: { top?: ReactNode; side?: ReactNo
       <header className={s.bar} ref={bar}>
         <div className={s.inner}>
           <Link href="/" className={s.brand}>
-            <span aria-hidden="true">
-              <Star className={s.logo} />
-            </span>
-            Today in AI
+            <Logo className={s.logo} />
           </Link>
           <nav className={s.nav} data-open={menu}>
             {PAGES.map((p) => (

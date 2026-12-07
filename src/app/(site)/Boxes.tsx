@@ -6,7 +6,7 @@ import { FIELD_COLORS } from "@/lib/logos";
 import { loadMarkets } from "@/lib/markets";
 import { loadTakeoff, readIndex } from "@/lib/takeoff";
 import { Dial, readingFor } from "./Dial";
-import { Mark, Model } from "./Model";
+import { Model } from "./Model";
 import { SCIENCES } from "./sciences";
 import s from "./today.module.css";
 
@@ -189,8 +189,8 @@ export function LatestBreakthroughs() {
     <Box title="Breakthroughs" href="/breakthroughs" wide>
       {latest(loadDataset().tracks.breakthroughs).map((b) => (
         <li key={b.title}>
-          <Link className={s.release} href="/breakthroughs">
-            <Mark icon={b.icon} title={b.title} />
+          <Link className={s.name} href="/breakthroughs">
+            {b.title}
           </Link>
           <span className={s.when}>{day(b.date)}</span>
         </li>

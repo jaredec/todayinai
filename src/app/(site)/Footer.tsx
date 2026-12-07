@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Star } from "@/components/Star";
+import { Logo } from "@/components/Logo";
 import { loadDataset, loadModels } from "@/lib/data";
 import { SCIENCES } from "./sciences";
 import s from "./today.module.css";
@@ -42,10 +42,7 @@ export function Footer() {
       <div className={s.footInner}>
         <div className={s.footAbout}>
           <Link href="/" className={s.footBrand}>
-            <span aria-hidden="true">
-              <Star className={s.logo} />
-            </span>
-            Today in AI
+            <Logo className={s.logo} />
           </Link>
           <p>AI news, results and rankings, updated every day.</p>
           <a className={s.follow} href={X} target="_blank" rel="noreferrer">

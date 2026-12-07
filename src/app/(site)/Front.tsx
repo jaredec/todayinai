@@ -23,7 +23,7 @@ const byRank = (a: Thread, b: Thread) => (a.latest.rank ?? Infinity) - (b.latest
  * The front page: what's happening in AI now, across days rather than one at a time. The top stories are the newest
  * list's, most discussed first, filled out with the day before's; then the newest advancements, each dated; then
  * stories from the days before; with the latest breakthroughs, frontier releases and progress on the open problems
- * beside them. Past days, one at a time, are at /days.
+ * beside them. The archive, one day at a time, is at /archive.
  */
 export function Front({ days, ribbon, side }: { days: Day[]; ribbon: ReactNode; side: ReactNode }) {
   const told = days.filter((d) => d.threads.length);
@@ -92,7 +92,7 @@ export function Front({ days, ribbon, side }: { days: Day[]; ribbon: ReactNode; 
         </section>
       )}
       <p className={s.past}>
-        <Link href="/days">Past days</Link>
+        <Link href="/archive">Archive</Link>
       </p>
     </Shell>
   );
