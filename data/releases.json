@@ -64,7 +64,11 @@
   { "date": "2026-09-21", "title": "Grok 4.7", "org": "xAI", "why": "xAI's most capable model for coding and knowledge work, at a fraction of rivals' prices." },
   { "date": "2026-10-12", "title": "Muse Wonder", "org": "Meta", "why": "Meta's first frontier model, on par with GPT-6 Astra and Fable 5.1 in its own tests." },
   { "date": "2026-10-13", "title": "Gemini 4 Argon", "org": "Google", "why": "Google's first Gemini 4 model, ranked first on an index of real work in finance, law and coding." },
+  { "date": "2026-10-23", "title": "Kimi K3.1 Pro", "org": "Moonshot AI", "why": "Moonshot's most capable open-weight model, just behind Claude Opus 5.5 on a coding agent test.", "url": "https://www.kimi.ai/blog/kimi-k3-1-pro" },
+  { "date": "2026-11-05", "title": "Inkling 2 Small", "org": "Thinking Machines", "why": "Thinking Machines' most capable model, with open weights and a big jump in agentic coding and vision.", "url": "https://thinkingmachines.ai/news/inkling-2-small/" },
   { "date": "2026-11-09", "title": "Claude Fable 5.2", "org": "Anthropic", "why": "Anthropic's top model; in testing it solved two open problems in black hole physics." },
   { "date": "2026-11-10", "title": "Gemini 4 Carbon", "org": "Google", "why": "Google's strongest model, built for long-running engineering and science work." },
-  { "date": "2026-11-17", "title": "GPT-6.2 Astra", "org": "OpenAI", "why": "OpenAI's new frontier model, the first to cross its own high-risk line for AI improving itself." }
+  { "date": "2026-11-16", "title": "Qwen4-Max", "org": "Alibaba", "why": "Alibaba's most capable Qwen model, with 2.4 trillion parameters and a one-million-token context.", "url": "https://www.alibabagroup.com/en-US/document-2060139246777270272" },
+  { "date": "2026-11-17", "title": "GPT-6.2 Astra", "org": "OpenAI", "why": "OpenAI's new frontier model, the first to cross its own high-risk line for AI improving itself." },
+  { "date": "2026-11-23", "title": "GLM-5.4", "org": "Zhipu AI", "why": "Z.ai's new flagship, the first to run the same layers twice to reason more deeply.", "url": "https://z.ai/blog/glm-5.4" }
 ]

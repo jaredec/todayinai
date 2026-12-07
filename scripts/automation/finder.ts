@@ -48,6 +48,8 @@ const SEARCHES = [
   "AI chip design autonomous",
   "AlphaProof AlphaEvolve new result",
   "AI found counterexample conjecture",
+  "new flagship AI model released",
+  "lab releases its most capable model",
 ];
 
 const RSS = [
@@ -227,15 +229,14 @@ function bar() {
   const agents = readFileSync("AGENTS.md", "utf8");
   return agents
     .split("\n")
-    .filter((l) => l.startsWith("- A breakthrough is") || l.startsWith("- `data/daily.json` feeds"))
+    .filter((l) => /^- (A breakthrough is|A release is|`data\/daily\.json` feeds)/.test(l))
     .join("\n");
 }
 
 function onSite() {
-  const entries = [
-    ...(JSON.parse(readFileSync("data/daily.json", "utf8")) as { date: string; title: string; url?: string }[]),
-    ...(JSON.parse(readFileSync("data/breakthroughs.json", "utf8")) as { date: string; title: string; url?: string }[]),
-  ];
+  const entries = ["daily", "breakthroughs", "releases"].flatMap(
+    (f) => JSON.parse(readFileSync(`data/${f}.json`, "utf8")) as { date: string; title: string; url?: string }[],
+  );
   const cutoff = new Date(now.getTime() - 21 * 864e5).toISOString().slice(0, 10);
   return {
     urls: new Set(entries.flatMap((e) => (e.url ? [urlKey(e.url)] : []))),
@@ -245,11 +246,12 @@ function onSite() {
 
 async function judge(items: Item[], recentEntries: string[], pending: Candidate[]) {
   const system = [
-    "You screen news for Today in AI, a site that logs what AI itself achieved each day. Here is its bar:",
+    "You screen news for Today in AI, a site that logs what AI itself achieved each day and every frontier model release. Here is its bar:",
     bar(),
     "Keep only items that might clear this bar: a new result, discovery, real-world first or record, or a notable thing an agent did on its own, including small ones known mainly to specialists.",
-    "Drop model launches, products, funding, policy, opinion, tutorials, benchmarks, and anything already on the site or already pending. But keep a launch or product post that reports a new result found with it, such as a drug, material, proof or discovery; the result is what counts.",
-    "When unsure, keep it; a careful editor checks every item you keep. Mark urgent only for something that could be a historic breakthrough.",
+    "Also keep every frontier release as the site defines it above: a lab's new most capable model that people can use, from the lab's own announcement or release notes, and mark it urgent so the site lists it the same day.",
+    "Drop other model launches, products, funding, policy, opinion, tutorials, benchmarks, and anything already on the site or already pending. But keep a launch or product post that reports a new result found with it, such as a drug, material, proof or discovery; the result is what counts.",
+    "When unsure, keep it; a careful editor checks every item you keep. Otherwise mark urgent only for something that could be a historic breakthrough.",
     'Reply with JSON: {"candidates":[{"url":"...","title":"short subject","note":"one line on what was shown and by whom","urgent":false}]}. Use an empty list when nothing qualifies.',
   ].join("\n\n");
   const user = [

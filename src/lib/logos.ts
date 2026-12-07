@@ -69,12 +69,18 @@ const BY_ORG: Record<string, Logo[]> = {
   "Stability AI": ["stability"],
 };
 
-/** The image files (without .svg) shown for an event, most important first. Empty if nothing fits. */
+/** Real marks for labs whose mark only comes as a PNG, so aren't in LOGOS. */
+const PNG_MARKS: Record<string, string> = {
+  "Thinking Machines": "/logos/thinking-machines.png",
+};
+
+/** The images shown for an event, most important first. Empty if nothing fits. */
 export function logosFor(e: AiEvent): string[] {
-  if (e.icon) return [`bt-${e.icon}`];
+  if (e.icon) return [`/logos/bt-${e.icon}.svg`];
   const product = BY_PRODUCT.find(([re]) => re.test(e.title));
-  if (product) return [product[1]];
-  return BY_ORG[e.org] ?? [];
+  if (product) return [`/logos/${product[1]}.svg`];
+  if (PNG_MARKS[e.org]) return [PNG_MARKS[e.org]];
+  return (BY_ORG[e.org] ?? []).map((l) => `/logos/${l}.svg`);
 }
 
 /** Real marks for credited groups on the Open problems page that aren't labs in BY_ORG. */

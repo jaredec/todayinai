@@ -88,11 +88,11 @@ function Icon({ e, className }: { e: DayEvent; className?: string }) {
   return (
     <span className={className}>
       {/* eslint-disable-next-line @next/next/no-img-element -- tiny static SVGs */}
-      <img src={`/logos/${logos[0]}.svg`} alt="" />
+      <img src={logos[0]} alt="" />
       {logos[1] && (
         <span className="mark-2">
           {/* eslint-disable-next-line @next/next/no-img-element -- tiny static SVGs */}
-          <img src={`/logos/${logos[1]}.svg`} alt="" />
+          <img src={logos[1]} alt="" />
         </span>
       )}
     </span>
