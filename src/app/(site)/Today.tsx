@@ -109,8 +109,7 @@ export function Today({ days, boards, side }: { days: Day[]; boards: Standing[];
         </div>
       </header>
       {threads.length > 0 && (
-        <section key={`news${date}`} className={s.news}>
-          <h2 className={s.heading}>Top stories</h2>
+        <section key={`news${date}`} className={s.news} aria-label="Top stories">
           <Stories stories={stories} date={date} />
         </section>
       )}
