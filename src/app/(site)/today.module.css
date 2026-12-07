@@ -457,9 +457,11 @@ img.photo,
 }
 
 .ticker {
+  --fade: 40px;
+  width: min(100% - 80px, 1040px);
+  margin: 0 auto;
   overflow-x: hidden;
-  mask-image: linear-gradient(90deg, transparent, #000 48px, #000 calc(100% - 48px), transparent);
-  border-bottom: 1px solid #ebebeb;
+  mask-image: linear-gradient(90deg, transparent, #000 var(--fade), #000 calc(100% - var(--fade)), transparent);
   font-size: 13px;
   white-space: nowrap;
   scrollbar-width: none;
@@ -467,6 +469,10 @@ img.photo,
 
 .ticker::-webkit-scrollbar {
   display: none;
+}
+
+.ticker + .body {
+  border-top: 1px solid #ebebeb;
 }
 
 .ticker > div {
@@ -494,12 +500,10 @@ img.photo,
 @media (prefers-reduced-motion: reduce) {
   .ticker {
     overflow-x: auto;
+    mask-image: linear-gradient(90deg, #000 calc(100% - var(--fade)), transparent);
   }
   .ticker > div {
     animation: none;
-  }
-  .ticker > div > div {
-    padding-left: 40px;
   }
   .ticker > div > [aria-hidden] {
     display: none;
@@ -1117,6 +1121,10 @@ img.photo,
   }
   .slides .top > .photo {
     margin-bottom: 12px;
+  }
+  .ticker {
+    --fade: 24px;
+    width: calc(100% - 56px);
   }
   .ticker > div > div {
     gap: 24px;
