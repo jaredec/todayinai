@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 import { loadDataset, loadSeries } from "@/lib/data";
 import { formatDay, toDay } from "@/lib/metrics";
 import { FIELD_COLORS } from "@/lib/logos";
-import { loadMarkets } from "@/lib/markets";
+import { liveMarkets } from "@/lib/live-markets";
 import { loadTakeoff, readIndex } from "@/lib/takeoff";
 import { Dial, readingFor } from "./Dial";
 import { Model } from "./Model";
@@ -93,7 +93,7 @@ const pct = (n: number) => `${n >= 0 ? "+" : "−"}${Math.abs(n).toFixed(1)}%`;
  * AI at a glance across the top of the front page, after CNN Business's market ribbon: how AI stocks moved at the last
  * close, the Singularity Index on its dial, and how Americans feel about AI.
  */
-export function Ribbon() {
+export async function Ribbon() {
   const takeoff = loadTakeoff();
   const { score } = readIndex(takeoff, {
     breakthroughs: loadSeries("breakthroughs"),
@@ -106,14 +106,20 @@ export function Ribbon() {
     takeoff.sentiment.both,
     takeoff.sentiment.concerned,
   ]);
-  const markets = loadMarkets();
+  const markets = await liveMarkets();
+  const when = (date: string) => (markets.live ? "today so far" : `at the ${day(date)} close`);
   return (
     <section className={s.ribbon} aria-label="AI at a glance">
       <div>
-        <h2>Markets</h2>
+        <h2>
+          Markets
+          <small className={s.when} data-live={markets.live || undefined}>
+            {markets.live ? "Live" : markets.groups[0] && `${day(markets.groups[0].date)} close`}
+          </small>
+        </h2>
         <ul className={s.quotes}>
           {markets.groups.map((g) => {
-            const title = `${g.name}, ${g.change < 0 ? "down" : "up"} at the ${day(g.date)} close (${markets.source})`;
+            const title = `${g.name}, ${g.change < 0 ? "down" : "up"} ${when(g.date)} (${markets.source})`;
             const row = (
               <>
                 <span data-wide={!g.close || undefined}>{g.label}</span>
