@@ -241,7 +241,7 @@ async function arena(): Promise<Benchmark> {
   const list = await arenaRows<ArenaRow>("text_style_control", "overall", "rating");
   return {
     category: "Chat",
-    name: "Arena",
+    name: "Text Arena",
     about: "Blind votes from people choosing the better of two answers.",
     url: "https://arena.ai/leaderboard/chat/text",
     date: list[0].leaderboard_publish_date,

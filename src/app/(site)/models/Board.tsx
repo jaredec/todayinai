@@ -48,9 +48,14 @@ export function Board({ benchmarks }: { benchmarks: Benchmark[] }) {
         ))}
       </div>
       <p className={s.about}>
-        {b.about}{" "}
-        <a className={s.source} href={b.url} target="_blank" rel="noopener noreferrer">
-          {b.name}, {formatDay(toDay(b.date), { month: "short", day: "numeric" })}
+        <a
+          className={s.source}
+          href={b.url}
+          target="_blank"
+          rel="noopener noreferrer"
+          title={`${b.about} Updated ${formatDay(toDay(b.date), { month: "short", day: "numeric" })}.`}
+        >
+          <em>{b.name}</em>
         </a>
       </p>
       <ol className={s.board}>
