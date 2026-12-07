@@ -34,8 +34,8 @@ export type DailyField = (typeof DAILY_FIELDS)[number];
 
 /** Lab marks in public/logos, for releases. Real marks only. */
 export const LOGOS = [
-  "amazon", "anthropic", "claude", "copilot", "deepmind", "deepseek", "gemini", "gemma", "google", "grok", "ibm", "kimi",
-  "meta", "microsoft", "midjourney", "mistral", "openai", "qwen", "stability", "xai", "zhipu",
+  "amazon", "anthropic", "claude", "copilot", "deepmind", "deepseek", "gemini", "gemma", "google", "grok", "hunyuan", "ibm",
+  "kimi", "meta", "microsoft", "midjourney", "minimax", "mistral", "openai", "qwen", "stability", "xai", "zhipu",
 ] as const;
 export type Logo = (typeof LOGOS)[number];
 
@@ -47,6 +47,8 @@ const BY_PRODUCT: [RegExp, Logo][] = [
   [/^Llama|^LLaMA|^Code Llama/, "meta"],
   [/^Qwen/, "qwen"],
   [/^Kimi/, "kimi"],
+  [/^MiniMax/, "minimax"],
+  [/^Hy\d|^Hunyuan/, "hunyuan"],
   [/Copilot/, "copilot"],
 ];
 
@@ -68,6 +70,8 @@ const BY_ORG: Record<string, Logo[]> = {
   "Zhipu AI": ["zhipu"],
   "Stability AI": ["stability"],
   Amazon: ["amazon"],
+  MiniMax: ["minimax"],
+  Tencent: ["hunyuan"],
 };
 
 /** The images shown for an event, most important first. Empty if nothing fits. */

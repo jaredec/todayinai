@@ -40,6 +40,7 @@ const LABS: Record<string, string> = {
   tencent: "Tencent",
   amazon: "Amazon",
   microsoft: "Microsoft",
+  minimax: "MiniMax",
 };
 const lab = (org: string) => LABS[org.trim().toLowerCase()] ?? org.trim();
 
@@ -143,49 +144,50 @@ async function epoch(): Promise<Benchmark> {
   };
 }
 
-type TbRow = {
-  metadata: {
-    model_display: { label: string };
-    model_org: { label: string };
-    agent_display: { label: string };
-  };
-  metrics: { accuracy: number; accuracy_ci95_half_width?: number };
+type AgentRow = {
+  model_name: string;
+  organization: string;
+  index_score: number;
+  index_score_ci_lower: number;
+  index_score_ci_upper: number;
+  leaderboard_publish_date: string;
 };
 
-async function terminalBench(): Promise<Benchmark> {
-  const page = (await get("https://www.tbench.ai/leaderboard")).replaceAll(
-    '\\"',
-    '"',
-  );
-  const at = page.indexOf('"rows":[{"id"');
-  if (at < 0) throw new Error("Terminal-Bench: no rows on the page");
-  const updated = page
-    .slice(0, at)
-    .match(/"updated_at":"(\d{4}-\d{2}-\d{2})/g)
-    ?.at(-1)
-    ?.slice(-10);
-  const rows = (jsonAt(page, at + 7) as TbRow[]).map((r) => {
-    const half = r.metrics.accuracy_ci95_half_width;
-    return {
-      model: r.metadata.model_display.label,
-      lab: lab(r.metadata.model_org.label),
-      agent: r.metadata.agent_display.label,
-      score: r.metrics.accuracy,
-      ...(half !== undefined && {
-        low: r.metrics.accuracy - half,
-        high: r.metrics.accuracy + half,
-      }),
-    };
-  });
+/** Arena's rows for one leaderboard and category, best first. */
+async function arenaRows<T>(config: string, category: string, orderby: string): Promise<T[]> {
+  const url = new URL("https://datasets-server.huggingface.co/filter");
+  url.search = new URLSearchParams({
+    dataset: "lmarena-ai/leaderboard-dataset",
+    config,
+    split: "latest",
+    where: `"category"='${category}'`,
+    orderby: `"${orderby}" DESC`,
+    length: "100",
+  }).toString();
+  const data = JSON.parse(await get(url.toString())) as { rows: { row: T }[] };
+  return data.rows.map((r) => r.row);
+}
+
+/** Arena's Coding Index: how agents do on the real coding work people bring to Agent Arena. */
+async function coding(): Promise<Benchmark> {
+  const list = await arenaRows<AgentRow>("agent_capability", "code", "index_score");
   return {
     category: "Coding",
-    name: "Terminal-Bench 4.1",
+    name: "Arena Coding Index",
     about:
-      "Hard tasks done in a computer's terminal, by a model working in an agent.",
-    url: "https://www.tbench.ai/leaderboard",
-    date: updated ?? today,
-    unit: "%",
-    rows: top(rows),
+      "Real coding work people give agents, scored by whether it gets done and how often they must step in.",
+    url: "https://arena.ai/leaderboard/agent/code",
+    date: list[0].leaderboard_publish_date,
+    unit: "",
+    rows: top(
+      list.map((r) => ({
+        model: r.model_name,
+        lab: lab(r.organization),
+        score: r.index_score,
+        low: r.index_score_ci_lower,
+        high: r.index_score_ci_upper,
+      })),
+    ),
   };
 }
 
@@ -236,19 +238,7 @@ type ArenaRow = {
 };
 
 async function arena(): Promise<Benchmark> {
-  const url = new URL("https://datasets-server.huggingface.co/filter");
-  url.search = new URLSearchParams({
-    dataset: "lmarena-ai/leaderboard-dataset",
-    config: "text_style_control",
-    split: "latest",
-    where: `"category"='overall'`,
-    orderby: `"rating" DESC`,
-    length: "100",
-  }).toString();
-  const data = JSON.parse(await get(url.toString())) as {
-    rows: { row: ArenaRow }[];
-  };
-  const list = data.rows.map((r) => r.row);
+  const list = await arenaRows<ArenaRow>("text_style_control", "overall", "rating");
   return {
     category: "Chat",
     name: "Arena",
@@ -270,7 +260,7 @@ async function arena(): Promise<Benchmark> {
 
 async function main() {
   const models = modelsSchema.parse({
-    benchmarks: await Promise.all([epoch(), terminalBench(), arc(), arena()]),
+    benchmarks: await Promise.all([epoch(), coding(), arc(), arena()]),
   });
   for (const b of models.benchmarks) {
     if (b.rows.length < 10)
