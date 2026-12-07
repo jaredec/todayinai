@@ -1,8 +1,8 @@
 /**
- * The hourly finder: pulls what's new from free feeds and a few DeepSeek searches, has DeepSeek Flash keep only
- * items that might clear the Today page's bar, and queues them on the `finder` branch for Claude to check, along
- * with leads a Grok Bot finds on X, which skip the screen.
- * Without DEEPSEEK_API_KEY it only prints what the free feeds returned.
+ * The hourly finder: queues leads the owner's Grok Bots file as issues on the `finder` branch for Claude to check,
+ * unscreened. Until a Grok Bot searching the web has filed leads within the last two days, it also pulls what's new
+ * from free feeds and a few DeepSeek searches and has DeepSeek Flash keep only items that might clear the Today page's
+ * bar. Without DEEPSEEK_API_KEY it only prints what the free feeds returned.
  */
 import { readFileSync } from "node:fs";
 import {
@@ -14,6 +14,7 @@ import {
   urlKey,
   writeCandidates,
   writeSeen,
+  writeStatus,
   type Candidate,
 } from "./state";
 
@@ -24,6 +25,7 @@ const SEEN_DAYS = 30;
 const MIN_GAP_HOURS = Number(process.env.MIN_GAP_HOURS ?? 3);
 const MAX_RUNS_PER_DAY = Number(process.env.MAX_RUNS_PER_DAY ?? 5);
 const SEARCHES_PER_RUN = 6;
+const SEARCH_BOT_DAYS = 2;
 const KEY = process.env.DEEPSEEK_API_KEY;
 const now = new Date();
 const since = new Date(now.getTime() - WINDOW_DAYS * 864e5);
@@ -288,8 +290,14 @@ async function judge(items: Item[], recentEntries: string[], pending: Candidate[
 }
 
 async function main() {
+  const status = readStatus();
+  const bot = await botLeads().catch((e) => (console.warn(`bot leads: ${(e as Error).message}`), []));
+  if (bot.some((b) => b.candidate.source === "Web search via Grok Bot")) status.searchBot = now.toISOString();
+  const botSearches = !!status.searchBot && now.getTime() - Date.parse(status.searchBot) < SEARCH_BOT_DAYS * 864e5;
+  if (botSearches) console.log("The Grok search bot is filing leads, so the feeds and DeepSeek are skipped.");
+
   const seen = readSeen();
-  const results = await Promise.allSettled([arxiv(), rss(), repos(seen), hackerNews(), search()]);
+  const results = botSearches ? [] : await Promise.allSettled([arxiv(), rss(), repos(seen), hackerNews(), search()]);
   const items: Item[] = [];
   for (const r of results) {
     if (r.status === "fulfilled") items.push(...r.value);
@@ -316,7 +324,6 @@ async function main() {
   const found: Candidate[] = [];
   for (let n = 0; n < list.length; n += 60) found.push(...(await judge(list.slice(n, n + 60), site.recent, pending)));
 
-  const bot = await botLeads().catch((e) => (console.warn(`bot leads: ${(e as Error).message}`), []));
   const pendingKeys = new Set(pending.map((c) => urlKey(c.url)));
   const added: Candidate[] = [];
   // The owner's leads skip the site check: one often points at a paper already listed for a new result inside it.
@@ -335,7 +342,7 @@ async function main() {
   for (const b of bot) await markQueued(b.issue);
   for (const c of added) console.log(`+ ${c.urgent ? "[urgent] " : ""}${c.title}: ${c.note}\n  ${c.url}`);
 
-  const status = readStatus();
+  writeStatus(status);
   const runsToday = status.curateDay === etDay(now) ? (status.curateRuns ?? 0) : 0;
   const hoursSince = status.lastCurate ? (now.getTime() - Date.parse(status.lastCurate)) / 36e5 : Infinity;
   const urgent = candidates.some((c) => c.urgent);

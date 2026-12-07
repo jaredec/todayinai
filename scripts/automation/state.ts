@@ -18,6 +18,8 @@ export type Status = {
   lastCurate?: string;
   curateDay?: string;
   curateRuns?: number;
+  /** When the owner's Grok Bot last filed a web search's leads; while it does, the finder skips its own screening. */
+  searchBot?: string;
 };
 
 function read<T>(name: string, fallback: T): T {

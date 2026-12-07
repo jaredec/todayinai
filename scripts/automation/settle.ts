@@ -16,6 +16,7 @@ const status = readStatus();
 const today = etDay(now);
 const runs = status.curateDay === today ? (status.curateRuns ?? 0) : 0;
 writeStatus({
+  ...status,
   lastCurate: now.toISOString(),
   curateDay: today,
   curateRuns: process.env.SWEEP === "true" ? runs : runs + 1,
