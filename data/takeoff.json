@@ -83,6 +83,44 @@
     "date": "2026-08-18",
     "excited": 9,
     "both": 37,
-    "concerned": 52
+    "concerned": 52,
+    "history": [
+      {
+        "fielded": "2021-11",
+        "excited": 18,
+        "concerned": 37,
+        "both": 45
+      },
+      {
+        "fielded": "2022-12",
+        "excited": 15,
+        "concerned": 38,
+        "both": 46
+      },
+      {
+        "fielded": "2023-08",
+        "excited": 10,
+        "concerned": 52,
+        "both": 36
+      },
+      {
+        "fielded": "2024-08",
+        "excited": 11,
+        "concerned": 51,
+        "both": 38
+      },
+      {
+        "fielded": "2025-06",
+        "excited": 10,
+        "concerned": 50,
+        "both": 38
+      },
+      {
+        "fielded": "2026-06",
+        "excited": 9,
+        "concerned": 52,
+        "both": 37
+      }
+    ]
   }
 }

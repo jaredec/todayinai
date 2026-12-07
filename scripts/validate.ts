@@ -17,6 +17,12 @@ if (!(epoch.low <= epoch.perYear && epoch.perYear <= epoch.high))
   problems.push("takeoff: epoch.perYear must sit between low and high");
 if (toDay(metaculus.before.read) >= toDay(metaculus.now.read))
   problems.push("takeoff: metaculus.before must be read before metaculus.now");
+const mood = takeoff.sentiment;
+const lastMood = mood.history[mood.history.length - 1];
+if (lastMood.excited !== mood.excited || lastMood.both !== mood.both || lastMood.concerned !== mood.concerned)
+  problems.push("takeoff: sentiment.history must end with the current reading");
+if (mood.history.some((h, i) => i > 0 && h.fielded <= mood.history[i - 1].fielded))
+  problems.push("takeoff: sentiment.history must run earliest first");
 
 for (const track of TRACKS) {
   const seen = new Set<string>();

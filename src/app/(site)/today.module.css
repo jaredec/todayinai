@@ -474,6 +474,7 @@ img.photo,
   display: grid;
   grid-template-rows: auto 64px;
   min-width: 0;
+  container-type: inline-size;
   padding: 0 28px;
   border-left: 1px solid #ebebeb;
 }
@@ -526,8 +527,7 @@ img.photo,
   text-align: right;
 }
 
-.quotes .moved,
-.shares .moved {
+.quotes .moved {
   padding-left: 0;
   font-size: 13px;
   text-align: right;
@@ -560,42 +560,43 @@ img.photo,
   color: #666;
 }
 
-.feel {
+@container (max-width: 264px) {
+  .dial p span {
+    display: none;
+  }
+}
+
+.trend {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 88px;
+  grid-template-rows: minmax(0, 1fr) auto;
+  column-gap: 10px;
+}
+
+.trend svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.ends {
+  position: relative;
+}
+
+.ends > span {
+  position: absolute;
+  left: 0;
+  padding-left: 0;
+  white-space: nowrap;
+  transform: translateY(-50%);
+}
+
+.years {
   display: flex;
-  flex-direction: column;
   justify-content: space-between;
-}
-
-.mix {
-  display: flex;
-  gap: 2px;
-  height: 8px;
-  margin-top: 5px;
-  overflow: hidden;
-  border-radius: 4px;
-}
-
-.mix > span {
-  background: #dcdcd8;
-}
-
-.mix > [data-tone="up"] {
-  background: #2da44e;
-}
-
-.mix > [data-tone="down"] {
-  background: #cf222e;
-}
-
-.shares {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 2px 14px;
-}
-
-.asof {
-  font-size: 12px;
-  color: #888;
+  font-size: 11px;
+  line-height: 1;
+  color: #999;
 }
 
 .name {
@@ -1195,12 +1196,7 @@ img.photo,
     padding: 0 16px 0 0;
   }
   .ribbon > div:last-child {
-    grid-column: 1 / -1;
-    grid-template-rows: auto auto;
-    margin-top: 12px;
-    padding: 12px 0 0;
-    border-top: 1px solid #ebebeb;
-    border-left: 0;
+    display: none;
   }
   .ribbon h2 {
     white-space: nowrap;
@@ -1228,9 +1224,6 @@ img.photo,
   }
   .dial p span {
     display: none;
-  }
-  .feel {
-    gap: 8px;
   }
   .mark,
   .feats .mark {

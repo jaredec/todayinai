@@ -48,6 +48,17 @@ export const takeoffSchema = z.object({
     excited: z.number().min(0).max(100),
     both: z.number().min(0).max(100),
     concerned: z.number().min(0).max(100),
+    /** Every reading of the same question, earliest first, by the month Pew fielded it; the last is the one above. */
+    history: z
+      .array(
+        z.object({
+          fielded: z.string().regex(/^\d{4}-\d{2}$/),
+          excited: z.number().min(0).max(100),
+          concerned: z.number().min(0).max(100),
+          both: z.number().min(0).max(100),
+        }),
+      )
+      .min(1),
   }),
 });
 export type Takeoff = z.infer<typeof takeoffSchema>;
