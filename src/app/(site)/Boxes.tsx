@@ -3,7 +3,8 @@ import type { ReactNode } from "react";
 import { loadDataset, loadSeries } from "@/lib/data";
 import { formatDay, toDay } from "@/lib/metrics";
 import { loadMarkets } from "@/lib/markets";
-import { loadTakeoff, readIndex } from "@/lib/takeoff";
+import { loadTakeoff, readIndex, zoneFor } from "@/lib/takeoff";
+import { Dial } from "./Dial";
 import { Model } from "./Model";
 import { SCIENCES } from "./sciences";
 import s from "./today.module.css";
@@ -85,68 +86,92 @@ function shares(parts: number[]) {
   return out;
 }
 
-/** The index and public sentiment as the first items of the strip across the top. */
-export function Pulse() {
+const pct = (n: number) => `${n >= 0 ? "+" : "−"}${Math.abs(n).toFixed(1)}%`;
+
+/**
+ * AI at a glance across the top of the front page, after CNN Business's market ribbon: how AI stocks moved at the last
+ * close, the Singularity Index on its dial, and how Americans feel about AI.
+ */
+export function Ribbon() {
   const takeoff = loadTakeoff();
   const { score } = readIndex(takeoff, {
     breakthroughs: loadSeries("breakthroughs"),
     releases: loadSeries("releases"),
   });
+  const zone = zoneFor(score);
   const { source, url, date } = takeoff.sentiment;
   const [excited, both, concerned] = shares([takeoff.sentiment.excited, takeoff.sentiment.both, takeoff.sentiment.concerned]);
   const markets = loadMarkets();
   return (
-    <>
-      <span>
-        <span className={s.category}>Singularity Index</span>
-        <span className={s.lead}>{Math.round(score)}</span>
-        <span className={s.moved} data-up={score >= 50}>
-          {score < 50 ? "Slowing" : "Speeding up"}
-        </span>
-      </span>
-      <a
-        href={url}
-        target="_blank"
-        rel="noreferrer"
-        title={`${source} survey of US adults, published ${formatDay(toDay(date), { month: "short", year: "numeric" })}, as shares of those who answered`}
-      >
-        <span className={s.category}>Public sentiment on AI</span>
-        <span className={s.moved} data-up>
-          {excited}% positive
-        </span>
-        <span className={s.moved}>{both}% neutral</span>
-        <span className={s.moved} data-up={false}>
-          {concerned}% negative
-        </span>
-      </a>
-      {markets.groups.map((g) => {
-        const title = `${g.name}, ${g.change < 0 ? "down" : "up"} at the ${day(g.date)} close (${markets.source})`;
-        const figure = (
-          <>
-            <span className={s.category}>{g.label}</span>
-            <span className={s.moved} data-up={g.change >= 0}>
-              {g.change >= 0 ? "+" : "−"}
-              {Math.abs(g.change).toFixed(1)}%
-            </span>
-          </>
-        );
-        return g.symbols.length === 1 ? (
-          <a
-            key={g.label}
-            href={`https://finance.yahoo.com/quote/${encodeURIComponent(g.symbols[0])}/`}
-            target="_blank"
-            rel="noreferrer"
-            title={title}
-          >
-            {figure}
+    <section className={s.ribbon} aria-label="AI at a glance">
+      <div>
+        <h2>Markets</h2>
+        <ul className={s.quotes}>
+          {markets.groups.map((g) => {
+            const title = `${g.name}, ${g.change < 0 ? "down" : "up"} at the ${day(g.date)} close (${markets.source})`;
+            const row = (
+              <>
+                <span>{g.label}</span>
+                <span className={s.price}>{g.close ? g.close.toFixed(2) : `avg. of ${g.symbols.length}`}</span>
+                <span className={s.moved} data-up={g.change >= 0}>
+                  {pct(g.change)}
+                </span>
+              </>
+            );
+            return (
+              <li key={g.label}>
+                {g.symbols.length === 1 ? (
+                  <a
+                    href={`https://finance.yahoo.com/quote/${encodeURIComponent(g.symbols[0])}/`}
+                    target="_blank"
+                    rel="noreferrer"
+                    title={title}
+                  >
+                    {row}
+                  </a>
+                ) : (
+                  <span title={title}>{row}</span>
+                )}
+              </li>
+            );
+          })}
+        </ul>
+      </div>
+      <div>
+        <h2>Singularity Index</h2>
+        <div className={s.dial}>
+          <Dial score={score} />
+          <p>
+            <b style={{ color: `color-mix(in srgb, ${zone.color} 72%, #000)` }}>{zone.name}</b>
+            <span>{zone.means.replace(", and the work done by AI,", "")}</span>
+          </p>
+        </div>
+      </div>
+      <div>
+        <h2>
+          <a href={url} target="_blank" rel="noreferrer" title="Survey of US adults, as shares of those who answered">
+            Public sentiment on AI
           </a>
-        ) : (
-          <span key={g.label} title={title}>
-            {figure}
+        </h2>
+        <span className={s.mix} aria-hidden="true">
+          <span style={{ flex: excited }} data-tone="up" />
+          <span style={{ flex: both }} />
+          <span style={{ flex: concerned }} data-tone="down" />
+        </span>
+        <span className={s.shares}>
+          <span className={s.moved} data-up>
+            {excited}% positive
           </span>
-        );
-      })}
-    </>
+          <span className={s.moved}>{both}% neutral</span>
+          <span className={s.moved} data-up={false}>
+            {concerned}% negative
+          </span>
+        </span>
+        <span className={s.asof}>
+          {source}, {formatDay(toDay(date), { month: "short", year: "numeric" })}
+        </span>
+      </div>
+    </section>
   );
 }
 

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { logDays } from "@/lib/today";
-import { LatestBreakthroughs, Progress, Pulse, Releases, Side } from "./Boxes";
+import { LatestBreakthroughs, Progress, Releases, Ribbon, Side } from "./Boxes";
 import { Today } from "./Today";
 
 export const metadata: Metadata = { title: "Today in AI" };
@@ -9,7 +9,7 @@ export default function Page() {
   return (
     <Today
       days={logDays()}
-      pulse={<Pulse />}
+      ribbon={<Ribbon />}
       side={
         <Side>
           <LatestBreakthroughs />

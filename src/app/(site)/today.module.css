@@ -456,86 +456,134 @@ img.photo,
   stroke-linejoin: round;
 }
 
-.ticker {
-  --fade: 40px;
+.ribbon {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   width: min(100% - 80px, 1040px);
   margin: 0 auto;
-  overflow-x: hidden;
-  mask-image: linear-gradient(90deg, transparent, #000 var(--fade), #000 calc(100% - var(--fade)), transparent);
+  padding: 14px 0 16px;
   font-size: 13px;
-  white-space: nowrap;
-  scrollbar-width: none;
+  line-height: 1.4;
 }
 
-.ticker::-webkit-scrollbar {
-  display: none;
-}
-
-.ticker + .body {
+.ribbon + .body {
   border-top: 1px solid #ebebeb;
 }
 
-.ticker > div {
-  display: flex;
-  width: max-content;
-  animation: ticker 30s linear infinite;
+.ribbon > div {
+  min-width: 0;
+  padding: 0 28px;
+  border-left: 1px solid #ebebeb;
 }
 
-.ticker:hover > div {
-  animation-play-state: paused;
+.ribbon > div:first-child {
+  padding-left: 0;
+  border-left: 0;
 }
 
-@keyframes ticker {
-  to {
-    transform: translateX(-25%);
-  }
+.ribbon > div:last-child {
+  padding-right: 0;
 }
 
-.ticker > div > div {
-  display: flex;
-  gap: 32px;
-  padding: 10px 32px 10px 0;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .ticker {
-    overflow-x: auto;
-    mask-image: linear-gradient(90deg, #000 calc(100% - var(--fade)), transparent);
-  }
-  .ticker > div {
-    animation: none;
-  }
-  .ticker > div > [aria-hidden] {
-    display: none;
-  }
-}
-
-.ticker > div > div > * {
-  display: flex;
-  flex: none;
-  align-items: center;
-  gap: 6px;
+.ribbon h2 {
+  margin: 0 0 8px;
+  font-size: 13px;
+  font-weight: 600;
   color: #111;
+}
+
+.ribbon h2 a {
+  color: inherit;
   text-decoration: none;
 }
 
-.ticker a:hover .name {
-  text-decoration: underline;
-  text-decoration-color: #ccc;
-  text-underline-offset: 3px;
+.quotes {
+  display: grid;
+  gap: 3px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
-.ticker .model {
-  gap: 5px;
-}
-
-.category {
-  color: #888;
-}
-
-.lead {
-  font-weight: 600;
+.quotes li > * {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto 56px;
+  gap: 16px;
+  color: #111;
+  text-decoration: none;
   font-variant-numeric: tabular-nums;
+}
+
+.quotes .price {
+  color: #666;
+  text-align: right;
+}
+
+.quotes .moved,
+.shares .moved {
+  padding-left: 0;
+  font-size: 13px;
+  text-align: right;
+}
+
+.dial {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.dial svg {
+  flex: none;
+  width: 96px;
+}
+
+.dial p {
+  display: grid;
+  gap: 2px;
+  margin: 0;
+}
+
+.dial b {
+  font-size: 15px;
+  font-weight: 650;
+}
+
+.dial p span {
+  color: #666;
+}
+
+.mix {
+  display: flex;
+  gap: 2px;
+  height: 8px;
+  margin: 4px 0 8px;
+  overflow: hidden;
+  border-radius: 4px;
+}
+
+.mix > span {
+  background: #dcdcd8;
+}
+
+.mix > [data-tone="up"] {
+  background: #2da44e;
+}
+
+.mix > [data-tone="down"] {
+  background: #cf222e;
+}
+
+.shares {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 14px;
+}
+
+.asof {
+  display: block;
+  margin-top: 6px;
+  font-size: 12px;
+  color: #888;
 }
 
 .name {
@@ -1122,13 +1170,21 @@ img.photo,
   .slides .top > .photo {
     margin-bottom: 12px;
   }
-  .ticker {
-    --fade: 24px;
+  .ribbon {
+    grid-template-columns: none;
+    grid-auto-columns: min(300px, 84%);
+    grid-auto-flow: column;
     width: calc(100% - 56px);
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
   }
-  .ticker > div > div {
-    gap: 24px;
-    padding: 9px 24px 9px 0;
+  .ribbon::-webkit-scrollbar {
+    display: none;
+  }
+  .ribbon > div {
+    padding: 0 20px;
+    scroll-snap-align: start;
   }
   .mark,
   .feats .mark {

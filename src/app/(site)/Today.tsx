@@ -18,11 +18,11 @@ import s from "./today.module.css";
  */
 export function Today({
   days,
-  pulse,
+  ribbon,
   side,
 }: {
   days: Day[];
-  pulse: ReactNode;
+  ribbon: ReactNode;
   side: ReactNode;
 }) {
   const [date, setDate] = useState(days[0].date);
@@ -71,17 +71,7 @@ export function Today({
   return (
     <Shell
       side={side}
-      top={
-        <div className={s.ticker}>
-          <div>
-            {[0, 1, 2, 3].map((copy) => (
-              <div key={copy} inert={copy > 0} aria-hidden={copy > 0 || undefined}>
-                {pulse}
-              </div>
-            ))}
-          </div>
-        </div>
-      }
+      top={ribbon}
     >
       <header className={s.head}>
         <h1>

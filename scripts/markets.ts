@@ -1,5 +1,5 @@
 /**
- * Refreshes `data/markets.json`: how the S&P 500, hyperscalers and chip stocks moved at the last market close, read
+ * Refreshes `data/markets.json`: how the S&P 500, chip stocks and hyperscalers moved at the last market close, read
  * from Yahoo Finance's daily charts. A session still trading is left out, so each figure is a full day's move, and a
  * group is the plain average of its stocks' moves.
  */
@@ -7,13 +7,13 @@ import { writeFileSync } from "node:fs";
 import { marketsSchema } from "../src/lib/markets";
 
 const GROUPS = [
-  { label: "S&P 500", name: "S&P 500", symbols: ["^GSPC"] },
+  { label: "SPY", name: "SPDR S&P 500 ETF", symbols: ["SPY"] },
+  { label: "SOXX", name: "iShares Semiconductor ETF", symbols: ["SOXX"] },
   {
     label: "Hyperscalers",
     name: "Microsoft, Amazon, Alphabet, Meta and Oracle, averaged",
     symbols: ["MSFT", "AMZN", "GOOGL", "META", "ORCL"],
   },
-  { label: "Semiconductors", name: "PHLX Semiconductor Index", symbols: ["^SOX"] },
 ];
 
 type Chart = {
@@ -44,7 +44,7 @@ async function lastMove(symbol: string) {
     .filter((b) => !(b.t >= start && now < end));
   if (bars.length < 2) throw new Error(`Yahoo Finance returned fewer than two closed sessions for ${symbol}`);
   const [before, last] = bars.slice(-2);
-  return { date: etDay(last.t), change: (last.close / before.close - 1) * 100 };
+  return { date: etDay(last.t), close: last.close, change: (last.close / before.close - 1) * 100 };
 }
 
 async function main() {
@@ -54,7 +54,8 @@ async function main() {
       const dates = new Set(moves.map((m) => m.date));
       if (dates.size > 1) throw new Error(`${g.label}: stocks closed on different days (${[...dates].join(", ")})`);
       const change = moves.reduce((sum, m) => sum + m.change, 0) / moves.length;
-      return { ...g, date: moves[0].date, change: Math.round(change * 10) / 10 };
+      const close = moves.length === 1 ? { close: Math.round(moves[0].close * 100) / 100 } : {};
+      return { ...g, date: moves[0].date, ...close, change: Math.round(change * 10) / 10 };
     }),
   );
   const markets = marketsSchema.parse({
