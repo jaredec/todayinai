@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from "next";
 import "./globals.css";
 
 const title = "Today in AI";
-const description = "Each day's top stories and advancements in AI, with the leading models, breakthroughs and open problems.";
+const description = "AI news, results and rankings, updated every day.";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://todayinai.org"),
