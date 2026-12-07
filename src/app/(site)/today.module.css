@@ -296,6 +296,20 @@
   border-top: 1px solid #eee;
 }
 
+.past {
+  margin: 32px 0 0;
+  font-size: 14px;
+}
+
+.past a {
+  color: #666;
+  text-decoration: none;
+}
+
+.past a:hover {
+  color: #111;
+}
+
 .page .heading {
   margin: 0 0 14px;
   font-size: 18px;

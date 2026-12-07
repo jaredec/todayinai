@@ -12,19 +12,12 @@ import { Stories } from "./Stories";
 import s from "./today.module.css";
 
 /**
- * AI at a glance: the index, public sentiment and the markets across the top, one day's top stories, the day's own first in order of how much X
- * discussed them, the log of what AI itself achieved and the stories of the six days before, with the latest
- * breakthroughs, frontier releases and progress on the open problems beside them. Beside the date, arrows step to the day before and after, and a calendar opens to any day.
+ * Past days, one at a time: a day's top stories, the day's own first in order of how much X discussed them, the log of
+ * what AI itself achieved and the stories of the six days before, with the latest breakthroughs, frontier releases and
+ * progress on the open problems beside them. Beside the date, arrows step to the day before and after, and a calendar
+ * opens to any day.
  */
-export function Today({
-  days,
-  ribbon,
-  side,
-}: {
-  days: Day[];
-  ribbon: ReactNode;
-  side: ReactNode;
-}) {
+export function Today({ days, side }: { days: Day[]; side: ReactNode }) {
   const [date, setDate] = useState(days[0].date);
   const [open, setOpen] = useState(false);
   const i = Math.max(
@@ -69,10 +62,7 @@ export function Today({
   }, [open]);
 
   return (
-    <Shell
-      side={side}
-      top={ribbon}
-    >
+    <Shell side={side}>
       <header className={s.head}>
         <h1>
           <span className={s.weekday}>{formatDay(toDay(date), { weekday: "long" })}, </span>
@@ -103,7 +93,7 @@ export function Today({
       )}
       {feats.length > 0 && (
         <section key={`log${date}`} className={s.news}>
-          <h2 className={s.heading}>Today&apos;s advancements</h2>
+          <h2 className={s.heading}>Advancements</h2>
           <ul className={`${s.headlines} ${s.feats}`}>
             {feats.map((f, n) => (
               <Headline
@@ -151,7 +141,7 @@ export function Today({
 const PHONE = "(max-width: 600px)";
 
 /** One item as a plain headline that opens to the full sentence and its source, and its image when it has one. */
-function Headline({
+export function Headline({
   item,
   fallback,
   dated,

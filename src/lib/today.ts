@@ -37,22 +37,26 @@ export type Day = { date: string; feats: Feat[]; threads: Thread[] };
 export function logDays(): Day[] {
   const { daily, tracks } = loadDataset();
   const feats: Feat[] = log(daily, tracks.breakthroughs).items.map((f) => ({ ...f, breakthrough: !!f.breakthrough }));
+  const told = loadDiscussions();
+  const covered = new Set(told.flatMap((d) => d.updates.map((u) => `${u.date} ${u.url}`)));
   const discussions = [
-    ...loadDiscussions(),
-    ...tracks.releases.map((r) => ({
-      title: r.title,
-      days: [r.date],
-      updates: [
-        {
-          date: r.date,
-          headline: `${r.org} releases ${r.title}`,
-          why: r.why,
-          org: r.org,
-          url: r.url,
-          ...(logosFor(r)[0] && { image: { src: logosFor(r)[0], alt: "", mark: true } }),
-        },
-      ],
-    })),
+    ...told,
+    ...tracks.releases
+      .filter((r) => !covered.has(`${r.date} ${r.url}`))
+      .map((r) => ({
+        title: r.title,
+        days: [r.date],
+        updates: [
+          {
+            date: r.date,
+            headline: `${r.org} releases ${r.title}`,
+            why: r.why,
+            org: r.org,
+            url: r.url,
+            ...(logosFor(r)[0] && { image: { src: logosFor(r)[0], alt: "", mark: true } }),
+          },
+        ],
+      })),
   ];
   const start = daily.reduce((min, d) => (d.date < min ? d.date : min), daily[0].date);
   const dates = [...new Set([...feats.map((f) => f.date), ...discussions.flatMap((d) => d.days)])].sort().reverse();
