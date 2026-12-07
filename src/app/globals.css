@@ -606,3 +606,8 @@ li {
     animation: none;
   }
 }
+
+a[x-apple-data-detectors] {
+  color: inherit !important;
+  text-decoration: none !important;
+}
