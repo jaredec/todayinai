@@ -124,7 +124,11 @@ jobs:
           git add data posts public/logos public/news
           git commit -qF "$RUNNER_TEMP/msg"
           if [ "$PUBLISH_MODE" = push ]; then
-            git push -q origin HEAD:main
+            for try in 1 2 3; do
+              git pull -q --rebase origin main && git push -q origin HEAD:main && break
+              [ "$try" = 3 ] && exit 1
+              sleep 5
+            done
           else
             branch="curate/${{ github.run_id }}"
             git push -q origin "HEAD:$branch"
