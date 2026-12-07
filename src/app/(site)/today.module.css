@@ -1118,10 +1118,13 @@ img.photo,
     gap: 24px;
     padding: 9px 24px 9px 0;
   }
-  .mark {
+  .mark,
+  .feats .mark {
     position: static;
-    float: left;
-    margin: 7px 6px 0 0;
+    width: 15px;
+    height: 15px;
+    margin-left: 6px;
+    vertical-align: -2px;
   }
   .headlines .row {
     width: auto;

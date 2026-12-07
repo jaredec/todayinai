@@ -212,10 +212,10 @@ function Headline({
   const toggle = () => setToggled(!(toggled ?? (open && !matchMedia(PHONE).matches)));
   return (
     <li data-auto={(open && toggled === undefined) || undefined}>
-      {star && <Star className={s.mark} />}
       <button type="button" className={s.row} aria-expanded={shown} onClick={toggle}>
         <span>
           {item.headline ?? fallback}
+          {star && <Star className={s.mark} />}
           {byline && <span className={s.byline}>{byline}</span>}
         </span>
       </button>
