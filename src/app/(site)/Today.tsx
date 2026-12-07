@@ -113,10 +113,11 @@ export function Today({ days, boards, side }: { days: Day[]; boards: Standing[];
         <section key={`log${date}`} className={s.news}>
           <h2 className={s.heading}>Today&apos;s advancements</h2>
           <ul className={`${s.headlines} ${s.feats}`}>
-            {feats.map((f) => (
+            {feats.map((f, n) => (
               <Headline
                 key={f.title}
                 item={f}
+                open={n === 0}
                 fallback={f.title}
                 star={f.breakthrough}
                 byline={[f.org, f.field && f.field[0].toUpperCase() + f.field.slice(1)].filter(Boolean).join(" · ")}
@@ -179,14 +180,16 @@ function Headline({
   dated,
   star,
   byline,
+  open = false,
 }: {
   item: Update;
   fallback: string;
   dated?: boolean;
   star?: boolean;
   byline?: string;
+  open?: boolean;
 }) {
-  const [shown, setShown] = useState(false);
+  const [shown, setShown] = useState(open);
   return (
     <li>
       {star && <Star className={s.mark} />}
