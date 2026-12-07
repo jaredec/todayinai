@@ -111,7 +111,7 @@ export function Today({ days, boards, side }: { days: Day[]; boards: Standing[];
       )}
       {feats.length > 0 && (
         <section key={`log${date}`} className={s.news}>
-          <h2 className={s.heading}>What AI did</h2>
+          <h2 className={s.heading}>Today&apos;s advancements</h2>
           <ul className={`${s.headlines} ${s.feats}`}>
             {feats.map((f) => (
               <Headline
