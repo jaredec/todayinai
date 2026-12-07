@@ -1,5 +1,8 @@
 import type { Metadata, Viewport } from "next";
+import { Source_Serif_4 } from "next/font/google";
 import "./globals.css";
+
+const serif = Source_Serif_4({ subsets: ["latin"], axes: ["opsz"], variable: "--serif" });
 
 const title = "Today in AI";
 const description = "AI news, results and rankings, updated every day.";
@@ -14,13 +17,13 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#ffffff",
+  themeColor: "#faf9f6",
   colorScheme: "only light",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en">
+    <html lang="en" className={serif.variable}>
       <body>{children}</body>
     </html>
   );

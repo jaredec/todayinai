@@ -42,7 +42,9 @@ export function Footer() {
       <div className={s.footInner}>
         <div className={s.footAbout}>
           <Link href="/" className={s.footBrand}>
-            <Star className={s.logo} />
+            <span aria-hidden="true">
+              <Star className={s.logo} />
+            </span>
             Today in AI
           </Link>
           <p>AI news, results and rankings, updated every day.</p>

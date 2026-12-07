@@ -49,7 +49,10 @@ export function Shell({ top, side, children }: { top?: ReactNode; side?: ReactNo
       <header className={s.bar} ref={bar}>
         <div className={s.inner}>
           <Link href="/" className={s.brand}>
-            <Star className={s.logo} label="Today in AI" />
+            <span aria-hidden="true">
+              <Star className={s.logo} />
+            </span>
+            Today in AI
           </Link>
           <nav className={s.nav} data-open={menu}>
             {PAGES.map((p) => (

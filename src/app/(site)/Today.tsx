@@ -2,8 +2,9 @@
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Star } from "@/components/Star";
+import { dailyColor } from "@/lib/logos";
 import { formatDay, toDay } from "@/lib/metrics";
-import type { Day, Update } from "@/lib/today";
+import type { Day, Feat, Update } from "@/lib/today";
 import { Calendar } from "./Calendar";
 import { CalendarIcon, Chevron } from "./icons";
 import { Shell } from "./Shell";
@@ -102,7 +103,7 @@ export function Today({ days, side }: { days: Day[]; side: ReactNode }) {
                 open={n === 0}
                 fallback={f.title}
                 star={f.breakthrough}
-                byline={[f.org, f.field && f.field[0].toUpperCase() + f.field.slice(1)].filter(Boolean).join(" · ")}
+                byline={<Byline feat={f} />}
               />
             ))}
           </ul>
@@ -137,6 +138,20 @@ export function Today({ days, side }: { days: Day[]; side: ReactNode }) {
   );
 }
 
+/** An advancement's byline: who did it, its field in that science's color, and its date when given. */
+export function Byline({ feat: f, date }: { feat: Feat; date?: string }) {
+  const parts: ReactNode[] = [
+    f.org,
+    f.field && (
+      <span key="field" style={{ color: dailyColor(f.field) }}>
+        {f.field[0].toUpperCase() + f.field.slice(1)}
+      </span>
+    ),
+    date,
+  ].filter(Boolean);
+  return <>{parts.flatMap((p, i) => (i ? [" · ", p] : [p]))}</>;
+}
+
 /** Matches the stylesheet's phone breakpoint, where an item opened by default stays closed. */
 const PHONE = "(max-width: 600px)";
 
@@ -153,7 +168,7 @@ export function Headline({
   fallback: string;
   dated?: boolean;
   star?: boolean;
-  byline?: string;
+  byline?: ReactNode;
   open?: boolean;
 }) {
   const [toggled, setToggled] = useState<boolean>();

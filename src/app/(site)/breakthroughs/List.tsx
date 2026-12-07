@@ -3,11 +3,12 @@
 import { useState } from "react";
 import { formatDay, toDay } from "@/lib/metrics";
 import type { Feat } from "@/lib/today";
+import { Mark } from "../Model";
 import { Source } from "../Source";
 import s from "../today.module.css";
 
 /** Every breakthrough, newest first, by name and date; each opens to what happened. */
-export function List({ breakthroughs }: { breakthroughs: Feat[] }) {
+export function List({ breakthroughs }: { breakthroughs: (Feat & { icon?: string })[] }) {
   const [open, setOpen] = useState<string[]>([]);
 
   return (
@@ -22,7 +23,7 @@ export function List({ breakthroughs }: { breakthroughs: Feat[] }) {
               aria-expanded={shown}
               onClick={() => setOpen(shown ? open.filter((t) => t !== b.title) : [...open, b.title])}
             >
-              <span>{b.title}</span>
+              <Mark icon={b.icon} title={b.title} />
               <span className={s.when}>
                 {formatDay(toDay(b.date), { month: "short", day: "numeric", year: "numeric" })}
               </span>

@@ -4,6 +4,8 @@ const CX = 60;
 const CY = 58;
 const R = 46;
 const BAND = 14;
+/** The site's accent, as `--accent` in today.module.css. */
+const ACCENT = "#1d3461";
 
 /**
  * The index's readings. 50 is AI's old pace; the extremes are about three times faster (90) and three times slower
@@ -14,16 +16,16 @@ export const READINGS = [
     name: "AI winter",
     from: 0,
     to: 10,
-    color: "#222",
+    color: ACCENT,
     means: "AI is improving at a third of the pace it used to, or less.",
   },
-  { name: "Slowing", from: 10, to: 50, color: "#222", means: "AI is improving more slowly than it used to." },
-  { name: "Speeding up", from: 50, to: 90, color: "#222", means: "AI is improving faster than it used to." },
+  { name: "Slowing", from: 10, to: 50, color: ACCENT, means: "AI is improving more slowly than it used to." },
+  { name: "Speeding up", from: 50, to: 90, color: ACCENT, means: "AI is improving faster than it used to." },
   {
     name: "Singularity",
     from: 90,
     to: 100,
-    color: "#222",
+    color: ACCENT,
     means: "AI is improving three or more times faster than it used to.",
   },
 ] as const;
@@ -45,7 +47,7 @@ export function Dial({ score }: { score: number }) {
         />
       ))}
       <polygon points={needlePoints(CX, CY, R - 4, score / 100, 2.6)} fill="#111" />
-      <circle cx={CX} cy={CY} r={14} fill="#fff" stroke="#d9d9d5" />
+      <circle cx={CX} cy={CY} r={14} fill="#faf9f6" stroke="#d9d9d5" />
       <text
         x={CX}
         y={CY + 0.5}

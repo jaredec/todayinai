@@ -1,7 +1,7 @@
 "use client";
 
 import type { Models } from "@/lib/data";
-import { labMark } from "@/lib/logos";
+import { labColor, labMark } from "@/lib/logos";
 import { formatDay, toDay } from "@/lib/metrics";
 import { showScore as show } from "@/lib/standings";
 import s from "../today.module.css";
@@ -48,13 +48,7 @@ export function Board({ benchmarks }: { benchmarks: Benchmark[] }) {
         ))}
       </div>
       <p className={s.about}>
-        <a
-          className={s.source}
-          href={b.url}
-          target="_blank"
-          rel="noopener noreferrer"
-          title={b.about}
-        >
+        <a className={s.source} href={b.url} target="_blank" rel="noopener noreferrer" title={b.about}>
           <em>
             {b.name}, updated {formatDay(toDay(b.date), { month: "short", day: "numeric" })}
           </em>
@@ -79,7 +73,7 @@ export function Board({ benchmarks }: { benchmarks: Benchmark[] }) {
                 {r.low !== undefined && r.high !== undefined && (
                   <span className={s.whisker} style={{ left: `${x(r.low)}%`, width: `${x(r.high) - x(r.low)}%` }} />
                 )}
-                <span className={s.dot} style={{ left: `${x(r.score)}%` }} />
+                <span className={s.dot} style={{ left: `${x(r.score)}%`, background: labColor(r.lab, r.model) }} />
               </span>
               <span className={s.score}>{shown[i]}</span>
             </li>

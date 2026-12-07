@@ -6,7 +6,7 @@ import { formatDay, toDay } from "@/lib/metrics";
 import type { Day, Thread, Update } from "@/lib/today";
 import { Shell } from "./Shell";
 import { Stories } from "./Stories";
-import { Headline } from "./Today";
+import { Byline, Headline } from "./Today";
 import s from "./today.module.css";
 
 const STORIES = 7;
@@ -63,9 +63,7 @@ export function Front({ days, ribbon, side }: { days: Day[]; ribbon: ReactNode; 
                 open={n === 0}
                 fallback={f.title}
                 star={f.breakthrough}
-                byline={[f.org, f.field && f.field[0].toUpperCase() + f.field.slice(1), short(f.date)]
-                  .filter(Boolean)
-                  .join(" · ")}
+                byline={<Byline feat={f} date={short(f.date)} />}
               />
             ))}
           </ul>

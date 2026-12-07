@@ -121,9 +121,33 @@ const PNG_MARKS: Record<string, string> = {
   "Thinking Machines": "/logos/thinking-machines.png",
 };
 
-/** The lab's mark beside a model on the Models page, or the product's when the lab has none (Copilot for GitHub). */
+const labLogo = (lab: string, model: string) => BY_ORG[lab]?.[0] ?? BY_PRODUCT.find(([re]) => re.test(model))?.[1];
+
+/** The lab's mark beside a model on the Leaderboard, or the product's when the lab has none (Copilot for GitHub). */
 export function labMark(lab: string, model: string): string | undefined {
   if (PNG_MARKS[lab]) return PNG_MARKS[lab];
-  const logo = BY_ORG[lab]?.[0] ?? BY_PRODUCT.find(([re]) => re.test(model))?.[1];
+  const logo = labLogo(lab, model);
   return logo && `/logos/${logo}.svg`;
 }
+
+/** Each lab's color, taken from its own marks in public/logos (Anthropic's from the Claude mark); black for the rest. */
+const LAB_COLORS: Partial<Record<Logo, string>> = {
+  anthropic: "#d97757",
+  claude: "#d97757",
+  google: "#4285f4",
+  gemini: "#4285f4",
+  gemma: "#4285f4",
+  deepmind: "#4285f4",
+  meta: "#0867df",
+  qwen: "#082dff",
+  kimi: "#1783ff",
+  deepseek: "#4d6bfe",
+  minimax: "#e2167e",
+  zhipu: "#3859ff",
+  mistral: "#fa500f",
+};
+
+export const labColor = (lab: string, model: string) => LAB_COLORS[labLogo(lab, model) as Logo] ?? "#111";
+
+/** A science's color on the Today page, or none for the plain labels. */
+export const dailyColor = (field?: string) => FIELD_COLORS[field as Field] as string | undefined;
