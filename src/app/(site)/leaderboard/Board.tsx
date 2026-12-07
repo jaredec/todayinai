@@ -31,7 +31,7 @@ export function Board({ benchmarks }: { benchmarks: Benchmark[] }) {
   return (
     <>
       <header className={s.title}>
-        <h1>Models</h1>
+        <h1>Leaderboard</h1>
       </header>
       <div className={s.tabs} role="tablist" aria-label="Benchmark">
         {benchmarks.map((t) => (

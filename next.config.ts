@@ -5,6 +5,7 @@ const nextConfig: NextConfig = {
   partialPrefetching: true,
   async redirects() {
     return [
+      { source: "/models", destination: "/leaderboard", permanent: true },
       {
         source: "/:path*",
         has: [{ type: "host", value: "(www\\.)?whataididtoday\\.com" }],

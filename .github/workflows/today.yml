@@ -1,7 +1,7 @@
 name: Today in AI
 
 # Started hourly by heartbeat.yml: the finder screens new leads; when enough is waiting, Claude checks them and
-# publishes; each morning the previous day goes out to X as one post. Twice a day a sweep rebuilds the Models page from
+# publishes; each morning the previous day goes out to X as one post. Twice a day a sweep rebuilds the Leaderboard from
 # the benchmarks and has Claude check whatever leads are waiting, past the daily limits.
 # An "Urgent lead:" or "Top stories:" issue from the owner (filed by his Grok Bots) starts a run at once.
 on:
@@ -10,7 +10,7 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: "find: screen leads; sweep: rebuild the Models page and check every waiting lead"
+        description: "find: screen leads; sweep: rebuild the Leaderboard and check every waiting lead"
         type: choice
         options: [find, sweep]
         default: find
@@ -111,7 +111,7 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           PUBLISH_MODE: ${{ vars.PUBLISH_MODE || 'pr' }}
         run: |
-          if [ "$SWEEP" = true ]; then npm run models || echo "::warning::Couldn't refresh the Models page"; fi
+          if [ "$SWEEP" = true ]; then npm run models || echo "::warning::Couldn't refresh the Leaderboard"; fi
           if [ "$SWEEP" = true ]; then npm run markets || echo "::warning::Couldn't refresh AI stocks"; fi
           if git diff --quiet -- data posts && [ -z "$(git ls-files --others --exclude-standard public/logos)" ]; then echo "No changes."; exit 0; fi
           npx tsx scripts/automation/images.ts
@@ -120,7 +120,7 @@ jobs:
           npm run build
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          head -n1 .finder/summary.md > "$RUNNER_TEMP/msg" 2>/dev/null || echo "Refresh the Models page" > "$RUNNER_TEMP/msg"
+          head -n1 .finder/summary.md > "$RUNNER_TEMP/msg" 2>/dev/null || echo "Refresh the Leaderboard" > "$RUNNER_TEMP/msg"
           git add data posts public/logos public/news
           git commit -qF "$RUNNER_TEMP/msg"
           if [ "$PUBLISH_MODE" = push ]; then

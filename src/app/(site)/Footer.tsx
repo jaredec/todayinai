@@ -8,7 +8,7 @@ const X = "https://x.com/solvedbyai";
 
 const PAGES = [
   { href: "/", label: "Today" },
-  { href: "/models", label: "Models" },
+  { href: "/leaderboard", label: "Leaderboard" },
   { href: "/breakthroughs", label: "Breakthroughs" },
   { href: "/problems", label: "Open problems" },
 ];
@@ -27,8 +27,8 @@ export function Footer() {
   const columns = [
     { heading: "Today in AI", links: PAGES },
     {
-      heading: "Models",
-      links: benchmarks.map((b) => ({ href: `/models#${b.category.toLowerCase()}`, label: b.category })),
+      heading: "Leaderboard",
+      links: benchmarks.map((b) => ({ href: `/leaderboard#${b.category.toLowerCase()}`, label: b.category })),
     },
     {
       heading: "Open problems",

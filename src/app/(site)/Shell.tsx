@@ -9,7 +9,7 @@ import s from "./today.module.css";
 
 const PAGES = [
   { href: "/", label: "Today" },
-  { href: "/models", label: "Models" },
+  { href: "/leaderboard", label: "Leaderboard" },
   { href: "/breakthroughs", label: "Breakthroughs" },
   { href: "/problems", label: "Open problems" },
 ] as const;
