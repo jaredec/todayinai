@@ -173,6 +173,9 @@ function Moved({ move, since }: { move?: Move; since?: string }) {
   );
 }
 
+/** Matches the stylesheet's phone breakpoint, where an item opened by default stays closed. */
+const PHONE = "(max-width: 600px)";
+
 /** One item as a plain headline that opens to the full sentence and its source, and its image when it has one. */
 function Headline({
   item,
@@ -189,11 +192,13 @@ function Headline({
   byline?: string;
   open?: boolean;
 }) {
-  const [shown, setShown] = useState(open);
+  const [toggled, setToggled] = useState<boolean>();
+  const shown = toggled ?? open;
+  const toggle = () => setToggled(!(toggled ?? (open && !matchMedia(PHONE).matches)));
   return (
-    <li>
+    <li data-auto={(open && toggled === undefined) || undefined}>
       {star && <Star className={s.mark} />}
-      <button type="button" className={s.row} aria-expanded={shown} onClick={() => setShown(!shown)}>
+      <button type="button" className={s.row} aria-expanded={shown} onClick={toggle}>
         <span>
           {item.headline ?? fallback}
           {byline && <span className={s.byline}>{byline}</span>}

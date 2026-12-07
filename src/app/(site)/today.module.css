@@ -1037,6 +1037,14 @@ img.photo,
   .footInner {
     padding-bottom: 8px;
   }
+  [data-auto] > .photo,
+  [data-auto] > .detail {
+    display: none;
+  }
+  [data-auto] > .row::after {
+    margin-top: -4px;
+    transform: rotate(45deg);
+  }
 }
 
 @media (max-width: 720px) {
