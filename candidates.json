@@ -1,1 +1,46 @@
-[]
+[
+  {
+    "url": "https://hexagonmath.org/pdf/2612.00667v1",
+    "title": "Subexponential-time Edge Coloring and Total Coloring (Or Zamir + ChatGPT 6)",
+    "note": "Primary source: https://hexagonmath.org/pdf/2612.00667v1 (hexagon:2612.00667v1) X post: https://x.com/OREAXEAX/status/2129936716798754952 Or Zamir (Tel Aviv University), working with OpenAI's ChatGPT 6, shows List Edge Coloring and List Total Coloring can be solved in deterministic 2^o(m) time and",
+    "detail": "Primary source: https://hexagonmath.org/pdf/2612.00667v1 (hexagon:2612.00667v1)\n\nX post: https://x.com/OREAXEAX/status/2129936716798754952\n\nOr Zamir (Tel Aviv University), working with OpenAI's ChatGPT 6, shows List Edge Coloring and List Total Coloring can be solved in deterministic 2^o(m) time and polynomial space, answering the long-standing question of whether Edge Coloring is solvable in 2^o(n^2) time. It works by reduction to the recently refuted Set Cover conjecture. The note says the reductions were developed with ChatGPT 6 and the writing is heavily AI-assisted.\n\nFirst posted: Dec 7, 2026 (Hexagon deposit); X post 8:51 AM ET, Dec 7, 2026.",
+    "urgent": false,
+    "source": "X via Grok Bot",
+    "foundAt": "2026-12-07T14:18:04.089Z"
+  },
+  {
+    "url": "https://github.com/jaredec/todayinai/issues/51",
+    "title": "Index: Dec 7, 2026",
+    "note": "_First issue in this series: there's no earlier \"Index:\" issue to compare against, so nothing is marked \"unchanged\" this week._ ## 1. METR time horizon doubling time **3.61 months (110 days); 95% CI 2.08–4.94 months.** This is the combined TH1.1 + TH2 task suite. METR also reports a faster 1.65-mon",
+    "detail": "_First issue in this series: there's no earlier \"Index:\" issue to compare against, so nothing is marked \"unchanged\" this week._\n\n## 1. METR time horizon doubling time\n**3.61 months (110 days); 95% CI 2.08–4.94 months.** This is the combined TH1.1 + TH2 task suite. METR also reports a faster 1.65-month doubling (95% CI 0.79–3.99) on the TH2 verifiable subset alone, and warns that this number is noisy.\nSource: [METR: AI R&D-relevant model capabilities are improving rapidly and are getting harder to measure](https://metr.org/blog/2026-11-20-q4-2026-capability-update/), published Nov 20, 2026.\n\n## 2. Epoch Capabilities Index (ECI) trend\n**16.6 ECI points per year; 90% credible interval 14.6–18.7.** This is the reasoning-era frontier trend (from o1-mini on), using Epoch's new Bayesian ECI. The pre-reasoning trend is 8.0 (5.4–9.7). Under the old frequentist method the reasoning-era trend was 15.7 (13.8–19.2). The fit uses data accessed Oct 26, 2026.\nSource: [Epoch AI: Updating the Epoch Capabilities Index methodology to use a Bayesian model](https://epoch.ai/publications/eci-bayesian-methodology), published Nov 4, 2026.\n\n## 3. Metaculus: Date of general AI\n**Community prediction median: 30 May 2030.** The page shows a range of 05 Feb 2028 – Aug 2035 next to the median, without labeling which percentiles those are. About 1.9k forecasters. Read on Dec 7, 2026.\nSource: [Metaculus: When will the first general AI system be devised, tested, and publicly announced?](https://www.metaculus.com/questions/5121/). The page shows no \"last updated\" date for the community prediction. The newest point on its timeline is about Dec 3, 2026, and the question was last edited Dec 7, 2026 (UTC).\n\n## 4. Pew: Americans' feelings about AI in daily life\n- More concerned than excited: **52%**\n- Equally excited and concerned: **37%**\n- More excited than concerned: **9%**\n\nFrom a survey of U.S. adults conducted June 22–28, 2026. This is the latest reading. Pew's Sept 16, 2026 short read reuses the same June survey.\nSource: [Pew Research Center: Young adults in the U.S. are increasingly wary of AI, concerned it will take jobs](https://www.pewresearch.org/short-reads/2026/08/18/young-adults-in-the-us-are-increasingly-wary-of-ai-concerned-it-will-take-jobs/), published Aug 18, 2026.\n\n## 5. This week's speed-up / slow-down signals\n- **Speeding up:** Amazon released Ergo, a frontier open-weights agentic reasoning model for software engineering and enterprise workflows. [Amazon: Introducing Amazon Ergo](https://www.aboutamazon.com/amazon-ergo), Dec 1, 2026.\n- **Slowing down:** Svenska kraftnät, Sweden's grid operator, is pausing grid-connection decisions for new loads of 50 MW or more until June 30, 2027, citing surging demand from data centers. [Svenska kraftnät press release (Swedish)](https://www.svk.se/press-och-nyheter/nyheter/allmanna-nyheter/2026/besked-om-nya-stora-elanslutningar-pausas-for-att-varna-elforsorjningen/), Dec 3, 2026.\n- **Speeding up:** MiniMax released M4, a natively multimodal model with 2.74T total parameters, 66B active, and a 1M-token context, which it says is at the frontier of Chinese and open-source models. [MiniMax: MiniMax M4](https://www.minimax.io/blog/m4), Dec 4, 2026.\n",
+    "urgent": false,
+    "source": "Index sources via Grok Bot",
+    "foundAt": "2026-12-07T14:18:04.089Z"
+  },
+  {
+    "url": "https://tacitresearch.com/blog/proved-faster-machine-code/",
+    "title": "Kernel-checked equivalence proofs for faster machine code",
+    "note": "Tacit Research reports producing machine code that outperforms the compiler's output, with correctness established by kernel-checked equivalence proofs.",
+    "urgent": false,
+    "source": "Hacker News",
+    "foundAt": "2026-12-07T14:18:04.089Z"
+  },
+  {
+    "url": "https://actu.epfl.ch/news/ai-designs-new-materials-with-fewer-calculations/",
+    "title": "AI designs new materials with fewer calculations",
+    "note": "EPFL researchers present an AI that generates new materials with targeted properties while cutting the need for expensive calculations and labeled data.",
+    "urgent": false,
+    "source": "search: AI discovers new material",
+    "detail": "# AI designs new materials with fewer calculations\nEPFL researchers have developed an AI that learns to generate new materials with specific properties, while reducing the need for expensive calculations and labeled data.\nThere are constant efforts from scientists to invent new materials with useful properties, such as stronger magnets, better electronics, or substances able to withstand extreme heat. But finding the right combinations of atoms takes enormous amounts of time and computing power.",
+    "foundAt": "2026-12-07T14:18:04.089Z"
+  },
+  {
+    "url": "https://scixplorer.org/abs/2026arXiv260328935A/abstract?fromADS=true&ads_compat=1#1",
+    "title": "Autonomous discovery of particle physics theories from data",
+    "note": "The ALBERT neuro-symbolic framework autonomously navigates the space of particle-physics theories, generating symmetry and interaction structures consistent with experimental data.",
+    "urgent": false,
+    "source": "search: AI physics discovery paper",
+    "detail": "## Autonomous Discovery of Particle Physics Theories from Experimental Data\n### Abstract\nThe search for physics beyond the Standard Model is hindered by a combinatorial explosion of possible theories. We introduce \\textsc{Albert}, a neuro-symbolic artificial intelligence framework to systematically navigate this vast theory space. By encoding particle physics as a formal language, \\textsc{Albert} generates tokenized sequences representing symmetries, particles, and interactions under a rule-base",
+    "foundAt": "2026-12-07T14:18:04.089Z"
+  }
+]
