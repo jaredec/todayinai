@@ -1,5 +1,5 @@
 /**
- * Refreshes `data/markets.json`: how hyperscalers, chip stocks and the S&P 500 moved at the last market close, read
+ * Refreshes `data/markets.json`: how the S&P 500, hyperscalers and chip stocks moved at the last market close, read
  * from Yahoo Finance's daily charts. A session still trading is left out, so each figure is a full day's move, and a
  * group is the plain average of its stocks' moves.
  */
@@ -7,13 +7,13 @@ import { writeFileSync } from "node:fs";
 import { marketsSchema } from "../src/lib/markets";
 
 const GROUPS = [
+  { label: "S&P 500", name: "S&P 500", symbols: ["^GSPC"] },
   {
     label: "Hyperscalers",
     name: "Microsoft, Amazon, Alphabet, Meta and Oracle, averaged",
     symbols: ["MSFT", "AMZN", "GOOGL", "META", "ORCL"],
   },
   { label: "Semiconductors", name: "PHLX Semiconductor Index", symbols: ["^SOX"] },
-  { label: "S&P 500", name: "S&P 500", symbols: ["^GSPC"] },
 ];
 
 type Chart = {

@@ -1,7 +1,7 @@
 import { z } from "zod";
 import data from "../../data/markets.json";
 
-/** How hyperscalers, chip stocks and the S&P 500 moved at the last close, refreshed by `npm run markets`. */
+/** How the S&P 500, hyperscalers and chip stocks moved at the last close, refreshed by `npm run markets`. */
 export const marketsSchema = z.object({
   source: z.string().min(1),
   url: z.url(),

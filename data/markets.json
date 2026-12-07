@@ -3,6 +3,15 @@
   "url": "https://finance.yahoo.com/markets/",
   "groups": [
     {
+      "label": "S&P 500",
+      "name": "S&P 500",
+      "symbols": [
+        "^GSPC"
+      ],
+      "date": "2026-12-04",
+      "change": -1.5
+    },
+    {
       "label": "Hyperscalers",
       "name": "Microsoft, Amazon, Alphabet, Meta and Oracle, averaged",
       "symbols": [
@@ -23,15 +32,6 @@
       ],
       "date": "2026-12-04",
       "change": -6.4
-    },
-    {
-      "label": "S&P 500",
-      "name": "S&P 500",
-      "symbols": [
-        "^GSPC"
-      ],
-      "date": "2026-12-04",
-      "change": -1.5
     }
   ]
 }
