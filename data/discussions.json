@@ -1508,27 +1508,5 @@
         }
       }
     ]
-  },
-  {
-    "title": "Vance on the AFT-Anthropic deal",
-    "topic": "policy",
-    "days": [
-      "2026-12-07"
-    ],
-    "updates": [
-      {
-        "date": "2026-12-07",
-        "headline": "JD Vance attacks the teachers unions' Anthropic classroom deal",
-        "why": "Vice President JD Vance says the teachers unions that pushed a \"tablet for every child\" policy are now trying to force a left-wing worldview into classrooms through superintelligence. He calls the partnership another reason school choice matters.",
-        "org": "JD Vance",
-        "url": "https://x.com/JDVance/status/2129996267795206495",
-        "rank": 2,
-        "image": {
-          "src": "/news/2026-12-07-vance-on-the-aft-anthropic-deal.jpg",
-          "alt": "JD Vance speaking on the Senate floor.",
-          "from": "https://upload.wikimedia.org/wikipedia/commons/c/c1/JD-Vance_NDAA_2024.png"
-        }
-      }
-    ]
   }
 ]
