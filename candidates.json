@@ -7,5 +7,14 @@
     "source": "search: AI found counterexample conjecture",
     "detail": "# Erdős 1173: solved, negative answer under GCH\n52-year-old open problem posed by Paul Erdős and András Hajnal in 1974 has just been resolved—and it was disproved using an AI-assisted formal proof system.\nResearchers Alex Gomez and Divij Motwani (UC Berkeley EECS) registered a formal counterexample answering Erdős Problem #1173 in the negative under the Generalized Continuum Hypothesis (GCH).\nWhat the problem was actually asking:\nConsider taking a vast infinite set and assigning each element a s",
     "foundAt": "2026-12-07T06:18:02.320Z"
+  },
+  {
+    "url": "https://vibemathlab.com/news/resolution-of-singularities-positive-characteristic-anonymous-lean-bhatt-kollar-2026-12",
+    "title": "Resolution of singularities in positive characteristic (Lean)",
+    "note": "Bhargav Bhatt and János Kollár post on the IAS site an anonymous ~4.5-million-line Lean proof claiming resolution of singularities and semistable reduction in positive characteristic — a long-standing open problem in algebraic geometry.",
+    "urgent": true,
+    "source": "Vibe Math Lab",
+    "detail": "On December 6, 2026, Bhargav Bhatt of the Institute for Advanced Study and Princeton and János Kollár of Princeton, two of the leading figures in algebraic geometry, posted a short page on the IAS website titled \"Resolutions\". It says that a person \"who wishes to remain anonymous (at least for now)\" sent them Lean code for \"a proof of resolution of singularities and semistable reduction in positiv",
+    "foundAt": "2026-12-07T07:17:41.903Z"
   }
 ]
