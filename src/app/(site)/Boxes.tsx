@@ -17,20 +17,25 @@ export function Side({ children }: { children: ReactNode }) {
   return <aside className={s.boxes}>{children}</aside>;
 }
 
-/** One box in a sidebar, its rows in `children`; `meters` lays them out as label, bar and figure. */
+/**
+ * One box in a sidebar, its rows in `children`; `meters` lays them out as label, bar and figure, and `wide` keeps it
+ * off phones, for a box that only repeats a page the menu reaches.
+ */
 export function Box({
   title,
   href,
   meters,
+  wide,
   children,
 }: {
   title: string;
   href?: string;
   meters?: boolean;
+  wide?: boolean;
   children: ReactNode;
 }) {
   return (
-    <section>
+    <section data-wide={wide || undefined}>
       <h2>{href ? <Link href={href}>{title}</Link> : title}</h2>
       <ol className={meters ? s.progress : undefined}>{children}</ol>
     </section>
@@ -125,7 +130,7 @@ function Sentiment({ source, url, date, excited, both, concerned }: Takeoff["sen
 
 export function LatestBreakthroughs() {
   return (
-    <Box title="Breakthroughs" href="/breakthroughs">
+    <Box title="Breakthroughs" href="/breakthroughs" wide>
       {latest(loadDataset().tracks.breakthroughs).map((b) => (
         <li key={b.title}>
           <Link className={s.name} href="/breakthroughs">
@@ -161,7 +166,7 @@ export function Releases() {
 export function Progress({ title, href }: { title: string; href?: string }) {
   const { problems } = loadDataset();
   return (
-    <Box title={title} href={href} meters>
+    <Box title={title} href={href} meters wide>
       {SCIENCES.map((f) => {
         const all = problems.filter((p) => p.field === f.id);
         const solved = all.filter((p) => p.status).length;
