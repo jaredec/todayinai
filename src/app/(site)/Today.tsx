@@ -83,12 +83,8 @@ export function Today({ days, boards, side }: { days: Day[]; boards: Standing[];
     >
       <header className={s.head}>
         <h1>
-          {formatDay(toDay(date), {
-            weekday: "long",
-            month: "long",
-            day: "numeric",
-            year: "numeric",
-          })}
+          <span className={s.weekday}>{formatDay(toDay(date), { weekday: "long" })}, </span>
+          {formatDay(toDay(date), { month: "long", day: "numeric", year: "numeric" })}
         </h1>
         <div className={s.step} ref={picker}>
           <button
