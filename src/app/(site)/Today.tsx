@@ -222,7 +222,7 @@ function Headline({
       {shown && item.image && <img className={s.photo} src={item.image.src} alt={item.image.alt} />}
       {shown && (
         <p className={s.detail}>
-          {item.why} <Source update={item} dated={dated} />
+          {item.why} <Source update={item} dated={dated} unnamed={!!byline} />
         </p>
       )}
     </li>

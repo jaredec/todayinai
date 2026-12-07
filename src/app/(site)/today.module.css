@@ -297,9 +297,10 @@
 }
 
 .page .heading {
-  margin: 0 0 10px;
-  font-size: 15px;
-  font-weight: 600;
+  margin: 0 0 14px;
+  font-size: 18px;
+  font-weight: 650;
+  letter-spacing: -0.01em;
   color: #111;
 }
 
@@ -457,6 +458,7 @@ img.photo,
 
 .ticker {
   overflow-x: hidden;
+  mask-image: linear-gradient(90deg, transparent, #000 48px, #000 calc(100% - 48px), transparent);
   border-bottom: 1px solid #ebebeb;
   font-size: 13px;
   white-space: nowrap;
@@ -674,6 +676,7 @@ img.photo,
   margin: 0 0 6px;
   font-size: 15px;
   font-weight: 600;
+  color: #111;
 }
 
 .boxes h2 a,
