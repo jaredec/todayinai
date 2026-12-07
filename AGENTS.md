@@ -14,7 +14,7 @@ This repo used to be Capsule. Capsule now lives in `jaredec/capsule` (its own Ve
 
 The site is Today in AI, live at todayinai.org (with www redirecting to it), linked from the jaredconnolly.com homepage. It used to be whataididtoday.com, which redirects every path to todayinai.org (`redirects` in `next.config.ts`).
 
-The site lives in `src/app/(site)`: a light, plain page with few words and no labels above headings, its pages across the top and a filled footer below. The front page shows each day's top stories and what AI achieved that day (the Today page), with a sidebar of the index, the latest breakthroughs and releases, and progress on the open problems; Models, Breakthroughs and Open problems are each one centered column. `/day/YYYY-MM-DD` keeps the first design for the morning X post's screenshot.
+The site lives in `src/app/(site)`: a light, plain page with few words and no labels above headings, its pages across the top and a filled footer below. The front page shows each day's top stories and what AI achieved that day (the Today page) under a strip that scrolls across the top with the index, public sentiment and each benchmark's leader, with a sidebar of the latest breakthroughs and releases and progress on the open problems; Models, Breakthroughs and Open problems are each one centered column. `/day/YYYY-MM-DD` keeps the first design for the morning X post's screenshot.
 
 ## Models
 
@@ -30,13 +30,13 @@ The "Open problems" page is our own ranking of open problems in each science (`S
 
 ## The index
 
-The Singularity Index sits at the top of the front page's sidebar as a dial with two halves, Slowing and Speeding up, with no title or notes, and the sentiment bar under it. The Singularity Index and Timeline pages are hidden for now, to be refined later; their code and data stay in the repo.
+The Singularity Index opens the strip across the top of the front page as its score and whether it reads Speeding up or Slowing, with public sentiment beside it. The Singularity Index and Timeline pages are hidden for now, to be refined later; their code and data stay in the repo.
 
 The Singularity Index is our own 0–100 estimate, built like CNN's Fear & Greed Index: each signal scores 50 at its old pace and 25 points more for every doubling of its pace, and the index is their plain average (`readIndex` in `src/lib/takeoff.ts`). The signals are METR's time horizon doubling time, Epoch AI's Capabilities Index trend, the Metaculus community date for general AI, and the average gap between breakthroughs and between frontier releases from our own data.
 
 On the hidden Index page, "Drivers" and "Constraints" are one short line each on what is pushing the pace each way right now (`forces` in `data/takeoff.json`, plus the breakthrough and release counts): brief, neutral phrases joined by semicolons, each stored with its source, link and date though the page doesn't show them. Replace stale ones as news changes, keep both sides honest, and never invent one.
 
-The sourced figures live in `data/takeoff.json`, copied from each source's latest update with its date and link. Update them when a source publishes, never estimate them. For Metaculus, record the date you read the median and keep a reading from about a year earlier in `before`. The sentiment bar under the index is Pew Research Center's yearly question on whether AI in daily life makes Americans more excited or more concerned (`sentiment`), replaced when Pew publishes a new reading.
+The sourced figures live in `data/takeoff.json`, copied from each source's latest update with its date and link. Update them when a source publishes, never estimate them. For Metaculus, record the date you read the median and keep a reading from about a year earlier in `before`. Public sentiment is Pew Research Center's yearly question on whether AI in daily life makes Americans more excited or more concerned (`sentiment`), replaced when Pew publishes a new reading.
 
 ## Curating events
 

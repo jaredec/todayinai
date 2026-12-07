@@ -1,9 +1,8 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { Gauge } from "@/components/Gauge";
 import { loadDataset, loadSeries } from "@/lib/data";
 import { formatDay, toDay } from "@/lib/metrics";
-import { loadTakeoff, readIndex, type Takeoff } from "@/lib/takeoff";
+import { loadTakeoff, readIndex } from "@/lib/takeoff";
 import { Model } from "./Model";
 import { SCIENCES } from "./sciences";
 import s from "./today.module.css";
@@ -75,56 +74,38 @@ export function Meter({
   );
 }
 
-const HALVES = [
-  { name: "Slowing", from: 0, to: 50, color: "#222" },
-  { name: "Speeding up", from: 50, to: 100, color: "#222" },
-];
-
-/** Our 0–100 reading of how fast AI is improving against its old pace, 50 being that pace. */
-export function SingularityIndex() {
+/** The index and public sentiment as the first items of the strip across the top. */
+export function Pulse() {
   const takeoff = loadTakeoff();
   const { score } = readIndex(takeoff, {
     breakthroughs: loadSeries("breakthroughs"),
     releases: loadSeries("releases"),
   });
+  const { source, url, date, excited, concerned } = takeoff.sentiment;
   return (
-    <section className={s.index} aria-label="Singularity Index">
-      <Gauge
-        fraction={score / 100}
-        value={Math.round(score).toString()}
-        zone={HALVES[score < 50 ? 0 : 1].name}
-        zones={HALVES}
-      />
-      <Sentiment {...takeoff.sentiment} />
-    </section>
-  );
-}
-
-/** How Americans feel about AI: the share more excited than concerned against the share more concerned, both between. */
-function Sentiment({ source, url, date, excited, both, concerned }: Takeoff["sentiment"]) {
-  return (
-    <a
-      className={s.mood}
-      href={url}
-      target="_blank"
-      rel="noreferrer"
-      title={`${source} survey of US adults, published ${formatDay(toDay(date), { month: "short", year: "numeric" })}: ${excited}% more excited than concerned, ${both}% both equally, ${concerned}% more concerned than excited`}
-    >
-      <span className={s.moodTitle}>Public sentiment on AI</span>
-      <span className={s.moodLabels}>
-        <span>
-          <b>Positive</b> {excited}%
-        </span>
-        <span>
-          <b>Negative</b> {concerned}%
+    <>
+      <span>
+        <span className={s.category}>Singularity Index</span>
+        <span className={s.lead}>{Math.round(score)}</span>
+        <span className={s.moved} data-up={score >= 50}>
+          {score < 50 ? "Slowing" : "Speeding up"}
         </span>
       </span>
-      <span className={s.split} aria-hidden="true">
-        <span style={{ flex: excited }} data-tone="up" />
-        <span style={{ flex: both }} />
-        <span style={{ flex: concerned }} data-tone="down" />
-      </span>
-    </a>
+      <a
+        href={url}
+        target="_blank"
+        rel="noreferrer"
+        title={`${source} survey of US adults, published ${formatDay(toDay(date), { month: "short", year: "numeric" })}`}
+      >
+        <span className={s.category}>Public sentiment on AI</span>
+        <span className={s.moved} data-up>
+          {excited}% positive
+        </span>
+        <span className={s.moved} data-up={false}>
+          {concerned}% negative
+        </span>
+      </a>
+    </>
   );
 }
 

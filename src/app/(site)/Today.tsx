@@ -19,7 +19,17 @@ import s from "./today.module.css";
  * discussed them, the log of what AI itself achieved and the stories of the six days before, with the latest
  * breakthroughs, frontier releases and progress on the open problems beside them. Beside the date, arrows step to the day before and after, and a calendar opens to any day.
  */
-export function Today({ days, boards, side }: { days: Day[]; boards: Standing[]; side: ReactNode }) {
+export function Today({
+  days,
+  boards,
+  pulse,
+  side,
+}: {
+  days: Day[];
+  boards: Standing[];
+  pulse: ReactNode;
+  side: ReactNode;
+}) {
   const [date, setDate] = useState(days[0].date);
   const [open, setOpen] = useState(false);
   const i = Math.max(
@@ -69,13 +79,18 @@ export function Today({ days, boards, side }: { days: Day[]; boards: Standing[];
       top={
         <div className={s.ticker}>
           <div>
-            {boards.map((b) => (
-              <Link key={b.category} href={`/models#${b.category.toLowerCase()}`}>
-                <span className={s.category}>{b.category}</span>
-                <Model lab={b.rows[0].lab} model={b.rows[0].model} />
-                <span className={s.lead}>{b.rows[0].shown}</span>
-                <Moved move={b.rows[0].move} since={b.since} />
-              </Link>
+            {[false, true].map((copy) => (
+              <div key={String(copy)} inert={copy} aria-hidden={copy || undefined}>
+                {pulse}
+                {boards.map((b) => (
+                  <Link key={b.category} href={`/models#${b.category.toLowerCase()}`}>
+                    <span className={s.category}>{b.category}</span>
+                    <Model lab={b.rows[0].lab} model={b.rows[0].model} />
+                    <span className={s.lead}>{b.rows[0].shown}</span>
+                    <Moved move={b.rows[0].move} since={b.since} />
+                  </Link>
+                ))}
+              </div>
             ))}
           </div>
         </div>
