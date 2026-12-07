@@ -527,7 +527,8 @@ img.photo,
   text-align: right;
 }
 
-.quotes .moved {
+.quotes .moved,
+.shares .moved {
   padding-left: 0;
   font-size: 13px;
   text-align: right;
@@ -566,54 +567,42 @@ img.photo,
   }
 }
 
-.trend {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 88px;
-  grid-template-rows: minmax(0, 1fr) auto;
-  column-gap: 10px;
-}
-
-.plot {
-  position: relative;
-}
-
-.plot svg {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  overflow: visible;
-}
-
-.plot > span {
-  position: absolute;
-  width: 5px;
-  height: 5px;
-  border-radius: 50%;
-  transform: translate(-50%, -50%);
-}
-
-.ends {
-  position: relative;
-}
-
-.ends > span {
-  position: absolute;
-  left: 0;
-  padding-left: 0;
-  white-space: nowrap;
-  transform: translateY(-50%);
-}
-
-.years {
+.feel {
   display: flex;
+  flex-direction: column;
   justify-content: space-between;
-  gap: 8px;
-  padding-top: 4px;
-  font-size: 11px;
-  line-height: 1;
-  white-space: nowrap;
-  color: #999;
+}
+
+.mix {
+  display: flex;
+  gap: 2px;
+  height: 8px;
+  margin-top: 5px;
+  overflow: hidden;
+  border-radius: 4px;
+}
+
+.mix > span {
+  background: #dcdcd8;
+}
+
+.mix > [data-tone="up"] {
+  background: #2da44e;
+}
+
+.mix > [data-tone="down"] {
+  background: #cf222e;
+}
+
+.shares {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 14px;
+}
+
+.asof {
+  font-size: 12px;
+  color: #888;
 }
 
 .name {

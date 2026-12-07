@@ -5,7 +5,6 @@ import { formatDay, toDay } from "@/lib/metrics";
 import { loadMarkets } from "@/lib/markets";
 import { loadTakeoff, readIndex } from "@/lib/takeoff";
 import { Dial, readingFor } from "./Dial";
-import { Trend } from "./Trend";
 import { Model } from "./Model";
 import { SCIENCES } from "./sciences";
 import s from "./today.module.css";
@@ -77,6 +76,16 @@ export function Meter({
   );
 }
 
+/** Each part as a whole percent of their total, rounded so the percents add to 100. */
+function shares(parts: number[]) {
+  const total = parts.reduce((a, b) => a + b, 0);
+  const exact = parts.map((p) => (p / total) * 100);
+  const out = exact.map(Math.floor);
+  const order = exact.map((x, i) => [x - Math.floor(x), i]).sort((a, b) => b[0] - a[0]);
+  for (let k = 0; k < 100 - out.reduce((a, b) => a + b, 0); k++) out[order[k][1]]++;
+  return out;
+}
+
 const pct = (n: number) => `${n >= 0 ? "+" : "−"}${Math.abs(n).toFixed(1)}%`;
 
 /**
@@ -90,7 +99,12 @@ export function Ribbon() {
     releases: loadSeries("releases"),
   });
   const reading = readingFor(score);
-  const { source, url, date, history } = takeoff.sentiment;
+  const { source, url, date } = takeoff.sentiment;
+  const [excited, both, concerned] = shares([
+    takeoff.sentiment.excited,
+    takeoff.sentiment.both,
+    takeoff.sentiment.concerned,
+  ]);
   const markets = loadMarkets();
   return (
     <section className={s.ribbon} aria-label="AI at a glance">
@@ -141,16 +155,29 @@ export function Ribbon() {
       </div>
       <div>
         <h2>
-          <a
-            href={url}
-            target="_blank"
-            rel="noreferrer"
-            title={`${source} surveys of US adults, ${history[0].fielded.slice(0, 4)} to ${formatDay(toDay(date), { month: "short", year: "numeric" })}, as shares of those who answered`}
-          >
+          <a href={url} target="_blank" rel="noreferrer" title="Survey of US adults, as shares of those who answered">
             Public sentiment on AI
           </a>
         </h2>
-        <Trend source={source} history={history} />
+        <div className={s.feel}>
+          <span className={s.mix} aria-hidden="true">
+            <span style={{ flex: excited }} data-tone="up" />
+            <span style={{ flex: both }} />
+            <span style={{ flex: concerned }} data-tone="down" />
+          </span>
+          <span className={s.shares}>
+            <span className={s.moved} data-up>
+              {excited}% positive
+            </span>
+            <span className={s.moved}>{both}% neutral</span>
+            <span className={s.moved} data-up={false}>
+              {concerned}% negative
+            </span>
+          </span>
+          <span className={s.asof}>
+            {source}, {formatDay(toDay(date), { month: "short", year: "numeric" })}
+          </span>
+        </div>
       </div>
     </section>
   );
