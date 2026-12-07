@@ -150,9 +150,10 @@ async function repos(seen: Record<string, string>): Promise<Item[]> {
 }
 
 /**
- * Leads a Grok Bot files from X as issues titled "Lead: …" or "Urgent lead: …" in this repository, plus two lists: the
- * day's AI topics most discussed on X, titled "Top stories: …", and what a Grok Bot's search of the web turned up,
- * titled "Leads: …". Only issues opened by the repository's owner count, since anyone can open one.
+ * Leads a Grok Bot files from X as issues titled "Lead: …" or "Urgent lead: …" in this repository, plus three lists:
+ * the day's AI topics most discussed on X, titled "Top stories: …", what a Grok Bot's search of the web turned up,
+ * titled "Leads: …", and the index's sources' latest figures, titled "Index: …". Only issues opened by the
+ * repository's owner count, since anyone can open one.
  */
 async function botLeads(): Promise<{ issue: number; candidate: Candidate }[]> {
   const repo = process.env.GITHUB_REPOSITORY;
@@ -168,12 +169,13 @@ async function botLeads(): Promise<{ issue: number; candidate: Candidate }[]> {
     pull_request?: unknown;
   }[];
   return issues
-    .filter((i) => !i.pull_request && /^((urgent )?lead|leads|top stories):/i.test(i.title) && !i.labels.some((l) => l.name === QUEUED))
+    .filter((i) => !i.pull_request && /^((urgent )?lead|leads|top stories|index):/i.test(i.title) && !i.labels.some((l) => l.name === QUEUED))
     .map((i) => {
       const body = i.body ?? "";
       const links = body.match(/https?:\/\/[^\s)>\]]+/g) ?? [];
       const stories = /^top stories:/i.test(i.title);
-      const list = stories || /^leads:/i.test(i.title);
+      const index = /^index:/i.test(i.title);
+      const list = stories || index || /^leads:/i.test(i.title);
       return {
         issue: i.number,
         candidate: {
@@ -182,7 +184,13 @@ async function botLeads(): Promise<{ issue: number; candidate: Candidate }[]> {
           note: body.slice(0, 300).replace(/\s+/g, " "),
           detail: body.slice(0, list ? 8000 : 2000),
           urgent: /^urgent/i.test(i.title),
-          source: stories ? "X top stories via Grok Bot" : list ? "Web search via Grok Bot" : "X via Grok Bot",
+          source: stories
+            ? "X top stories via Grok Bot"
+            : index
+              ? "Index sources via Grok Bot"
+              : list
+                ? "Web search via Grok Bot"
+                : "X via Grok Bot",
           foundAt: now.toISOString(),
         },
       };
