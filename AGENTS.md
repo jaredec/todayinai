@@ -30,7 +30,7 @@ The "Open problems" page is our own ranking of open problems in each science (`S
 
 ## The index
 
-The ribbon across the top of the front page shows the Singularity Index on a small dial, reading Speeding up or Slowing, beside how AI stocks moved and public sentiment. The Singularity Index and Timeline pages are hidden for now, to be refined later; their code and data stay in the repo.
+The ribbon across the top of the front page shows the Singularity Index on a small dial, reading AI winter (10 or below), Slowing, Speeding up or Singularity (90 or above), beside how AI stocks moved and public sentiment. The Singularity Index and Timeline pages are hidden for now, to be refined later; their code and data stay in the repo.
 
 The Singularity Index is our own 0–100 estimate, built like CNN's Fear & Greed Index: each signal scores 50 at its old pace and 25 points more for every doubling of its pace, and the index is their plain average (`readIndex` in `src/lib/takeoff.ts`). The signals are METR's time horizon doubling time, Epoch AI's Capabilities Index trend, the Metaculus community date for general AI, and the average gap between breakthroughs and between frontier releases from our own data.
 

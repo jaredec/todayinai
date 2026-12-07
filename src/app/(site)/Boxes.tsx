@@ -4,7 +4,7 @@ import { loadDataset, loadSeries } from "@/lib/data";
 import { formatDay, toDay } from "@/lib/metrics";
 import { loadMarkets } from "@/lib/markets";
 import { loadTakeoff, readIndex } from "@/lib/takeoff";
-import { Dial, halfFor } from "./Dial";
+import { Dial, readingFor } from "./Dial";
 import { Model } from "./Model";
 import { SCIENCES } from "./sciences";
 import s from "./today.module.css";
@@ -98,7 +98,7 @@ export function Ribbon() {
     breakthroughs: loadSeries("breakthroughs"),
     releases: loadSeries("releases"),
   });
-  const half = halfFor(score);
+  const reading = readingFor(score);
   const { source, url, date } = takeoff.sentiment;
   const [excited, both, concerned] = shares([
     takeoff.sentiment.excited,
@@ -148,8 +148,8 @@ export function Ribbon() {
         <div className={s.dial}>
           <Dial score={score} />
           <p>
-            <b>{half.name}</b>
-            <span>{half.means}</span>
+            <b>{reading.name}</b>
+            <span>{reading.means}</span>
           </p>
         </div>
       </div>
