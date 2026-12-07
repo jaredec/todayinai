@@ -75,6 +75,16 @@ export function Meter({
   );
 }
 
+/** Each part as a whole percent of their total, rounded so the percents add to 100. */
+function shares(parts: number[]) {
+  const total = parts.reduce((a, b) => a + b, 0);
+  const exact = parts.map((p) => (p / total) * 100);
+  const out = exact.map(Math.floor);
+  const order = exact.map((x, i) => [x - Math.floor(x), i]).sort((a, b) => b[0] - a[0]);
+  for (let k = 0; k < 100 - out.reduce((a, b) => a + b, 0); k++) out[order[k][1]]++;
+  return out;
+}
+
 /** The index and public sentiment as the first items of the strip across the top. */
 export function Pulse() {
   const takeoff = loadTakeoff();
@@ -82,7 +92,8 @@ export function Pulse() {
     breakthroughs: loadSeries("breakthroughs"),
     releases: loadSeries("releases"),
   });
-  const { source, url, date, excited, both, concerned } = takeoff.sentiment;
+  const { source, url, date } = takeoff.sentiment;
+  const [excited, both, concerned] = shares([takeoff.sentiment.excited, takeoff.sentiment.both, takeoff.sentiment.concerned]);
   const stocks = loadMarkets().stocks;
   return (
     <>
@@ -97,7 +108,7 @@ export function Pulse() {
         href={url}
         target="_blank"
         rel="noreferrer"
-        title={`${source} survey of US adults, published ${formatDay(toDay(date), { month: "short", year: "numeric" })}`}
+        title={`${source} survey of US adults, published ${formatDay(toDay(date), { month: "short", year: "numeric" })}, as shares of those who answered`}
       >
         <span className={s.category}>Public sentiment on AI</span>
         <span className={s.moved} data-up>
