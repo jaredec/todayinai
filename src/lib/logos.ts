@@ -34,7 +34,7 @@ export type DailyField = (typeof DAILY_FIELDS)[number];
 
 /** Lab marks in public/logos, for releases. Real marks only. */
 export const LOGOS = [
-  "anthropic", "claude", "copilot", "deepmind", "deepseek", "gemini", "gemma", "google", "grok", "ibm", "kimi",
+  "amazon", "anthropic", "claude", "copilot", "deepmind", "deepseek", "gemini", "gemma", "google", "grok", "ibm", "kimi",
   "meta", "microsoft", "midjourney", "mistral", "openai", "qwen", "stability", "xai", "zhipu",
 ] as const;
 export type Logo = (typeof LOGOS)[number];
@@ -67,11 +67,7 @@ const BY_ORG: Record<string, Logo[]> = {
   "Moonshot AI": ["kimi"],
   "Zhipu AI": ["zhipu"],
   "Stability AI": ["stability"],
-};
-
-/** Real marks for labs whose mark only comes as a PNG, so aren't in LOGOS. */
-const PNG_MARKS: Record<string, string> = {
-  "Thinking Machines": "/logos/thinking-machines.png",
+  Amazon: ["amazon"],
 };
 
 /** The images shown for an event, most important first. Empty if nothing fits. */
@@ -114,4 +110,16 @@ export function creditMarks(c: { name: string; with?: string }): Mark[] {
   const modelLab = c.with ? MODEL_LABS.find(([re]) => re.test(c.with!))?.[1] : undefined;
   if (c.with && modelLab) marks.push({ src: `/logos/${modelLab}.svg`, label: c.with });
   return marks;
+}
+
+/** Real marks for labs whose mark only comes as a PNG, so aren't in LOGOS. */
+const PNG_MARKS: Record<string, string> = {
+  "Thinking Machines": "/logos/thinking-machines.png",
+};
+
+/** The lab's mark beside a model on the Models page, or the product's when the lab has none (Copilot for GitHub). */
+export function labMark(lab: string, model: string): string | undefined {
+  if (PNG_MARKS[lab]) return PNG_MARKS[lab];
+  const logo = BY_ORG[lab]?.[0] ?? BY_PRODUCT.find(([re]) => re.test(model))?.[1];
+  return logo && `/logos/${logo}.svg`;
 }

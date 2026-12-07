@@ -76,5 +76,13 @@
         "date": "2026-11-17"
       }
     ]
+  },
+  "sentiment": {
+    "source": "Pew Research Center",
+    "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2026/08/SR_26.08.19_young-adults-ai_topline.pdf",
+    "date": "2026-08-18",
+    "excited": 9,
+    "both": 37,
+    "concerned": 52
   }
 }

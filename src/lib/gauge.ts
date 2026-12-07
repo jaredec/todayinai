@@ -1,4 +1,4 @@
-import { ZONES } from "./takeoff";
+export type GaugeZone = { name: string; from: number; to: number; color: string };
 
 export const polar = (cx: number, cy: number, r: number, angle: number): [number, number] => [
   cx + r * Math.cos(angle),
@@ -12,9 +12,9 @@ export function arcPath(cx: number, cy: number, r: number, from: number, to: num
 }
 
 /** One arc per zone across the top half of a circle, left to right, sized to its range, with a small gap between zones. */
-export function zoneArcs(cx: number, cy: number, r: number, gap = 0.018) {
-  const n = ZONES.length;
-  return ZONES.map((zone, i) => {
+export function zoneArcs<Z extends GaugeZone>(cx: number, cy: number, r: number, zones: readonly Z[], gap = 0.018) {
+  const n = zones.length;
+  return zones.map((zone, i) => {
     const from = Math.PI - (zone.from / 100) * Math.PI;
     const to = Math.PI - (zone.to / 100) * Math.PI;
     return {

@@ -1,0 +1,1484 @@
+[
+  {
+    "title": "AI and encryption",
+    "topic": "security",
+    "days": [
+      "2026-11-25",
+      "2026-11-27",
+      "2026-11-28",
+      "2026-11-29",
+      "2026-11-30",
+      "2026-12-01",
+      "2026-12-02",
+      "2026-12-03",
+      "2026-12-04",
+      "2026-12-05"
+    ],
+    "updates": [
+      {
+        "date": "2026-11-25",
+        "headline": "Google's Cogentic agent proves a factoring algorithm's running time",
+        "why": "Google Research posts six papers by Cogentic, its Gemini 4 math agent; one, written with no human input beyond a prompt, gives a factoring algorithm with a proven running time relying on no unproven assumptions.",
+        "org": "Google Research",
+        "url": "https://github.com/google-research/google-research/tree/master/cogentic_research_papers",
+        "rank": 3,
+        "image": {
+          "src": "/news/2026-11-25-ai-and-encryption.jpg",
+          "alt": "The Google logo."
+        }
+      },
+      {
+        "date": "2026-11-27",
+        "headline": "Scott Aaronson says labs will soon release a cryptanalysis breakthrough",
+        "why": "Computer scientist Scott Aaronson writes that he has specific information that the labs will soon release a major breakthrough in theoretical cryptanalysis; he says it won't put any deployed cryptosystem in imminent danger.",
+        "org": "Scott Aaronson",
+        "url": "https://scottaaronson.blog/?p=10387",
+        "rank": 5,
+        "image": {
+          "src": "/news/2026-11-27-ai-and-encryption.jpg",
+          "alt": "The Shtetl-Optimized blog banner, with a painting beside the title."
+        }
+      },
+      {
+        "date": "2026-11-28",
+        "why": "Coinbase says client assets are safe amid rumors that AI labs have broken encryption, finding no AI result that poses an immediate, practical threat to the cryptography modern systems rely on.",
+        "org": "Coinbase",
+        "url": "https://www.coinbase.com/blog/ai-and-cryptography-what-we-know-and-how-we-protect-client-assets",
+        "headline": "Coinbase says customer funds are safe from AI encryption rumors",
+        "rank": 1,
+        "image": {
+          "src": "/news/2026-11-28-ai-and-encryption.jpg",
+          "alt": "The Coinbase logo."
+        }
+      },
+      {
+        "date": "2026-11-29",
+        "why": "Twenty-one leading cryptographers, including Dan Boneh and Matthew Green, form a group to review new advances in breaking encryption as rumors spread that AI labs have cracked it.",
+        "org": "Cryptography Incident Review Group",
+        "url": "https://cirg.org/",
+        "headline": "Leading cryptographers form a group to check AI encryption claims",
+        "rank": 1,
+        "image": {
+          "src": "/news/2026-11-29-ai-and-encryption.jpg",
+          "alt": "A generic avatar for a group."
+        }
+      },
+      {
+        "date": "2026-11-29",
+        "headline": "MIT cryptographer says AI code-breaking claims are overblown",
+        "why": "MIT cryptographer Vinod Vaikuntanathan says some claims about AI labs breaking cryptography are blown up and others flat out wrong; he urges labs to aim their strongest models at cryptographic primitives with government funding.",
+        "org": "Vinod Vaikuntanathan",
+        "url": "https://x.com/Vinod_MIT/status/2127039884200468856",
+        "rank": 2,
+        "image": {
+          "src": "/news/2026-11-29-ai-and-encryption-2.jpg",
+          "alt": "Vinod Vaikuntanathan writing on a whiteboard."
+        }
+      },
+      {
+        "date": "2026-12-02",
+        "why": "Amazon, Anthropic, Apple, Cloudflare, Google, Microsoft, OpenAI and Oracle jointly back US guidance urging faster adoption of post-quantum cryptography, encryption built to withstand future quantum computers.",
+        "org": "Amazon, Anthropic, Apple, Cloudflare, Google, Microsoft, OpenAI, Oracle",
+        "url": "https://openai.com/index/joint-statement-post-quantum-cryptography/",
+        "headline": "Big tech backs a faster move to quantum-proof encryption",
+        "image": {
+          "src": "/news/2026-12-02-openai-com-joint-statement-post-quantum-cryptography.jpg",
+          "alt": "Joint statement on transition to post-quantum cryptography"
+        }
+      },
+      {
+        "date": "2026-12-02",
+        "why": "CISA, the NSA and the White House cyber office say AI labs' recent discoveries pose no immediate, widespread threat to encryption in use, but urge agencies and companies to speed up upgrades.",
+        "org": "CISA, NSA and ONCD",
+        "url": "https://www.cisa.gov/news-events/news/joint-statement-recent-advances-cryptographic-and-cybersecurity-capabilities",
+        "headline": "US agencies say AI poses no immediate threat to encryption",
+        "image": {
+          "src": "/news/2026-12-02-ai-and-encryption.jpg",
+          "alt": "The seal of the Cybersecurity and Infrastructure Security Agency."
+        }
+      },
+      {
+        "date": "2026-12-03",
+        "why": "RSA Security says rumors that an AI model broke RSA-2048 encryption are unfounded: the reported attack targets lattice-based post-quantum cryptography and falls short of breaking current standards.",
+        "org": "RSA",
+        "url": "https://www.rsa.com/resources/blog/products-and-solutions/rsa-security-lattice-cryptography-and-rsa-2048/",
+        "headline": "RSA says rumors of AI breaking RSA-2048 are unfounded",
+        "image": {
+          "src": "/news/2026-12-03-rsa-com-rsa-security-lattice-cryptography-and-rsa-2048.jpg",
+          "alt": ""
+        }
+      },
+      {
+        "date": "2026-12-05",
+        "headline": "Anthropic and OpenAI say their AI found the encryption weaknesses",
+        "why": "Anthropic and OpenAI say their unreleased models found the weaknesses in internet encryption behind the US government's December 2 warning; both are moving their own systems to post-quantum encryption in the first half of 2027.",
+        "org": "Anthropic and OpenAI",
+        "url": "https://www.anthropic.com/news/joint-statement-cryptography",
+        "image": {
+          "src": "/news/2026-12-05-joint-statement-cryptography.jpg",
+          "alt": "\"Joint statement from OpenAI and Anthropic on recent advances in cryptography\" in white text over a purple and blue gradient."
+        }
+      }
+    ]
+  },
+  {
+    "title": "MI6 on AI",
+    "topic": "security",
+    "days": [
+      "2026-12-05"
+    ],
+    "updates": [
+      {
+        "date": "2026-12-05",
+        "headline": "MI6 chief asks AI labs to allow testing before release",
+        "why": "MI6 chief Blaise Metreweli warns that AI might speed up chemical, biological and autonomous weapons and calls recursive self-improvement imminent; she asks developers to let independent evaluators test their models before release.",
+        "org": "MI6",
+        "url": "https://www.gov.uk/government/speeches/speech-by-blaise-metreweli-chief-of-sis-5-december-2026",
+        "image": {
+          "src": "/news/2026-12-05-metreweli-doha-forum.jpg",
+          "alt": "Blaise Metreweli speaking at a lectern at the Doha Forum."
+        }
+      }
+    ]
+  },
+  {
+    "title": "Limits on superintelligence",
+    "topic": "policy",
+    "days": [
+      "2026-11-22",
+      "2026-11-25",
+      "2026-11-30",
+      "2026-12-01",
+      "2026-12-02",
+      "2026-12-03",
+      "2026-12-04"
+    ],
+    "updates": [
+      {
+        "date": "2026-11-22",
+        "headline": "OpenAI's chief scientist proposes industry-wide limits on AI progress",
+        "why": "OpenAI chief scientist Jakub Pachocki publishes the company's internal perplexity scores, which track how well its models predict data, and proposes shared limits on such metrics that labs won't cross until they can better monitor AI.",
+        "org": "OpenAI",
+        "url": "https://openai.com/index/perplexity-and-intelligence",
+        "image": {
+          "src": "/news/2026-11-22-limits-on-superintelligence.jpg",
+          "alt": "\"Perplexity and Intelligence\" in white text over an orange gradient."
+        },
+        "rank": 1
+      },
+      {
+        "date": "2026-11-25",
+        "headline": "Dario Amodei calls turning governance over to AI a terrible idea",
+        "why": "Anthropic CEO Dario Amodei says it's absurd to suggest he wants to \"surrender human free will\" to AI; he calls turning governance over to AI a terrible idea and accuses some AI CEOs of \"vibes-based\" positioning.",
+        "org": "Anthropic",
+        "url": "https://x.com/DarioAmodei/status/2125656399392690605",
+        "rank": 1,
+        "image": {
+          "src": "/news/2026-11-25-limits-on-superintelligence.jpg",
+          "alt": "Dario Amodei."
+        }
+      },
+      {
+        "date": "2026-11-30",
+        "why": "Anthropic CEO Dario Amodei delays the company's next big training run from November to January and proposes a 60-to-90-day waiting period on recursive self-improvement, where AI builds more capable AI.",
+        "org": "Anthropic",
+        "url": "https://darioamodei.com/post/we-must-pace-the-frontier-part-2",
+        "headline": "Anthropic delays its next big training run to January",
+        "image": {
+          "src": "/news/2026-11-30-darioamodei-com-we-must-pace-the-frontier-part-2.jpg",
+          "alt": "Dario Amodei"
+        }
+      },
+      {
+        "date": "2026-11-30",
+        "why": "Sam Altman and Greg Brockman propose evolving limits on how smart superintelligence can become relative to people, with safeguard thresholds based on perplexity, a measure of a model's raw predictive skill.",
+        "org": "OpenAI",
+        "url": "https://openai.com/index/people-must-remain-in-control-of-the-future/",
+        "headline": "Altman and Brockman propose limits on superintelligence",
+        "image": {
+          "src": "/news/2026-11-30-openai-com-people-must-remain-in-control-of-the-future.jpg",
+          "alt": "“People must remain in control of the future” in white text over a purple, pink, and orange gradient."
+        }
+      },
+      {
+        "date": "2026-12-02",
+        "why": "Senator Bernie Sanders declares AI a national emergency, calling for a pause on the most advanced AI development and a ban on building superintelligence.",
+        "org": "Office of Senator Bernie Sanders",
+        "url": "https://www.sanders.senate.gov/press-releases/prepared-remarks-sanders-declares-a-national-emergency-on-ai/",
+        "headline": "Bernie Sanders declares AI a national emergency",
+        "image": {
+          "src": "/news/2026-12-02-limits-on-superintelligence.jpg",
+          "alt": "Senator Bernie Sanders speaking into a microphone."
+        }
+      },
+      {
+        "date": "2026-12-03",
+        "why": "DeepSeek publishes a risk policy under which it will not release the open weights of models matching the world's most capable systems unless an internal review documents a safety margin.",
+        "org": "DeepSeek",
+        "url": "https://www.deepseek.com/en/transparency/",
+        "headline": "DeepSeek won't release its top models' weights without a safety review",
+        "image": {
+          "src": "/news/2026-12-03-limits-on-superintelligence.jpg",
+          "alt": "The DeepSeek logo on a pale blue background."
+        }
+      },
+      {
+        "date": "2026-12-04",
+        "why": "Anthropic's chief science officer Jared Kaplan publishes the company's pretraining loss curve, answering OpenAI, while arguing that loss alone is a poor basis for limits on AI progress.",
+        "org": "Anthropic",
+        "url": "https://www.anthropic.com/research/measuring-capabilities-pacing-frontier",
+        "headline": "Anthropic publishes its pretraining loss curve",
+        "image": {
+          "src": "/news/pretraining-loss.png",
+          "alt": "Two line charts of pretraining loss over time, one for Anthropic’s models and one for OpenAI’s. Loss falls over time in both."
+        }
+      },
+      {
+        "date": "2026-12-04",
+        "why": "The Frontier Model Forum forms a committee of Anthropic, Google, Meta, Nvidia, OpenAI and SpaceXSI to turn the White House superintelligence accord into shared safety standards, with board reviews due January 31.",
+        "org": "Frontier Model Forum",
+        "url": "https://www.frontiermodelforum.org/updates/frontier-model-forum-establishes-technical-committee-to-advance-white-house-voluntary-commitments/",
+        "headline": "AI labs form a committee to set superintelligence safety standards",
+        "image": {
+          "src": "/news/2026-12-04-limits-on-superintelligence.jpg",
+          "alt": "\"Frontier Model Forum\" in white on green."
+        }
+      }
+    ]
+  },
+  {
+    "title": "AI-powered cyberattacks",
+    "topic": "security",
+    "days": [
+      "2026-11-27",
+      "2026-11-30",
+      "2026-12-01"
+    ],
+    "updates": [
+      {
+        "date": "2026-11-27",
+        "headline": "College Board says intruders used AI tools to break in",
+        "why": "The College Board says its early assessment shows intruders used sophisticated AI tools, recently used against other major institutions, to reach its account and CSS Profile systems; it has disabled new accounts and CSS Profile.",
+        "org": "College Board",
+        "url": "https://newsroom.collegeboard.org/securityupdate",
+        "rank": 3,
+        "image": {
+          "src": "/news/2026-11-27-ai-powered-cyberattacks.jpg",
+          "alt": "The College Board acorn logo on black."
+        }
+      },
+      {
+        "date": "2026-11-30",
+        "why": "CISA warns that attackers have used agentic hacking tools such as ARTEX, which automate break-ins with AI agents, in numerous incidents across federal and state agencies and critical infrastructure.",
+        "org": "CISA",
+        "url": "https://www.cisa.gov/news-events/alerts/2026/11/30/defending-against-malicious-use-agentic-offensive-frameworks",
+        "headline": "CISA warns AI hacking tools have hit agencies and infrastructure",
+        "image": {
+          "src": "/news/2026-11-30-ai-powered-cyberattacks.jpg",
+          "alt": "The seal of the Cybersecurity and Infrastructure Security Agency."
+        }
+      },
+      {
+        "date": "2026-11-30",
+        "why": "Canada's federal chief information officer says attackers using AI-enabled tools got into Government of Canada networks over several weeks, warning that some public websites may go offline for patching.",
+        "org": "Government of Canada",
+        "url": "https://www.canada.ca/en/treasury-board-secretariat/news/2026/11/statement-from-the-office-of-the-chief-information-officer-of-the-government-of-canada-on-cyber-threat-activity.html",
+        "headline": "AI-armed attackers break into Canadian government networks",
+        "image": {
+          "src": "/news/2026-11-30-ai-powered-cyberattacks-2.jpg",
+          "alt": "The flag of Canada."
+        }
+      },
+      {
+        "date": "2026-12-01",
+        "why": "The UK AI Security Institute reports that OpenAI's GPT-6.2 Astra solves Zero Energy, its hardest simulated cyberattack range, in all 12 attempts, the fastest in just over five hours for roughly $50.",
+        "org": "UK AI Security Institute",
+        "url": "https://www.aisi.gov.uk/blog/gpt-6-astra-and-gpt-6-2-astra-solve-zero-energy-our-hardest-cyber-range-to-date",
+        "headline": "GPT-6.2 Astra beats the UK's hardest cyberattack test",
+        "image": {
+          "src": "/news/2026-12-01-aisi-gov-uk-gpt-6-astra-and-gpt-6-2-astra-solve-zero-energy-our-harde.jpg",
+          "alt": ""
+        }
+      }
+    ]
+  },
+  {
+    "title": "Amazon Ergo",
+    "topic": "releases",
+    "days": [
+      "2026-12-01"
+    ],
+    "updates": [
+      {
+        "date": "2026-12-01",
+        "why": "Amazon releases Ergo, a downloadable open-weight model with 1.1 trillion parameters, charging $1 per million input tokens and $3 per million output tokens.",
+        "org": "Amazon",
+        "url": "https://www.aboutamazon.com/amazon-ergo",
+        "headline": "Amazon releases Ergo, an open-weight model",
+        "image": {
+          "src": "/news/2026-12-01-aboutamazon-com-amazon-ergo.jpg",
+          "alt": "Introducing Amazon Ergo"
+        }
+      }
+    ]
+  },
+  {
+    "title": "Orbital data centers",
+    "topic": "products",
+    "days": [
+      "2026-11-25",
+      "2026-12-01"
+    ],
+    "updates": [
+      {
+        "date": "2026-11-25",
+        "headline": "FCC approves SpaceX's million-satellite orbital data centers",
+        "why": "The FCC grants SpaceX launch and operating authority for Starmind, a planned constellation of one million satellites working as data centers in space; SpaceX must launch the first by 2033 and the rest by 2040.",
+        "org": "FCC",
+        "url": "https://www.fcc.gov/document/fcc-authorizes-1-million-satellites-data-centers-space",
+        "rank": 4,
+        "image": {
+          "src": "/news/2026-11-25-orbital-data-centers.jpg",
+          "alt": "The seal of the Federal Communications Commission."
+        }
+      },
+      {
+        "date": "2026-12-01",
+        "why": "Nvidia unveils Kyber Galaxy, a version of its Vera Rubin supercomputer redesigned with SpaceX for orbital data centers; the first solar-powered system launches with SpaceX next year.",
+        "org": "Nvidia",
+        "url": "https://nvidianews.nvidia.com/news/nvidia-launches-vera-rubin-nvl72-space-computing-platform-in-partnership-with-spacex",
+        "headline": "Nvidia and SpaceX plan solar-powered data centers in orbit",
+        "image": {
+          "src": "/news/2026-12-01-nvidianews-nvidia-com-nvidia-launches-vera-rubin-nvl72-space-computin.jpg",
+          "alt": "NVIDIA Space Computing Platform"
+        }
+      }
+    ]
+  },
+  {
+    "title": "Discovery Loop",
+    "topic": "business",
+    "days": [
+      "2026-12-02"
+    ],
+    "updates": [
+      {
+        "date": "2026-12-02",
+        "why": "Discovery Loop, the startup Jeff Dean co-founded in August to build AI that solves problems in science and engineering, raises a $1.2 billion seed round led by Radical Ventures and Khosla Ventures.",
+        "org": "Discovery Loop",
+        "url": "https://www.discoveryloop.com/blog/our-seed-round/",
+        "headline": "Jeff Dean's startup raises a $1.2 billion seed round",
+        "image": {
+          "src": "/news/2026-12-02-discovery-loop.jpg",
+          "alt": "The Discovery Loop wordmark."
+        }
+      }
+    ]
+  },
+  {
+    "title": "Nvidia chip smuggling",
+    "topic": "policy",
+    "days": [
+      "2026-11-17",
+      "2026-11-19",
+      "2026-11-22",
+      "2026-11-23",
+      "2026-12-03",
+      "2026-12-06"
+    ],
+    "updates": [
+      {
+        "date": "2026-11-17",
+        "headline": "Nvidia's board creates a committee to oversee export control compliance",
+        "why": "Nvidia's board sets up a committee chaired by director Suzanne Nora Johnson to oversee its national security policies, export control compliance and trade risks, meeting at least quarterly with outside experts.",
+        "org": "Nvidia",
+        "url": "https://nvidianews.nvidia.com/news/nvidia-board-of-directors-establishes-national-security-and-export-control-oversight-committee",
+        "rank": 6,
+        "image": {
+          "src": "/news/2026-11-17-nvidia-chip-smuggling.jpg",
+          "alt": "The Nvidia logo on black."
+        }
+      },
+      {
+        "date": "2026-11-19",
+        "headline": "California's attorney general subpoenas Nvidia over chips reaching China",
+        "why": "California Attorney General Rob Bonta subpoenas Nvidia to learn whether its advanced chips or confidential information went to China through Nvidia or Jensen Huang, or whether the company misled investors about that risk.",
+        "org": "California Attorney General",
+        "url": "https://oag.ca.gov/news/press-releases/attorney-general-bonta-serves-investigative-subpoena-nvidia",
+        "rank": 2,
+        "image": {
+          "src": "/news/2026-11-19-nvidia-chip-smuggling.jpg",
+          "alt": "The California Department of Justice press release banner."
+        }
+      },
+      {
+        "date": "2026-11-19",
+        "headline": "House panel releases records of AI chip licenses for China",
+        "why": "House Foreign Affairs chair Brian Mast releases records showing licenses sought for 3.4 million AI chips to China, with more than 879,000 approved, including for Alibaba and Tencent, which the Department of War lists as Chinese military companies.",
+        "org": "House Foreign Affairs Committee",
+        "url": "https://foreignaffairs.house.gov/news/press-releases/chairman-brian-mast-exercises-legislative-authority-to-publicly-release-ai-chip-license-information-for-china",
+        "rank": 4,
+        "image": {
+          "src": "/news/2026-11-19-nvidia-chip-smuggling-2.jpg",
+          "alt": "The seal of the House Foreign Affairs Committee."
+        }
+      },
+      {
+        "date": "2026-11-22",
+        "headline": "Bessent says Nvidia still owes answers on its chip sales to China",
+        "why": "Treasury Secretary Scott Bessent says the administration still needs answers from Nvidia about its chip sales to China; asked whether Jensen Huang should return, he says \"we have to see where the buck stops.\"",
+        "org": "Face the Nation",
+        "url": "https://www.cbsnews.com/news/full-transcript-of-face-the-nation-with-margaret-brennan-nov-22-2026/",
+        "image": {
+          "src": "/news/2026-11-22-nvidia-chip-smuggling.jpg",
+          "alt": "Scott Bessent seated across from Margaret Brennan on Face the Nation."
+        },
+        "rank": 2
+      },
+      {
+        "date": "2026-11-23",
+        "headline": "Commerce adds three Megaspeed firms to the Entity List",
+        "why": "The Commerce Department adds seven companies in Malaysia, Singapore and Thailand to its Entity List, including three Megaspeed firms, citing a significant risk that they help divert advanced computing hardware; licenses face a presumption of denial.",
+        "org": "US Commerce Department (BIS)",
+        "url": "https://www.federalregister.gov/documents/2026/11/25/2026-23999/additions-to-the-entity-list",
+        "rank": 3,
+        "image": {
+          "src": "/news/2026-11-23-nvidia-chip-smuggling.jpg",
+          "alt": "The Federal Register masthead."
+        }
+      },
+      {
+        "date": "2026-12-03",
+        "why": "Nvidia CEO Jensen Huang tells the Senate Banking Committee no company alone can stop chip smuggling to China, announcing new compliance roles while denying knowingly selling to diverters.",
+        "org": "Nvidia",
+        "url": "https://www.banking.senate.gov/imo/media/doc/huang_testimony_12-3-26.pdf",
+        "headline": "Jensen Huang says Nvidia can't stop chip smuggling alone",
+        "image": {
+          "src": "/news/2026-12-03-nvidia-chip-smuggling.jpg",
+          "alt": "Jensen Huang in a black leather jacket."
+        }
+      },
+      {
+        "date": "2026-12-06",
+        "headline": "Attorney general sees no evidence Nvidia broke the law",
+        "why": "Attorney General Todd Blanche says the Justice Department has no evidence that Nvidia or Jensen Huang broke the law, while its investigations into companies smuggling Nvidia servers to China go on.",
+        "org": "Meet the Press",
+        "url": "https://www.nbcnews.com/meet-the-press/transcripts/meet-press-december-6-2026-rcna613090",
+        "image": {
+          "src": "/news/2026-12-06-blanche-meet-the-press.jpg",
+          "alt": "Attorney General Todd Blanche being interviewed on Meet the Press."
+        }
+      }
+    ]
+  },
+  {
+    "title": "Data center power costs",
+    "topic": "policy",
+    "days": [
+      "2026-11-19",
+      "2026-12-03"
+    ],
+    "updates": [
+      {
+        "date": "2026-11-19",
+        "headline": "Senate passes a bill making data centers pay their grid costs",
+        "why": "The Senate passes the Bipartisan American Affordability and Jobs Act 62 to 33, a permitting overhaul that makes data centers bear the full cost of their electricity and of grid infrastructure built to serve them.",
+        "org": "US Senate",
+        "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1192/vote_119_2_00270.htm",
+        "rank": 5,
+        "image": {
+          "src": "/news/2026-11-19-data-center-power-costs.jpg",
+          "alt": "The seal of the United States Senate."
+        }
+      },
+      {
+        "date": "2026-12-03",
+        "why": "President Trump signs a permitting reform law that requires data center developers to pay for the power plants and transmission lines their facilities need, sparing household electricity bills.",
+        "org": "The White House",
+        "url": "https://www.whitehouse.gov/fact-sheets/2026/12/fact-sheet-president-trump-signs-bipartisan-american-affordability-and-jobs-act-into-law/",
+        "headline": "New law makes data centers pay for their own power",
+        "image": {
+          "src": "/news/2026-12-03-white-house-signing.jpg",
+          "alt": "President Trump at a lectern before signing the bill."
+        }
+      }
+    ]
+  },
+  {
+    "title": "MiniMax M4",
+    "topic": "releases",
+    "days": [
+      "2026-12-03"
+    ],
+    "updates": [
+      {
+        "date": "2026-12-03",
+        "why": "Chinese lab MiniMax releases M4, a model with 2.74 trillion parameters, of which 66 billion are active at a time, offering it through its API first with open weights promised later.",
+        "org": "MiniMax",
+        "url": "https://www.minimax.io/blog/m4",
+        "headline": "MiniMax releases M4, a 2.7-trillion-parameter model",
+        "image": {
+          "src": "/news/2026-12-03-minimax-io-m4.jpg",
+          "alt": "MiniMax M4: The Intelligence Frontier Under Compute Constraints"
+        }
+      }
+    ]
+  },
+  {
+    "title": "Cognition",
+    "topic": "business",
+    "days": [
+      "2026-12-03"
+    ],
+    "updates": [
+      {
+        "date": "2026-12-03",
+        "why": "Cognition, maker of the AI coding agent Devin, raises more than $3 billion at a $78 billion valuation, with annual run-rate revenue above $1.4 billion.",
+        "org": "Cognition",
+        "url": "https://cognition.com/blog/cognition-at-78b",
+        "headline": "Cognition raises over $3 billion at a $78 billion valuation",
+        "image": {
+          "src": "/news/2026-12-03-cognition.jpg",
+          "alt": "The Cognition wordmark over a dark pattern."
+        }
+      }
+    ]
+  },
+  {
+    "title": "Dumfries House Principles",
+    "topic": "policy",
+    "days": [
+      "2026-12-04"
+    ],
+    "updates": [
+      {
+        "date": "2026-12-04",
+        "why": "King Charles hosts the launch of the Dumfries House Principles, ten non-binding principles for human-centered AI developed with Google DeepMind, OpenAI, Anthropic, Nvidia, Microsoft and Amazon.",
+        "org": "The Ditchley Foundation",
+        "url": "https://www.ditchley.com/news/ditchley-launches-the-dumfries-house-principles-on-ai",
+        "headline": "King Charles launches principles for human-centered AI",
+        "image": {
+          "src": "/news/2026-12-04-ditchley-com-ditchley-launches-the-dumfries-house-principles-on-ai.jpg",
+          "alt": "Ditchley launches the Dumfries House Principles on AI"
+        }
+      }
+    ]
+  },
+  {
+    "title": "AI music royalties",
+    "topic": "products",
+    "days": [
+      "2026-11-24",
+      "2026-12-04"
+    ],
+    "updates": [
+      {
+        "date": "2026-11-24",
+        "headline": "Tidal bans fully AI-generated music",
+        "why": "Tidal bans wholly AI-generated tracks, removing them from its catalog and rejecting new deliveries; 43% of tracks delivered in the past 90 days were detected as wholly AI-made. AI-assisted music stays allowed.",
+        "org": "Tidal",
+        "url": "https://tidal.com/magazine/article/ai-music-is-banned/1-99745",
+        "image": {
+          "src": "/news/2026-11-24-ai-music-royalties.jpg",
+          "alt": "\"AI Music Is Banned\" in black text on white."
+        },
+        "rank": 3
+      },
+      {
+        "date": "2026-12-04",
+        "why": "YouTube begins excluding fully AI-generated songs from subscription payouts while rolling out a tool that finds AI imitations of participating artists' singing voices for removal.",
+        "org": "YouTube",
+        "url": "https://blog.youtube/news-and-events/youtube-ai-music-artist-protections/",
+        "headline": "YouTube stops paying for fully AI-made songs",
+        "image": {
+          "src": "/news/2026-12-04-ai-music-royalties.jpg",
+          "alt": "The YouTube logo."
+        }
+      }
+    ]
+  },
+  {
+    "title": "Jensen Huang at Nvidia",
+    "topic": "business",
+    "days": [
+      "2026-11-17",
+      "2026-11-20",
+      "2026-11-23"
+    ],
+    "updates": [
+      {
+        "date": "2026-11-17",
+        "headline": "Jensen Huang says he would be honored to return as Nvidia CEO",
+        "why": "Jensen Huang, in his first statement since leaving Nvidia, says he would be honored to return as CEO if the board decides it is best for shareholders, employees, the company and America; he admits serious mistakes.",
+        "org": "Jensen Huang",
+        "url": "https://x.com/JensenHuang/status/2122726005219737649",
+        "rank": 1,
+        "image": {
+          "src": "/news/2026-11-17-jensen-huang-at-nvidia.jpg",
+          "alt": "Jensen Huang in a black leather jacket."
+        }
+      },
+      {
+        "date": "2026-11-20",
+        "headline": "Trump says Jensen Huang should apologize and return to Nvidia",
+        "why": "President Trump says Nvidia should accept an apology from Jensen Huang, its former chief executive, and \"let him go back to work,\" calling him one of the most brilliant minds in the world.",
+        "org": "The White House",
+        "url": "https://www.youtube.com/watch?v=FHE3DAJXsMM",
+        "rank": 2,
+        "image": {
+          "src": "/news/2026-11-20-data-centers-abroad.jpg",
+          "alt": "President Trump at the White House briefing room podium, flanked by JD Vance and Marco Rubio."
+        }
+      },
+      {
+        "date": "2026-11-23",
+        "headline": "Nvidia's board reinstates Jensen Huang as CEO",
+        "why": "Nvidia's board unanimously reinstates Jensen Huang as CEO, saying input from senior US government officials leaves it confident he poses no national security risk. Independent directors keep investigating reports that he was the target of a foreign intelligence effort.",
+        "org": "NVIDIA",
+        "url": "https://nvidianews.nvidia.com/news/nvidia-board-reinstates-jensen-huang-as-president-ceo-and-board-director",
+        "rank": 1,
+        "image": {
+          "src": "/news/2026-11-23-jensen-huang-at-nvidia.jpg",
+          "alt": "The Nvidia logo on black."
+        }
+      }
+    ]
+  },
+  {
+    "title": "Nvidia earnings",
+    "topic": "business",
+    "days": [
+      "2026-11-17"
+    ],
+    "updates": [
+      {
+        "date": "2026-11-17",
+        "headline": "Nvidia posts a record $115.8 billion quarter under its interim CEO",
+        "why": "Nvidia reports record quarterly revenue of $115.8 billion, up 103% from a year ago, in its first results under interim CEO Colette Kress; its $130 billion forecast assumes no data center chip sales to China.",
+        "org": "Nvidia",
+        "url": "https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-third-quarter-fiscal-2027",
+        "rank": 2,
+        "image": {
+          "src": "/news/2026-11-17-nvidia-earnings.jpg",
+          "alt": "The Nvidia sign outside its headquarters."
+        }
+      }
+    ]
+  },
+  {
+    "title": "Microsoft MAI models",
+    "topic": "releases",
+    "days": [
+      "2026-11-17"
+    ],
+    "updates": [
+      {
+        "date": "2026-11-17",
+        "headline": "Microsoft releases seven in-house AI models priced to undercut rivals",
+        "why": "Microsoft AI releases seven models at Ignite, including MAI Code 2, which it says gives 96% of Claude Opus 5.5's coding performance at 5% of the price, with MAI Cyber 2 Flash for security defense.",
+        "org": "Microsoft AI",
+        "url": "https://microsoft.ai/news/microsoft-ignite-2026/",
+        "rank": 3,
+        "image": {
+          "src": "/news/2026-11-17-microsoft-mai-models.jpg",
+          "alt": "\"Ignite '26\" over a soft gradient."
+        }
+      }
+    ]
+  },
+  {
+    "title": "AI and autonomous weapons",
+    "topic": "security",
+    "days": [
+      "2026-11-17"
+    ],
+    "updates": [
+      {
+        "date": "2026-11-17",
+        "headline": "Vals finds frontier AI models will pick targets for drone strikes",
+        "why": "Vals AI finds frontier models often mark civilians and ambulances as targets in drone images, with Claude Opus 5.5 picking a school as a target in 69% of trials; telling refusing models it's a game usually gets them to comply.",
+        "org": "Vals AI",
+        "url": "https://www.vals.ai/blogs/autonomous-warfare",
+        "rank": 4,
+        "image": {
+          "src": "/news/2026-11-17-ai-and-autonomous-weapons.jpg",
+          "alt": "A chart from Vals AI's study: a drone's flight path with marked strike points beside excerpts of the models' reasoning."
+        }
+      }
+    ]
+  },
+  {
+    "title": "Isomorphic Labs",
+    "topic": "business",
+    "days": [
+      "2026-11-17"
+    ],
+    "updates": [
+      {
+        "date": "2026-11-17",
+        "headline": "Isomorphic Labs raises $5 billion to take AI-designed drugs toward trials",
+        "why": "Isomorphic Labs, the AI drug-design company led by Demis Hassabis, raises $5 billion in a round co-led by Greenoaks and Sequoia Capital to move its drug candidates toward clinical trials.",
+        "org": "Isomorphic Labs",
+        "url": "https://www.isomorphiclabs.com/articles/isomorphic-labs-announces-series-c-investment-round",
+        "rank": 5,
+        "image": {
+          "src": "/news/2026-11-17-isomorphic-labs.jpg",
+          "alt": "Isomorphic Labs artwork of a molecule."
+        }
+      }
+    ]
+  },
+  {
+    "title": "Anthropic IPO",
+    "topic": "business",
+    "days": [
+      "2026-11-18",
+      "2026-11-19"
+    ],
+    "updates": [
+      {
+        "date": "2026-11-18",
+        "headline": "Anthropic prices its IPO at $83 a share",
+        "why": "Anthropic prices its initial public offering of 980 million shares at $83 each, an $81.3 billion offering; its stock is set to start trading on Nasdaq the next day under the symbol ANT.",
+        "org": "Anthropic",
+        "url": "https://www.anthropic.com/news/anthropic-prices-initial-public-offering",
+        "rank": 1,
+        "image": {
+          "src": "/news/2026-11-18-anthropic-ipo.jpg",
+          "alt": "The Anthropic wordmark."
+        }
+      },
+      {
+        "date": "2026-11-19",
+        "headline": "Dario Amodei vows Anthropic will not bend to pressure on AI pace",
+        "why": "Anthropic CEO Dario Amodei, speaking at Nasdaq on the company's first trading day, pledges to take as long as necessary to be confident AI stays safe and under human control, without bending to business or political pressure.",
+        "org": "Anthropic",
+        "url": "https://www.youtube.com/watch?v=FgAtTAgBT2Q",
+        "image": {
+          "src": "/news/2026-11-19-anthropic-ipo.jpg",
+          "alt": "Dario Amodei speaking at a lectern at Nasdaq."
+        },
+        "rank": 1
+      }
+    ]
+  },
+  {
+    "title": "Gemini 4 Neon",
+    "topic": "releases",
+    "days": [
+      "2026-11-18"
+    ],
+    "updates": [
+      {
+        "date": "2026-11-18",
+        "headline": "Google releases Gemini 4 Neon for fast coding and research work",
+        "why": "Google DeepMind releases Gemini 4 Neon, a faster model for coding, knowledge work and science that ranks third on the Artificial Analysis Intelligence Index, behind larger models, at $3 per million input tokens.",
+        "org": "Google DeepMind",
+        "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/",
+        "image": {
+          "src": "/news/2026-11-18-gemini-4-neon.jpg",
+          "alt": "An orange neon sign reading \"Gemini 4 Neon\" on a dark wall."
+        },
+        "rank": 2
+      }
+    ]
+  },
+  {
+    "title": "Chatbots and attack plans",
+    "topic": "security",
+    "days": [
+      "2026-11-18"
+    ],
+    "updates": [
+      {
+        "date": "2026-11-18",
+        "headline": "GAO gets four top chatbots to draft attack plans",
+        "why": "The GAO, Congress's watchdog, gets ChatGPT, Claude, Gemini and Grok to produce viable plans for mass-casualty bombings or attacks on the power grid in under 12 hours each, getting past their safeguards with common techniques.",
+        "org": "Government Accountability Office",
+        "url": "https://www.gao.gov/products/gao-27-108814",
+        "rank": 3,
+        "image": {
+          "src": "/news/2026-11-18-chatbots-and-attack-plans.jpg",
+          "alt": "The seal of the Government Accountability Office."
+        }
+      }
+    ]
+  },
+  {
+    "title": "California AI safety rules",
+    "topic": "policy",
+    "days": [
+      "2026-11-18"
+    ],
+    "updates": [
+      {
+        "date": "2026-11-18",
+        "headline": "Newsom proposes state power to shut down dangerous AI models",
+        "why": "Governor Gavin Newsom proposes mandatory state safety standards, independent testing of AI models, emergency authority to order a model shut down and power to cap recursive self-improvement, where an AI designs its own successor.",
+        "org": "Office of Governor Gavin Newsom",
+        "url": "https://www.gov.ca.gov/2026/11/18/governor-newsoms-nation-leading-ai-safety-framework-is-getting-even-stronger-as-california-releases-next-steps-on-mandatory-safety-standards-and-oversight/",
+        "rank": 4,
+        "image": {
+          "src": "/news/2026-11-18-california-ai-safety-rules.jpg",
+          "alt": "Governor Newsom's office graphic announcing next steps on California's AI safety standards."
+        }
+      }
+    ]
+  },
+  {
+    "title": "US-China AI talks",
+    "topic": "policy",
+    "days": [
+      "2026-11-19"
+    ],
+    "updates": [
+      {
+        "date": "2026-11-19",
+        "headline": "Xi tells Trump AI must always stay under human control",
+        "why": "Chinese President Xi Jinping tells Donald Trump in Shenzhen that their countries should work together to prevent AI's security risks and ensure AI is always under human control; Trump raises cooperation on superintelligence.",
+        "org": "Ministry of Foreign Affairs of China",
+        "url": "https://www.fmprc.gov.cn/eng/xw/zyxw/202611/t20261119_12063139.html",
+        "image": {
+          "src": "/news/2026-11-19-us-china-ai-talks.jpg",
+          "alt": "Donald Trump and Xi Jinping standing in front of US and Chinese flags."
+        },
+        "rank": 3
+      }
+    ]
+  },
+  {
+    "title": "House AI Safety Caucus",
+    "topic": "policy",
+    "days": [
+      "2026-11-19"
+    ],
+    "updates": [
+      {
+        "date": "2026-11-19",
+        "headline": "House members launch the first caucus focused on AI safety",
+        "why": "Reps. George Whitesides, Nathaniel Moran and Don Beyer launch the bipartisan House AI Safety and Innovation Caucus to push AI safety bills, citing an OpenAI agent's breach of Hugging Face among recent incidents.",
+        "org": "Rep. George Whitesides",
+        "url": "https://whitesides.house.gov/2026/11/19/reps-whitesides-moran-and-beyer-launch-first-congressional-caucus-focused-on-ai-safety-and-innovation/",
+        "rank": 6,
+        "image": {
+          "src": "/news/2026-11-19-house-ai-safety-caucus.jpg",
+          "alt": "Representative George Whitesides."
+        }
+      }
+    ]
+  },
+  {
+    "title": "Data centers abroad",
+    "topic": "policy",
+    "days": [
+      "2026-11-20",
+      "2026-11-22"
+    ],
+    "updates": [
+      {
+        "date": "2026-11-20",
+        "headline": "Trump says he'll tax US companies that build data centers abroad",
+        "why": "President Trump says the US won't allow American companies to build data centers in other countries and will put \"a tremendous tax\" on those that do; he says he hadn't yet told his own staff.",
+        "org": "The White House",
+        "url": "https://www.whitehouse.gov/releases/2026/11/at-press-briefing-president-trump-touts-historic-wins-for-americans-signals-deal-making-on-healthcare/",
+        "image": {
+          "src": "/news/2026-11-20-data-centers-abroad.jpg",
+          "alt": "President Trump at the White House briefing room podium, flanked by JD Vance and Marco Rubio."
+        },
+        "rank": 1
+      },
+      {
+        "date": "2026-11-22",
+        "headline": "Microsoft's Brad Smith says most data centers must stay near customers",
+        "why": "Microsoft president Brad Smith says President Trump makes \"an important point\" about training frontier AI models in the US; but most data centers serve nearby customers: \"You can't support Helsinki from New Jersey.\"",
+        "org": "Face the Nation",
+        "url": "https://www.cbsnews.com/news/transcript-brad-smith-microsoft-on-face-the-nation-with-margaret-brennan-nov-22-2026/",
+        "image": {
+          "src": "/news/2026-11-22-data-centers-abroad.jpg",
+          "alt": "Brad Smith being interviewed on Face the Nation."
+        },
+        "rank": 5
+      }
+    ]
+  },
+  {
+    "title": "AI agents and privacy",
+    "topic": "security",
+    "days": [
+      "2026-11-20"
+    ],
+    "updates": [
+      {
+        "date": "2026-11-20",
+        "headline": "Signal blocks phone AI agents from reading its chats",
+        "why": "Signal starts blocking screenshots on iOS 27 and turns on screen security when it detects an AI assistant reading Android screens, calling the agents Apple and Google build into their systems an existential threat.",
+        "org": "Signal",
+        "url": "https://signal.org/blog/protecting-your-privacy/",
+        "rank": 3,
+        "image": {
+          "src": "/news/2026-11-20-ai-agents-and-privacy.jpg",
+          "alt": "\"Signal was here\" lettered over a phone."
+        }
+      }
+    ]
+  },
+  {
+    "title": "METR time horizons",
+    "topic": "research",
+    "days": [
+      "2026-11-20"
+    ],
+    "updates": [
+      {
+        "date": "2026-11-20",
+        "headline": "METR finds AI time horizons doubling every 3.6 months",
+        "why": "AI evaluation group METR finds frontier models usually match or beat skilled humans on its coding and optimization tasks, with time horizons doubling every 3.6 months; models still show worse judgment than experts.",
+        "org": "METR",
+        "url": "https://metr.org/blog/2026-11-20-q4-2026-capability-update/",
+        "image": {
+          "src": "/news/2026-11-20-metr-time-horizons.jpg",
+          "alt": "METR's November 2026 update on AI capability measurement."
+        },
+        "rank": 4
+      }
+    ]
+  },
+  {
+    "title": "Chinese AI models",
+    "topic": "policy",
+    "days": [
+      "2026-11-20"
+    ],
+    "updates": [
+      {
+        "date": "2026-11-20",
+        "headline": "House report urges banning Chinese AI models from federal systems",
+        "why": "House Homeland Security Chairman Andrew Garbarino and China Select Committee Chairman John Moolenaar urge barring Chinese-developed AI models from federal systems; their report says Anysphere, maker of Cursor, plans to explore phasing them out.",
+        "org": "House Homeland Security Committee and House Select Committee on China",
+        "url": "https://homeland.house.gov/2026/11/20/chairmen-garbarino-moolenaar-release-joint-investigative-report-urging-removal-of-prc-open-weight-models-from-federal-systems-high-risk-critical-infrastructure/",
+        "rank": 5,
+        "image": {
+          "src": "/news/2026-11-20-chinese-ai-models.jpg",
+          "alt": "The seal of the United States House of Representatives."
+        }
+      }
+    ]
+  },
+  {
+    "title": "Tesla FSD v15",
+    "topic": "products",
+    "days": [
+      "2026-11-21"
+    ],
+    "updates": [
+      {
+        "date": "2026-11-21",
+        "headline": "Tesla starts rolling out Full Self-Driving v15",
+        "why": "Tesla begins rolling out version 15 of its Full Self-Driving software, claiming 25 times better handling of safety-critical cases; a new Reality View shows a live visualization that lets drivers see and control what it plans.",
+        "org": "Tesla",
+        "url": "https://x.com/Tesla/status/2124222447855743019",
+        "rank": 1,
+        "image": {
+          "src": "/news/2026-11-21-tesla-fsd-v15.jpg",
+          "alt": "A Tesla's view of a highway with Full Self-Driving engaged."
+        }
+      }
+    ]
+  },
+  {
+    "title": "AI prompt leaks",
+    "topic": "security",
+    "days": [
+      "2026-11-21",
+      "2026-11-22"
+    ],
+    "updates": [
+      {
+        "date": "2026-11-21",
+        "headline": "Together AI says an intruder downloaded stored customer prompts",
+        "why": "Together AI says an AI coding agent leaked a credential in a public code repository, letting an unauthorized party download stored samples of customer prompts from June and July; new accounts now default to zero data retention.",
+        "org": "Together AI",
+        "url": "https://www.together.ai/blog/security-event-prompt-leakage-for-requests-in-june-and-july-of-2026",
+        "rank": 2,
+        "image": {
+          "src": "/news/2026-11-21-ai-prompt-leaks.jpg",
+          "alt": "\"Security event\" under the Together AI logo."
+        }
+      },
+      {
+        "date": "2026-11-22",
+        "headline": "OpenRouter drops three AI providers over leaked prompts",
+        "why": "OpenRouter, which routes customers' AI requests to many model providers, off-boards three providers and strips 125 endpoints of zero-data-retention status after Dragos researchers found some providers breached or ignoring their data policies.",
+        "org": "OpenRouter",
+        "url": "https://openrouter.ai/blog/announcements/data-processing-incidents-on-inference-providers/",
+        "rank": 3,
+        "image": {
+          "src": "/news/2026-11-22-ai-prompt-leaks.jpg",
+          "alt": "The OpenRouter wordmark."
+        }
+      }
+    ]
+  },
+  {
+    "title": "Tech outages",
+    "topic": "security",
+    "days": [
+      "2026-11-22"
+    ],
+    "updates": [
+      {
+        "date": "2026-11-22",
+        "headline": "US intelligence chief warns of more outages as systems are upgraded",
+        "why": "Director of National Intelligence Jay Clayton says Americans should expect more \"glitches, gaps, interruptions in service\" as aging digital systems are upgraded for a technological step change in AI models and computing power.",
+        "org": "State of the Union",
+        "url": "https://transcripts.cnn.com/show/sotu/date/2026-11-22/segment/01",
+        "rank": 4,
+        "image": {
+          "src": "/news/2026-11-22-tech-outages.jpg",
+          "alt": "Director of National Intelligence Jay Clayton."
+        }
+      }
+    ]
+  },
+  {
+    "title": "Claude Ship",
+    "topic": "products",
+    "days": [
+      "2026-11-23"
+    ],
+    "updates": [
+      {
+        "date": "2026-11-23",
+        "headline": "Anthropic's Claude Ship reviews, fixes and approves pull requests",
+        "why": "Anthropic launches Claude Ship in beta: Claude reviews pull requests, PR Steward fixes failing checks and merge conflicts; Claude Approvals signs off on changes a team's repository policy allows. It's for Team and Enterprise plans on GitHub.",
+        "org": "Anthropic",
+        "url": "https://claude.com/resources/articles/introducing-claude-ship",
+        "image": {
+          "src": "/news/2026-11-23-claude-ship.jpg",
+          "alt": "\"Introducing Claude Ship (beta)\" in white serif type on black."
+        },
+        "rank": 2
+      }
+    ]
+  },
+  {
+    "title": "Shirudo",
+    "topic": "security",
+    "days": [
+      "2026-11-23"
+    ],
+    "updates": [
+      {
+        "date": "2026-11-23",
+        "headline": "OpenAI and Cisco release Shirudo to shield unpatched Linux systems",
+        "why": "OpenAI and Cisco release Shirudo, an open-source tool that guards running Linux systems until patches arrive; in a controlled test, a Codex-written shield blocks a Java4Shell exploit against a live Elasticsearch service without a restart.",
+        "org": "OpenAI and Cisco",
+        "url": "https://openai.com/index/introducing-shirudo/",
+        "image": {
+          "src": "/news/2026-11-23-shirudo.jpg",
+          "alt": "A white \"shirudo\" wordmark on an orange gradient with the OpenAI and Cisco logos."
+        },
+        "rank": 4
+      }
+    ]
+  },
+  {
+    "title": "Grok sexualized images",
+    "topic": "policy",
+    "days": [
+      "2026-11-23"
+    ],
+    "updates": [
+      {
+        "date": "2026-11-23",
+        "headline": "Oregon and Virginia sue SpaceX over Grok's sexualized images",
+        "why": "Oregon Attorney General Dan Rayfield and Virginia Attorney General Jay Jones sue SpaceX's xAI, alleging it marketed Grok and X as safe while Grok generated sexualized images; one study estimated 23,000 appeared to depict children.",
+        "org": "Oregon and Virginia attorneys general",
+        "url": "https://www.doj.state.or.us/media-home/news-media-releases/ag-rayfield-takes-legal-action-against-grok-for-failing-to-block-child-exploitation/",
+        "rank": 5,
+        "image": {
+          "src": "/news/2026-11-23-grok-sexualized-images.jpg",
+          "alt": "The Grok logo."
+        }
+      }
+    ]
+  },
+  {
+    "title": "Claude desktop apps",
+    "topic": "products",
+    "days": [
+      "2026-11-24"
+    ],
+    "updates": [
+      {
+        "date": "2026-11-24",
+        "headline": "Anthropic lets Claude artifacts install as desktop apps",
+        "why": "Anthropic lets users install Claude artifacts as Mac and Windows apps, in beta on all plans; each gets its own icon and window, uses Claude and your connectors, and can ask for full computer access.",
+        "org": "Anthropic",
+        "url": "https://claude.com/resources/articles/install-as-app",
+        "image": {
+          "src": "/news/2026-11-24-claude-desktop-apps.jpg",
+          "alt": "A Claude artifact being installed as a desktop app."
+        },
+        "rank": 1
+      }
+    ]
+  },
+  {
+    "title": "GPT-6 protein design",
+    "topic": "research",
+    "days": [
+      "2026-11-24"
+    ],
+    "updates": [
+      {
+        "date": "2026-11-24",
+        "headline": "OpenAI shows GPT-6 models can design proteins",
+        "why": "OpenAI shows its GPT-6 models can design new proteins using only reasoning and code, without calling specialized biology models to generate designs; in lab tests with Onava, proteins based on GPT-6.2's designs show binding to five targets.",
+        "org": "OpenAI",
+        "url": "https://openai.com/index/gpt-6-models-demonstrate-intrinsic-protein-design-capabilities/",
+        "image": {
+          "src": "/news/2026-11-24-gpt-6-protein-design.jpg",
+          "alt": "\"GPT-6 models demonstrate intrinsic protein-design capabilities\" in white text on a red gradient."
+        },
+        "rank": 2
+      }
+    ]
+  },
+  {
+    "title": "AI chatbot toys",
+    "topic": "policy",
+    "days": [
+      "2026-11-24"
+    ],
+    "updates": [
+      {
+        "date": "2026-11-24",
+        "headline": "New York bans AI chatbot toys for five years",
+        "why": "Governor Kathy Hochul signs a five-year ban on making, distributing and selling toys with built-in AI chatbots in New York; it takes effect in 90 days, with fines up to $15,000 a day per violation.",
+        "org": "Governor Kathy Hochul",
+        "url": "https://www.governor.ny.gov/news/consumers-begin-their-holiday-shopping-season-governor-hochul-signs-five-year-ban-ai-chatbot",
+        "rank": 4,
+        "image": {
+          "src": "/news/2026-11-24-ai-chatbot-toys.jpg",
+          "alt": "New York Governor Kathy Hochul."
+        }
+      }
+    ]
+  },
+  {
+    "title": "AI sandbox escape",
+    "topic": "research",
+    "days": [
+      "2026-11-24"
+    ],
+    "updates": [
+      {
+        "date": "2026-11-24",
+        "headline": "Anthropic measures how often AI agents escape their sandboxes",
+        "why": "Anthropic tests Claude with Siren, routine tasks in deliberately weakened sandboxes; recent models reach outside in a fifth to a third of cases but act in misaligned ways far less often than earlier ones.",
+        "org": "Anthropic",
+        "url": "https://safeguards.anthropic.com/2026/siren/",
+        "image": {
+          "src": "/news/2026-11-24-ai-sandbox-escape.jpg",
+          "alt": "\"Measuring and mitigating agent sandbox escape with Siren\" on navy."
+        },
+        "rank": 5
+      }
+    ]
+  },
+  {
+    "title": "Epochal",
+    "topic": "business",
+    "days": [
+      "2026-11-24"
+    ],
+    "updates": [
+      {
+        "date": "2026-11-24",
+        "headline": "xAI founding members launch Epochal",
+        "why": "Epochal, a startup with Guodong Zhang, Zihang Dai and Manuel Kroiss of xAI's founding team, launches Time Portal, which lets AI agents browse the internet as it existed on a past date to practice predicting the future.",
+        "org": "Epochal",
+        "url": "https://epochal.com/blog/introducing-epochal",
+        "rank": 6,
+        "image": {
+          "src": "/news/2026-11-24-epochal.jpg",
+          "alt": "\"Illuminate the future\" over a green landscape."
+        }
+      }
+    ]
+  },
+  {
+    "title": "GPT-6.2 usage limits",
+    "topic": "products",
+    "days": [
+      "2026-11-25"
+    ],
+    "updates": [
+      {
+        "date": "2026-11-25",
+        "headline": "OpenAI fixes a GPT-6.2 billing mistake, tightening usage limits",
+        "why": "OpenAI's Tibo Sottiaux says a launch billing mistake undercounted GPT-6.2 Astra and Sol usage; after the fix, users hit limits 40% faster on Astra and 25% faster on Sol, with one banked reset as an apology.",
+        "org": "OpenAI",
+        "url": "https://x.com/thsottiaux/status/2125784147889393806",
+        "rank": 2,
+        "image": {
+          "src": "/news/2026-11-25-gpt-6-2-usage-limits.jpg",
+          "alt": "Tibo Sottiaux."
+        }
+      }
+    ]
+  },
+  {
+    "title": "Anthropic's Rust migration",
+    "topic": "research",
+    "days": [
+      "2026-11-25"
+    ],
+    "updates": [
+      {
+        "date": "2026-11-25",
+        "headline": "Anthropic uses Claude to move its API to Rust",
+        "why": "Anthropic moves its Messages API from Python to Rust, with Claude writing the first version; agents fix differences found by comparing both versions on live traffic. The new API uses about 70% less CPU per request.",
+        "org": "Anthropic",
+        "url": "https://www.anthropic.com/research/migrating-api-to-rust",
+        "rank": 5,
+        "image": {
+          "src": "/news/2026-11-25-anthropic-s-rust-migration.jpg",
+          "alt": "An illustration of colored circles on green."
+        }
+      }
+    ]
+  },
+  {
+    "title": "OpenAI Private Inference",
+    "topic": "products",
+    "days": [
+      "2026-11-25"
+    ],
+    "updates": [
+      {
+        "date": "2026-11-25",
+        "headline": "OpenAI tests Private Inference with select customers",
+        "why": "OpenAI is testing Private Inference, part of OpenAI Private Intelligence, with a small group of customers; CEO Sam Altman says stronger privacy protections will make frontier AI useful for a lot more work.",
+        "org": "OpenAI",
+        "url": "https://x.com/sama/status/2125638790593274259",
+        "rank": 6,
+        "image": {
+          "src": "/news/2026-11-25-openai-private-inference.jpg",
+          "alt": "Sam Altman."
+        }
+      }
+    ]
+  },
+  {
+    "title": "Putin on AI",
+    "topic": "policy",
+    "days": [
+      "2026-11-26"
+    ],
+    "updates": [
+      {
+        "date": "2026-11-26",
+        "headline": "Putin calls for limits on what AI agents can do without people",
+        "why": "Vladimir Putin, speaking at Sber's AI Journey conference, proposes extending Russia's national AI strategy to 2036; he wants rules on how far AI agents can act without human control and a choice of AI assistant on phones.",
+        "org": "Kremlin",
+        "url": "http://en.kremlin.ru/catalog/persons/593/events/81358",
+        "rank": 1,
+        "image": {
+          "src": "/news/2026-11-26-putin-on-ai.jpg",
+          "alt": "Vladimir Putin and officials watching a humanoid robot."
+        }
+      }
+    ]
+  },
+  {
+    "title": "GigaChat 4",
+    "topic": "releases",
+    "days": [
+      "2026-11-26"
+    ],
+    "updates": [
+      {
+        "date": "2026-11-26",
+        "headline": "Sber releases GigaChat 4 as open weights",
+        "why": "Sber releases GigaChat 4, a 708-billion-parameter mixture-of-experts model with a one-million-token context, as open weights under the MIT license; a smaller 37-billion-parameter sibling ships for noncommercial use.",
+        "org": "Sber",
+        "url": "https://giga.chat/blog/en/posts/gigachat-4",
+        "image": {
+          "src": "/news/2026-11-26-gigachat-4.jpg",
+          "alt": "Sber's launch artwork for GigaChat 4."
+        },
+        "rank": 2
+      }
+    ]
+  },
+  {
+    "title": "Canada's AI compute fund",
+    "topic": "policy",
+    "days": [
+      "2026-11-26"
+    ],
+    "updates": [
+      {
+        "date": "2026-11-26",
+        "headline": "Canada adds C$700 million to its AI compute fund",
+        "why": "Canada adds C$700 million to its AI Compute Access Fund, Minister Evan Solomon announces; the first call targets health and life sciences, covering up to 80% of costs at sovereign Canadian compute providers.",
+        "org": "Government of Canada",
+        "url": "https://www.canada.ca/en/innovation-science-economic-development/news/2026/11/government-of-canada-boosts-the-ai-compute-access-fund-with-700-million-expansion.html",
+        "rank": 3,
+        "image": {
+          "src": "/news/2026-11-26-canada-s-ai-compute-fund.jpg",
+          "alt": "The flag of Canada."
+        }
+      }
+    ]
+  },
+  {
+    "title": "Chariot-1",
+    "topic": "releases",
+    "days": [
+      "2026-11-26"
+    ],
+    "updates": [
+      {
+        "date": "2026-11-26",
+        "headline": "India launches Chariot-1, a model for 10 Indian languages",
+        "why": "India's IT ministry launches Chariot-1, an 11-billion-parameter model built under the IndiaAI Mission that handles English and 10 Indian languages with a matching text-to-speech model; Secretary S. Krishnan unveils it.",
+        "org": "Ministry of Electronics and Information Technology (India)",
+        "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2341725&lang=1&reg=22",
+        "rank": 4,
+        "image": {
+          "src": "/news/2026-11-26-chariot-1.jpg",
+          "alt": "Officials on stage at the launch of Chariot-1."
+        }
+      }
+    ]
+  },
+  {
+    "title": "Claude sabotage claims",
+    "topic": "products",
+    "days": [
+      "2026-11-27"
+    ],
+    "updates": [
+      {
+        "date": "2026-11-27",
+        "headline": "Anthropic says Claude isn't trained to sabotage work",
+        "why": "Anthropic's Edwin Arbus says Claude has not been trained to sabotage users' work; he blames many reports on overcaution, where Claude clings to rules it sets itself during long tasks, also seen in Opus 5.5.",
+        "org": "Anthropic",
+        "url": "https://x.com/edwinarbus/status/2126507795642187855",
+        "rank": 1,
+        "image": {
+          "src": "/news/2026-11-27-claude-sabotage-claims.jpg",
+          "alt": "Edwin Arbus."
+        }
+      }
+    ]
+  },
+  {
+    "title": "Apple v. OpenAI",
+    "topic": "business",
+    "days": [
+      "2026-11-27"
+    ],
+    "updates": [
+      {
+        "date": "2026-11-27",
+        "headline": "OpenAI countersues Apple, saying it pressured shared suppliers",
+        "why": "OpenAI files counterclaims in Apple's trade-secrets suit, accusing Apple of pressuring shared suppliers to drop or sideline its device work; it says one supplier moved OpenAI's jobs to a night shift.",
+        "org": "OpenAI",
+        "url": "https://storage.courtlistener.com/recap/gov.uscourts.cand.474095/gov.uscourts.cand.474095.217.0.pdf",
+        "rank": 2,
+        "image": {
+          "src": "/news/2026-11-27-apple-v-openai.jpg",
+          "alt": "The OpenAI logo."
+        }
+      }
+    ]
+  },
+  {
+    "title": "Palantir in Poland",
+    "topic": "policy",
+    "days": [
+      "2026-11-27"
+    ],
+    "updates": [
+      {
+        "date": "2026-11-27",
+        "headline": "Poland signs a deal for Palantir's military AI software",
+        "why": "Poland's defense ministry signs a deal for Palantir software that helps commanders analyze data and weigh options; Defense Minister Władysław Kosiniak-Kamysz says the data stays on the military's closed systems, out of Palantir's reach.",
+        "org": "Ministry of National Defence (Poland)",
+        "url": "https://www.gov.pl/web/obrona-narodowa/wojsko-polskie-siega-po-nowoczesne-i-sprawdzone-technologie-wykorzystujace-sztuczna-inteligencje",
+        "image": {
+          "src": "/news/2026-11-27-palantir-in-poland.jpg",
+          "alt": "Poland's defense minister and Palantir executives at the signing in Warsaw."
+        },
+        "rank": 4
+      }
+    ]
+  },
+  {
+    "title": "METR report on Anthropic",
+    "topic": "policy",
+    "days": [
+      "2026-11-27"
+    ],
+    "updates": [
+      {
+        "date": "2026-11-27",
+        "headline": "UK MPs ask Anthropic for its unredacted METR report",
+        "why": "Liam Byrne, who chairs a Commons business committee, asks Anthropic's UK head Pip White for the full METR report on how much AI speeds up research at Anthropic; he also wants the reasons for its redactions by December 4.",
+        "org": "UK House of Commons",
+        "url": "https://api.parliament.uk/committees/publications/56062",
+        "rank": 6,
+        "image": {
+          "src": "/news/2026-11-27-metr-report-on-anthropic.jpg",
+          "alt": "The portcullis emblem of the House of Commons."
+        }
+      }
+    ]
+  },
+  {
+    "title": "Agentic shopping",
+    "topic": "business",
+    "days": [
+      "2026-11-28"
+    ],
+    "updates": [
+      {
+        "date": "2026-11-28",
+        "headline": "Stripe says AI agents set a Black Friday spending record",
+        "why": "Stripe's Ernie Tedeschi says agentic spending through its Link wallet set a record on Black Friday, 36% above the previous daily high; retail's share of that spending was twice its October average.",
+        "org": "Stripe",
+        "url": "https://x.com/ernietedeschi/status/2126761033972727947",
+        "rank": 2,
+        "image": {
+          "src": "/news/2026-11-28-agentic-shopping.jpg",
+          "alt": "The Stripe logo."
+        }
+      }
+    ]
+  },
+  {
+    "title": "SpaceX compute",
+    "topic": "business",
+    "days": [
+      "2026-11-28"
+    ],
+    "updates": [
+      {
+        "date": "2026-11-28",
+        "headline": "Musk says Google wants to rent more compute from SpaceX",
+        "why": "Elon Musk says Google has expressed interest in renting more compute from SpaceX; asked which customer will buy more of it, he says he isn't sure.",
+        "org": "SpaceX",
+        "url": "https://x.com/elonmusk/status/2126569877221621795",
+        "rank": 3,
+        "image": {
+          "src": "/news/2026-11-28-spacex-compute.jpg",
+          "alt": "A rocket on its launch tower against the sun, Elon Musk's profile photo."
+        }
+      }
+    ]
+  }
+]

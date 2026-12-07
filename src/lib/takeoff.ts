@@ -40,31 +40,40 @@ export const takeoffSchema = z.object({
     up: z.array(force),
     down: z.array(force),
   }),
+  /** Pew's yearly question on whether AI in daily life makes Americans more excited or more concerned, in percent. */
+  sentiment: z.object({
+    source: z.string().min(1),
+    url: z.url(),
+    date: isoDate,
+    excited: z.number().min(0).max(100),
+    both: z.number().min(0).max(100),
+    concerned: z.number().min(0).max(100),
+  }),
 });
 export type Takeoff = z.infer<typeof takeoffSchema>;
 
 export const loadTakeoff = (): Takeoff => takeoffSchema.parse(data);
 
 /** How many times faster than its baseline a signal must move to climb one zone. */
-export const PACE_PER_ZONE = 8;
+export const PACE_PER_ZONE = 2;
 
 /**
- * 50 is the old pace on every signal, and Steady is within about 1.5 times of it either way (45–55, like
- * Fear & Greed's Neutral). The extremes are narrow: Singularity needs about 28 times the old pace on
- * average (90), AI winter about 28 times slower (10).
+ * 50 is the old pace on every signal, and Steady is within about 15% of it either way (45–55, like
+ * Fear & Greed's Neutral). The extremes are narrow: Singularity needs about 3 times the old pace on
+ * average (90), AI winter about 3 times slower (10).
  */
 export const ZONES = [
-  { name: "AI winter", from: 0, to: 10, color: "#9db3c9", means: "AI, and the work done by AI, has all but stopped improving." },
+  { name: "AI winter", from: 0, to: 10, color: "#9db3c9", means: "AI, and the work done by AI, is improving at a third of its old pace or less." },
   { name: "Slow takeoff", from: 10, to: 45, color: "#8fbc9a", means: "AI, and the work done by AI, keeps improving, but more slowly than it used to." },
   { name: "Steady", from: 45, to: 55, color: "#e2c06a", means: "AI, and the work done by AI, is improving at about the pace it used to." },
   { name: "Fast takeoff", from: 55, to: 90, color: "#df7a45", means: "AI, and the work done by AI, is improving faster than it used to." },
-  { name: "Singularity", from: 90, to: 100, color: "#b8392c", means: "AI, and the work done by AI, is improving dozens of times faster than it used to." },
+  { name: "Singularity", from: 90, to: 100, color: "#b8392c", means: "AI, and the work done by AI, is improving three or more times faster than it used to." },
 ] as const;
 export type Zone = (typeof ZONES)[number];
 
 export const zoneFor = (score: number): Zone => ZONES.find((z) => score < z.to) ?? ZONES[ZONES.length - 1];
 
-/** The average pace a score stands for, against the old pace: 63 is about 3 times, 37 about 1/3. */
+/** The average pace a score stands for, against the old pace: 75 is twice, 25 half. */
 export function paceFor(score: number) {
   const f = PACE_PER_ZONE ** ((score - 50) / 25);
   if (f >= 1.25) return `about ${f < 2 ? f.toFixed(1) : Math.round(f)} times its earlier pace`;
@@ -72,7 +81,7 @@ export function paceFor(score: number) {
   return f > 0.4 ? "about half its earlier pace" : `about 1/${Math.round(1 / f)} of its earlier pace`;
 }
 
-/** 0–100 from how many times faster than its baseline a signal moves: 1× is 50, 8× is 75, 1/8× is 25. */
+/** 0–100 from how many times faster than its baseline a signal moves: 1× is 50, 2× is 75, 1/2× is 25. */
 export const scoreFor = (speed: number) =>
   Math.min(100, Math.max(0, 50 + (25 * Math.log(Math.max(speed, 1e-6))) / Math.log(PACE_PER_ZONE)));
 

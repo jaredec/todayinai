@@ -1,4 +1,4 @@
-import { arcPath, polar, zoneArcs } from "@/lib/gauge";
+import { arcPath, type GaugeZone, polar, zoneArcs } from "@/lib/gauge";
 
 const CX = 150;
 const CY = 150;
@@ -7,7 +7,17 @@ const BAND = 34;
 const HUB = 25;
 
 /** A dial in the style of the Fear & Greed Index: thick gray zones named along the arc, the current one in its color, the reading in the hub. */
-export function Gauge({ fraction, value, zone }: { fraction: number; value: string; zone: string }) {
+export function Gauge({
+  fraction,
+  value,
+  zone,
+  zones,
+}: {
+  fraction: number;
+  value: string;
+  zone: string;
+  zones: readonly GaugeZone[];
+}) {
   const inner = R - BAND / 2;
   const ticks = Array.from({ length: 51 }, (_, k) => {
     const a = Math.PI - (k / 50) * Math.PI;
@@ -15,7 +25,7 @@ export function Gauge({ fraction, value, zone }: { fraction: number; value: stri
     const [x2, y2] = polar(CX, CY, inner - (k % 10 ? 8 : 13), a);
     return <line key={k} x1={x1} y1={y1} x2={x2} y2={y2} stroke="rgba(0,0,0,.2)" strokeWidth={k % 10 ? 0.7 : 1.1} />;
   });
-  const arcs = zoneArcs(CX, CY, R);
+  const arcs = zoneArcs(CX, CY, R, zones);
   return (
     <svg className="gauge" viewBox="0 0 300 180" aria-hidden="true">
       {arcs.map(({ zone: z, d, mid }, i) => {

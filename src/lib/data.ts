@@ -3,7 +3,10 @@ import breakthroughs from "../../data/breakthroughs.json";
 import daily from "../../data/daily.json";
 import releases from "../../data/releases.json";
 import meta from "../../data/meta.json";
+import discussions from "../../data/discussions.json";
 import problems from "../../data/problems.json";
+import models from "../../data/models.json";
+import rankings from "../../data/rankings.json";
 import { DAILY_FIELDS, FIELDS, SCIENCES } from "./logos";
 import { makeSeries, type AiEvent, type Meta, type Series, type Track } from "./metrics";
 import { loadTakeoff, type Takeoff } from "./takeoff";
@@ -14,6 +17,8 @@ export const eventsSchema = z.array(
   z.object({
     date: isoDate,
     title: z.string().min(1),
+    /** What happened, in a few plain words, for the Today page. */
+    headline: z.string().min(1).optional(),
     org: z.string().min(1),
     why: z.string().min(1),
     field: z.enum(FIELDS).optional(),
@@ -28,6 +33,7 @@ export const dailySchema = z.array(
   z.object({
     date: isoDate,
     title: z.string().min(1),
+    headline: z.string().min(1).optional(),
     org: z.string().min(1),
     why: z.string().min(1),
     field: z.enum(DAILY_FIELDS),
@@ -37,6 +43,38 @@ export const dailySchema = z.array(
   }),
 );
 export type Daily = z.infer<typeof dailySchema>[number];
+
+export const NEWS_TOPICS = ["releases", "products", "policy", "security", "business", "research"] as const;
+export type NewsTopic = (typeof NEWS_TOPICS)[number];
+
+/**
+ * What the AI world is discussing: each a running story with its developments, shown on every day in `days`, the
+ * most discussed first.
+ */
+export const discussionsSchema = z.array(
+  z.object({
+    title: z.string().min(1),
+    topic: z.enum(NEWS_TOPICS),
+    days: z.array(isoDate).min(1),
+    updates: z
+      .array(
+        z.object({
+          date: isoDate,
+          headline: z.string().min(1).optional(),
+          why: z.string().min(1),
+          org: z.string().min(1),
+          url: z.url(),
+          /** Its place among the day's AI topics most discussed on X, 1 first. */
+          rank: z.int().positive().optional(),
+          /** The story's image, saved in `public/news`, picked as `.github/curate.md` says. */
+          image: z.object({ src: z.string().regex(/^\/news\//), alt: z.string() }).optional(),
+        }),
+      )
+      .min(1),
+  }),
+);
+export type Discussion = z.infer<typeof discussionsSchema>[number];
+export const loadDiscussions = () => discussionsSchema.parse(discussions);
 
 /** Our ranking of reachable open problems in each science, most important first, marked when one is solved. */
 export const problemsSchema = z.array(
@@ -48,6 +86,41 @@ export const problemsSchema = z.array(
   }),
 );
 export type Problem = z.infer<typeof problemsSchema>[number];
+
+/**
+ * The leading models on the best benchmark in each category, rebuilt from each source's own data by `npm run models`,
+ * with its date: the source's own when it gives one, else the day it was read. `low` and `high` are its interval.
+ */
+export const modelsSchema = z.object({
+  benchmarks: z.array(
+    z.object({
+      category: z.string().min(1),
+      name: z.string().min(1),
+      about: z.string().min(1),
+      url: z.url(),
+      date: isoDate,
+      unit: z.enum(["", "%"]),
+      rows: z
+        .array(
+          z.object({
+            model: z.string().min(1),
+            lab: z.string().min(1),
+            agent: z.string().min(1).optional(),
+            score: z.number(),
+            low: z.number().optional(),
+            high: z.number().optional(),
+          }),
+        )
+        .min(1),
+    }),
+  ),
+});
+export type Models = z.infer<typeof modelsSchema>;
+export const loadModels = () => modelsSchema.parse(models);
+
+/** Each day `npm run models` ran, the models on each benchmark in order. */
+export const rankingsSchema = z.record(isoDate, z.record(z.string(), z.array(z.string())));
+export const loadRankings = () => rankingsSchema.parse(rankings);
 
 export const metaSchema = z.object({
   asOf: isoDate,

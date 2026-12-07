@@ -1,7 +1,8 @@
 import type { Daily } from "@/lib/data";
 import { formatDay, toDay, type AiEvent } from "@/lib/metrics";
+import { Star } from "./Star";
 
-type Item = { date: string; title: string; org: string; why: string; url?: string; added?: string; breakthrough?: boolean };
+type Item = { date: string; title: string; headline?: string; org: string; why: string; url?: string; added?: string; breakthrough?: boolean };
 
 /**
  * Every entry newest day first, and within a day newest announced first: the day's entries in reverse file order, with
@@ -61,15 +62,5 @@ export function Log({ date, items, days }: { date?: string; items: Item[]; days:
         )}
       </ul>
     </section>
-  );
-}
-
-/** A hand-drawn star that takes the place of the bullet for breakthroughs. */
-function Star({ className = "star" }: { className?: string }) {
-  return (
-    <svg className={className} viewBox="0 0 24 24" role="img" aria-label="Breakthrough">
-      <title>Breakthrough</title>
-      <path d="M12.6 1.8Q15.4 10.8 19.2 21.2Q10.2 16.4 2.2 9.8Q12.4 10.6 22 8.4Q13.2 15.6 4.8 20.6Q8.4 10.4 13.4 1.2" />
-    </svg>
   );
 }

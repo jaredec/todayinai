@@ -148,8 +148,9 @@ async function repos(seen: Record<string, string>): Promise<Item[]> {
 }
 
 /**
- * Leads a Grok Bot files from X as issues titled "Lead: …" or "Urgent lead: …" in this repository. Only issues
- * opened by the repository's owner count, since anyone can open one.
+ * Leads a Grok Bot files from X as issues titled "Lead: …" or "Urgent lead: …" in this repository, and its daily list
+ * of the AI topics most discussed on X, titled "Top stories: …". Only issues opened by the repository's owner count,
+ * since anyone can open one.
  */
 async function botLeads(): Promise<{ issue: number; candidate: Candidate }[]> {
   const repo = process.env.GITHUB_REPOSITORY;
@@ -165,19 +166,20 @@ async function botLeads(): Promise<{ issue: number; candidate: Candidate }[]> {
     pull_request?: unknown;
   }[];
   return issues
-    .filter((i) => !i.pull_request && /^(urgent )?lead:/i.test(i.title) && !i.labels.some((l) => l.name === QUEUED))
+    .filter((i) => !i.pull_request && /^((urgent )?lead|top stories):/i.test(i.title) && !i.labels.some((l) => l.name === QUEUED))
     .map((i) => {
       const body = i.body ?? "";
       const links = body.match(/https?:\/\/[^\s)>\]]+/g) ?? [];
+      const stories = /^top stories:/i.test(i.title);
       return {
         issue: i.number,
         candidate: {
-          url: links.find((u) => !/(^|\.)(x|twitter)\.com\//.test(u)) ?? links[0] ?? i.html_url,
-          title: i.title.replace(/^(urgent )?lead:\s*/i, ""),
+          url: stories ? i.html_url : (links.find((u) => !/(^|\.)(x|twitter)\.com\//.test(u)) ?? links[0] ?? i.html_url),
+          title: stories ? i.title : i.title.replace(/^(urgent )?lead:\s*/i, ""),
           note: body.slice(0, 300).replace(/\s+/g, " "),
-          detail: body.slice(0, 2000),
+          detail: body.slice(0, stories ? 6000 : 2000),
           urgent: /^urgent/i.test(i.title),
-          source: "X via Grok Bot",
+          source: stories ? "X top stories via Grok Bot" : "X via Grok Bot",
           foundAt: now.toISOString(),
         },
       };
