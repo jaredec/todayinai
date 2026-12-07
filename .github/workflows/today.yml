@@ -3,7 +3,7 @@ name: Today in AI
 # Started hourly by heartbeat.yml: the finder screens new leads; when enough is waiting, Claude checks them and
 # publishes; each morning the previous day goes out to X as one post. Twice a day a sweep rebuilds the Models page from
 # the benchmarks and has Claude check whatever leads are waiting, past the daily limits.
-# An "Urgent lead:" issue from the owner (filed by a Grok Bot watching X) starts a run at once.
+# An "Urgent lead:" or "Top stories:" issue from the owner (filed by his Grok Bots) starts a run at once.
 on:
   issues:
     types: [opened]
@@ -30,7 +30,7 @@ env:
 
 jobs:
   find:
-    if: ${{ inputs.mode != 'sweep' && (github.event_name != 'issues' || (github.event.issue.user.login == github.repository_owner && startsWith(github.event.issue.title, 'Urgent lead:'))) }}
+    if: ${{ inputs.mode != 'sweep' && (github.event_name != 'issues' || (github.event.issue.user.login == github.repository_owner && (startsWith(github.event.issue.title, 'Urgent lead:') || startsWith(github.event.issue.title, 'Top stories:')))) }}
     runs-on: ubuntu-latest
     timeout-minutes: 15
     outputs:

@@ -353,7 +353,7 @@ async function main() {
   writeStatus(status);
   const runsToday = status.curateDay === etDay(now) ? (status.curateRuns ?? 0) : 0;
   const hoursSince = status.lastCurate ? (now.getTime() - Date.parse(status.lastCurate)) / 36e5 : Infinity;
-  const urgent = candidates.some((c) => c.urgent);
+  const urgent = candidates.some((c) => c.urgent || /top stories/i.test(c.source));
   const due = candidates.length > 0 && (urgent || (runsToday < MAX_RUNS_PER_DAY && hoursSince >= MIN_GAP_HOURS));
   setOutput("curate", due ? "true" : "false");
   setOutput("pending", String(candidates.length));
