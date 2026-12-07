@@ -115,8 +115,10 @@ export function Ribbon() {
             const title = `${g.name}, ${g.change < 0 ? "down" : "up"} at the ${day(g.date)} close (${markets.source})`;
             const row = (
               <>
-                <span>{g.label}</span>
-                <span className={s.price}>{g.close ? g.close.toFixed(2) : `avg. of ${g.symbols.length}`}</span>
+                <span data-wide={!g.close || undefined}>{g.label}</span>
+                <span className={s.price} data-avg={!g.close || undefined}>
+                  {g.close ? g.close.toFixed(2) : `avg. of ${g.symbols.length}`}
+                </span>
                 <span className={s.moved} data-up={g.change >= 0}>
                   {pct(g.change)}
                 </span>

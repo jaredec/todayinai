@@ -1183,20 +1183,54 @@ img.photo,
     margin-bottom: 12px;
   }
   .ribbon {
-    grid-template-columns: none;
-    grid-auto-columns: min(300px, 84%);
-    grid-auto-flow: column;
+    grid-template-columns: minmax(0, 1fr) auto;
     width: calc(100% - 56px);
-    overflow-x: auto;
-    scroll-snap-type: x mandatory;
-    scrollbar-width: none;
-  }
-  .ribbon::-webkit-scrollbar {
-    display: none;
+    padding: 12px 0 14px;
   }
   .ribbon > div {
-    padding: 0 20px;
-    scroll-snap-align: start;
+    grid-template-rows: auto 60px;
+    padding: 0 0 0 16px;
+  }
+  .ribbon > div:first-child {
+    padding: 0 16px 0 0;
+  }
+  .ribbon > div:last-child {
+    grid-column: 1 / -1;
+    grid-template-rows: auto auto;
+    margin-top: 12px;
+    padding: 12px 0 0;
+    border-top: 1px solid #ebebeb;
+    border-left: 0;
+  }
+  .ribbon h2 {
+    white-space: nowrap;
+  }
+  .quotes li > * {
+    grid-template-columns: minmax(0, 1fr) auto 44px;
+    column-gap: 10px;
+  }
+  .quotes [data-wide] {
+    grid-column: span 2;
+  }
+  .quotes [data-avg] {
+    display: none;
+  }
+  .dial {
+    flex-direction: column;
+    justify-content: center;
+    gap: 2px;
+  }
+  .dial svg {
+    height: 42px;
+  }
+  .dial b {
+    font-size: 13px;
+  }
+  .dial p span {
+    display: none;
+  }
+  .feel {
+    gap: 8px;
   }
   .mark,
   .feats .mark {
@@ -1230,5 +1264,17 @@ img.photo,
   }
   .tabs button {
     flex: none;
+  }
+}
+
+@media (max-width: 359px) {
+  .quotes li > * {
+    grid-template-columns: minmax(0, 1fr) 44px;
+  }
+  .quotes .price {
+    display: none;
+  }
+  .quotes [data-wide] {
+    grid-column: auto;
   }
 }
