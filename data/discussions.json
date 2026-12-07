@@ -12,7 +12,8 @@
       "2026-12-02",
       "2026-12-03",
       "2026-12-04",
-      "2026-12-05"
+      "2026-12-05",
+      "2026-12-06"
     ],
     "updates": [
       {
@@ -117,6 +118,19 @@
         "image": {
           "src": "/news/2026-12-05-joint-statement-cryptography.jpg",
           "alt": "\"Joint statement from OpenAI and Anthropic on recent advances in cryptography\" in white text over a purple and blue gradient."
+        }
+      },
+      {
+        "date": "2026-12-06",
+        "headline": "NSA weighs limits on AI cryptography research",
+        "why": "Reuters reports the NSA is weighing security clearances for AI cryptography work and a first look at significant code-breaking findings, after Google, OpenAI and Anthropic paused that research at its request.",
+        "org": "Reuters",
+        "url": "https://www.cnbc.com/2026/12/06/nsa-ai-restrictions-cryptography.html",
+        "rank": 1,
+        "image": {
+          "src": "/news/2026-12-06-ai-and-encryption.jpg",
+          "alt": "An image from a post about the NSA report.",
+          "from": "https://pbs.twimg.com/media/HY5QQDxWEAAeov5.jpg"
         }
       }
     ]
