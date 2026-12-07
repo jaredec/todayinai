@@ -1,8 +1,8 @@
 name: Today in AI
 
 # Started hourly by heartbeat.yml: the finder screens new leads; when enough is waiting, Claude checks them and
-# publishes; each morning the previous day goes out to X as one post. Twice a day Claude also runs a full sweep of its own,
-# and the Models page is rebuilt from the benchmarks.
+# publishes; each morning the previous day goes out to X as one post. Twice a day a sweep rebuilds the Models page from
+# the benchmarks and has Claude check whatever leads are waiting, past the daily limits.
 # An "Urgent lead:" issue from the owner (filed by a Grok Bot watching X) starts a run at once.
 on:
   issues:
@@ -10,7 +10,7 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: "find: screen leads; sweep: Claude searches on its own too"
+        description: "find: screen leads; sweep: rebuild the Models page and check every waiting lead"
         type: choice
         options: [find, sweep]
         default: find
@@ -89,16 +89,21 @@ jobs:
           cp .finder/candidates.json "$RUNNER_TEMP/handled.json"
           cp -r .finder-state/log .finder/log 2>/dev/null || true
           echo "day=$(TZ=America/New_York date +%Y-%m-%d)" >> "$GITHUB_OUTPUT"
-          echo "mode=$([ "$SWEEP" = true ] && echo sweep || echo candidates)" >> "$GITHUB_OUTPUT"
-      - uses: anthropics/claude-code-action@v1
+          node -e '
+            const c = JSON.parse(require("fs").readFileSync(".finder/candidates.json", "utf8"));
+            console.log(`pending=${c.length}`);
+            console.log(`hard=${c.some((l) => l.urgent || /top stories/i.test(l.source))}`);
+          ' >> "$GITHUB_OUTPUT"
+      - if: steps.prep.outputs.pending != '0'
+        uses: anthropics/claude-code-action@v1
         with:
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           github_token: ${{ secrets.GITHUB_TOKEN }}
           allowed_bots: github-actions
           prompt: |
-            Follow .github/curate.md. Mode: ${{ steps.prep.outputs.mode }}. Today is ${{ steps.prep.outputs.day }} (US Eastern).
+            Follow .github/curate.md. Today is ${{ steps.prep.outputs.day }} (US Eastern).
           claude_args: |
-            --model ${{ (env.SWEEP == 'true' || github.event_name == 'issues') && (vars.CURATE_MODEL || 'claude-opus-5-5') || (vars.LEAD_MODEL || 'claude-sonnet-5-5') }}
+            --model ${{ steps.prep.outputs.hard == 'true' && (vars.CURATE_MODEL || 'claude-opus-5-5') || (vars.LEAD_MODEL || 'claude-sonnet-5-5') }}
             --max-turns 150
             --allowedTools "Read,Edit,Write,Glob,Grep,WebSearch,WebFetch,Bash(npm run validate-data)"
       - name: Publish
@@ -114,7 +119,7 @@ jobs:
           npm run build
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          head -n1 .finder/summary.md > "$RUNNER_TEMP/msg" 2>/dev/null || echo "Update the Today page" > "$RUNNER_TEMP/msg"
+          head -n1 .finder/summary.md > "$RUNNER_TEMP/msg" 2>/dev/null || echo "Refresh the Models page" > "$RUNNER_TEMP/msg"
           git add data posts public/logos public/news
           git commit -qF "$RUNNER_TEMP/msg"
           if [ "$PUBLISH_MODE" = push ]; then
@@ -134,6 +139,7 @@ jobs:
         run: |
           gh issue create --title "Needs a look: ${{ steps.prep.outputs.day }}" --body-file .finder/flags.md
       - name: Settle finder state
+        if: steps.prep.outputs.pending != '0'
         working-directory: .finder-state
         run: |
           ../node_modules/.bin/tsx ../scripts/automation/settle.ts "$RUNNER_TEMP/handled.json" ../.finder/summary.md

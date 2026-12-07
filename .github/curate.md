@@ -6,11 +6,11 @@ Every turn costs the whole conversation again, so keep it small: don't read a da
 
 ## What you're given
 
-- The run's mode and today's date (US Eastern) are in the prompt.
+- Today's date (US Eastern) is in the prompt.
 - `.finder/candidates.json` lists leads from a cheap hourly screener: a URL, a short title, a note, where it was found and sometimes a `detail` (for a repository commit, its message and raw links to the files it added). The screener keeps anything borderline, so most leads won't qualify, and its notes can be wrong. A lead marked `urgent` may be historic: give it your full attention.
 - `.finder/log/` holds the summaries of the last week's runs, each ending with the leads it was given.
 - A lead from "Web search via Grok Bot" is a list the owner's Grok Bot files after searching the web: the OpenAI, Google DeepMind, Google Research, Anthropic, Meta and Microsoft research blogs, new arXiv papers that credit an AI system, the GitHub repositories `openai/math`, `google-research/google-research` (`cogentic_research_papers/`) and `anthropics/formal-math`, mathematicians' own posts, and the labs' release pages. Check every item in it as its own lead.
-- In `sweep` mode, the Grok Bots have done the searching, so don't run a broad search of your own. Read the logs from the last two days, and re-check any lead that was marked urgent but not added, couldn't be opened, or was rejected for a reason that looks wrong. If today or yesterday has fewer than three entries across `data/daily.json` and `data/breakthroughs.json`, search for more first shown that day, a few searches at most. Then check releases: for each lab with a model in the top ten of any board in `data/models.json`, open its own news page or API release notes and compare with its latest entry in `data/releases.json`, so the Releases list never misses a frontier model.
+- The searching is done for you: the leads are all you check. Don't search for other results; search only to find a lead's primary source.
 
 ## For each lead
 
