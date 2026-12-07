@@ -1,1 +1,11 @@
-[]
+[
+  {
+    "url": "http://alpo.ge/statements_only.tar.gz",
+    "title": "Levent Alpöge claims abc conjecture (number fields), effective Mordell, Vojta and more, \"heavily\" using Claude",
+    "note": "http://alpo.ge/statements_only.tar.gz (the statements file linked in the post; it returned HTTP 500 when checked at 3:3x PM PT) https://x.com/__alpoge__/status/2130080183470411888 Levent Alpöge says he and an anonymous colleague, working \"heavily heavily using Claude,\" obtained abc over number fie",
+    "detail": "http://alpo.ge/statements_only.tar.gz (the statements file linked in the post; it returned HTTP 500 when checked at 3:3x PM PT)\n\nhttps://x.com/__alpoge__/status/2130080183470411888\n\nLevent Alpöge says he and an anonymous colleague, working \"heavily heavily using Claude,\" obtained abc over number fields (uniform, optimal to first order, Szpiro), effective Roth/subspace, effective Mordell/Shafarevich, Vojta/Bombieri–Lang, effective Zilber–Pink for all mixed Shimura varieties, a candidate notion of absolute shtukas, and a new proof of ERH/Artin/Dedekind. He says the papers will be \"out soon\" and has posted only the statements so far. This is a claim that hasn't been verified.\n\nFirst posted: Dec 7, 2026, 6:21 PM ET (X post).",
+    "urgent": true,
+    "source": "X via Grok Bot",
+    "foundAt": "2026-12-07T23:36:06.771Z"
+  }
+]
