@@ -168,15 +168,20 @@ async function arenaRows<T>(config: string, category: string, orderby: string): 
   return data.rows.map((r) => r.row);
 }
 
-/** Arena's Coding Index: how agents do on the real coding work people bring to Agent Arena. */
-async function coding(): Promise<Benchmark> {
-  const list = await arenaRows<AgentRow>("agent_capability", "code", "index_score");
+/** One of Agent Arena's indexes: how models do on the real work people bring to Arena, of one kind. */
+async function agentIndex(
+  category: string,
+  slice: string,
+  name: string,
+  about: string,
+  page: string,
+): Promise<Benchmark> {
+  const list = await arenaRows<AgentRow>("agent_capability", slice, "index_score");
   return {
-    category: "Coding",
-    name: "Arena Coding Index",
-    about:
-      "Real coding work people give agents, scored by whether it gets done and how often they must step in.",
-    url: "https://arena.ai/leaderboard/agent/code",
+    category,
+    name,
+    about,
+    url: `https://arena.ai/leaderboard/agent/${page}`,
     date: list[0].leaderboard_publish_date,
     unit: "",
     rows: top(
@@ -190,6 +195,24 @@ async function coding(): Promise<Benchmark> {
     ),
   };
 }
+
+const coding = () =>
+  agentIndex(
+    "Coding",
+    "code",
+    "Arena Coding Index",
+    "Real coding work people give agents, scored by whether it gets done and how often they must step in.",
+    "code",
+  );
+
+const chat = () =>
+  agentIndex(
+    "Chat",
+    "chat",
+    "Arena Chat Index",
+    "Real conversations people have with models on Arena, scored by whether they get what they asked for and how often they must step in.",
+    "chat",
+  );
 
 const text = (html: string) =>
   html
@@ -228,39 +251,9 @@ async function arc(): Promise<Benchmark> {
   };
 }
 
-type ArenaRow = {
-  model_name: string;
-  organization: string;
-  rating: number;
-  rating_lower: number;
-  rating_upper: number;
-  leaderboard_publish_date: string;
-};
-
-async function arena(): Promise<Benchmark> {
-  const list = await arenaRows<ArenaRow>("text_style_control", "overall", "rating");
-  return {
-    category: "Chat",
-    name: "Text Arena",
-    about: "Blind votes from people choosing the better of two answers.",
-    url: "https://arena.ai/leaderboard/chat/text",
-    date: list[0].leaderboard_publish_date,
-    unit: "",
-    rows: top(
-      list.map((r) => ({
-        model: r.model_name,
-        lab: lab(r.organization),
-        score: r.rating,
-        low: r.rating_lower,
-        high: r.rating_upper,
-      })),
-    ),
-  };
-}
-
 async function main() {
   const models = modelsSchema.parse({
-    benchmarks: await Promise.all([epoch(), coding(), arc(), arena()]),
+    benchmarks: await Promise.all([epoch(), coding(), arc(), chat()]),
   });
   for (const b of models.benchmarks) {
     if (b.rows.length < 10)
