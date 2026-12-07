@@ -1,1 +1,11 @@
-[]
+[
+  {
+    "url": "https://github.com/Rob1Ham/verified-analysis-and-dynamics",
+    "title": "12 open conjectures in analysis and dynamics answered with Gemini, Lean-verified (Rob Hamilton)",
+    "note": "Primary source: https://github.com/Rob1Ham/verified-analysis-and-dynamics X post: https://x.com/Rob1Ham/status/2130003855014293522 Rob Hamilton says a Google Gemini (Carbon) session answered 12 open conjectures and advanced 5 open problems in harmonic analysis, several complex variables and discre",
+    "detail": "Primary source: https://github.com/Rob1Ham/verified-analysis-and-dynamics\n\nX post: https://x.com/Rob1Ham/status/2130003855014293522\n\nRob Hamilton says a Google Gemini (Carbon) session answered 12 open conjectures and advanced 5 open problems in harmonic analysis, several complex variables and discrete dynamics (e.g. Camouzis–Ladas Conjectures 5.99.1(a), 5.99.2 and 5.176.1 on rational difference equations). The repo has 17 Lean 4/Mathlib packages (0 sorry, 0 custom axioms) and white papers; he calls the results \"alleged\" and asks for expert review.\n\nFirst posted: repository created Dec 6, 2026, 8:01 PM ET; announced on X Dec 7, 2026, 1:17 PM ET.",
+    "urgent": false,
+    "source": "X via Grok Bot",
+    "foundAt": "2026-12-07T20:18:07.398Z"
+  }
+]
