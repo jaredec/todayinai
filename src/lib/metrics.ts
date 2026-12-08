@@ -108,11 +108,25 @@ export function averageGap(s: Series, from: number, to: number) {
   return count < 2 ? null : trackedDays(s, from, to) / count;
 }
 
-/** The average gap over the last year and over the `years` before it. */
+/** Days between events over the last year, each day and event weighted by half every `halfLife` days back, so a quiet stretch lengthens it day by day. */
+export function recentGap(s: Series, halfLife = 120) {
+  let days = 0;
+  let events = 0;
+  let count = 0;
+  for (let d = s.asOf - 364; d <= s.asOf; d++) if (!isUntracked(s, d)) days += 0.5 ** ((s.asOf - d) / halfLife);
+  for (const e of s.events) {
+    if (e.day <= s.asOf - 365 || e.day > s.asOf) continue;
+    events += 0.5 ** ((s.asOf - e.day) / halfLife);
+    count++;
+  }
+  return count < 2 ? null : days / events;
+}
+
+/** The gap lately, weighted toward recent months, and the average gap over the `years` before the last year. */
 export function gaps(s: Series, years: number) {
   const year = 365;
   return {
-    recent: averageGap(s, s.asOf - year + 1, s.asOf),
+    recent: recentGap(s),
     before: averageGap(s, s.asOf - (years + 1) * year + 1, s.asOf - year),
     latest: s.events.length > 1 ? s.events.at(-1)!.day - s.events.at(-2)!.day : null,
   };

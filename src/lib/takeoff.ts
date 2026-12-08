@@ -134,7 +134,7 @@ export function readIndex(t: Takeoff, series: Record<Track, Series>) {
     signals.push(
       signal({
         name: track === "breakthroughs" ? "Breakthroughs" : "Frontier releases",
-        now: `${noun} every ${formatInterval(g.recent)} over the last year`,
+        now: `${noun} every ${formatInterval(g.recent)} lately, weighted toward recent months`,
         was: `${formatInterval(g.before)} the ${yearsWord(years)} years before`,
         source: "Our count",
         url: "#gaps",
