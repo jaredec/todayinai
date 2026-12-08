@@ -1627,5 +1627,71 @@
         }
       }
     ]
+  },
+  {
+    "title": "Claude in QuickBooks",
+    "topic": "products",
+    "days": [
+      "2026-12-08"
+    ],
+    "updates": [
+      {
+        "date": "2026-12-08",
+        "headline": "Anthropic and Intuit launch a QuickBooks plugin for Claude",
+        "why": "Anthropic and Intuit launch a QuickBooks plugin that lets Claude categorize transactions, reconcile accounts and manage bills with read and write access to the general ledger; users approve every change. It is available on all US plans.",
+        "org": "Anthropic",
+        "url": "https://claude.com/resources/articles/intuit-quickbooks-in-claude",
+        "rank": 2,
+        "image": {
+          "src": "/news/2026-12-08-claude-in-quickbooks.jpg",
+          "alt": "Video thumbnail from Anthropic's Claude and QuickBooks announcement.",
+          "from": "https://pbs.twimg.com/amplify_video_thumb/2130284957582962688/img/gkxO821zVz0fetGF.jpg"
+        }
+      }
+    ]
+  },
+  {
+    "title": "Microsoft's AI safety law call",
+    "topic": "policy",
+    "days": [
+      "2026-12-08"
+    ],
+    "updates": [
+      {
+        "date": "2026-12-08",
+        "headline": "Microsoft calls for an AI safety law in the first half of 2027",
+        "why": "Microsoft president Brad Smith asks Congress to pass AI safety legislation in the first half of 2027, with legal limits on the most dangerous capabilities, government evaluations of frontier models before release, know-your-customer checks for cloud compute, incident response and international standards.",
+        "org": "Microsoft",
+        "url": "https://blogs.microsoft.com/blog/2026/12/08/ai-safety-cant-wait/",
+        "rank": 3,
+        "image": {
+          "src": "/news/2026-12-08-microsofts-ai-safety-law-call.jpg",
+          "alt": "Header banner of Microsoft's post \"AI safety can't wait\".",
+          "from": "https://blogs.microsoft.com/wp-content/uploads/2026/12/OPTION-A_MOB_BANNER-1024x576.png"
+        }
+      }
+    ]
+  },
+  {
+    "title": "Muse Ember 1.1",
+    "topic": "products",
+    "days": [
+      "2026-12-08"
+    ],
+    "updates": [
+      {
+        "date": "2026-12-08",
+        "headline": "Meta releases Muse Ember 1.1, its smallest Muse model, at lower prices",
+        "why": "Meta releases Muse Ember 1.1, its smallest Muse model, scoring 41 on the Artificial Analysis Index against 36 for version 1.0, at about half the cost per task. It is free on the Meta Model API through December 15.",
+        "org": "Meta",
+        "url": "https://research.meta.ai/blog/muse-ember-1-1",
+        "rank": 4,
+        "image": {
+          "src": "/news/2026-12-08-muse-ember-1-1.jpg",
+          "alt": "Social card for Meta's Muse Ember 1.1 announcement.",
+          "from": "https://research.meta.ai/articles/muse-ember-1-1/social/muse-ember-1-1-social-v1.jpg"
+        }
+      }
+    ]
   }
 ]
