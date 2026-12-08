@@ -1604,5 +1604,28 @@
         }
       }
     ]
+  },
+  {
+    "title": "Alpöge's number theory claims",
+    "topic": "research",
+    "days": [
+      "2026-12-07"
+    ],
+    "updates": [
+      {
+        "date": "2026-12-07",
+        "headline": "Levent Alpöge says he and a colleague obtained the abc conjecture and more using Claude",
+        "why": "Mathematician Levent Alpöge says he and an unnamed colleague, working heavily with Claude, obtained effective versions of the abc conjecture, Roth's theorem and Mordell's conjecture, plus a version of Vojta's conjecture; he has released the 41 statements, with a full write-up to come.",
+        "org": "Levent Alpöge",
+        "url": "https://x.com/__alpoge__/status/2130080183470411888",
+        "rank": 1,
+        "image": {
+          "src": "/news/2026-12-07-alpoges-number-theory-claims.jpg",
+          "alt": "The Anthropic logo.",
+          "from": "https://raw.githubusercontent.com/simple-icons/simple-icons/develop/icons/anthropic.svg",
+          "tile": true
+        }
+      }
+    ]
   }
 ]
