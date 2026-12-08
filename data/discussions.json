@@ -1618,7 +1618,7 @@
         "why": "Mathematician Levent Alpöge says he and an unnamed colleague, working heavily with Claude, obtained effective versions of the abc conjecture, Roth's theorem and Mordell's conjecture, plus a version of Vojta's conjecture; he has released the 41 statements, with a full write-up to come.",
         "org": "Levent Alpöge",
         "url": "https://x.com/__alpoge__/status/2130080183470411888",
-        "rank": 1,
+        "rank": 2,
         "image": {
           "src": "/news/2026-12-07-alpoges-number-theory-claims.jpg",
           "alt": "The Anthropic logo.",
@@ -1641,7 +1641,7 @@
         "why": "Anthropic and Intuit launch a QuickBooks plugin that lets Claude categorize transactions, reconcile accounts and manage bills with read and write access to the general ledger; users approve every change. It is available on all US plans.",
         "org": "Anthropic",
         "url": "https://claude.com/resources/articles/intuit-quickbooks-in-claude",
-        "rank": 2,
+        "rank": 4,
         "image": {
           "src": "/news/2026-12-08-claude-in-quickbooks.jpg",
           "alt": "Video thumbnail from Anthropic's Claude and QuickBooks announcement.",
@@ -1685,11 +1685,55 @@
         "why": "Meta releases Muse Ember 1.1, its smallest Muse model, scoring 41 on the Artificial Analysis Index against 36 for version 1.0, at about half the cost per task. It is free on the Meta Model API through December 15.",
         "org": "Meta",
         "url": "https://research.meta.ai/blog/muse-ember-1-1",
-        "rank": 4,
+        "rank": 6,
         "image": {
           "src": "/news/2026-12-08-muse-ember-1-1.jpg",
           "alt": "Social card for Meta's Muse Ember 1.1 announcement.",
           "from": "https://research.meta.ai/articles/muse-ember-1-1/social/muse-ember-1-1-social-v1.jpg"
+        }
+      }
+    ]
+  },
+  {
+    "title": "Nano Banana 3",
+    "topic": "products",
+    "days": [
+      "2026-12-08"
+    ],
+    "updates": [
+      {
+        "date": "2026-12-08",
+        "headline": "Google launches Nano Banana 3, its image model for precise edits",
+        "why": "Google launches Nano Banana 3, an image model that edits a single selected object, splits a flat image into layers, sets exact hex colors and fonts, and keeps characters consistent; it outputs editable SVGs and is rolling out in Gemini, Search, Flow and the API.",
+        "org": "Google",
+        "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/",
+        "rank": 1,
+        "image": {
+          "src": "/news/2026-12-08-nano-banana-3.jpg",
+          "alt": "Video thumbnail from Google DeepMind's Nano Banana 3 announcement.",
+          "from": "https://pbs.twimg.com/amplify_video_thumb/2130345910605393920/img/ZYoMKVbzCzNjz9_v.jpg"
+        }
+      }
+    ]
+  },
+  {
+    "title": "Dwarf planet found by Claude",
+    "topic": "research",
+    "days": [
+      "2026-12-08"
+    ],
+    "updates": [
+      {
+        "date": "2026-12-08",
+        "headline": "Anthropic says Claude found a dwarf planet candidate in public telescope data",
+        "why": "Anthropic says Nolan Koblischke of the University of Toronto had Claude Fable 5.2 search public TESS images; in under five hours it found a 700 to 900 kilometer object, also seen in Pan-STARRS images. An MIT team listed the same object as TESS TNO-2 on November 16.",
+        "org": "Anthropic",
+        "url": "https://www.anthropic.com/research/new-dwarf-planet-hidden-in-public-data",
+        "rank": 5,
+        "image": {
+          "src": "/news/2026-12-08-dwarf-planet-found-by-claude.jpg",
+          "alt": "Collage from Anthropic's post showing the dwarf planet candidate in telescope images.",
+          "from": "https://assets.claude.com/1ee596bd3c9c64a7795ad56105e4f28d31585c95.jpg"
         }
       }
     ]
