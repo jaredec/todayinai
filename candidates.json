@@ -1,1 +1,11 @@
-[]
+[
+  {
+    "url": "https://doi.org/10.5281/zenodo.24962771",
+    "title": "Borsik–Madarasi conjecture (disjoint optimal acyclic orientations for power-sum indegree objectives) settled on connected cographs, AI-assisted",
+    "note": "Primary source: https://doi.org/10.5281/zenodo.24962771 (Zenodo record https://zenodo.org/records/24962772) X post: https://x.com/KuriousKore/status/2130285303906660850 Kirsty Swaney (@KuriousKore) posted an AI-assisted, computer-verified construction showing that for every pair of distinct intege",
+    "detail": "Primary source: https://doi.org/10.5281/zenodo.24962771 (Zenodo record https://zenodo.org/records/24962772)\n\nX post: https://x.com/KuriousKore/status/2130285303906660850\n\nKirsty Swaney (@KuriousKore) posted an AI-assisted, computer-verified construction showing that for every pair of distinct integers p, q ≥ 2 there is a connected cograph whose sets of acyclic orientations minimizing the p-th and q-th power sums of vertex indegrees are disjoint (a 16-vertex graph joined with a clique, at most 16 + 18(min(p,q) − 2) vertices). This addresses and strengthens the conjecture in Remark 5.1 of Borsik & Madarasi, arXiv:2509.06182. The verification package enumerates 57,364 degree profiles. It is a non-peer-reviewed preprint, and the author calls it a \"proposed result\".\n\nFirst posted: Zenodo record created Dec 8, 2026, 12:15 AM ET; X post Dec 8, 2026, 7:56 AM ET.",
+    "urgent": false,
+    "source": "X via Grok Bot",
+    "foundAt": "2026-12-08T14:17:55.514Z"
+  }
+]
