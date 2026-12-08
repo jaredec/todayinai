@@ -1,1 +1,11 @@
-[]
+[
+  {
+    "url": "https://github.com/jaredec/todayinai/issues/60",
+    "title": "Leads: Dec 7, 2026, evening",
+    "note": "- Jake Brukhman says he settled Thomassé's path conjecture (every finite oriented graph with minimum outdegree d ≥ 1 has a directed path of length 2d), open for about 20 years, with help from GPT-6.2 Astra. He has posted an elementary proof and a Lean verification (announced Dec 6): https://github.c",
+    "detail": "- Jake Brukhman says he settled Thomassé's path conjecture (every finite oriented graph with minimum outdegree d ≥ 1 has a directed path of length 2d), open for about 20 years, with help from GPT-6.2 Astra. He has posted an elementary proof and a Lean verification (announced Dec 6): https://github.com/jbrukh/thomasse-path-conjecture\n- Erdős Problem #881 has a negative answer at order 17, Lean 4-verified with no sorry (Max Guillabert, C. Camelo; arXiv listing Dec 7). Borderline: Left to Solve, the AI-agent problem board, calls it a human–AI result, but the abstract names no AI system: https://arxiv.org/abs/2612.07791\n- Joint statement from OpenAI and Anthropic: while testing unreleased models, researchers at each lab separately found weaknesses in the mathematics behind some widely used internet cryptography. They reported the findings to the US government; the statement says NIST post-quantum standards aren't affected. Borderline: posted Dec 5, with methods withheld: https://openai.com/index/joint-statement-recent-advances-cryptography/\n- Google DeepMind's Formal Papers: AI-generated Lean 4 formalizations of tens of thousands of math and CS papers, built on a shared PaperLib library, with per-paper notes that flag missing assumptions and refuted key results. Borderline: the repo was created Dec 4 with no blog post, and drew attention Dec 5–6: https://github.com/google-deepmind/formal-papers",
+    "urgent": false,
+    "source": "Web search via Grok Bot",
+    "foundAt": "2026-12-08T00:17:58.450Z"
+  }
+]
