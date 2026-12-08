@@ -1,7 +1,8 @@
 export type Track = "breakthroughs" | "releases";
 export const TRACKS: Track[] = ["breakthroughs", "releases"];
 
-export type AiEvent = { date: string; title: string; headline?: string; org: string; why: string; field?: string; icon?: string; url?: string; added?: string };
+/** `weight` is how much an event counts in the index's gaps: 1 unless it's a claim not yet verified. */
+export type AiEvent = { date: string; title: string; headline?: string; org: string; why: string; field?: string; icon?: string; url?: string; added?: string; weight?: number };
 export type Meta = { asOf: string; updated: string; untracked: [string, string][] };
 export type DayEvent = AiEvent & { day: number };
 
@@ -66,7 +67,7 @@ export function trackedDays(s: Series, from: number, to: number) {
 
 export function countIn(s: Series, from: number, to: number) {
   let n = 0;
-  for (const e of s.events) if (e.day >= from && e.day <= to) n++;
+  for (const e of s.events) if (e.day >= from && e.day <= to) n += e.weight ?? 1;
   return n;
 }
 
@@ -116,7 +117,7 @@ export function recentGap(s: Series, halfLife = 120) {
   for (let d = s.asOf - 364; d <= s.asOf; d++) if (!isUntracked(s, d)) days += 0.5 ** ((s.asOf - d) / halfLife);
   for (const e of s.events) {
     if (e.day <= s.asOf - 365 || e.day > s.asOf) continue;
-    events += 0.5 ** ((s.asOf - e.day) / halfLife);
+    events += (e.weight ?? 1) * 0.5 ** ((s.asOf - e.day) / halfLife);
     count++;
   }
   return count < 2 ? null : days / events;

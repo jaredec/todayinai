@@ -17,6 +17,11 @@ if (!(epoch.low <= epoch.perYear && epoch.perYear <= epoch.high))
   problems.push("takeoff: epoch.perYear must sit between low and high");
 if (toDay(metaculus.before.read) >= toDay(metaculus.now.read))
   problems.push("takeoff: metaculus.before must be read before metaculus.now");
+for (const c of takeoff.claims) {
+  if (toDay(c.date) > asOf) problems.push(`takeoff: claim ${c.title} is after asOf ${meta.asOf}`);
+  if (c.status === "claimed" && tracks.breakthroughs.some((b) => b.title === c.title))
+    problems.push(`takeoff: claim ${c.title} is already a breakthrough; mark it verified`);
+}
 
 for (const track of TRACKS) {
   const seen = new Set<string>();

@@ -35,6 +35,16 @@ export const takeoffSchema = z.object({
     now: reading,
     before: reading.extend({ url: z.url() }),
   }),
+  /** Credible claims on problems the wider world knows by name, each linked to its announcement. Until verified, each counts as half a breakthrough. */
+  claims: z.array(
+    z.object({
+      date: isoDate,
+      title: z.string().min(1),
+      org: z.string().min(1),
+      url: z.url(),
+      status: z.enum(["claimed", "verified", "withdrawn"]),
+    }),
+  ),
   /** What's pushing the pace up and holding it back right now: short sourced phrases, joined on the page. */
   forces: z.object({
     up: z.array(force),
@@ -53,6 +63,9 @@ export const takeoffSchema = z.object({
 export type Takeoff = z.infer<typeof takeoffSchema>;
 
 export const loadTakeoff = (): Takeoff => takeoffSchema.parse(data);
+
+/** How much a credible claim not yet verified counts toward the breakthrough pace. */
+export const CLAIM_WEIGHT = 0.5;
 
 /** How many times faster than its baseline a signal must move to climb one zone. */
 export const PACE_PER_ZONE = 2;
@@ -124,17 +137,23 @@ export function readIndex(t: Takeoff, series: Record<Track, Series>) {
       speed: t.epoch.perYear / t.epoch.baselinePerYear,
     }),
   ];
+  const b = series.breakthroughs;
+  const claimed = t.claims
+    .filter((c) => c.status === "claimed" && toDay(c.date) <= b.asOf)
+    .map((c) => ({ ...c, why: "", day: toDay(c.date), weight: CLAIM_WEIGHT }));
+  const counted = { ...series, breakthroughs: { ...b, events: [...b.events, ...claimed].sort((x, y) => x.day - y.day) } };
   for (const [track, noun] of [
     ["breakthroughs", "A breakthrough"],
     ["releases", "A frontier release"],
   ] as const) {
     const years = TRACK_INFO[track].baselineYears;
-    const g = gaps(series[track], years);
+    const g = gaps(counted[track], years);
     if (!g.recent || !g.before) continue;
+    const claims = track === "breakthroughs" && claimed.length ? ", counting unverified claims as half" : "";
     signals.push(
       signal({
         name: track === "breakthroughs" ? "Breakthroughs" : "Frontier releases",
-        now: `${noun} every ${formatInterval(g.recent)} lately, weighted toward recent months`,
+        now: `${noun} every ${formatInterval(g.recent)} lately, weighted toward recent months${claims}`,
         was: `${formatInterval(g.before)} the ${yearsWord(years)} years before`,
         source: "Our count",
         url: "#gaps",
