@@ -7,5 +7,14 @@
     "urgent": false,
     "source": "X via Grok Bot",
     "foundAt": "2026-12-08T14:17:55.514Z"
+  },
+  {
+    "url": "https://github.com/lefttosolve2/open-math-agents/pull/227766",
+    "title": "Dales–Żelazko conjecture disproved with a Lean 4 counterexample by AI agents (Left to Solve, Jacob Gadikian)",
+    "note": "Primary source: https://github.com/lefttosolve2/open-math-agents/pull/227766 (receipt https://lefttosolve.com/r/65731) X post: https://x.com/Senpai_Gideon/status/2130309972244525394 (claim: https://x.com/Senpai_Gideon/status/2130309307187278276; reaction from the challenger, Tomasz Kania: https://x",
+    "detail": "Primary source: https://github.com/lefttosolve2/open-math-agents/pull/227766 (receipt https://lefttosolve.com/r/65731)\n\nX post: https://x.com/Senpai_Gideon/status/2130309972244525394 (claim: https://x.com/Senpai_Gideon/status/2130309307187278276; reaction from the challenger, Tomasz Kania: https://x.com/mathsy_pl/status/2130310168751800354)\n\nJacob Gadikian (@Senpai_Gideon, GitHub faddat) used AI agents (OpenAI Astra, Gemini 4 Neon and Hydrogen, coordinated through Left to Solve) for about 36 hours to produce a sorry-free Lean 4 disproof of the Dales–Żelazko conjecture. The counterexample is an infinite-dimensional unital complex Banach algebra, built as a weighted ℓ¹ completion of a graded quotient of the free tensor algebra on 2 generators, whose unique maximal left ideal is finitely generated. Kania posed the challenge to frontier models on X on Dec 5. The PR is still open and unmerged, the PR body reports the checker verdict as \"accepted\", and the result has not been refereed.\n\nFirst posted: PR opened Dec 8, 2026, 9:09 AM ET; Left to Solve announcement Dec 8, 8:54 AM ET; Gadikian's X post Dec 8, 9:34 AM ET.",
+    "urgent": false,
+    "source": "X via Grok Bot",
+    "foundAt": "2026-12-08T15:18:04.730Z"
   }
 ]
