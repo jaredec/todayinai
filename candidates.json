@@ -7,5 +7,23 @@
     "urgent": false,
     "source": "X via Grok Bot",
     "foundAt": "2026-12-08T19:18:02.742Z"
+  },
+  {
+    "url": "https://hallintelligence.ai/ramsey-theory/r665-89/",
+    "title": "New hypergraph Ramsey lower bound R(6,6;5) ≥ 89 found with Claude- and Gemini-driven search, Lean-verified",
+    "note": "Primary source: https://hallintelligence.ai/ramsey-theory/r665-89/ X post: https://x.com/JaceHall/status/2129944814812553368 (follow-up post that the paper is out: https://x.com/JaceHall/status/2130393777890328584) Jace Hall, a game developer, says a search loop built with AI systems (\"MAC-CLAUDE\"",
+    "detail": "Primary source: https://hallintelligence.ai/ramsey-theory/r665-89/\n\nX post: https://x.com/JaceHall/status/2129944814812553368 (follow-up post that the paper is out: https://x.com/JaceHall/status/2130393777890328584)\n\nJace Hall, a game developer, says a search loop built with AI systems (\"MAC-CLAUDE\" and Gemini 4 Neon) found a red/blue coloring of the 5-element subsets of 88 points with no 6 points whose 5-element subsets all share one color. That raises the lower bound for R(6,6;5) from 87 (He Haotian, Nov 23, 2026) to 89. He reports that all 541,931,236 cases were checked by independent checkers and that a Lean 4 proof is accepted by two kernels.\n\nFirst posted: Dec 7, 2026, 9:23 AM ET (X article). The paper was announced Dec 8, 2026, 3:07 PM ET.",
+    "urgent": false,
+    "source": "X via Grok Bot",
+    "foundAt": "2026-12-08T20:18:03.494Z"
+  },
+  {
+    "url": "https://www.anthropic.com/research/new-dwarf-planet-hidden-in-public-data",
+    "title": "Claude independently finds a 700–900 km dwarf planet candidate in public TESS images",
+    "note": "Primary source: https://www.anthropic.com/research/new-dwarf-planet-hidden-in-public-data X post: https://x.com/AnthropicAI/status/2130380794904317956 Nolan Koblischke (a PhD student at the University of Toronto) gave Claude Fable 5.2 a one-paragraph prompt. In under five hours, Claude wrote its o",
+    "detail": "Primary source: https://www.anthropic.com/research/new-dwarf-planet-hidden-in-public-data\n\nX post: https://x.com/AnthropicAI/status/2130380794904317956\n\nNolan Koblischke (a PhD student at the University of Toronto) gave Claude Fable 5.2 a one-paragraph prompt. In under five hours, Claude wrote its own shift-and-stack software, searched TESS fields along the Milky Way, and found a dwarf planet candidate about 700–900 km across. It then recovered the object in ZTF images and in Pan-STARRS images from 2010–2014, and a Subaru image later confirmed the predicted position. Koblischke submitted the measurements to the Minor Planet Center.\n\nFirst posted: Dec 8, 2026, 2:15 PM ET (Anthropic post and X thread). Note: an MIT team led by Te Han independently listed the same object as TESS TNO-2 in an arXiv paper posted Nov 16, 2026. They used AI only for help with code and figures, and Koblischke has since joined their paper as a co-author. The object itself was public before the 48-hour window; the AI-driven discovery is new today.",
+    "urgent": false,
+    "source": "X via Grok Bot",
+    "foundAt": "2026-12-08T20:18:03.494Z"
   }
 ]
