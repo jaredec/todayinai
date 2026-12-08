@@ -8,9 +8,9 @@
       "symbols": [
         "SPY"
       ],
-      "date": "2026-12-07",
-      "close": 721.14,
-      "change": -1
+      "date": "2026-12-04",
+      "close": 728.08,
+      "change": -1.5
     },
     {
       "label": "SOXX",
@@ -18,9 +18,9 @@
       "symbols": [
         "SOXX"
       ],
-      "date": "2026-12-07",
-      "close": 131.86,
-      "change": -4.2
+      "date": "2026-12-04",
+      "close": 137.6,
+      "change": -6.6
     },
     {
       "label": "Hyperscalers",
@@ -32,8 +32,8 @@
         "META",
         "ORCL"
       ],
-      "date": "2026-12-07",
-      "change": 0.8
+      "date": "2026-12-04",
+      "change": -3.4
     }
   ]
 }
