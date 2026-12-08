@@ -265,6 +265,18 @@
         "org": "Anthropic",
         "url": "https://x.com/DarioAmodei/status/2129780817027379486",
         "headline": "Dario Amodei says Anthropic would join a verifiable global pause",
+        "image": {
+          "src": "/news/2026-12-07-limits-on-superintelligence-pacing-part-2.jpg",
+          "alt": "\"We Must Pace the Frontier, Part 2\" by Dario Amodei, in black serif type on cream.",
+          "from": "https://darioamodei.com/post/we-must-pace-the-frontier-part-2/opengraph-image?31ae5ca1f2759cab"
+        }
+      },
+      {
+        "date": "2026-12-07",
+        "why": "Responding to a critic, Anthropic CEO Dario Amodei says Anthropic will back five measures from his pacing essay, including embedded evaluators and a waiting period on recursive self-improvement, and defends its record on California's AI bills.",
+        "org": "Anthropic",
+        "url": "https://x.com/DarioAmodei/status/2129813875638100084",
+        "headline": "Dario Amodei says Anthropic will back five pacing measures",
         "rank": 1,
         "image": {
           "src": "/news/2026-12-07-limits-on-superintelligence-pacing-part-2.jpg",
@@ -794,7 +806,8 @@
     "title": "Gemini 4 Neon",
     "topic": "releases",
     "days": [
-      "2026-11-18"
+      "2026-11-18",
+      "2026-12-07"
     ],
     "updates": [
       {
@@ -808,6 +821,14 @@
           "alt": "An orange neon sign reading \"Gemini 4 Neon\" on a dark wall."
         },
         "rank": 2
+      },
+      {
+        "date": "2026-12-07",
+        "headline": "Matthew Chen says his team moved from Claude Code to Gemini 4 Neon",
+        "why": "Matthew Chen, founder of laurence.com, says his whole engineering team went from using Claude Code exclusively to Gemini 4 Neon through opencode, and argues AI products have no moat.",
+        "org": "Matthew Chen",
+        "url": "https://x.com/mlaurencechen/status/2129738862046130336",
+        "rank": 4
       }
     ]
   },
@@ -836,7 +857,8 @@
     "title": "California AI safety rules",
     "topic": "policy",
     "days": [
-      "2026-11-18"
+      "2026-11-18",
+      "2026-12-07"
     ],
     "updates": [
       {
@@ -850,6 +872,14 @@
           "src": "/news/2026-11-18-california-ai-safety-rules.jpg",
           "alt": "Governor Newsom's office graphic announcing next steps on California's AI safety standards."
         }
+      },
+      {
+        "date": "2026-12-07",
+        "headline": "California bill would put state evaluators inside AI labs",
+        "why": "Assemblymember Rebecca Bauer-Kahan introduces AB 1, the ASSURE Act, sponsored by Attorney General Rob Bonta; it would place state-assigned evaluators at large frontier developers and let the state suspend a model's training, use or release in an emergency.",
+        "org": "Assemblymember Rebecca Bauer-Kahan",
+        "url": "https://bauer-kahan.asmdc.org/press-releases/20261207-assemblymember-bauer-kahan-introduces-ab-1-ai-safety-standards-uniform",
+        "rank": 6
       }
     ]
   },
@@ -1505,6 +1535,72 @@
         "image": {
           "src": "/news/2026-11-28-spacex-compute.jpg",
           "alt": "A rocket on its launch tower against the sun, Elon Musk's profile photo."
+        }
+      }
+    ]
+  },
+  {
+    "title": "What AI math is like",
+    "topic": "research",
+    "days": [
+      "2026-12-07"
+    ],
+    "updates": [
+      {
+        "date": "2026-12-07",
+        "headline": "Vitalik Buterin explains an AI-found multiplication algorithm",
+        "why": "Vitalik Buterin walks through the AI-found integer multiplication method faster than n log n, arguing AI math combines known building blocks at a scale humans can't hold in mind, and that its results are too costly to use in practice.",
+        "org": "Vitalik Buterin",
+        "url": "https://vitalik.eth.limo/general/2026/12/07/what_ai_math_is_like_a_look_into_the_sub-n-log-n_multiplication_algorithm.html",
+        "rank": 2,
+        "image": {
+          "src": "/news/2026-12-07-what-ai-math-is-like.jpg",
+          "alt": "Vitalik Buterin speaking on stage at TechCrunch London in 2015.",
+          "from": "https://upload.wikimedia.org/wikipedia/commons/0/09/Vitalik_Buterin_TechCrunch_London_2015.jpg"
+        }
+      }
+    ]
+  },
+  {
+    "title": "Anthropic and the teachers unions",
+    "topic": "policy",
+    "days": [
+      "2026-12-07"
+    ],
+    "updates": [
+      {
+        "date": "2026-12-07",
+        "headline": "JD Vance attacks the teachers unions' deal with Anthropic",
+        "why": "Vice President JD Vance says the teachers unions behind an AI safety and privacy agreement with Anthropic are trying to bring a left-wing worldview into classrooms through AI, and argues it shows why parents need school choice.",
+        "org": "JD Vance",
+        "url": "https://x.com/JDVance/status/2129996267795206495",
+        "rank": 3,
+        "image": {
+          "src": "/news/2026-12-07-anthropic-and-the-teachers-unions.jpg",
+          "alt": "Vice President JD Vance visiting RAF Fairford.",
+          "from": "https://upload.wikimedia.org/wikipedia/commons/2/22/Vice_President_JD_Vance_visits_RAF_Fairford_%289256363%29.jpg"
+        }
+      }
+    ]
+  },
+  {
+    "title": "Cofounder 3",
+    "topic": "products",
+    "days": [
+      "2026-12-07"
+    ],
+    "updates": [
+      {
+        "date": "2026-12-07",
+        "headline": "General Intelligence Company launches Cofounder 3 for AI-run companies",
+        "why": "Andrew Pignanelli's General Intelligence Company launches Cofounder 3, which builds and runs companies on its own; in a two-week test, two of seven companies made revenue, $96 in all.",
+        "org": "General Intelligence Company",
+        "url": "https://x.com/ndrewpignanelli/status/2129976763845333222",
+        "rank": 5,
+        "image": {
+          "src": "/news/2026-12-07-cofounder-3.jpg",
+          "alt": "Video thumbnail from Andrew Pignanelli's Cofounder 3 announcement.",
+          "from": "https://pbs.twimg.com/amplify_video_thumb/2129974904409718784/img/mElpMlOtMKTsTuqQ.jpg"
         }
       }
     ]
