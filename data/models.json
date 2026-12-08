@@ -5,7 +5,7 @@
       "name": "Epoch Capabilities Index",
       "about": "One score from more than 50 benchmarks, the harder ones counting more.",
       "url": "https://epoch.ai/benchmarks/eci",
-      "date": "2026-12-07",
+      "date": "2026-12-08",
       "unit": "",
       "rows": [
         {"model":"Claude Fable 5.2","lab":"Anthropic","score":172.87,"low":169.46,"high":176.52},
@@ -75,7 +75,7 @@
       "name": "ARC-AGI-3",
       "about": "Puzzle games the model has never seen, played to a goal it must work out; people score 100%.",
       "url": "https://arcprize.org/leaderboard",
-      "date": "2026-12-07",
+      "date": "2026-12-08",
       "unit": "%",
       "rows": [
         {"model":"Claude Fable 5.2","lab":"Anthropic","score":81.2},
