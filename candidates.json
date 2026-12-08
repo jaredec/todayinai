@@ -1,1 +1,11 @@
-[]
+[
+  {
+    "url": "https://github.com/brenorb/simplicity/tree/feat/jet-equivalence",
+    "title": "All 533 Simplicity jets machine-checked in Rocq with AI agents, one spec bug found",
+    "note": "Primary source: https://github.com/brenorb/simplicity/tree/feat/jet-equivalence (proofs; Blockstream article \"Proving Simplicity's Jets with AI\" is the X article below) X post: https://x.com/Blockstream/status/2130424445399388297 Blockstream's Breno Brito used Claude Code and Codex agents (~15.2B ",
+    "detail": "Primary source: https://github.com/brenorb/simplicity/tree/feat/jet-equivalence (proofs; Blockstream article \"Proving Simplicity's Jets with AI\" is the X article below)\n\nX post: https://x.com/Blockstream/status/2130424445399388297\n\nBlockstream's Breno Brito used Claude Code and Codex agents (~15.2B tokens over 41 days) to write Rocq proofs relating all 533 of Simplicity's C jets to their formal spec: 532 proven equivalent, 1 divergence (gej_ge_add_ex) proven and flagged as a bug.\n\nFirst posted: Dec 8, 2026, 5:09 PM ET",
+    "urgent": false,
+    "source": "X via Grok Bot",
+    "foundAt": "2026-12-08T22:18:03.707Z"
+  }
+]
