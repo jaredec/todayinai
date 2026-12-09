@@ -1,1 +1,29 @@
-[]
+[
+  {
+    "url": "https://github.com/thriller1982/holroyd-talbot-general-spiders",
+    "title": "Holroyd–Talbot bound for spiders of arbitrary arm lengths (AI-assisted, Lean-verified)",
+    "note": "Primary source: https://github.com/thriller1982/holroyd-talbot-general-spiders (Palomar registry entry PALOMAR-2026-12-09-000048) X post: none found yet thriller1982 proves the non-strict Holroyd–Talbot property for every finite spider with arbitrary arm lengths (a preferred leaf star is a maximum",
+    "detail": "Primary source: https://github.com/thriller1982/holroyd-talbot-general-spiders (Palomar registry entry PALOMAR-2026-12-09-000048)\n\nX post: none found yet\n\nthriller1982 proves the non-strict Holroyd–Talbot property for every finite spider with arbitrary arm lengths (a preferred leaf star is a maximum intersecting family of independent r-sets for all r ≤ ⌊μ(T)/2⌋), with a Lean 4 formalization; the repository discloses AI-assisted exploration, formalization and editing.\n\nFirst posted: repository released Dec 8, 2026, 11:53 PM ET; registered on Palomar Dec 9, 12:55 PM ET.",
+    "urgent": false,
+    "source": "X via Grok Bot",
+    "foundAt": "2026-12-09T19:18:12.049Z"
+  },
+  {
+    "url": "https://zenodo.org/records/25019517",
+    "title": "Erdős Matching Conjecture case s = 2 proved with Opus 5.5 and Neon (Lean-verified)",
+    "note": "Primary source: https://zenodo.org/records/25019517 (Lean: https://github.com/bence-muk/emc-three-disjoint) X post: https://x.com/bencemukdaniel/status/2130726839110758875 Daniel Bence-Muk, using the kogaionlab harness on Opus 5.5 and Neon, proves the Erdős Matching Conjecture (1965) for families ",
+    "detail": "Primary source: https://zenodo.org/records/25019517 (Lean: https://github.com/bence-muk/emc-three-disjoint)\n\nX post: https://x.com/bencemukdaniel/status/2130726839110758875\n\nDaniel Bence-Muk, using the kogaionlab harness on Opus 5.5 and Neon, proves the Erdős Matching Conjecture (1965) for families with no three pairwise disjoint sets (s = 2) for all large r, fully formalized in Lean; he calls it the first open case after Erdős–Ko–Rado.\n\nFirst posted: repository created Dec 9, 2026, 4:57 AM ET; Zenodo preprint Dec 9, 12:34 PM ET; X post Dec 9, 1:10 PM ET.",
+    "urgent": false,
+    "source": "X via Grok Bot",
+    "foundAt": "2026-12-09T19:18:12.049Z"
+  },
+  {
+    "url": "https://github.com/VictorLiwentao/ballier-stein-domino",
+    "title": "Ballier–Stein domino conjecture disproved with GPT-6.2 Astra (Lean-verified)",
+    "note": "Primary source: https://github.com/VictorLiwentao/ballier-stein-domino (Palomar registry entry PALOMAR-2026-12-09-000046, https://data.palomar-registry.org/recent.json) X post: none found yet Wentao Li and GPT-6.2 Astra (OpenAI) construct a two-generator group with decidable domino problem that is",
+    "detail": "Primary source: https://github.com/VictorLiwentao/ballier-stein-domino (Palomar registry entry PALOMAR-2026-12-09-000046, https://data.palomar-registry.org/recent.json)\n\nX post: none found yet\n\nWentao Li and GPT-6.2 Astra (OpenAI) construct a two-generator group with decidable domino problem that is not virtually free, giving a counterexample to the Ballier–Stein conjecture, with a Lean 4 / Mathlib proof of the main theorem.\n\nFirst posted: repository released Dec 8, 2026, 4:37 PM ET (draft dated Dec 7); registered on Palomar Dec 9, 2026, 12:03 PM ET.",
+    "urgent": false,
+    "source": "X via Grok Bot",
+    "foundAt": "2026-12-09T19:18:12.049Z"
+  }
+]
