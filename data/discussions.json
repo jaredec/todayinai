@@ -140,7 +140,7 @@
         "why": "Anthropic's Usage Policy now bars using Claude to develop new or better ways to break widely used cryptography, with safeguards live on Opus 5.5, Fable 5.2 and Mythos 5.2 for all customers. Anthropic says they may also block some number theory research; Epic's Tim Sweeney objects.",
         "org": "Anthropic",
         "url": "https://claude.com/changelog/cyber-safeguards-cryptanalysis",
-        "rank": 2,
+        "rank": 6,
         "image": {
           "src": "/news/2026-12-09-ai-and-encryption.jpg",
           "alt": "Image from Anthropic's changelog post on its cryptanalysis safeguards.",
@@ -1829,11 +1829,77 @@
         "why": "Google launches the Gemini agent across Workspace apps, plus minis, specialized agents; each team mini gets its own Workspace account, email address, Drive storage, Calendar and cloud computer, and starts with no access to private data. Minis are in preview.",
         "org": "Google",
         "url": "https://workspace.google.com/blog/product-announcements/introducing-the-gemini-agent-and-minis-in-google-workspace",
-        "rank": 3,
+        "rank": 2,
         "image": {
           "src": "/news/2026-12-09-gemini-agent-and-minis.jpg",
           "alt": "Graphic from Google Workspace's announcement of the Gemini agent and minis.",
           "from": "https://storage.googleapis.com/gweb-cloudblog-publish/images/28390_Sobi_Blog-Graphics_2436x1200_2_1.max-2500x2500.png"
+        }
+      }
+    ]
+  },
+  {
+    "title": "Mazda and OpenAI car design",
+    "topic": "products",
+    "days": [
+      "2026-12-09"
+    ],
+    "updates": [
+      {
+        "date": "2026-12-09",
+        "headline": "OpenAI says Astra agents designed car parts for Mazda in simulation",
+        "why": "OpenAI says Astra, working through Codex in Mazda's engineering tools, found a crash can shape that absorbs nearly twice the energy of the rectangular blank at the same peak force and lower weight. Teams of agents estimated 9.3% lower drag than the baseline 2017 CX-5.",
+        "org": "OpenAI",
+        "url": "https://openai.com/index/mazda-openai-automotive-design-astra/",
+        "rank": 3,
+        "image": {
+          "src": "/news/2026-12-09-mazda-and-openai-car-design.jpg",
+          "alt": "Cover graphic of OpenAI's announcement of its work with Mazda on car design with Astra.",
+          "from": "https://images.ctfassets.net/kftzwdyauwt9/1bnaBYCERiCxW37ZXdSIFr/77e342c3a6ef97573d2b02a24a586029/mazda-openai-automotive-design-astra-social.png?w=1600&h=900&fit=fill"
+        }
+      }
+    ]
+  },
+  {
+    "title": "Universal Brain Model",
+    "topic": "research",
+    "days": [
+      "2026-12-09"
+    ],
+    "updates": [
+      {
+        "date": "2026-12-09",
+        "headline": "Meta FAIR open-sources one model for brain recordings",
+        "why": "Meta FAIR releases the Universal Brain Model, one foundation model for EEG, MEG, intracranial EEG, fMRI and fNIRS recordings, pretrained on 113,000 hours of data. It reports first place on every device in NeuralBench, 74 tasks against 60 models.",
+        "org": "Meta FAIR",
+        "url": "https://github.com/facebookresearch/universal-brain",
+        "rank": 4,
+        "image": {
+          "src": "/news/2026-12-09-universal-brain-model.jpg",
+          "alt": "Video thumbnail from Meta FAIR researcher Jean-Rémi King's post presenting the Universal Brain Model.",
+          "from": "https://pbs.twimg.com/amplify_video_thumb/2130619366391623680/img/oenLlBTCnVyy6aRj.jpg"
+        }
+      }
+    ]
+  },
+  {
+    "title": "Paul Graham on AI and writing",
+    "topic": "business",
+    "days": [
+      "2026-12-09"
+    ],
+    "updates": [
+      {
+        "date": "2026-12-09",
+        "headline": "Paul Graham says not to let AI do your writing",
+        "why": "Y Combinator co-founder Paul Graham writes that it is usually a mistake to avoid new technology, but not a mistake to avoid letting AI do your writing, because that case is different.",
+        "org": "Paul Graham",
+        "url": "https://x.com/paulg/status/2130665348483665927",
+        "rank": 5,
+        "image": {
+          "src": "/news/2026-12-09-paul-graham-on-ai-and-writing.jpg",
+          "alt": "Paul Graham speaking at Y Combinator's Prototype Day in 2009.",
+          "from": "https://upload.wikimedia.org/wikipedia/commons/d/d1/Paul_Graham_talking_about_Prototype_Day_at_Y_Combinator_Summer_2009.jpg"
         }
       }
     ]
@@ -1851,7 +1917,6 @@
         "why": "Google DeepMind co-founder Shane Legg, asked whether a meeting changed his views, replies that he is now at 70% for AGI by 2028; he has held a 50% estimate for that year for about 15 years.",
         "org": "Shane Legg",
         "url": "https://x.com/ShaneLegg/status/2130643564224806994",
-        "rank": 4,
         "image": {
           "src": "/news/2026-12-09-shane-leggs-agi-odds.jpg",
           "alt": "Shane Legg in 2023.",
