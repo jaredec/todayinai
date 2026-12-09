@@ -7,5 +7,23 @@
     "urgent": false,
     "source": "X via Grok Bot",
     "foundAt": "2026-12-09T15:18:07.635Z"
+  },
+  {
+    "url": "https://github.com/feixukeji/bqs-two-limit-cycles",
+    "title": "Perko's conjecture proved with Claude and GPT, Lean-verified (bounded quadratic systems have at most 2 limit cycles)",
+    "note": "Primary source: https://github.com/feixukeji/bqs-two-limit-cycles (paper/main.pdf + Lean 4 formalization) X post: https://x.com/feixu0/status/2130686408658461092 Xulei Sun, Siyan Li and Xilin Xia proved Perko's conjecture that every bounded planar quadratic system has at most two limit cycles (sha",
+    "detail": "Primary source: https://github.com/feixukeji/bqs-two-limit-cycles (paper/main.pdf + Lean 4 formalization)\n\nX post: https://x.com/feixu0/status/2130686408658461092\n\nXulei Sun, Siyan Li and Xilin Xia proved Perko's conjecture that every bounded planar quadratic system has at most two limit cycles (sharp; a case of Hilbert's 16th problem), done with Claude and GPT and formalized end-to-end in Lean 4 with standard axioms only.\n\nFirst posted: repository created Dec 8, 2026, 9:38 AM ET; X announcement Dec 9, 2026, 10:30 AM ET.",
+    "urgent": false,
+    "source": "X via Grok Bot",
+    "foundAt": "2026-12-09T16:18:06.636Z"
+  },
+  {
+    "url": "https://github.com/dg996/dvns-law",
+    "title": "1,658 errors found in Italian law by formalizing it in Lean with Grok Bot and Claude",
+    "note": "Primary source: https://github.com/dg996/dvns-law (project page: http://dovevannoinostrisoldi.com/studi/dvns-law) X post: https://x.com/dom_gag_96/status/2130686408608162082 Domenico Colubris (Dove Vanno I Nostri Soldi) used Grok Bot and Claude over ~24h to formalize 247,075 Italian state and regi",
+    "detail": "Primary source: https://github.com/dg996/dvns-law (project page: http://dovevannoinostrisoldi.com/studi/dvns-law)\n\nX post: https://x.com/dom_gag_96/status/2130686408608162082\n\nDomenico Colubris (Dove Vanno I Nostri Soldi) used Grok Bot and Claude over ~24h to formalize 247,075 Italian state and regional acts (96.9% of Italian law since 1861) in Lean 4, proving 1,658 errors confirmed against official text, mostly cross-references to repealed provisions (681 in current state law), plus impossible dates like April 31; inspired by Lexifina's US-law work.\n\nFirst posted: repository created Dec 9, 2026, 7:24 AM ET; X announcement Dec 9, 2026, 10:30 AM ET.",
+    "urgent": false,
+    "source": "X via Grok Bot",
+    "foundAt": "2026-12-09T16:18:06.636Z"
   }
 ]
