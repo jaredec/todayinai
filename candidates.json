@@ -1,1 +1,11 @@
-[]
+[
+  {
+    "url": "https://github.com/1337isnot1337/collatz",
+    "title": "Explicit Collatz log-time positive density improved to 1 in 2^(2^(2^33)) with AI agents",
+    "note": "Primary source: https://github.com/1337isnot1337/collatz (research/lau-density-constants.md) X post: https://x.com/1337isnot1337/status/2130673824316490170 Cinna Davis (@1337isnot1337) and AI agents (commits \"Prepared by Collatz dot 1/2\", independently audited across 8 Claude Opus lanes) proved at",
+    "detail": "Primary source: https://github.com/1337isnot1337/collatz (research/lau-density-constants.md)\n\nX post: https://x.com/1337isnot1337/status/2130673824316490170\n\nCinna Davis (@1337isnot1337) and AI agents (commits \"Prepared by Collatz dot 1/2\", independently audited across 8 Claude Opus lanes) proved at least 1 in every 2^(2^(2^33)) integers reaches 1 in log Collatz steps, cutting ~130 bits off Kenny Lau's (Axiom) explicit 2^(2^(2^163)) bound built on Lech Mazur's positive-density theorem; written proofs with exact replay scripts, not yet Lean-formalized.\n\nFirst posted: written proofs added to the repo Dec 8, 2026, 2:42 PM ET; X announcement Dec 9, 2026, 9:40 AM ET.",
+    "urgent": false,
+    "source": "X via Grok Bot",
+    "foundAt": "2026-12-09T15:18:07.635Z"
+  }
+]
