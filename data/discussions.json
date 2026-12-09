@@ -1641,7 +1641,7 @@
         "why": "Anthropic and Intuit launch a QuickBooks plugin that lets Claude categorize transactions, reconcile accounts and manage bills with read and write access to the general ledger; users approve every change. It is available on all US plans.",
         "org": "Anthropic",
         "url": "https://claude.com/resources/articles/intuit-quickbooks-in-claude",
-        "rank": 4,
+        "rank": 3,
         "image": {
           "src": "/news/2026-12-08-claude-in-quickbooks.jpg",
           "alt": "Video thumbnail from Anthropic's Claude and QuickBooks announcement.",
@@ -1663,7 +1663,7 @@
         "why": "Microsoft president Brad Smith asks Congress to pass AI safety legislation in the first half of 2027, with legal limits on the most dangerous capabilities, government evaluations of frontier models before release, know-your-customer checks for cloud compute, incident response and international standards.",
         "org": "Microsoft",
         "url": "https://blogs.microsoft.com/blog/2026/12/08/ai-safety-cant-wait/",
-        "rank": 3,
+        "rank": 2,
         "image": {
           "src": "/news/2026-12-08-microsofts-ai-safety-law-call.jpg",
           "alt": "Header banner of Microsoft's post \"AI safety can't wait\".",
@@ -1685,7 +1685,6 @@
         "why": "Meta releases Muse Ember 1.1, its smallest Muse model, scoring 41 on the Artificial Analysis Index against 36 for version 1.0, at about half the cost per task. It is free on the Meta Model API through December 15.",
         "org": "Meta",
         "url": "https://research.meta.ai/blog/muse-ember-1-1",
-        "rank": 6,
         "image": {
           "src": "/news/2026-12-08-muse-ember-1-1.jpg",
           "alt": "Social card for Meta's Muse Ember 1.1 announcement.",
@@ -1729,11 +1728,33 @@
         "why": "Anthropic says Nolan Koblischke of the University of Toronto had Claude Fable 5.2 search public TESS images; in under five hours it found a 700 to 900 kilometer object, also seen in Pan-STARRS images. An MIT team listed the same object as TESS TNO-2 on November 16.",
         "org": "Anthropic",
         "url": "https://www.anthropic.com/research/new-dwarf-planet-hidden-in-public-data",
-        "rank": 5,
+        "rank": 4,
         "image": {
           "src": "/news/2026-12-08-dwarf-planet-found-by-claude.jpg",
           "alt": "Collage from Anthropic's post showing the dwarf planet candidate in telescope images.",
           "from": "https://assets.claude.com/1ee596bd3c9c64a7795ad56105e4f28d31585c95.jpg"
+        }
+      }
+    ]
+  },
+  {
+    "title": "ChatGPT dots email",
+    "topic": "products",
+    "days": [
+      "2026-12-08"
+    ],
+    "updates": [
+      {
+        "date": "2026-12-08",
+        "headline": "OpenAI gives ChatGPT dots their own email addresses",
+        "why": "OpenAI lets each ChatGPT dot have its own email address; users email it a task, forward it a thread or cc it, and it replies from that address without access to their inbox. It is available on Pro and Business, in preview on Enterprise and coming to Plus.",
+        "org": "OpenAI",
+        "url": "https://help.openai.com/en/articles/20001732-set-up-and-use-your-dots-email",
+        "rank": 5,
+        "image": {
+          "src": "/news/2026-12-08-chatgpt-dots-email.jpg",
+          "alt": "Image from OpenAI's ChatGPT post announcing email addresses for dots.",
+          "from": "https://pbs.twimg.com/media/HZDJZm3aAAASus9.jpg"
         }
       }
     ]
