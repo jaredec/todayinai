@@ -24,7 +24,7 @@ const byRank = (a: Thread, b: Thread) =>
 /**
  * The front page: what's happening in AI now, across days rather than one at a time. The top stories are the newest
  * list's, most discussed first, filled out with the day before's; then the newest advancements, each dated; then
- * stories from the days before; with the latest breakthroughs, frontier releases and progress on the open problems
+ * stories from the days before; with the latest frontier releases and progress on the open problems
  * on the right. The archive, one day at a time, is at /archive.
  */
 export function Front({
