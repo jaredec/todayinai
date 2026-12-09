@@ -905,9 +905,6 @@ img.photo {
 }
 
 .entry {
-  display: grid;
-  grid-template-columns: 28px minmax(0, 1fr);
-  column-gap: 16px;
   margin: 0;
   padding: 18px 0 20px;
   border-top: 1px solid var(--line);
@@ -916,10 +913,6 @@ img.photo {
 .entry:nth-child(-n + 2) {
   padding-top: 0;
   border-top: 0;
-}
-
-.entry img {
-  margin-top: 2px;
 }
 
 .entry h2 {
