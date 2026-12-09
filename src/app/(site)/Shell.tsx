@@ -15,11 +15,16 @@ const PAGES = [
 ] as const;
 
 /**
- * The mark and the pages across the top, then any full-width strip the page adds (`top`), then the page: with its
- * sidebar (`side`) beside it on wide screens and below it on narrow ones, or else in one centered column; on phones
- * the pages move to a menu.
+ * The mark and the pages across the top, then any strip the page adds (`top`), then the page, all the same width as
+ * CNN Business's; the page lays out its own columns. On phones the pages move to a menu.
  */
-export function Shell({ top, side, children }: { top?: ReactNode; side?: ReactNode; children: ReactNode }) {
+export function Shell({
+  top,
+  children,
+}: {
+  top?: ReactNode;
+  children: ReactNode;
+}) {
   const pathname = usePathname();
   const router = useRouter();
   const [menu, setMenu] = useState(false);
@@ -27,14 +32,21 @@ export function Shell({ top, side, children }: { top?: ReactNode; side?: ReactNo
 
   // The first site's links pointed at /#breakthroughs and /#problems.
   useEffect(() => {
-    const old = PAGES.find((p) => p.href !== "/" && `#${p.href.slice(1)}` === location.hash);
+    const old = PAGES.find(
+      (p) => p.href !== "/" && `#${p.href.slice(1)}` === location.hash,
+    );
     if (old) router.replace(old.href);
   }, [router]);
 
   useEffect(() => {
     if (!menu) return;
     const close = (e: Event) => {
-      if (e instanceof KeyboardEvent ? e.key === "Escape" : !bar.current?.contains(e.target as Node)) setMenu(false);
+      if (
+        e instanceof KeyboardEvent
+          ? e.key === "Escape"
+          : !bar.current?.contains(e.target as Node)
+      )
+        setMenu(false);
     };
     document.addEventListener("pointerdown", close);
     document.addEventListener("keydown", close);
@@ -75,18 +87,7 @@ export function Shell({ top, side, children }: { top?: ReactNode; side?: ReactNo
         </div>
       </header>
       {top}
-      <div className={s.body}>
-        <main className={s.main}>
-          {side ? (
-            <div className={s.front}>
-              <div>{children}</div>
-              {side}
-            </div>
-          ) : (
-            <div className={s.narrow}>{children}</div>
-          )}
-        </main>
-      </div>
+      <main className={s.main}>{children}</main>
     </div>
   );
 }

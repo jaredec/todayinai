@@ -1,37 +1,33 @@
-"use client";
-
-import { useState } from "react";
-import { formatDay, toDay } from "@/lib/metrics";
+import { logosFor } from "@/lib/logos";
+import { type AiEvent, formatDay, toDay } from "@/lib/metrics";
 import type { Feat } from "@/lib/today";
 import { Source } from "../Source";
 import s from "../today.module.css";
 
-/** Every breakthrough, newest first, by name and date; each opens to what happened. */
-export function List({ breakthroughs }: { breakthroughs: Feat[] }) {
-  const [open, setOpen] = useState<string[]>([]);
-
+/** Every breakthrough, newest first, two to a row: its icon, name, date and what happened. */
+export function List({ breakthroughs }: { breakthroughs: (Feat & AiEvent)[] }) {
   return (
-    <ul className={s.list}>
+    <ul className={s.pairs}>
       {breakthroughs.map((b) => {
-        const shown = open.includes(b.title);
+        const icon = logosFor(b)[0];
         return (
-          <li key={b.title}>
-            <button
-              type="button"
-              className={s.row}
-              aria-expanded={shown}
-              onClick={() => setOpen(shown ? open.filter((t) => t !== b.title) : [...open, b.title])}
-            >
-              <span>{b.title}</span>
-              <span className={s.when}>
-                {formatDay(toDay(b.date), { month: "short", day: "numeric", year: "numeric" })}
-              </span>
-            </button>
-            {shown && (
-              <p className={s.detail}>
+          <li key={b.title} className={s.entry}>
+            {icon ? <img src={icon} alt="" width={28} height={28} /> : <span />}
+            <div>
+              <h2>
+                {b.title}
+                <span className={s.when}>
+                  {formatDay(toDay(b.date), {
+                    month: "short",
+                    day: "numeric",
+                    year: "numeric",
+                  })}
+                </span>
+              </h2>
+              <p>
                 {b.why} <Source update={b} />
               </p>
-            )}
+            </div>
           </li>
         );
       })}

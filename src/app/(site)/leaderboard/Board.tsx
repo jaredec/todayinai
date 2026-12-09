@@ -1,11 +1,8 @@
-"use client";
-
 import type { Models } from "@/lib/data";
 import { labColor, labMark } from "@/lib/logos";
 import { formatDay, toDay } from "@/lib/metrics";
 import { showScore as show } from "@/lib/standings";
 import s from "../today.module.css";
-import { useTab } from "../useTab";
 
 type Benchmark = Models["benchmarks"][number];
 
@@ -18,39 +15,41 @@ function scale(b: Benchmark) {
   return (x: number) => ((x - lo + pad) / (hi - lo + 2 * pad)) * 100;
 }
 
-/** The leading models on one benchmark at a time, ranked, ties marked "=", each with its interval where given. */
+/** Every benchmark side by side, two to a row, each linked by its category (`#coding`). */
 export function Board({ benchmarks }: { benchmarks: Benchmark[] }) {
-  const [category, setCategory] = useTab(
-    benchmarks.map((t) => t.category),
-    benchmarks[0].category,
-  );
-  const b = benchmarks.find((x) => x.category === category)!;
-  const x = scale(b);
-  const shown = b.rows.map((r) => show(b, r.score));
-
   return (
     <>
       <header className={s.title}>
         <h1>Leaderboard</h1>
       </header>
-      <div className={s.tabs} role="tablist" aria-label="Benchmark">
-        {benchmarks.map((t) => (
-          <button
-            key={t.category}
-            type="button"
-            role="tab"
-            aria-selected={t.category === category}
-            data-label={t.category}
-            onClick={() => setCategory(t.category)}
-          >
-            {t.category}
-          </button>
+      <div className={s.two}>
+        {benchmarks.map((b) => (
+          <Bench key={b.category} b={b} />
         ))}
       </div>
+    </>
+  );
+}
+
+/** The leading models on one benchmark, ranked, ties marked "=", each with its interval where given. */
+function Bench({ b }: { b: Benchmark }) {
+  const x = scale(b);
+  const shown = b.rows.map((r) => show(b, r.score));
+
+  return (
+    <section id={b.category.toLowerCase()} className={s.bench}>
+      <h2 className={s.heading}>{b.category}</h2>
       <p className={s.about}>
-        <a className={s.source} href={b.url} target="_blank" rel="noopener noreferrer" title={b.about}>
+        <a
+          className={s.source}
+          href={b.url}
+          target="_blank"
+          rel="noopener noreferrer"
+          title={b.about}
+        >
           <em>
-            {b.name}, updated {formatDay(toDay(b.date), { month: "short", day: "numeric" })}
+            {b.name}, updated{" "}
+            {formatDay(toDay(b.date), { month: "short", day: "numeric" })}
           </em>
         </a>
       </p>
@@ -65,21 +64,37 @@ export function Board({ benchmarks }: { benchmarks: Benchmark[] }) {
                 {shown.lastIndexOf(shown[i]) !== first && "="}
               </span>
               <span className={s.model}>
-                {mark ? <img src={mark} alt={r.lab} width={14} height={14} /> : <span className={s.blank} />}
+                {mark ? (
+                  <img src={mark} alt={r.lab} width={14} height={14} />
+                ) : (
+                  <span className={s.blank} />
+                )}
                 {r.model}
                 {r.agent && <span className={s.agent}>{r.agent}</span>}
               </span>
               <span className={s.track} aria-hidden="true">
                 {r.low !== undefined && r.high !== undefined && (
-                  <span className={s.whisker} style={{ left: `${x(r.low)}%`, width: `${x(r.high) - x(r.low)}%` }} />
+                  <span
+                    className={s.whisker}
+                    style={{
+                      left: `${x(r.low)}%`,
+                      width: `${x(r.high) - x(r.low)}%`,
+                    }}
+                  />
                 )}
-                <span className={s.dot} style={{ left: `${x(r.score)}%`, background: labColor(r.lab, r.model) }} />
+                <span
+                  className={s.dot}
+                  style={{
+                    left: `${x(r.score)}%`,
+                    background: labColor(r.lab, r.model),
+                  }}
+                />
               </span>
               <span className={s.score}>{shown[i]}</span>
             </li>
           );
         })}
       </ol>
-    </>
+    </section>
   );
 }

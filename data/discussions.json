@@ -828,7 +828,7 @@
         "why": "Matthew Chen, founder of laurence.com, says his whole engineering team went from using Claude Code exclusively to Gemini 4 Neon through opencode, and argues AI products have no moat.",
         "org": "Matthew Chen",
         "url": "https://x.com/mlaurencechen/status/2129738862046130336",
-        "rank": 4
+        "rank": 3
       }
     ]
   },
@@ -879,7 +879,7 @@
         "why": "Assemblymember Rebecca Bauer-Kahan introduces AB 1, the ASSURE Act, sponsored by Attorney General Rob Bonta; it would place state-assigned evaluators at large frontier developers and let the state suspend a model's training, use or release in an emergency.",
         "org": "Assemblymember Rebecca Bauer-Kahan",
         "url": "https://bauer-kahan.asmdc.org/press-releases/20261207-assemblymember-bauer-kahan-introduces-ab-1-ai-safety-standards-uniform",
-        "rank": 6
+        "rank": 5
       }
     ]
   },
@@ -1562,28 +1562,6 @@
     ]
   },
   {
-    "title": "Anthropic and the teachers unions",
-    "topic": "policy",
-    "days": [
-      "2026-12-07"
-    ],
-    "updates": [
-      {
-        "date": "2026-12-07",
-        "headline": "JD Vance attacks the teachers unions' deal with Anthropic",
-        "why": "Vice President JD Vance says the teachers unions behind an AI safety and privacy agreement with Anthropic are trying to bring a left-wing worldview into classrooms through AI, and argues it shows why parents need school choice.",
-        "org": "JD Vance",
-        "url": "https://x.com/JDVance/status/2129996267795206495",
-        "rank": 3,
-        "image": {
-          "src": "/news/2026-12-07-anthropic-and-the-teachers-unions.jpg",
-          "alt": "Vice President JD Vance visiting RAF Fairford.",
-          "from": "https://upload.wikimedia.org/wikipedia/commons/2/22/Vice_President_JD_Vance_visits_RAF_Fairford_%289256363%29.jpg"
-        }
-      }
-    ]
-  },
-  {
     "title": "Cofounder 3",
     "topic": "products",
     "days": [
@@ -1596,7 +1574,7 @@
         "why": "Andrew Pignanelli's General Intelligence Company launches Cofounder 3, which builds and runs companies on its own; in a two-week test, two of seven companies made revenue, $96 in all.",
         "org": "General Intelligence Company",
         "url": "https://x.com/ndrewpignanelli/status/2129976763845333222",
-        "rank": 5,
+        "rank": 4,
         "image": {
           "src": "/news/2026-12-07-cofounder-3.jpg",
           "alt": "Video thumbnail from Andrew Pignanelli's Cofounder 3 announcement.",
