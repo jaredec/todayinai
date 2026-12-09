@@ -1736,5 +1736,72 @@
         }
       }
     ]
+  },
+  {
+    "title": "China on CIA intelligence for AI labs",
+    "topic": "policy",
+    "days": [
+      "2026-12-09"
+    ],
+    "updates": [
+      {
+        "date": "2026-12-09",
+        "headline": "China says it is gravely concerned by reports the CIA helps US AI labs",
+        "why": "Foreign ministry spokesperson Mao Ning, asked about a Washington Post report that the CIA is helping leading US AI companies keep their lead over China, says Beijing is \"gravely concerned\" and that such moves undermine fair competition and disrupt global trade order.",
+        "org": "China's Ministry of Foreign Affairs",
+        "url": "https://www.fmprc.gov.cn/eng/xw/fyrbt/lxjzh/202612/t20261209_12076058.html",
+        "rank": 1,
+        "image": {
+          "src": "/news/2026-12-09-china-on-cia-intelligence-for-ai-labs.jpg",
+          "alt": "The Ministry of Foreign Affairs of the People's Republic of China building in Beijing.",
+          "from": "https://upload.wikimedia.org/wikipedia/commons/b/b7/%E4%B8%AD%E5%8D%8E%E4%BA%BA%E6%B0%91%E5%85%B1%E5%92%8C%E5%9B%BD%E5%A4%96%E4%BA%A4%E9%83%A8_-_panoramio.jpg"
+        }
+      }
+    ]
+  },
+  {
+    "title": "Nanbeige4.3-3B",
+    "topic": "products",
+    "days": [
+      "2026-12-09"
+    ],
+    "updates": [
+      {
+        "date": "2026-12-09",
+        "headline": "Nanbeige releases Nanbeige4.3-3B, a small open model",
+        "why": "Nanbeige releases Nanbeige4.3-3B, an open-weights model with 3 billion non-embedding parameters under Apache-2.0, trained by distilling from its 33-billion-parameter sibling then reinforcement learning. Artificial Analysis scores it 15, the highest of open models under 20 billion parameters.",
+        "org": "Nanbeige",
+        "url": "https://huggingface.co/Nanbeige/Nanbeige4.3-3B",
+        "rank": 2,
+        "image": {
+          "src": "/news/2026-12-09-nanbeige4-3-3b.jpg",
+          "alt": "Artificial Analysis chart ranking small models, with Nanbeige4.3-3B highest.",
+          "from": "https://pbs.twimg.com/media/HZFsG0UaMAA6YEh.jpg"
+        }
+      }
+    ]
+  },
+  {
+    "title": "HarnessTax",
+    "topic": "research",
+    "days": [
+      "2026-12-09"
+    ],
+    "updates": [
+      {
+        "date": "2026-12-09",
+        "headline": "Berkeley paper finds coding-agent harnesses change cost far more than success",
+        "why": "Melissa Pan, Ion Stoica, Matei Zaharia and colleagues find that for a fixed model the harness barely changes coding success but moves cost a lot; with Claude Fable 5 on Terminal-Bench 4.0, Claude Code costs 2.1 times as much as Pi, which has four tools.",
+        "org": "UC Berkeley and Arena",
+        "url": "https://arxiv.org/abs/2612.05657",
+        "rank": 3,
+        "image": {
+          "src": "/news/2026-12-09-harnesstax.jpg",
+          "alt": "The arXiv logo.",
+          "from": "https://raw.githubusercontent.com/simple-icons/simple-icons/develop/icons/arxiv.svg",
+          "tile": true
+        }
+      }
+    ]
   }
 ]
