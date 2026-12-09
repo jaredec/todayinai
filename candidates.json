@@ -1,1 +1,11 @@
-[]
+[
+  {
+    "url": "https://arxiv.org/abs/2612.11578",
+    "title": "Yu's symmetric q-stability conjecture proved on [1/2, 9] with Gemini 4, 1.78-billion-line Lean proof (Google Research)",
+    "note": "Primary source: https://arxiv.org/abs/2612.11578 (Lean repo: https://github.com/google-research/symmetric-q-stability-lean) X post: https://x.com/blueemi99/status/2130773096986521915 Adel Javanmard, Vahab Mirrokni and David P. Woodruff (Google Research) prove Yu's symmetric q-stability conjecture ",
+    "detail": "Primary source: https://arxiv.org/abs/2612.11578 (Lean repo: https://github.com/google-research/symmetric-q-stability-lean)\n\nX post: https://x.com/blueemi99/status/2130773096986521915\n\nAdel Javanmard, Vahab Mirrokni and David P. Woodruff (Google Research) prove Yu's symmetric q-stability conjecture for balanced Boolean functions for all q in [1/2, 9] (sharp at both ends; recovers the balanced Courtade–Kumar inequality), formally verified in Lean 4 (656,221 .lean files, ~1.78 billion lines, mostly kernel-checked certificates); the paper says the results were obtained through extensive use of Gemini 4 models and /teamwork multi-agent orchestration in Google Antigravity.\n\nFirst posted: arXiv v1 submitted Mon Dec 7, 2026, 12:54 PM ET (announced that evening); Lean repo v1.0.0 released Dec 9, 2026, 3:44 PM ET.",
+    "urgent": false,
+    "source": "X via Grok Bot",
+    "foundAt": "2026-12-09T22:17:58.673Z"
+  }
+]
