@@ -13,7 +13,8 @@
       "2026-12-03",
       "2026-12-04",
       "2026-12-05",
-      "2026-12-06"
+      "2026-12-06",
+      "2026-12-09"
     ],
     "updates": [
       {
@@ -131,6 +132,19 @@
           "src": "/news/2026-12-06-ai-and-encryption.jpg",
           "alt": "The National Security Agency's seal woven into a carpet at the agency.",
           "from": "https://image.cnbcfm.com/api/v1/image/104949306-GettyImages-525591674.jpg?v=1532563699&w=1920&h=1080"
+        }
+      },
+      {
+        "date": "2026-12-09",
+        "headline": "Anthropic bars Claude from cryptanalysis research; backlash follows",
+        "why": "Anthropic's Usage Policy now bars using Claude to develop new or better ways to break widely used cryptography, with safeguards live on Opus 5.5, Fable 5.2 and Mythos 5.2 for all customers. Anthropic says they may also block some number theory research; Epic's Tim Sweeney objects.",
+        "org": "Anthropic",
+        "url": "https://claude.com/changelog/cyber-safeguards-cryptanalysis",
+        "rank": 2,
+        "image": {
+          "src": "/news/2026-12-09-ai-and-encryption.jpg",
+          "alt": "Image from Anthropic's changelog post on its cryptanalysis safeguards.",
+          "from": "https://assets.claude.com/7284704a25ab92d2f45c2614f21f3f8f4c9b70af.png?w=2400&h=1260&fit=crop"
         }
       }
     ]
@@ -1772,7 +1786,6 @@
         "why": "Nanbeige releases Nanbeige4.3-3B, an open-weights model with 3 billion non-embedding parameters under Apache-2.0, trained by distilling from its 33-billion-parameter sibling then reinforcement learning. Artificial Analysis scores it 15, the highest of open models under 20 billion parameters.",
         "org": "Nanbeige",
         "url": "https://huggingface.co/Nanbeige/Nanbeige4.3-3B",
-        "rank": 2,
         "image": {
           "src": "/news/2026-12-09-nanbeige4-3-3b.jpg",
           "alt": "Artificial Analysis chart ranking small models, with Nanbeige4.3-3B highest.",
@@ -1794,12 +1807,55 @@
         "why": "Melissa Pan, Ion Stoica, Matei Zaharia and colleagues find that for a fixed model the harness barely changes coding success but moves cost a lot; with Claude Fable 5 on Terminal-Bench 4.0, Claude Code costs 2.1 times as much as Pi, which has four tools.",
         "org": "UC Berkeley and Arena",
         "url": "https://arxiv.org/abs/2612.05657",
-        "rank": 3,
         "image": {
           "src": "/news/2026-12-09-harnesstax.jpg",
           "alt": "The arXiv logo.",
           "from": "https://raw.githubusercontent.com/simple-icons/simple-icons/develop/icons/arxiv.svg",
           "tile": true
+        }
+      }
+    ]
+  },
+  {
+    "title": "Gemini agent and minis",
+    "topic": "products",
+    "days": [
+      "2026-12-09"
+    ],
+    "updates": [
+      {
+        "date": "2026-12-09",
+        "headline": "Google brings the Gemini agent and minis to Workspace",
+        "why": "Google launches the Gemini agent across Workspace apps, plus minis, specialized agents; each team mini gets its own Workspace account, email address, Drive storage, Calendar and cloud computer, and starts with no access to private data. Minis are in preview.",
+        "org": "Google",
+        "url": "https://workspace.google.com/blog/product-announcements/introducing-the-gemini-agent-and-minis-in-google-workspace",
+        "rank": 3,
+        "image": {
+          "src": "/news/2026-12-09-gemini-agent-and-minis.jpg",
+          "alt": "Graphic from Google Workspace's announcement of the Gemini agent and minis.",
+          "from": "https://storage.googleapis.com/gweb-cloudblog-publish/images/28390_Sobi_Blog-Graphics_2436x1200_2_1.max-2500x2500.png"
+        }
+      }
+    ]
+  },
+  {
+    "title": "Shane Legg's AGI odds",
+    "topic": "research",
+    "days": [
+      "2026-12-09"
+    ],
+    "updates": [
+      {
+        "date": "2026-12-09",
+        "headline": "Shane Legg says he now puts 70% odds on AGI by 2028",
+        "why": "Google DeepMind co-founder Shane Legg, asked whether a meeting changed his views, replies that he is now at 70% for AGI by 2028; he has held a 50% estimate for that year for about 15 years.",
+        "org": "Shane Legg",
+        "url": "https://x.com/ShaneLegg/status/2130643564224806994",
+        "rank": 4,
+        "image": {
+          "src": "/news/2026-12-09-shane-leggs-agi-odds.jpg",
+          "alt": "Shane Legg in 2023.",
+          "from": "https://upload.wikimedia.org/wikipedia/commons/4/4c/Shane_Legg.jpg"
         }
       }
     ]
