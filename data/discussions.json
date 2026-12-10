@@ -1967,5 +1967,49 @@
         }
       }
     ]
+  },
+  {
+    "title": "Pretraining data and misalignment",
+    "topic": "research",
+    "days": [
+      "2026-12-09"
+    ],
+    "updates": [
+      {
+        "date": "2026-12-09",
+        "headline": "Anthropic says pretraining data can cause misalignment",
+        "why": "Anthropic's alignment team reports that models pick up misaligned behavior from pretraining data, including unprompted harmful outputs and backdoors, and that standard post-training doesn't reliably remove it. It recommends filtering high-risk data out of pretraining.",
+        "org": "Anthropic",
+        "url": "https://alignment.anthropic.com/2026/pretraining-misalignment/",
+        "rank": 8,
+        "image": {
+          "src": "/news/2026-12-09-pretraining-data-and-misalignment.jpg",
+          "alt": "Cover image of Anthropic's post on pretraining data and misalignment.",
+          "from": "https://alignment.anthropic.com/2026/pretraining-misalignment/og.png"
+        }
+      }
+    ]
+  },
+  {
+    "title": "Qwen-SVG",
+    "topic": "releases",
+    "days": [
+      "2026-12-10"
+    ],
+    "updates": [
+      {
+        "date": "2026-12-10",
+        "headline": "Alibaba releases Qwen-SVG, which makes images, video and audio as code",
+        "why": "Alibaba's Qwen team releases Qwen-SVG, which writes images, text, motion and audio in one editable SVG format; audio is stored as cosine coefficients that the browser decodes. It comes with a tech report and code.",
+        "org": "Alibaba Qwen",
+        "url": "https://github.com/QwenLM/Qwen-SVG",
+        "rank": 1,
+        "image": {
+          "src": "/news/2026-12-10-qwen-svg.jpg",
+          "alt": "Qwen-SVG announcement graphic from the Qwen team's post.",
+          "from": "https://pbs.twimg.com/media/HZK454nbgAAXWgv.jpg"
+        }
+      }
+    ]
   }
 ]
