@@ -16,5 +16,14 @@
     "urgent": false,
     "source": "X via Grok Bot",
     "foundAt": "2026-12-10T21:17:45.590Z"
+  },
+  {
+    "url": "https://github.com/johnny-emp/WOWII",
+    "title": "Claude settles four Graffiti.pc 2-independence conjectures (Written on the Wall II #444, #446, #448a, #449)",
+    "note": "Primary source: https://github.com/johnny-emp/WOWII (Palomar registry entry PALOMAR-2026-12-10-000059) X post: none found Claude (Anthropic) found the arguments and an 11-vertex counterexample and wrote the Lean formalization, per the repo README (author johnny-emp). Together they prove Conjecture",
+    "detail": "Primary source: https://github.com/johnny-emp/WOWII (Palomar registry entry PALOMAR-2026-12-10-000059)\n\nX post: none found\n\nClaude (Anthropic) found the arguments and an 11-vertex counterexample and wrote the Lean formalization, per the repo README (author johnny-emp). Together they prove Conjectures 446, 448a and 449 in stronger forms and disprove Conjecture 444 from DeLaViña's Written on the Wall II. All four bound the 2-independence number and had been listed as open since January 2012.\n\nFirst posted: repo commits Dec 9, 2026, 1:00 PM ET; registered on Palomar Dec 10, 2026, 5:04 PM ET.",
+    "urgent": false,
+    "source": "X via Grok Bot",
+    "foundAt": "2026-12-10T23:17:45.394Z"
   }
 ]
