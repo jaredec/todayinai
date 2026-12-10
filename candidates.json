@@ -7,5 +7,14 @@
     "urgent": false,
     "source": "X via Grok Bot",
     "foundAt": "2026-12-10T13:18:02.632Z"
+  },
+  {
+    "url": "https://deepmind.google/blog/alphafold-kinome-mapping-the-internal-wiring-of-the-cell/",
+    "title": "AlphaFold Kinome predicts new targets of fission-yeast kinase Ark1, confirmed in living cells",
+    "note": "Primary source: https://deepmind.google/blog/alphafold-kinome-mapping-the-internal-wiring-of-the-cell/ X post: https://x.com/GoogleDeepMind/status/2131026651496476765 Google DeepMind's AlphaFold Kinome, with zero yeast training data, predicted new targets of the essential cell-division kinase Ark1 ",
+    "detail": "Primary source: https://deepmind.google/blog/alphafold-kinome-mapping-the-internal-wiring-of-the-cell/\nX post: https://x.com/GoogleDeepMind/status/2131026651496476765\n\nGoogle DeepMind's AlphaFold Kinome, with zero yeast training data, predicted new targets of the essential cell-division kinase Ark1 in fission yeast (S. pombe); Sir Paul Nurse's lab at the Francis Crick Institute confirmed them in live cells, where the predicted targets lost phosphorylation within minutes of switching Ark1 off.\n\nFirst posted: Dec 10, 2026, 9:01 AM ET (DeepMind blog and X thread).",
+    "urgent": false,
+    "source": "X via Grok Bot",
+    "foundAt": "2026-12-10T14:17:50.487Z"
   }
 ]
