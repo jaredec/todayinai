@@ -1,1 +1,11 @@
-[]
+[
+  {
+    "url": "https://github.com/akhtyamovpavel/c1a-lower-bound-lean4",
+    "title": "C1a ≥ 1.38 for Tao's Sidon autocorrelation constant, Lean-verified with Gemini 4 Neon",
+    "note": "Primary source: https://github.com/akhtyamovpavel/c1a-lower-bound-lean4 (Palomar registry: https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-27-000088&version=3) X post: none found. Pavel Akhtyamov, with AI assistance from Antigravity (Gemini 4 Neon) for the proof, SDP certificate generat",
+    "detail": "Primary source: https://github.com/akhtyamovpavel/c1a-lower-bound-lean4 (Palomar registry: https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-27-000088&version=3)\n\nX post: none found.\n\nPavel Akhtyamov, with AI assistance from Antigravity (Gemini 4 Neon) for the proof, SDP certificate generation and Lean 4 formalization, proves the unconditional lower bound C1a ≥ 138/100 = 1.38 for Tao's Optimization Constant 1a (Sidon-set autocorrelation constant), beating 1.2748 (Matolcsi–Vinuesa 2010), 1.292 (Piterbarg–Bajaj–Vincent 2026) and the unformalized 1.3603 bound; kernel-checked in Lean.\n\nFirst posted: Dec 8, 2026, 3:06 PM ET (commit \"Prove C1a >= 138/100\"; the earlier 1.37 bound was committed Dec 8, 1:58 AM ET). Registered on Palomar as v3 on Dec 10, 3:19 AM ET.",
+    "urgent": false,
+    "source": "X via Grok Bot",
+    "foundAt": "2026-12-10T09:17:58.989Z"
+  }
+]
