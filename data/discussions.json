@@ -2003,6 +2003,7 @@
         "why": "Alibaba's Qwen team releases Qwen-SVG, which writes images, text, motion and audio in one editable SVG format; audio is stored as cosine coefficients that the browser decodes. It comes with a tech report and code.",
         "org": "Alibaba Qwen",
         "url": "https://github.com/QwenLM/Qwen-SVG",
+        "rank": 4,
         "image": {
           "src": "/news/2026-12-10-qwen-svg.jpg",
           "alt": "Qwen-SVG announcement graphic from the Qwen team's post.",
@@ -2052,6 +2053,72 @@
           "alt": "Seal of the United States Senate.",
           "from": "https://upload.wikimedia.org/wikipedia/commons/f/f0/Seal_of_the_United_States_Senate.svg",
           "tile": true
+        }
+      }
+    ]
+  },
+  {
+    "title": "Claude Duet",
+    "topic": "releases",
+    "days": [
+      "2026-12-10"
+    ],
+    "updates": [
+      {
+        "date": "2026-12-10",
+        "headline": "Anthropic takes Claude Duet out of research preview",
+        "why": "Anthropic opens Claude Duet, a work agent that checks connected tools like email and calendar and picks up tasks without being asked, to Pro, Max, Ultra and Team plans in more than 150 countries with no waitlist. The EEA, UK and Switzerland are not yet included.",
+        "org": "Anthropic",
+        "url": "https://claude.com/resources/articles/claude-duet-waitlist-lifted",
+        "rank": 3,
+        "image": {
+          "src": "/news/2026-12-10-claude-duet.jpg",
+          "alt": "Cover image of Anthropic's announcement that Claude Duet's waitlist is lifted.",
+          "from": "https://claude.com/resources/articles/claude-duet-waitlist-lifted/opengraph-image/og"
+        }
+      }
+    ]
+  },
+  {
+    "title": "AlphaFold Kinome",
+    "topic": "research",
+    "days": [
+      "2026-12-10"
+    ],
+    "updates": [
+      {
+        "date": "2026-12-10",
+        "headline": "Google DeepMind launches AlphaFold Kinome, which predicts which enzymes switch proteins on and off",
+        "why": "Google DeepMind and EMBL-EBI release AlphaFold Kinome, a model built on AlphaFold 3, with more than 150 million predictions across six species in the AlphaFold Database. It found new yeast targets that Paul Nurse's lab confirmed in living cells.",
+        "org": "Google DeepMind",
+        "url": "https://deepmind.google/blog/alphafold-kinome-mapping-the-internal-wiring-of-the-cell/",
+        "rank": 5,
+        "image": {
+          "src": "/news/2026-12-10-alphafold-kinome.jpg",
+          "alt": "Cover image of Google DeepMind's post on AlphaFold Kinome.",
+          "from": "https://lh3.googleusercontent.com/LRLxiEEuPLUDi2M9RN3Q4FlHLiiT5Fkopb62MESMICuaWPtGDEUdUjohML21wO36hzHdNdfTA8vxArYGFdCyhapMLVnrc-hiOB4Eu9Xzs0WsHeIdOaE=w1200-h630-n-nu-rw"
+        }
+      }
+    ]
+  },
+  {
+    "title": "Gemini Transcribe",
+    "topic": "releases",
+    "days": [
+      "2026-12-10"
+    ],
+    "updates": [
+      {
+        "date": "2026-12-10",
+        "headline": "Google releases Gemini Transcribe 1 and Transcribe Live 1",
+        "why": "Google releases two speech-to-text models: Transcribe Live 1 for real-time voice agents and Transcribe 1 for batch audio up to 8 hours long. They are in the Gemini API, the Gemini app and YouTube auto-captions.",
+        "org": "Google",
+        "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-transcribe-1/",
+        "rank": 6,
+        "image": {
+          "src": "/news/2026-12-10-gemini-transcribe.jpg",
+          "alt": "Header graphic of Google's Gemini Transcribe announcement.",
+          "from": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/gemini_transcribe_bundle__blog-header.width-1300.jpg"
         }
       }
     ]
