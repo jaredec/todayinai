@@ -7,5 +7,14 @@
     "urgent": false,
     "source": "X via Grok Bot",
     "foundAt": "2026-12-10T03:17:57.917Z"
+  },
+  {
+    "url": "https://hexagonmath.org/2612.00805v1",
+    "title": "Borsuk number b(8) ≤ 86 (improves Tolmachev's 89), AI-generated proof with Lean formalization",
+    "note": "Primary source: https://hexagonmath.org/2612.00805v1 (Hexagon deposit hexagon:2612.00805v1, \"An 86-Part Borsuk Cover in Eight Dimensions\") Lean repo: https://github.com/truth-mines/borsuk-eight-dimensional-cover-lean (Palomar PALOMAR-2026-12-10-000012) X post: none found. Toru Tanaka, with declare",
+    "detail": "Primary source: https://hexagonmath.org/2612.00805v1 (Hexagon deposit hexagon:2612.00805v1, \"An 86-Part Borsuk Cover in Eight Dimensions\")\nLean repo: https://github.com/truth-mines/borsuk-eight-dimensional-cover-lean (Palomar PALOMAR-2026-12-10-000012)\n\nX post: none found.\n\nToru Tanaka, with declared AI tools Claude Opus 5.5 and GPT-6.2 Astra (Hexagon says text origin is primarily AI-generated), showed that every bounded set in 8-dimensional space splits into 86 pieces of smaller diameter, so b(8) ≤ 86. That improves Tolmachev's b(8) ≤ 89 (arXiv:2611.16775, Nov 2026) and Lassak's 1982 bound of 129. It is fully formalized in Lean 4 with no sorry, and the README says agentic LLM workflows contributed to the proof and the formalization.\n\nFirst posted: Hexagon deposit dated Dec 8, 2026; Lean repo created Dec 8, 2026, 6:09 PM ET; registered on Palomar Dec 9, 2026, 10:50 PM ET.",
+    "urgent": false,
+    "source": "X via Grok Bot",
+    "foundAt": "2026-12-10T04:17:55.772Z"
   }
 ]
