@@ -34,5 +34,23 @@
     "urgent": false,
     "source": "X via Grok Bot",
     "foundAt": "2026-12-10T15:18:09.721Z"
+  },
+  {
+    "url": "https://github.com/Dagulf795/lean",
+    "title": "GPT-5.6 finds infinite family of counterexamples to Conjecture 30 of Dvořák–Lidický–Mohar (graph coloring)",
+    "note": "Primary source: https://github.com/Dagulf795/lean (paper + Lean 4 formalisation) X post: https://x.com/felixstocker14/status/2131051478563410229 Felix Stocker (a non-mathematician) used GPT-5.6 sessions to find a 19-vertex counterexample and an infinite family (19 + 4k vertices) refuting Conjecture",
+    "detail": "Primary source: https://github.com/Dagulf795/lean (paper + Lean 4 formalisation)\nX post: https://x.com/felixstocker14/status/2131051478563410229\n\nFelix Stocker (a non-mathematician) used GPT-5.6 sessions to find a 19-vertex counterexample and an infinite family (19 + 4k vertices) refuting Conjecture 30 of Dvořák, Lidický and Mohar (arXiv 2504.08327, 2025) on bichromatic-forbidding 4-candidates; Fable 5.2 then formalised the core results in Lean and wrote up the paper.\n\nFirst posted: Dec 9, 2026, 1:45 PM ET (GitHub repo created; contents pushed Dec 10, 10:37 AM ET); X post Dec 10, 10:40 AM ET.",
+    "urgent": false,
+    "source": "X via Grok Bot",
+    "foundAt": "2026-12-10T16:18:03.449Z"
+  },
+  {
+    "url": "https://github.com/jquesnelle/msrd-full-blocks-dim4-m2-lean",
+    "title": "Hermes Agent settles the k=4, m=2 full-block case of the Astore–Zullo MSRD conjecture",
+    "note": "Primary source: https://github.com/jquesnelle/msrd-full-blocks-dim4-m2-lean (companion: https://github.com/NousResearch/math-and-science/tree/4b8b4f146622a6a6f1438a64589c05ccb72d5380/msrd_full_blocks_dim4_m2; Palomar PALOMAR-2026-12-10-000043) X post: none found Nous Research's Hermes Agent autonom",
+    "detail": "Primary source: https://github.com/jquesnelle/msrd-full-blocks-dim4-m2-lean (companion: https://github.com/NousResearch/math-and-science/tree/4b8b4f146622a6a6f1438a64589c05ccb72d5380/msrd_full_blocks_dim4_m2; Palomar PALOMAR-2026-12-10-000043)\nX post: none found\n\nNous Research's Hermes Agent autonomously found and Lean-verified a proof of the full-block case k = 4, m = 2 of Astore and Zullo's maximum sum-rank distance (MSRD) code length conjecture (arXiv 2610.23633), in every characteristic: t ≤ q − 1; posted by Jeffrey Quesnelle.\n\nFirst posted: Dec 9, 2026, 2:06 PM ET (GitHub repo created); registered on Palomar Dec 10, 10:12 AM ET.",
+    "urgent": false,
+    "source": "X via Grok Bot",
+    "foundAt": "2026-12-10T16:18:03.449Z"
   }
 ]
