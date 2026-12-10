@@ -1,1 +1,20 @@
-[]
+[
+  {
+    "url": "https://github.com/Dominik-O22/open-problems/tree/main/Hayman274",
+    "title": "Claude agents answer Hayman–Lingham Problem 2.74 (Williamson's question on gaps in Taylor coefficients), Lean-verified",
+    "note": "Primary source: https://github.com/Dominik-O22/open-problems/tree/main/Hayman274 (Palomar registry: https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-10-000031&version=1) X post: none found. Dominik Opwis says AI agents (Claude in Claude Code) found the argument and wrote the Lean proof u",
+    "detail": "Primary source: https://github.com/Dominik-O22/open-problems/tree/main/Hayman274 (Palomar registry: https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-10-000031&version=1)\n\nX post: none found.\n\nDominik Opwis says AI agents (Claude in Claude Code) found the argument and wrote the Lean proof under his direction. The result answers yes to J. Williamson's Problem 2.74 in Hayman–Lingham's Research Problems in Function Theory, open with no progress reported as of the 2019 edition: a non-polynomial f in V_{2p} with f(0) = 1 cannot have 2p + 2 consecutive zero Taylor coefficients, and the bound is sharp. The author notes that no human mathematician has reviewed it and that novelty was checked only by literature searches.\n\nFirst posted: Dec 8, 2026, 11:17 AM ET (repository commit). Registered on Palomar Dec 10, 5:53 AM ET.",
+    "urgent": false,
+    "source": "X via Grok Bot",
+    "foundAt": "2026-12-10T12:18:10.213Z"
+  },
+  {
+    "url": "https://github.com/jquesnelle/post-seth-attention-spread-barrier-lean",
+    "title": "Nous Research's Hermes Agent proves an unconditional barrier for Open Problem 3 of \"Fast Attention after SETH\", Lean-verified",
+    "note": "Primary source: https://github.com/jquesnelle/post-seth-attention-spread-barrier-lean (Palomar registry: https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-10-000030&version=1; companion exposition listed at https://github.com/NousResearch/math-and-science/tree/4b8b4f146622a6a6f1438a64589c05",
+    "detail": "Primary source: https://github.com/jquesnelle/post-seth-attention-spread-barrier-lean (Palomar registry: https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-10-000030&version=1; companion exposition listed at https://github.com/NousResearch/math-and-science/tree/4b8b4f146622a6a6f1438a64589c05ccb72d5380/post_seth_attention_spread_barrier, which did not load publicly when checked)\n\nX post: none found.\n\nThe repository's metadata says Nous Research's Hermes Agent discovered and formalized the proof autonomously (maintainer Jeffrey Quesnelle). It proves an unconditional lower bound, with explicit constant c = 1/160, for spread-bounded gap embeddings of Set Disjointness DISJ_{4m}, addressing Open Problem 3 of Xiaoyu Li's \"Fast Attention after SETH\" (hexagon:2611.00132v1). It is verified in Lean 4 with no sorry.\n\nFirst posted: Dec 8, 2026, 11:18 PM ET (initial repository commit). Registered on Palomar Dec 10, 5:26 AM ET.\n\nNote: issue #90 mentions a different Hermes/Quesnelle result (L_N[1/2] factoring under GRH); this one is separate.",
+    "urgent": false,
+    "source": "X via Grok Bot",
+    "foundAt": "2026-12-10T12:18:10.213Z"
+  }
+]
