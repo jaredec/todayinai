@@ -140,7 +140,6 @@
         "why": "Anthropic's Usage Policy now bars using Claude to develop new or better ways to break widely used cryptography, with safeguards live on Opus 5.5, Fable 5.2 and Mythos 5.2 for all customers. Anthropic says they may also block some number theory research; Epic's Tim Sweeney objects.",
         "org": "Anthropic",
         "url": "https://claude.com/changelog/cyber-safeguards-cryptanalysis",
-        "rank": 6,
         "image": {
           "src": "/news/2026-12-09-ai-and-encryption.jpg",
           "alt": "Image from Anthropic's changelog post on its cryptanalysis safeguards.",
@@ -1764,7 +1763,7 @@
         "why": "Foreign ministry spokesperson Mao Ning, asked about a Washington Post report that the CIA is helping leading US AI companies keep their lead over China, says Beijing is \"gravely concerned\" and that such moves undermine fair competition and disrupt global trade order.",
         "org": "China's Ministry of Foreign Affairs",
         "url": "https://www.fmprc.gov.cn/eng/xw/fyrbt/lxjzh/202612/t20261209_12076058.html",
-        "rank": 1,
+        "rank": 3,
         "image": {
           "src": "/news/2026-12-09-china-on-cia-intelligence-for-ai-labs.jpg",
           "alt": "The Ministry of Foreign Affairs of the People's Republic of China building in Beijing.",
@@ -1829,7 +1828,7 @@
         "why": "Google launches the Gemini agent across Workspace apps, plus minis, specialized agents; each team mini gets its own Workspace account, email address, Drive storage, Calendar and cloud computer, and starts with no access to private data. Minis are in preview.",
         "org": "Google",
         "url": "https://workspace.google.com/blog/product-announcements/introducing-the-gemini-agent-and-minis-in-google-workspace",
-        "rank": 2,
+        "rank": 4,
         "image": {
           "src": "/news/2026-12-09-gemini-agent-and-minis.jpg",
           "alt": "Graphic from Google Workspace's announcement of the Gemini agent and minis.",
@@ -1851,7 +1850,7 @@
         "why": "OpenAI says Astra, working through Codex in Mazda's engineering tools, found a crash can shape that absorbs nearly twice the energy of the rectangular blank at the same peak force and lower weight. Teams of agents estimated 9.3% lower drag than the baseline 2017 CX-5.",
         "org": "OpenAI",
         "url": "https://openai.com/index/mazda-openai-automotive-design-astra/",
-        "rank": 3,
+        "rank": 5,
         "image": {
           "src": "/news/2026-12-09-mazda-and-openai-car-design.jpg",
           "alt": "Cover graphic of OpenAI's announcement of its work with Mazda on car design with Astra.",
@@ -1873,7 +1872,7 @@
         "why": "Meta FAIR releases the Universal Brain Model, one foundation model for EEG, MEG, intracranial EEG, fMRI and fNIRS recordings, pretrained on 113,000 hours of data. It reports first place on every device in NeuralBench, 74 tasks against 60 models.",
         "org": "Meta FAIR",
         "url": "https://github.com/facebookresearch/universal-brain",
-        "rank": 4,
+        "rank": 6,
         "image": {
           "src": "/news/2026-12-09-universal-brain-model.jpg",
           "alt": "Video thumbnail from Meta FAIR researcher Jean-Rémi King's post presenting the Universal Brain Model.",
@@ -1895,7 +1894,7 @@
         "why": "Y Combinator co-founder Paul Graham writes that it is usually a mistake to avoid new technology, but not a mistake to avoid letting AI do your writing, because that case is different.",
         "org": "Paul Graham",
         "url": "https://x.com/paulg/status/2130665348483665927",
-        "rank": 5,
+        "rank": 7,
         "image": {
           "src": "/news/2026-12-09-paul-graham-on-ai-and-writing.jpg",
           "alt": "Paul Graham speaking at Y Combinator's Prototype Day in 2009.",
@@ -1921,6 +1920,50 @@
           "src": "/news/2026-12-09-shane-leggs-agi-odds.jpg",
           "alt": "Shane Legg in 2023.",
           "from": "https://upload.wikimedia.org/wikipedia/commons/4/4c/Shane_Legg.jpg"
+        }
+      }
+    ]
+  },
+  {
+    "title": "Claude Explore",
+    "topic": "products",
+    "days": [
+      "2026-12-09"
+    ],
+    "updates": [
+      {
+        "date": "2026-12-09",
+        "headline": "Anthropic adds Explore for sharing Claude artifacts",
+        "why": "Anthropic adds Explore, a beta page in Claude on web and desktop where teams find artifacts coworkers shared and choose \"Make your own\" to get a private copy. Anyone can browse its public page without logging in, except in the EU and UK.",
+        "org": "Anthropic",
+        "url": "https://claude.com/resources/articles/explore-artifacts",
+        "rank": 1,
+        "image": {
+          "src": "/news/2026-12-09-claude-explore.jpg",
+          "alt": "Image from Anthropic's Claude post announcing Explore for artifacts.",
+          "from": "https://pbs.twimg.com/media/HZHnR-CWQAAh3z-.jpg"
+        }
+      }
+    ]
+  },
+  {
+    "title": "ChatGPT energy and water use",
+    "topic": "business",
+    "days": [
+      "2026-12-09"
+    ],
+    "updates": [
+      {
+        "date": "2026-12-09",
+        "headline": "OpenAI reports how much electricity and water a ChatGPT query uses",
+        "why": "OpenAI reports that in July 2026 the median ChatGPT or Codex query used 0.33 watt-hours of electricity and 0.002 mL of water at the data center; the average was 2.9 watt-hours. The data covers just over a quarter of its inference capacity.",
+        "org": "OpenAI",
+        "url": "https://openai.com/index/how-much-water-and-electricity-does-ai-use/",
+        "rank": 2,
+        "image": {
+          "src": "/news/2026-12-09-chatgpt-energy-and-water-use.jpg",
+          "alt": "Cover graphic of OpenAI's report on how much water and electricity AI uses.",
+          "from": "https://images.ctfassets.net/kftzwdyauwt9/7Aae6wokZ2a4HDnvg2n2sD/a3684220c0b37e946e680650fa819426/how-much-water-and-electricity-does-ai-use-social.png?w=1600&h=900&fit=fill"
         }
       }
     ]
