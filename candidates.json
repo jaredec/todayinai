@@ -1,1 +1,11 @@
-[]
+[
+  {
+    "url": "https://doi.org/10.5281/zenodo.25042269",
+    "title": "Late forms in complete intersections — expected truncated Hilbert series formula proved in two regimes (AI-assisted, Lean-checked)",
+    "note": "Primary source: https://doi.org/10.5281/zenodo.25042269 X post: https://x.com/Vasya947/status/2131011446037151937 Vasily Stodolsky directed AI-assisted work (76-page manuscript \"Late Forms in Complete Intersections and Fixed Gorenstein Quotients\") proving the expected truncated product formula for ",
+    "detail": "Primary source: https://doi.org/10.5281/zenodo.25042269\nX post: https://x.com/Vasya947/status/2131011446037151937\n\nVasily Stodolsky directed AI-assisted work (76-page manuscript \"Late Forms in Complete Intersections and Fixed Gorenstein Quotients\") proving the expected truncated product formula for the Hilbert series after adding general late forms to a complete intersection in two characteristic-zero regimes (N = n > 2B for coordinate/jointly general quadrics; fixed monomial CIs with quadratic or cubic factors, N > 2B, B ≤ 9), a Fröberg-type late-degree theorem; all 32 numbered results are checked in Lean 4.\n\nFirst posted: Dec 10, 2026, 7:38 AM ET (Zenodo record); X post 8:01 AM ET.",
+    "urgent": false,
+    "source": "X via Grok Bot",
+    "foundAt": "2026-12-10T13:18:02.632Z"
+  }
+]
