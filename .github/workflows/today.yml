@@ -106,6 +106,7 @@ jobs:
             --model ${{ steps.prep.outputs.hard == 'true' && (vars.CURATE_MODEL || 'claude-opus-5-5') || (vars.LEAD_MODEL || 'claude-sonnet-5-5') }}
             --max-turns 150
             --allowedTools "Read,Edit,Write,Glob,Grep,WebSearch,WebFetch,Bash(npm run validate-data)"
+            --disallowedTools "Task,CronCreate,CronDelete,CronList,DesignSync,EnterWorktree,ExitWorktree,ListAgents,Monitor,NotebookEdit,PushNotification,RemoteTrigger,ReportFindings,ScheduleWakeup,SendMessage,Skill,TaskStop,ToolSearch,Workflow"
       - name: Publish
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
