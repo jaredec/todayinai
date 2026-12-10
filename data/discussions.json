@@ -2003,11 +2003,55 @@
         "why": "Alibaba's Qwen team releases Qwen-SVG, which writes images, text, motion and audio in one editable SVG format; audio is stored as cosine coefficients that the browser decodes. It comes with a tech report and code.",
         "org": "Alibaba Qwen",
         "url": "https://github.com/QwenLM/Qwen-SVG",
-        "rank": 1,
         "image": {
           "src": "/news/2026-12-10-qwen-svg.jpg",
           "alt": "Qwen-SVG announcement graphic from the Qwen team's post.",
           "from": "https://pbs.twimg.com/media/HZK454nbgAAXWgv.jpg"
+        }
+      }
+    ]
+  },
+  {
+    "title": "Dario Amodei, Person of the Year",
+    "topic": "business",
+    "days": [
+      "2026-12-10"
+    ],
+    "updates": [
+      {
+        "date": "2026-12-10",
+        "headline": "TIME names Dario Amodei its 2026 Person of the Year",
+        "why": "TIME names Anthropic CEO Dario Amodei its 2026 Person of the Year, saying he now has his hands on the steering wheel of a technology poised to transform the planet. The profile draws on interviews with more than 40 people.",
+        "org": "TIME",
+        "url": "https://time.com/article/2026/12/10/person-of-the-year-2026-dario-amodei/",
+        "rank": 1,
+        "image": {
+          "src": "/news/2026-12-10-dario-amodei-person-of-the-year.jpg",
+          "alt": "TIME's cover image for its 2026 Person of the Year, Dario Amodei.",
+          "from": "https://static.time.com/v3/assets/bltea6093859af6183b/blt81d7d37670e2a07c/6b1a9b97d0ef4363fe4ed7eb/social-main.jpg?branch=production&width=1200&quality=75&auto=webp&crop=16:9"
+        }
+      }
+    ]
+  },
+  {
+    "title": "Joint Select Committee on AI",
+    "topic": "policy",
+    "days": [
+      "2026-12-10"
+    ],
+    "updates": [
+      {
+        "date": "2026-12-10",
+        "headline": "Senate Democrats vote to create a Joint Select Committee on AI",
+        "why": "Sen. Elissa Slotkin says the incoming Senate Democratic caucus voted for her proposed bipartisan, bicameral Joint Select Committee on AI, modeled on the 1946 Atomic Energy Committee and able to legislate. She hopes to win Senate Republicans and the House by early January.",
+        "org": "Sen. Elissa Slotkin",
+        "url": "https://www.slotkin.senate.gov/2026/12/10/slotkin-statement-on-the-advancement-of-her-joint-select-committee-on-ai/",
+        "rank": 2,
+        "image": {
+          "src": "/news/2026-12-10-joint-select-committee-on-ai.jpg",
+          "alt": "Seal of the United States Senate.",
+          "from": "https://upload.wikimedia.org/wikipedia/commons/f/f0/Seal_of_the_United_States_Senate.svg",
+          "tile": true
         }
       }
     ]
