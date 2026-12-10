@@ -16,5 +16,23 @@
     "urgent": false,
     "source": "X via Grok Bot",
     "foundAt": "2026-12-10T14:17:50.487Z"
+  },
+  {
+    "url": "https://github.com/jquesnelle/rendezvous-k-sets-lean",
+    "title": "Hermes Agent improves k-set rendezvous bound for synchronizing automata (slope 0.25 → 0.20228 k n²)",
+    "note": "Primary source: https://github.com/jquesnelle/rendezvous-k-sets-lean (companion: https://github.com/NousResearch/math-and-science/tree/4b8b4f146622a6a6f1438a64589c05ccb72d5380/rendezvous_k_sets; Palomar PALOMAR-2026-12-10-000041) X post: none found Nous Research's Hermes Agent autonomously found an",
+    "detail": "Primary source: https://github.com/jquesnelle/rendezvous-k-sets-lean (companion: https://github.com/NousResearch/math-and-science/tree/4b8b4f146622a6a6f1438a64589c05ccb72d5380/rendezvous_k_sets; Palomar PALOMAR-2026-12-10-000041)\nX post: none found\n\nNous Research's Hermes Agent autonomously found and Lean-verified unconditional upper bounds on the k-set rendezvous time of synchronizing n-state DFAs, including rdv(k,A) ≤ ((8−√19)/18)(k+2)n² + O(k²n + k³), improving Behague and Johnson's asymptotic 0.25·k·n² slope to 0.20228·k·n², plus new 5-set bounds; posted by Jeffrey Quesnelle.\n\nFirst posted: Dec 9, 2026, 2:05 PM ET (GitHub repo created); registered on Palomar Dec 10, 9:31 AM ET.",
+    "urgent": false,
+    "source": "X via Grok Bot",
+    "foundAt": "2026-12-10T15:18:09.721Z"
+  },
+  {
+    "url": "https://github.com/jquesnelle/spectral-wegner-3-over-sqrt2-lean",
+    "title": "Hermes Agent proves the Spectral Wegner Conjecture (Abiad et al. Conj. 6.2) for spectral radius up to 3/√2",
+    "note": "Primary source: https://github.com/jquesnelle/spectral-wegner-3-over-sqrt2-lean (companion: https://github.com/NousResearch/math-and-science/tree/4b8b4f146622a6a6f1438a64589c05ccb72d5380/spectral_wegner_3_over_sqrt2; Palomar PALOMAR-2026-12-10-000040) X post: none found Nous Research's Hermes Agent",
+    "detail": "Primary source: https://github.com/jquesnelle/spectral-wegner-3-over-sqrt2-lean (companion: https://github.com/NousResearch/math-and-science/tree/4b8b4f146622a6a6f1438a64589c05ccb72d5380/spectral_wegner_3_over_sqrt2; Palomar PALOMAR-2026-12-10-000040)\nX post: none found\n\nNous Research's Hermes Agent autonomously found and Lean-verified a proof of Conjecture 6.2 of Abiad, Coutinho, Kumar, Juliano and Tait (arXiv 2610.13852), the Spectral Wegner Conjecture, for every k ≥ 1 and 1 ≤ r ≤ 3/√2 (χ_λ(k,r) = ω_λ(k,r)), without the Woo–Neumaier classification; posted by Jeffrey Quesnelle.\n\nFirst posted: Dec 9, 2026, 2:06 PM ET (GitHub repo created); registered on Palomar Dec 10, 9:04 AM ET.",
+    "urgent": false,
+    "source": "X via Grok Bot",
+    "foundAt": "2026-12-10T15:18:09.721Z"
   }
 ]
