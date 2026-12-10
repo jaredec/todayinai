@@ -1,1 +1,20 @@
-[]
+[
+  {
+    "url": "https://github.com/macgregor-sudo/quaternionic-mub-bound",
+    "title": "At most four mutually unbiased bases in quaternionic dimension three (AI-generated, Lean-checked)",
+    "note": "Primary source: https://github.com/macgregor-sudo/quaternionic-mub-bound (Palomar registry entry PALOMAR-2026-12-10-000057) X post: none found Robert R. MacGregor, with all text and code AI-generated under his direction, proves in Lean 4 that quaternionic 3-space has at most four pairwise mutually",
+    "detail": "Primary source: https://github.com/macgregor-sudo/quaternionic-mub-bound (Palomar registry entry PALOMAR-2026-12-10-000057)\n\nX post: none found\n\nRobert R. MacGregor, with all text and code AI-generated under his direction, proves in Lean 4 that quaternionic 3-space has at most four pairwise mutually unbiased bases and that four are attained, settling the maximum (earlier bound was five; Chterental–Đoković left the question in arXiv:0708.4051, Problem 6.3, whose classification part stays open).\n\nFirst posted: Dec 9, 2026, 8:57 PM ET (repo's only commit, 01:57 UTC Dec 10); registered on Palomar Dec 10, 3:39 PM ET.",
+    "urgent": false,
+    "source": "X via Grok Bot",
+    "foundAt": "2026-12-10T21:17:45.590Z"
+  },
+  {
+    "url": "https://openai.com/index/reconstructing-molecular-structures-with-ai/",
+    "title": "GPT-6.2 Astra autonomously reconstructs cryo-EM protein structures with self-written software",
+    "note": "Primary source: https://openai.com/index/reconstructing-molecular-structures-with-ai/ X post: https://x.com/OpenAI/status/2131126423024984096 OpenAI reports GPT-6.2 Astra, working autonomously in Codex with no internet and no RELION/Coot, wrote its own GPU cryo-EM pipeline and went from raw micros",
+    "detail": "Primary source: https://openai.com/index/reconstructing-molecular-structures-with-ai/\n\nX post: https://x.com/OpenAI/status/2131126423024984096\n\nOpenAI reports GPT-6.2 Astra, working autonomously in Codex with no internet and no RELION/Coot, wrote its own GPU cryo-EM pipeline and went from raw microscope movies to maps matching experts' deposited resolutions within 0.1 Å (e.g. 20S proteasome 2.03 Å, apoferritin 1.50 Å) in a few hours instead of weeks; some atomic models (huntingtin–HAP40, SPT–ORM1) had better MolProbity scores than the deposited ones (OpenAI with Ligo Biosciences, CryoAnalysisBench).\n\nFirst posted: Dec 10, 2026, 3:38 PM ET (OpenAI blog dated Dec 10).",
+    "urgent": false,
+    "source": "X via Grok Bot",
+    "foundAt": "2026-12-10T21:17:45.590Z"
+  }
+]
