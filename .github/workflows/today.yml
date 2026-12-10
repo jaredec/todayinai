@@ -137,6 +137,14 @@ jobs:
       - name: Run summary
         if: always()
         run: cat .finder/summary.md >> "$GITHUB_STEP_SUMMARY" 2>/dev/null || true
+      - name: Save Claude's transcript
+        if: always() && steps.prep.outputs.pending != '0'
+        uses: actions/upload-artifact@v4
+        with:
+          name: claude-transcript
+          path: ${{ runner.temp }}/claude-execution-output.json
+          retention-days: 7
+          if-no-files-found: ignore
       - name: Open an issue for flags
         if: always() && hashFiles('.finder/flags.md') != ''
         env:
