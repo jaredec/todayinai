@@ -7,5 +7,14 @@
     "urgent": false,
     "source": "X via Grok Bot",
     "foundAt": "2026-12-11T06:17:58.586Z"
+  },
+  {
+    "url": "https://arxiv.org/abs/2612.15150",
+    "title": "Wegner's 1977 planar square-colouring conjecture proved for large maximum degree, with ChatGPT 6 Astra (Lu–Wang)",
+    "note": "Primary source: https://arxiv.org/abs/2612.15150 X post: https://x.com/Pa3ck3/status/2131312007005495383 What: Yuxuan Lu and Guanghui Wang (Shandong University) prove Wegner's conjecture that every planar graph of maximum degree Δ satisfies χ(G²) ≤ ⌊3Δ/2⌋ + 1 for all sufficiently large Δ. Their \"S",
+    "detail": "Primary source: https://arxiv.org/abs/2612.15150\n\nX post: https://x.com/Pa3ck3/status/2131312007005495383\n\nWhat: Yuxuan Lu and Guanghui Wang (Shandong University) prove Wegner's conjecture that every planar graph of maximum degree Δ satisfies χ(G²) ≤ ⌊3Δ/2⌋ + 1 for all sufficiently large Δ. Their \"Statement of AI use\" says they got the main result through several rounds of discussion with ChatGPT 6 Astra, which first gave a probabilistic recolouring argument that they turned into a Combinatorial Nullstellensatz proof. The preprint is not yet peer reviewed.\n\nFirst posted: Dec 9, 2026, 10:28 AM ET (arXiv v1)",
+    "urgent": false,
+    "source": "X via Grok Bot",
+    "foundAt": "2026-12-11T09:17:46.296Z"
   }
 ]
