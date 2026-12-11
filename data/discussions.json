@@ -2003,7 +2003,6 @@
         "why": "Alibaba's Qwen team releases Qwen-SVG, which writes images, text, motion and audio in one editable SVG format; audio is stored as cosine coefficients that the browser decodes. It comes with a tech report and code.",
         "org": "Alibaba Qwen",
         "url": "https://github.com/QwenLM/Qwen-SVG",
-        "rank": 4,
         "image": {
           "src": "/news/2026-12-10-qwen-svg.jpg",
           "alt": "Qwen-SVG announcement graphic from the Qwen team's post.",
@@ -2025,7 +2024,6 @@
         "why": "TIME names Anthropic CEO Dario Amodei its 2026 Person of the Year, saying he now has his hands on the steering wheel of a technology poised to transform the planet. The profile draws on interviews with more than 40 people.",
         "org": "TIME",
         "url": "https://time.com/article/2026/12/10/person-of-the-year-2026-dario-amodei/",
-        "rank": 1,
         "image": {
           "src": "/news/2026-12-10-dario-amodei-person-of-the-year.jpg",
           "alt": "TIME's cover image for its 2026 Person of the Year, Dario Amodei.",
@@ -2047,7 +2045,6 @@
         "why": "Sen. Elissa Slotkin says the incoming Senate Democratic caucus voted for her proposed bipartisan, bicameral Joint Select Committee on AI, modeled on the 1946 Atomic Energy Committee and able to legislate. She hopes to win Senate Republicans and the House by early January.",
         "org": "Sen. Elissa Slotkin",
         "url": "https://www.slotkin.senate.gov/2026/12/10/slotkin-statement-on-the-advancement-of-her-joint-select-committee-on-ai/",
-        "rank": 2,
         "image": {
           "src": "/news/2026-12-10-joint-select-committee-on-ai.jpg",
           "alt": "Seal of the United States Senate.",
@@ -2070,7 +2067,6 @@
         "why": "Anthropic opens Claude Duet, a work agent that checks connected tools like email and calendar and picks up tasks without being asked, to Pro, Max, Ultra and Team plans in more than 150 countries with no waitlist. The EEA, UK and Switzerland are not yet included.",
         "org": "Anthropic",
         "url": "https://claude.com/resources/articles/claude-duet-waitlist-lifted",
-        "rank": 3,
         "image": {
           "src": "/news/2026-12-10-claude-duet.jpg",
           "alt": "Cover image of Anthropic's announcement that Claude Duet's waitlist is lifted.",
@@ -2092,7 +2088,6 @@
         "why": "Google DeepMind and EMBL-EBI release AlphaFold Kinome, a model built on AlphaFold 3, with more than 150 million predictions across six species in the AlphaFold Database. It found new yeast targets that Paul Nurse's lab confirmed in living cells.",
         "org": "Google DeepMind",
         "url": "https://deepmind.google/blog/alphafold-kinome-mapping-the-internal-wiring-of-the-cell/",
-        "rank": 5,
         "image": {
           "src": "/news/2026-12-10-alphafold-kinome.jpg",
           "alt": "Cover image of Google DeepMind's post on AlphaFold Kinome.",
@@ -2114,11 +2109,116 @@
         "why": "Google releases two speech-to-text models: Transcribe Live 1 for real-time voice agents and Transcribe 1 for batch audio up to 8 hours long. They are in the Gemini API, the Gemini app and YouTube auto-captions.",
         "org": "Google",
         "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-transcribe-1/",
-        "rank": 6,
         "image": {
           "src": "/news/2026-12-10-gemini-transcribe.jpg",
           "alt": "Header graphic of Google's Gemini Transcribe announcement.",
           "from": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/gemini_transcribe_bundle__blog-header.width-1300.jpg"
+        }
+      }
+    ]
+  },
+  {
+    "title": "Amodei on 60 Minutes",
+    "topic": "business",
+    "days": [
+      "2026-12-10"
+    ],
+    "updates": [
+      {
+        "date": "2026-12-10",
+        "headline": "60 Minutes says Amodei told it Huang and Zuckerberg don't grasp how complex AI is",
+        "why": "60 Minutes posts a preview of Ross Douthat's interview with Anthropic CEO Dario Amodei, saying he argues people like Jensen Huang and Mark Zuckerberg don't understand AI's complexity. \"The issue is that this is a more complex and unpredictable technology,\" he says. It airs Sunday at 7 p.m. ET.",
+        "org": "60 Minutes",
+        "url": "https://x.com/60Minutes/status/2131120636642615546",
+        "rank": 1,
+        "image": {
+          "src": "/news/2026-12-10-amodei-on-60-minutes.jpg",
+          "alt": "60 Minutes cover image for its interview with Anthropic CEO Dario Amodei.",
+          "from": "https://assets2.cbsnewsstatic.com/hub/i/r/2026/12/10/3058b18d-e664-473e-9673-bd992ef2049b/thumbnail/1200x630/c37b3316793d3f00eab7c493ae442019/60minutes-darioamodei.jpg"
+        }
+      }
+    ]
+  },
+  {
+    "title": "Assange on AI labs",
+    "topic": "policy",
+    "days": [
+      "2026-12-10"
+    ],
+    "updates": [
+      {
+        "date": "2026-12-10",
+        "headline": "Julian Assange says US AI labs supply \"unaligned killer AI models\" to the government",
+        "why": "Julian Assange writes that Anthropic, OpenAI and Google supply the US government with models that can kill, hack and fool humans at mass scale. He says AI must be spread across more power centers: \"Distribute or Die.\"",
+        "org": "Julian Assange",
+        "url": "https://x.com/JulianAssange/status/2131017296156172651",
+        "rank": 2,
+        "image": {
+          "src": "/news/2026-12-10-assange-on-ai-labs.jpg",
+          "alt": "Julian Assange speaking at a 2010 event in Norway.",
+          "from": "https://commons.wikimedia.org/wiki/Special:FilePath/Julian_Assange_(Norway,_March_2010).jpg"
+        }
+      }
+    ]
+  },
+  {
+    "title": "MAI Code 2.1",
+    "topic": "releases",
+    "days": [
+      "2026-12-10"
+    ],
+    "updates": [
+      {
+        "date": "2026-12-10",
+        "headline": "Microsoft AI says MAI Code 2.1 matches GPT-6.2 Astra on coding at a tenth of the cost",
+        "why": "Microsoft AI says MAI Code 2.1 ranks sixth on the Artificial Analysis Coding Index, on par with GPT-6.2 Astra at one tenth the cost per task. It is coming to GitHub Copilot and Microsoft Foundry \"very soon.\"",
+        "org": "Microsoft AI",
+        "url": "https://x.com/MicrosoftAI/status/2131059553689280603",
+        "rank": 3,
+        "image": {
+          "src": "/news/2026-12-10-mai-code-2-1.jpg",
+          "alt": "The Microsoft logo.",
+          "from": "https://upload.wikimedia.org/wikipedia/commons/9/96/Microsoft_logo_%282012%29.svg",
+          "tile": true
+        }
+      }
+    ]
+  },
+  {
+    "title": "Altman replacement rumor",
+    "topic": "business",
+    "days": [
+      "2026-12-10"
+    ],
+    "updates": [
+      {
+        "date": "2026-12-10",
+        "headline": "OpenAI's communications lead says reports it is seeking a new CEO are untrue",
+        "why": "Elana Widmann, who handles communications at OpenAI, answers claims that the company is looking to replace Sam Altman: \"This is untrue. It is based on an inaccurate headline from Futurism that's since been corrected.\"",
+        "org": "OpenAI",
+        "url": "https://x.com/elanawidmann/status/2130844816800174274",
+        "rank": 4
+      }
+    ]
+  },
+  {
+    "title": "Anthropic on recursive self-improvement",
+    "topic": "research",
+    "days": [
+      "2026-12-10"
+    ],
+    "updates": [
+      {
+        "date": "2026-12-10",
+        "headline": "Anthropic's institute projects AI capability could pass 300 by the end of 2028",
+        "why": "The Anthropic Institute publishes a working paper on recursive self-improvement. With its AECI capability index near 186 today, it finds the index exceeds 300 by the end of 2028 in 69 percent of its scenarios absent efforts to pace progress.",
+        "org": "Anthropic",
+        "url": "https://www.anthropic.com/research/working-papers/2026-04",
+        "rank": 5,
+        "image": {
+          "src": "/news/2026-12-10-anthropic-on-recursive-self-improvement.jpg",
+          "alt": "Header image of Anthropic's post on acceleration in AI capabilities.",
+          "from": "https://assets.claude.com/6d4a0d28992ade92d6fa63646fd9c9d318245c6c.jpg"
         }
       }
     ]
