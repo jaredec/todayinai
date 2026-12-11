@@ -1,1 +1,11 @@
-[]
+[
+  {
+    "url": "https://x.com/ElliotGlazer/status/2131477912910225639",
+    "title": "Explicit Banach–Tarski decomposition from any nonprincipal ultrafilter, cut to the optimal 5 pieces by GPT-6.3 Astra (Elliot Glazer)",
+    "note": "Primary source: none linked yet (no write-up or repo; announced on X only) X post: https://x.com/ElliotGlazer/status/2131477912910225639 (earlier 9-piece announcement: https://x.com/ElliotGlazer/status/2131204205272879358; context reply: https://x.com/ElliotGlazer/status/2131480056753201163) Ellio",
+    "detail": "Primary source: none linked yet (no write-up or repo; announced on X only)\n\nX post: https://x.com/ElliotGlazer/status/2131477912910225639 (earlier 9-piece announcement: https://x.com/ElliotGlazer/status/2131204205272879358; context reply: https://x.com/ElliotGlazer/status/2131480056753201163)\n\nElliot Glazer found with GPT-6.2 Astra that the Banach–Tarski paradox can be done with pieces constructed explicitly from any nonprincipal ultrafilter on the naturals (9 pieces), then GPT-6.3 Astra cut it to the optimal 5 pieces in under a minute; he says the result came out of a larger project on choice and measure theory. Unverified, no paper yet.\n\nFirst posted: 9-piece version Dec 10, 2026, 8:47 PM ET (found Dec 10 per Glazer); 5-piece GPT-6.3 version Dec 11, 2026, 2:55 PM ET.",
+    "urgent": false,
+    "source": "X via Grok Bot",
+    "foundAt": "2026-12-11T20:17:52.190Z"
+  }
+]
