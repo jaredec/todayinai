@@ -25,5 +25,23 @@
     "urgent": false,
     "source": "X via Grok Bot",
     "foundAt": "2026-12-11T22:18:07.294Z"
+  },
+  {
+    "url": "https://www.alphaxiv.org/abs/2612.supersonic-fracture-interatomic-potential",
+    "title": "AI-assisted, Lean-verified proof that supersonic fracture exists in an atomistic model (Markus Buehler, MIT)",
+    "note": "Primary source: https://www.alphaxiv.org/abs/2612.supersonic-fracture-interatomic-potential (paper; links code and Lean formalization) X post: https://x.com/ProfBuehlerMIT/status/2131487101304922183 Markus Buehler (MIT) gives an AI-assisted proof, verified end-to-end in Lean (4,000+ theorems, no so",
+    "detail": "Primary source: https://www.alphaxiv.org/abs/2612.supersonic-fracture-interatomic-potential (paper; links code and Lean formalization)\nX post: https://x.com/ProfBuehlerMIT/status/2131487101304922183\n\nMarkus Buehler (MIT) gives an AI-assisted proof, verified end-to-end in Lean (4,000+ theorems, no sorry or extra axioms), that a steady supersonic crack (about Mach 1.9) exists in an atomistic chain model built directly from Newton's laws, with no continuum approximation or viscous damping. He calls it the first end-to-end machine-verified existence proof of supersonic fracture.\n\nFirst posted: Dec 11, 2026, 3:31 PM ET (X post; paper link posted 3:41 PM ET).",
+    "urgent": false,
+    "source": "X via Grok Bot",
+    "foundAt": "2026-12-11T23:17:47.068Z"
+  },
+  {
+    "url": "https://github.com/anotb/collatz-density",
+    "title": "Collatz log-time density bound improved to 1 in 2^(2^2560) with GPT-6.3 Astra (Lean-verified)",
+    "note": "Primary source: https://github.com/anotb/collatz-density (Lean: https://github.com/anotb/collatz-density-local) X post: https://x.com/Anot/status/2131513649478893838 Rahil Banthia (@Anot), working with GPT-6.3 Astra, improved the explicit Collatz log-time density bound to at least 1 in 2^(2^2560) i",
+    "detail": "Primary source: https://github.com/anotb/collatz-density (Lean: https://github.com/anotb/collatz-density-local)\nX post: https://x.com/Anot/status/2131513649478893838\n\nRahil Banthia (@Anot), working with GPT-6.3 Astra, improved the explicit Collatz log-time density bound to at least 1 in 2^(2^2560) integers (from his own 1 in 2^2^2^72 earlier today, and far past the 1 in 2^(2^(2^33)) in #78); he says it is verified in Lean 4, with Palomar verification pending.\n\nFirst posted: Dec 11, 2026, 5:17 PM ET (X post; repo commit \"publish the additive routing theorem and pin its Lean proof\" at 5:08 PM ET).",
+    "urgent": false,
+    "source": "X via Grok Bot",
+    "foundAt": "2026-12-11T23:17:47.068Z"
   }
 ]
