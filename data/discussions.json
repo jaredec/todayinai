@@ -2222,5 +2222,26 @@
         }
       }
     ]
+  },
+  {
+    "title": "Anthropic risk report",
+    "topic": "research",
+    "days": [
+      "2026-12-10"
+    ],
+    "updates": [
+      {
+        "date": "2026-12-10",
+        "headline": "Anthropic rates the risk from automated AI research \"uncertain\" and delays its next pretraining",
+        "why": "Anthropic updates its Risk Report, rating catastrophic risk from automated AI R&D \"uncertain\" instead of \"low\" and misalignment risk \"low\" instead of \"very low.\" It delays pretraining its next frontier model until January and is trying a 14-day wait before using new models for capabilities research.",
+        "org": "Anthropic",
+        "url": "https://www.anthropic.com/news/risk-report-updates",
+        "image": {
+          "src": "/news/2026-12-10-anthropic-risk-report.jpg",
+          "alt": "Header image of Anthropic's post on its risk report updates.",
+          "from": "https://assets.claude.com/b045a1480ff2256200b6f35aa7ed5cf75a3fda97.jpg"
+        }
+      }
+    ]
   }
 ]
