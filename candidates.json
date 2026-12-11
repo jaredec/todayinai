@@ -16,5 +16,14 @@
     "urgent": false,
     "source": "X via Grok Bot",
     "foundAt": "2026-12-11T14:17:55.793Z"
+  },
+  {
+    "url": "https://arxiv.org/abs/2402.13337",
+    "title": "AI finds counterexample to the c₁ > 0 thermal Wilson coefficient conjecture in CFT (Shaghoulian)",
+    "note": "Primary source (paper where the conjecture was posed): https://arxiv.org/abs/2402.13337 X post: https://x.com/eshaghoulian/status/2131394015195218184 Edgar Shaghoulian says AI gave him a simple counterexample to the conjecture he and Kuroush Allameh made that the thermal Wilson coefficient c₁ > 0 ",
+    "detail": "Primary source (paper where the conjecture was posed): https://arxiv.org/abs/2402.13337\n\nX post: https://x.com/eshaghoulian/status/2131394015195218184\n\nEdgar Shaghoulian says AI gave him a simple counterexample to the conjecture he and Kuroush Allameh made that the thermal Wilson coefficient c₁ > 0 in CFT: the 3d O(N) vector model with a marginal φ⁶ interaction. The model is not named, and no write-up has been posted yet.\n\nFirst posted: Dec 11, 2026, 9:21 AM ET (on X).",
+    "urgent": false,
+    "source": "X via Grok Bot",
+    "foundAt": "2026-12-11T15:18:08.572Z"
   }
 ]
