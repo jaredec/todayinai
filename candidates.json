@@ -1,1 +1,11 @@
-[]
+[
+  {
+    "url": "https://github.com/skyho0526/sweeping-polynomial",
+    "title": "Planar point sets with polynomially many sweeping sequences, answering Kynčl–Soukup open question (AI-generated Lean proof)",
+    "note": "Primary source: https://github.com/skyho0526/sweeping-polynomial (Palomar registry entry PALOMAR-2026-12-11-000016; question from Kynčl–Soukup, arXiv:2612.07909) X post: none found What: Ho Kim's LLM agents (OpenAI models via Codex CLI, orchestrated from Claude Code) produced a sorry-free Lean 4 p",
+    "detail": "Primary source: https://github.com/skyho0526/sweeping-polynomial (Palomar registry entry PALOMAR-2026-12-11-000016; question from Kynčl–Soukup, arXiv:2612.07909)\n\nX post: none found\n\nWhat: Ho Kim's LLM agents (OpenAI models via Codex CLI, orchestrated from Claude Code) produced a sorry-free Lean 4 proof that arbitrarily large planar point sets in general position can have at most 2·n^5 sweeping sequences. That answers the open question Kynčl and Soukup left after their 2^(O(log² n)) construction. The repository says no human mathematician has reviewed it yet.\n\nFirst posted: Dec 9, 2026, 10:05 PM ET (first repo commit; Palomar registration Dec 11, 12:49 AM ET)",
+    "urgent": false,
+    "source": "X via Grok Bot",
+    "foundAt": "2026-12-11T06:17:58.586Z"
+  }
+]
