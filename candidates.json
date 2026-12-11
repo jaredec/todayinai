@@ -1,1 +1,11 @@
-[]
+[
+  {
+    "url": "https://x.com/ElliotGlazer/status/2131491377322324469",
+    "title": "GPT-6.3 Astra claims proof that Scott's problem (models of arithmetic) is independent of ZFC (Elliot Glazer)",
+    "note": "Primary source: none linked yet (ChatGPT screenshots on X only; no paper or proof posted) X post: https://x.com/ElliotGlazer/status/2131491377322324469 (screenshots: https://x.com/ElliotGlazer/status/2131485753314291874 and https://x.com/ElliotGlazer/status/2131490935913816226) Elliot Glazer asked",
+    "detail": "Primary source: none linked yet (ChatGPT screenshots on X only; no paper or proof posted)\n\nX post: https://x.com/ElliotGlazer/status/2131491377322324469 (screenshots: https://x.com/ElliotGlazer/status/2131485753314291874 and https://x.com/ElliotGlazer/status/2131490935913816226)\n\nElliot Glazer asked GPT-6.3 Astra in Persistent mode to \"Solve Scott's problem\". After 22 minutes it proposed a proof that Scott's problem is independent of ZFC: a ccc forcing extension with a Scott set S, 0′ ∉ S, that is not the standard system of any nonstandard model of PA. A follow-up gave a shorter version from CH (2^ℵ₀ = ℵ₂, a Scott set X with L(X) ⊨ X = ℝ, arithmetically closed). Scott's problem has been open since Scott's 1962 work. Glazer says he expected a negative answer and that his own strategy had been close. The proof is unverified and has not been written up.\n\nFirst posted: Dec 11, 2026, 3:26 PM ET (first screenshot); claim post 3:48 PM ET.",
+    "urgent": true,
+    "source": "X via Grok Bot",
+    "foundAt": "2026-12-11T21:12:58.325Z"
+  }
+]
