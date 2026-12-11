@@ -2257,11 +2257,33 @@
         "why": "Anthropic debuts Inside Anthropic, hosted by Alex Albert, with Jack Clark's onboarding talk \"Anthropic Is Not a Normal Company\" and an episode on how Claude agents mine biological databases for new findings.",
         "org": "Anthropic",
         "url": "https://www.anthropic.com/podcast/welcome-to-anthropic",
-        "rank": 1,
+        "rank": 2,
         "image": {
           "src": "/news/2026-12-11-inside-anthropic-podcast.jpg",
           "alt": "Cover image of Anthropic's Inside Anthropic podcast launch.",
           "from": "https://assets.claude.com/d7c6c2f198c9428f9d2691a62e5260bb9fb3532e.jpg"
+        }
+      }
+    ]
+  },
+  {
+    "title": "GPT-6.3 Astra",
+    "topic": "releases",
+    "days": [
+      "2026-12-11"
+    ],
+    "updates": [
+      {
+        "date": "2026-12-11",
+        "headline": "OpenAI launches GPT-6.3 Astra",
+        "why": "OpenAI releases GPT-6.3 Astra in ChatGPT, Codex and the API at $8 and $40 per million input and output tokens. It understands audio and video directly, has a persistent mode for long tasks, and gives Plus, Pro and Business users three times the usage of GPT-6.2 Astra.",
+        "org": "OpenAI",
+        "url": "https://openai.com/index/introducing-gpt-6-3-astra/",
+        "rank": 1,
+        "image": {
+          "src": "/news/2026-12-11-gpt-6-3-astra.jpg",
+          "alt": "Image from OpenAI's announcement of GPT-6.3 Astra.",
+          "from": "https://cdn.openai.com/mdx-assets/53ee3208-92f2-4220-bf6a-045fcc4ed950/2766c59a-c71a-435d-959a-b8255c4e31a1.6ec9b1fa.jpg"
         }
       }
     ]

@@ -73,5 +73,6 @@
   { "date": "2026-11-17", "title": "GPT-6.2 Astra", "org": "OpenAI", "why": "OpenAI's new frontier model, the first to cross its own high-risk line for AI improving itself." },
   { "date": "2026-11-23", "title": "GLM-5.4", "org": "Zhipu AI", "why": "Z.ai's new flagship, the first to run the same layers twice to reason more deeply.", "url": "https://z.ai/blog/glm-5.4" },
   { "date": "2026-12-01", "title": "Ergo", "org": "Amazon", "why": "Amazon's new flagship, an open-weights model built for coding and agent work that runs at over 400 tokens a second.", "url": "https://www.aboutamazon.com/amazon-ergo" },
-  { "date": "2026-12-03", "title": "MiniMax M4", "org": "MiniMax", "why": "MiniMax's new flagship, with 2.74 trillion parameters, 66 billion active at a time, offered through its API first.", "url": "https://www.minimax.io/blog/m4" }
+  { "date": "2026-12-03", "title": "MiniMax M4", "org": "MiniMax", "why": "MiniMax's new flagship, with 2.74 trillion parameters, 66 billion active at a time, offered through its API first.", "url": "https://www.minimax.io/blog/m4" },
+  { "date": "2026-12-11", "title": "GPT-6.3 Astra", "org": "OpenAI", "why": "OpenAI's new flagship, which understands audio and video directly and has a persistent mode for hours-long tasks.", "url": "https://openai.com/index/introducing-gpt-6-3-astra/" }
 ]
