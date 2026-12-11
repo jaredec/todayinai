@@ -2243,5 +2243,27 @@
         }
       }
     ]
+  },
+  {
+    "title": "Inside Anthropic podcast",
+    "topic": "business",
+    "days": [
+      "2026-12-11"
+    ],
+    "updates": [
+      {
+        "date": "2026-12-11",
+        "headline": "Anthropic launches the Inside Anthropic podcast with two episodes",
+        "why": "Anthropic debuts Inside Anthropic, hosted by Alex Albert, with Jack Clark's onboarding talk \"Anthropic Is Not a Normal Company\" and an episode on how Claude agents mine biological databases for new findings.",
+        "org": "Anthropic",
+        "url": "https://www.anthropic.com/podcast/welcome-to-anthropic",
+        "rank": 1,
+        "image": {
+          "src": "/news/2026-12-11-inside-anthropic-podcast.jpg",
+          "alt": "Cover image of Anthropic's Inside Anthropic podcast launch.",
+          "from": "https://assets.claude.com/d7c6c2f198c9428f9d2691a62e5260bb9fb3532e.jpg"
+        }
+      }
+    ]
   }
 ]
