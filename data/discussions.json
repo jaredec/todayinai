@@ -2345,5 +2345,28 @@
         }
       }
     ]
+  },
+  {
+    "title": "TRACE Act and open-source models",
+    "topic": "policy",
+    "days": [
+      "2026-12-11"
+    ],
+    "updates": [
+      {
+        "date": "2026-12-11",
+        "headline": "David Sacks defends open-source models against the TRACE Act",
+        "why": "David Sacks, co-chair of the President's Council of Advisors on Science & Technology, posts that open models let people run their own AI free of Big Tech's control and are the antidote to concentrated power. Reps. Gottheimer and Moolenaar's TRACE Act would have platforms like Hugging Face and GitHub register people who upload or download powerful AI models, agents and hacking tools built by foreign adversaries.",
+        "org": "David Sacks",
+        "url": "https://x.com/DavidSacks/status/2131598592653807633",
+        "rank": 5,
+        "image": {
+          "src": "/news/2026-12-11-trace-act-and-open-source-models.jpg",
+          "alt": "Seal of the United States House of Representatives.",
+          "from": "https://upload.wikimedia.org/wikipedia/commons/1/1a/Seal_of_the_United_States_House_of_Representatives.svg",
+          "tile": true
+        }
+      }
+    ]
   }
 ]
