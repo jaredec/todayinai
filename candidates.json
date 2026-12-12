@@ -7,5 +7,23 @@
     "urgent": false,
     "source": "X via Grok Bot",
     "foundAt": "2026-12-12T15:18:08.991Z"
+  },
+  {
+    "url": "https://github.com/Gusanidas/prime-order-hadwiger",
+    "title": "Hadwiger's conjecture for prime-order vertex-transitive graphs with α ≤ 2 (Codex + Claude, Lean)",
+    "note": "Primary source: https://github.com/Gusanidas/prime-order-hadwiger (Lean proof; Palomar registry PALOMAR-2026-12-12-000057) X post: none found yet. Alejandro Alvarez directed AI agents (OpenAI Codex and Anthropic Claude), which wrote the proof and Lean code. They show that vertex-transitive graphs ",
+    "detail": "Primary source: https://github.com/Gusanidas/prime-order-hadwiger (Lean proof; Palomar registry PALOMAR-2026-12-12-000057)\n\nX post: none found yet.\n\nAlejandro Alvarez directed AI agents (OpenAI Codex and Anthropic Claude), which wrote the proof and Lean code. They show that vertex-transitive graphs of prime order with independence number at most 2 satisfy Hadwiger's conjecture, which answers the prime-order case of Question 4.7 of Costa, Luu, Wood and Yip (arXiv:2512.17114), listed there as open. No human mathematician has refereed it.\n\nFirst posted: Dec 12, 2026, 11:03 AM ET (Palomar registration; first repo commit 2026-12-10T17:55:35Z UTC).",
+    "urgent": false,
+    "source": "X via Grok Bot",
+    "foundAt": "2026-12-12T16:18:04.179Z"
+  },
+  {
+    "url": "https://github.com/jasondavies/rectangle-free-26x26",
+    "title": "Rectangle-free 5-colouring of the 26×26 grid found by GPT-6.3 Astra, b_5(2) ≥ 27 (Jason Davies)",
+    "note": "Primary source: https://github.com/jasondavies/rectangle-free-26x26 (paper, grid certificate, Lean proof); Hexagon: https://hexagonmath.org/2612.01409 X post: https://x.com/jasondavies/status/2131769349358920152 Jason Davies used GPT-6.3 Astra (OpenAI Codex) to find a five-colouring of the 26 × 26",
+    "detail": "Primary source: https://github.com/jasondavies/rectangle-free-26x26 (paper, grid certificate, Lean proof); Hexagon: https://hexagonmath.org/2612.01409\n\nX post: https://x.com/jasondavies/status/2131769349358920152\n\nJason Davies used GPT-6.3 Astra (OpenAI Codex) to find a five-colouring of the 26 × 26 grid with no monochromatic rectangle, verified in Lean 4. It settles the 26 × 26 case left open by Liu, Chew and Heule and gives 27 ≤ b_5(2) ≤ 28 for the five-colour bipartite Ramsey number of C4.\n\nFirst posted: Dec 12, 2026, 10:13 AM ET (X; Hexagon preprint published 10:15 AM ET).",
+    "urgent": false,
+    "source": "X via Grok Bot",
+    "foundAt": "2026-12-12T16:18:04.179Z"
   }
 ]
