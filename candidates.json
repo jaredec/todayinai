@@ -1,1 +1,20 @@
-[]
+[
+  {
+    "url": "https://sites.google.com/view/ryan-alweiss/ai-notes",
+    "title": "Rado's boundedness conjecture disproved, Katznelson's question answered, Gowers clique-differences conjecture proved (Ryan Alweiss, GPT-6.3 Astra)",
+    "note": "Primary source: https://sites.google.com/view/ryan-alweiss/ai-notes (Ryan Alweiss, AI notes, \"will appear on Hexagon\"); Gowers problem: https://gowers.wordpress.com/2009/11/14/the-first-unknown-case-of-polynomial-dhj/ X post: https://x.com/RyanAlweiss/status/2131622630268752158 (follow-up: https://x",
+    "detail": "Primary source: https://sites.google.com/view/ryan-alweiss/ai-notes (Ryan Alweiss, AI notes, \"will appear on Hexagon\"); Gowers problem: https://gowers.wordpress.com/2009/11/14/the-first-unknown-case-of-polynomial-dhj/\nX post: https://x.com/RyanAlweiss/status/2131622630268752158 (follow-up: https://x.com/RyanAlweiss/status/2131622994011119684)\n\nRyan Alweiss posted three papers written entirely by Codex (GPT-6.3 Astra Persistent), not yet peer-reviewed:\n1. A counterexample to Rado's boundedness conjecture (1930s; Problem 21 on Ben Green's list), using homogeneous equations in 24 variables.\n2. A negative answer to Katznelson's question on the integers: a Bohr recurrent set whose distance graph can be colored with finitely many colors.\n3. A proposed proof of Gowers's clique-differences conjecture (Conjecture 4, from his proposed polymath project on polynomial DHJ).\n\nFirst posted: X, Dec 12, 2026, 12:30 AM ET (the notes page gives no date).",
+    "urgent": true,
+    "source": "X via Grok Bot",
+    "foundAt": "2026-12-12T07:08:05.388Z"
+  },
+  {
+    "url": "https://zenodo.org/records/25113562",
+    "title": "3-Visits Covering open question from ISAAC 2026 answered (15-task counterexample, GPT-6.3 Astra)",
+    "note": "Primary source: https://zenodo.org/records/25113562 (\"When three rounds do not suffice for 3-Visits Covering\", Amr Almajnouni, UC Berkeley) X post: https://x.com/almajnoa/status/2131633390004908207 Amr Almajnouni used GPT-6.3 Astra to settle an open question from ISAAC 2026: 3-Visits Covering can't",
+    "detail": "Primary source: https://zenodo.org/records/25113562 (\"When three rounds do not suffice for 3-Visits Covering\", Amr Almajnouni, UC Berkeley)\nX post: https://x.com/almajnoa/status/2131633390004908207\n\nAmr Almajnouni used GPT-6.3 Astra to settle an open question from ISAAC 2026: 3-Visits Covering can't always be scheduled as three consecutive permutations. There's a feasible 15-task counterexample, and an exhaustive search shows 15 is the minimum.\n\nFirst posted: Zenodo record created Dec 11, 2026, 9:54 PM ET; X post Dec 12, 2026, 1:12 AM ET.",
+    "urgent": false,
+    "source": "X via Grok Bot",
+    "foundAt": "2026-12-12T07:08:05.388Z"
+  }
+]
