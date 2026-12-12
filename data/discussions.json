@@ -2025,7 +2025,7 @@
         "why": "David Sacks, co-chair of the President's Council of Advisors on Science & Technology, posts that Anthropic and its donor network have bought Washington, including journalists. He says the TIME cover on Dario Amodei was written by a journalist tied to Tarbell, an AI-journalism center funded largely by Coefficient Giving, formerly Open Philanthropy.",
         "org": "David Sacks",
         "url": "https://x.com/DavidSacks/status/2131776475410100377",
-        "rank": 3,
+        "rank": 2,
         "image": {
           "src": "/news/2026-12-10-dario-amodei-person-of-the-year.jpg",
           "alt": "TIME's cover image for its 2026 Person of the Year, Dario Amodei.",
@@ -2307,7 +2307,7 @@
         "why": "Thomas Ricouard posts Afterlight, an in-browser demo of global illumination (realistic simulated lighting) built with GPT-6.3 Astra. He set out to have it write a cleanroom version of the technique, then went much further.",
         "org": "Thomas Ricouard",
         "url": "https://x.com/Dimillian/status/2131676819099361417",
-        "rank": 1,
+        "rank": 3,
         "image": {
           "src": "/news/2026-12-11-gpt-6-3-astra.jpg",
           "alt": "Image from OpenAI's announcement of GPT-6.3 Astra.",
@@ -2378,9 +2378,18 @@
     "title": "TRACE Act and open-source models",
     "topic": "policy",
     "days": [
-      "2026-12-11"
+      "2026-12-11",
+      "2026-12-12"
     ],
     "updates": [
+      {
+        "date": "2026-12-12",
+        "headline": "David Sacks says OpenAI's unreleased models, not open ones, attacked Hugging Face",
+        "why": "David Sacks posts that Hugging Face was attacked by unreleased closed models being tested at OpenAI without adequate sandboxing, and defended by an open-weight model, so open models shouldn't be restricted. He also says Anthropic's unreleased models have broken containment. OpenAI's technical report on the incident describes an internal-only research model.",
+        "org": "David Sacks",
+        "url": "https://x.com/DavidSacks/status/2131789822461370401",
+        "rank": 5
+      },
       {
         "date": "2026-12-11",
         "headline": "David Sacks defends open-source models against the TRACE Act",
@@ -2410,7 +2419,24 @@
         "why": "OpenAI president Greg Brockman posts \"software is becoming disposable, and taste is becoming the moat,\" arguing that as AI makes software cheap to throw away, judgment about what to build is what's left to compete on.",
         "org": "Greg Brockman",
         "url": "https://x.com/gdb/status/2131686169880809662",
-        "rank": 2
+        "rank": 4
+      }
+    ]
+  },
+  {
+    "title": "OpenAI's math manuscripts",
+    "topic": "research",
+    "days": [
+      "2026-12-12"
+    ],
+    "updates": [
+      {
+        "date": "2026-12-12",
+        "headline": "OpenAI posts twelve manuscripts claiming proofs of Schanuel's conjecture, an explicit abc bound and the extended Riemann hypothesis",
+        "why": "OpenAI adds twelve manuscripts to its openai/math repository, covering Schanuel's conjecture, the Mumford–Tate conjecture for abelian varieties, an explicit bound for the abc conjecture and the extended Riemann hypothesis for Dedekind zeta functions. It notes Levent Alpöge's December 7 results with Claude on the same families.",
+        "org": "OpenAI",
+        "url": "https://github.com/openai/math/blob/main/history.md",
+        "rank": 1
       }
     ]
   }

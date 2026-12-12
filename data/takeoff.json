@@ -44,6 +44,13 @@
       "status": "claimed"
     },
     {
+      "date": "2026-12-12",
+      "title": "abc conjecture (explicit bound)",
+      "org": "OpenAI",
+      "url": "https://github.com/openai/math/blob/main/history.md",
+      "status": "claimed"
+    },
+    {
       "date": "2026-12-11",
       "title": "Schanuel's conjecture",
       "org": "OpenAI",
