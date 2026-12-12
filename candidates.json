@@ -1,1 +1,11 @@
-[]
+[
+  {
+    "url": "https://x.com/ElliotGlazer/status/2131550948044820986",
+    "title": "GPT-6.3 Astra separates Zorn's lemma from choice over ZF^- (Elliot Glazer)",
+    "note": "Primary source: none linked beyond the X post (screenshot of the GPT-6.3 Astra conversation) X post: https://x.com/ElliotGlazer/status/2131550948044820986 Elliot Glazer reports that GPT-6.3 Astra, without being asked, separated Zorn's lemma from the axiom of choice over ZF^- (no power set, collecti",
+    "detail": "Primary source: none linked beyond the X post (screenshot of the GPT-6.3 Astra conversation)\nX post: https://x.com/ElliotGlazer/status/2131550948044820986\n\nElliot Glazer reports that GPT-6.3 Astra, without being asked, separated Zorn's lemma from the axiom of choice over ZF^- (no power set, collection in place of replacement). ZF^- + Zorn doesn't even imply binary choice, and the same model also satisfies the Partition Principle (follow-up: https://x.com/ElliotGlazer/status/2131551948772135418). Unverified.\n\nFirst posted: Dec 11, 2026, 7:45 PM ET (X post).",
+    "urgent": false,
+    "source": "X via Grok Bot",
+    "foundAt": "2026-12-12T01:17:59.866Z"
+  }
+]
