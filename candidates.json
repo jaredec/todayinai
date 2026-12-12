@@ -43,5 +43,14 @@
     "urgent": false,
     "source": "X via Grok Bot",
     "foundAt": "2026-12-12T04:18:06.447Z"
+  },
+  {
+    "url": "https://x.com/ElliotGlazer/status/2131620352799457657",
+    "title": "Solovay analysis (Z2+DC+LM+BP+PSP) does not capture all projective consequences of ZF, GPT-6.3 Astra (Elliot Glazer)",
+    "note": "Primary source: none yet (proof write-up shown as image in post; Glazer says he is uploading his results) X post: https://x.com/ElliotGlazer/status/2131620352799457657 What: Elliot Glazer says GPT-6.3 Astra, after several hours, found a Σ¹₄ counterexample showing that \"Solovay analysis\" (SA = Z₂ + D",
+    "detail": "Primary source: none yet (proof write-up shown as image in post; Glazer says he is uploading his results)\nX post: https://x.com/ElliotGlazer/status/2131620352799457657\nWhat: Elliot Glazer says GPT-6.3 Astra, after several hours, found a Σ¹₄ counterexample showing that \"Solovay analysis\" (SA = Z₂ + DC + LM + BP + PSP) does not prove every projective consequence of ZF. This answers a question he posed last year and circulated privately; it is a separate result from #133. Not independently verified yet.\nFirst posted: Dec 12, 2026, 12:21 AM ET (X thread)",
+    "urgent": false,
+    "source": "X via Grok Bot",
+    "foundAt": "2026-12-12T06:17:44.114Z"
   }
 ]
