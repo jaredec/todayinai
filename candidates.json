@@ -7,5 +7,23 @@
     "urgent": false,
     "source": "X via Grok Bot",
     "foundAt": "2026-12-12T19:17:56.774Z"
+  },
+  {
+    "url": "https://github.com/GitHoobar/conjectures-and-proofs/tree/main/results/all-or-one-paging",
+    "title": "All-or-One Paging optimal deterministic competitive ratio is exactly 2k−1 (GPT-6.3 Astra, Lean)",
+    "note": "Primary source: https://github.com/GitHoobar/conjectures-and-proofs/tree/main/results/all-or-one-paging X post: https://x.com/latentrishi/status/2131837910119055460 @latentrishi (GitHoobar) used GPT-6.3 Astra to prove that the best deterministic competitive ratio for All-or-One Paging is exactly 2k",
+    "detail": "Primary source: https://github.com/GitHoobar/conjectures-and-proofs/tree/main/results/all-or-one-paging\nX post: https://x.com/latentrishi/status/2131837910119055460\n\n@latentrishi (GitHoobar) used GPT-6.3 Astra to prove that the best deterministic competitive ratio for All-or-One Paging is exactly 2k−1, closing the gap between the known 2k−1 lower bound and the published 2k+14 upper bound, in 1,953 lines of Lean.\n\nFirst posted: Dec 12, 2026, 2:45 PM ET",
+    "urgent": false,
+    "source": "X via Grok Bot",
+    "foundAt": "2026-12-12T20:12:11.049Z"
+  },
+  {
+    "url": "https://github.com/SatoriYoukai/schutzenberger-counterexample",
+    "title": "Schützenberger's 1965 factorization conjecture for finite maximal codes refuted (GPT-6.3 Astra, Lean)",
+    "note": "Primary source: https://github.com/SatoriYoukai/schutzenberger-counterexample X post: https://x.com/SatoriSociety/status/2131843931570925689 Siyuan Li (@SatoriSociety / SatoriYoukai) says GPT-6.3 Astra found a 111-word binary finite maximal code over {a, b} that cannot be factorized, refuting Schüt",
+    "detail": "Primary source: https://github.com/SatoriYoukai/schutzenberger-counterexample\nX post: https://x.com/SatoriSociety/status/2131843931570925689\n\nSiyuan Li (@SatoriSociety / SatoriYoukai) says GPT-6.3 Astra found a 111-word binary finite maximal code over {a, b} that cannot be factorized, refuting Schützenberger's 1965 factorization conjecture, with a Lean 4 proof (no sorry, standard axioms only) and a Python verifier. Not yet independently checked.\n\nFirst posted: Dec 12, 2026, 3:09 PM ET (X post; repo published the same day)",
+    "urgent": true,
+    "source": "X via Grok Bot",
+    "foundAt": "2026-12-12T20:12:11.049Z"
   }
 ]
