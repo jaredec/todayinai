@@ -1,1 +1,47 @@
-[]
+[
+  {
+    "url": "https://doi.org/10.5281/zenodo.25121164",
+    "title": "Erdős #128 sparse halves in triangle-free graphs: new bound below 23/1000, Lean (AI-assisted)",
+    "note": "Primary source: https://doi.org/10.5281/zenodo.25121164 X post: https://x.com/javiernunezz_/status/2131858850064011754 Javier Núñez Gallego-Albertos, working with several AI models and Codex, shows that every triangle-free graph has floor(n/2) vertices spanning fewer than 23n²/1000 edges. That impr",
+    "detail": "Primary source: https://doi.org/10.5281/zenodo.25121164\nX post: https://x.com/javiernunezz_/status/2131858850064011754\n\nJavier Núñez Gallego-Albertos, working with several AI models and Codex, shows that every triangle-free graph has floor(n/2) vertices spanning fewer than 23n²/1000 edges. That improves his own Dec 4 bound of 0.02385 (zenodo 24835233), with the conjectured 1/50 still open. It comes with exact certificates and a Lean 4 proof (large computations use Lean.ofReduceBool).\n\nFirst posted: Dec 12, 2026, 1:54 PM ET (Zenodo v2.0.0; X post 4:08 PM ET)",
+    "urgent": false,
+    "source": "X via Grok Bot",
+    "foundAt": "2026-12-12T21:18:03.079Z"
+  },
+  {
+    "url": "https://x.com/taprooted_/status/2131852757443252502",
+    "title": "Gabriel's 2015 prion-model stability question answered: stable steady state coexists with sustained oscillation (GPT-6.3 Astra, Lean)",
+    "note": "Primary source: Left to Solve submission linked from the X post, awaiting review (link given only as a t.co short link) X post: https://x.com/taprooted_/status/2131852757443252502 @taprooted_ used GPT-6.3 Astra, with Claude writing the formal statement and re-checking, to answer Pierre Gabriel's qu",
+    "detail": "Primary source: Left to Solve submission linked from the X post, awaiting review (link given only as a t.co short link)\nX post: https://x.com/taprooted_/status/2131852757443252502\n\n@taprooted_ used GPT-6.3 Astra, with Claude writing the formal statement and re-checking, to answer Pierre Gabriel's question, open since 2015, of whether every infection in his prion polymerization–fragmentation model settles into one steady state. It doesn't: at explicit parameters a sustained oscillation coexists with a locally stable steady state. The proof is machine-checked in Lean 4 + Mathlib.\n\nFirst posted: Dec 12, 2026, 3:44 PM ET",
+    "urgent": false,
+    "source": "X via Grok Bot",
+    "foundAt": "2026-12-12T21:18:03.079Z"
+  },
+  {
+    "url": "https://github.com/dawutski2/stanley-zanello-unimodality",
+    "title": "Stanley–Zanello generalization of the 1998 Reiner–Stanton unimodality conjecture proved (GPT-6.3 Astra, Lean)",
+    "note": "Primary source: https://github.com/dawutski2/stanley-zanello-unimodality X post: https://x.com/DawutSki36453/status/2131852210921463957 dawutski (KIT) says GPT-6.3 Astra proved Conjecture 1.1(iv) of Stanley and Zanello (arXiv:1711.10033): for each k ≥ 5 and large L, the centered differences of Gaus",
+    "detail": "Primary source: https://github.com/dawutski2/stanley-zanello-unimodality\nX post: https://x.com/DawutSki36453/status/2131852210921463957\n\ndawutski (KIT) says GPT-6.3 Astra proved Conjecture 1.1(iv) of Stanley and Zanello (arXiv:1711.10033): for each k ≥ 5 and large L, the centered differences of Gaussian polynomials are nonnegative and unimodal exactly when h ≠ 1. It gave two independent proofs, and the discrete one is formalized in Lean 4.\n\nFirst posted: Dec 12, 2026, 3:42 PM ET",
+    "urgent": false,
+    "source": "X via Grok Bot",
+    "foundAt": "2026-12-12T21:18:03.079Z"
+  },
+  {
+    "url": "https://mathdiscoveries.org/results/disjoint-golomb-rulers-refutation",
+    "title": "Disjoint Golomb rulers conjecture H(I,J) = Y(I,J) refuted at (2,9) and (1,10), AI-generated Lean proof",
+    "note": "Primary source: https://mathdiscoveries.org/results/disjoint-golomb-rulers-refutation (repo: https://github.com/mathdiscoveries/disjoint-golomb-rulers-refutation; Palomar PALOMAR-2026-12-12-000069) X post: none found Tyler B. Hughes's AI-generated and AI-checked Lean 4 + Mathlib package refutes the",
+    "detail": "Primary source: https://mathdiscoveries.org/results/disjoint-golomb-rulers-refutation (repo: https://github.com/mathdiscoveries/disjoint-golomb-rulers-refutation; Palomar PALOMAR-2026-12-12-000069)\nX post: none found\n\nTyler B. Hughes's AI-generated and AI-checked Lean 4 + Mathlib package refutes the 2014/2024 conjecture of Xiu, Fan, Liang (and Xu) that H(I,J) = Y(I,J) for disjoint Golomb rulers: H(2,9) = 46 but {1..47}\\{2} holds no two disjoint 9-mark rulers, and H(1,10) = 56 but {1..58}\\{3,56} holds no 10-mark ruler. No sorry, standard axioms only. Not yet refereed.\n\nFirst posted: Dec 12, 2026, 3:24 PM ET (Palomar registration)",
+    "urgent": false,
+    "source": "X via Grok Bot",
+    "foundAt": "2026-12-12T21:18:03.079Z"
+  },
+  {
+    "url": "https://doi.org/10.5281/zenodo.25134577",
+    "title": "Conjecture 7.1 on negative orientable sequences proved (GPT-6.3 Astra; checked by the conjecture's author)",
+    "note": "Primary source: https://doi.org/10.5281/zenodo.25134577 X post: https://x.com/arihantbansal/status/2131847890922512828 Arihant Bansal's GPT-6.3 Astra found a proof of Conjecture 7.1 from F. G. A. van den Berg's \"Negative orientable sequences\": for odd order n = 2m+1 and even k, the deficit is D_k(n",
+    "detail": "Primary source: https://doi.org/10.5281/zenodo.25134577\nX post: https://x.com/arihantbansal/status/2131847890922512828\n\nArihant Bansal's GPT-6.3 Astra found a proof of Conjecture 7.1 from F. G. A. van den Berg's \"Negative orientable sequences\": for odd order n = 2m+1 and even k, the deficit is D_k(n) = 2(m+1)k^m + O_m(k^(m-1)). Van den Berg read it line by line, found no gap, and checked the construction with an independent program in a Zenodo note.\n\nFirst posted: Dec 12, 2026 (Zenodo note published Dec 12; X post 3:25 PM ET)",
+    "urgent": false,
+    "source": "X via Grok Bot",
+    "foundAt": "2026-12-12T21:18:03.079Z"
+  }
+]
