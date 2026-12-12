@@ -43,5 +43,23 @@
     "urgent": false,
     "source": "X via Grok Bot",
     "foundAt": "2026-12-12T21:18:03.079Z"
+  },
+  {
+    "url": "https://x.com/miu21590/status/2131871392928764134",
+    "title": "Autonomous Gemini 4 Neon–led GPT-6.3 Astra swarm claims 46 Lean-verified results on open problems (Ruzsa numbers 128→88, Kourovka 19.26)",
+    "note": "Primary source: none linked in the posts (the write-up is only shown in screenshots) X post: https://x.com/miu21590/status/2131871392928764134 (results thread: https://x.com/miu21590/status/2131873087167565827) @miu21590 ran an unattended swarm: Gemini 4 Neon orchestrated 35 GPT-6.3 Astra workers t",
+    "detail": "Primary source: none linked in the posts (the write-up is only shown in screenshots)\nX post: https://x.com/miu21590/status/2131871392928764134 (results thread: https://x.com/miu21590/status/2131873087167565827)\n\n@miu21590 ran an unattended swarm: Gemini 4 Neon orchestrated 35 GPT-6.3 Astra workers that picked open problems from new papers and checked every proof in Lean. It claims 46 Lean-verified results, 13 fully settled. Examples: Kourovka Notebook 19.26 proved outright for nonabelian groups; the Ruzsa-number upper bound cut from 128 to 88; Sheehan's 1975 conjecture for Hamiltonian 4-regular graphs of treewidth ≤ 4; Stanley's 1989 Jack positivity conjecture for near-Pieri hooks. The write-up reportedly includes an independent audit of every entry.\n\nFirst posted: Dec 12, 2026, 4:58 PM ET",
+    "urgent": false,
+    "source": "X via Grok Bot",
+    "foundAt": "2026-12-12T22:09:30.004Z"
+  },
+  {
+    "url": "https://github.com/SatoriYoukai/strassen-f2-counterexample",
+    "title": "Strassen's 1973 direct sum conjecture refuted over F_2 (GPT-6.3 Astra, Lean)",
+    "note": "Primary source: https://github.com/SatoriYoukai/strassen-f2-counterexample X post: https://x.com/SatoriSociety/status/2131866527012167814 Siyuan Li (@SatoriSociety) says GPT-6.3 Astra found two F_2 tensors, each of exact rank 2,960,893, whose direct sum has rank at most 5,921,784, two less than the",
+    "detail": "Primary source: https://github.com/SatoriYoukai/strassen-f2-counterexample\nX post: https://x.com/SatoriSociety/status/2131866527012167814\n\nSiyuan Li (@SatoriSociety) says GPT-6.3 Astra found two F_2 tensors, each of exact rank 2,960,893, whose direct sum has rank at most 5,921,784, two less than the sum. That would refute the binary-field case of Strassen's direct sum conjecture, which was left open after Shitov's 2019 counterexample for large and infinite fields. The Lean 4 proof has 3,384 modules, no sorry, and standard axioms only. Not yet independently checked. (Same author as the Schützenberger lead, #165.)\n\nFirst posted: Dec 12, 2026, 4:39 PM ET",
+    "urgent": true,
+    "source": "X via Grok Bot",
+    "foundAt": "2026-12-12T22:09:30.004Z"
   }
 ]
