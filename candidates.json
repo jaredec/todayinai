@@ -1,1 +1,11 @@
-[]
+[
+  {
+    "url": "https://michaelcallow.com/research",
+    "title": "Fishburn 1995 conjecture, AME(11,12) and 15 more results by GPT-6.3 Astra overnight (Michael Callow)",
+    "note": "Primary source: https://michaelcallow.com/research (17 preprints with machine-checked proofs; e.g. https://michaelcallow.com/research/fishburn-threshold, https://michaelcallow.com/research/ame-11-12) X post: https://x.com/MichaelCallow0/status/2131721668930535671 (X article; summary list: https://x",
+    "detail": "Primary source: https://michaelcallow.com/research (17 preprints with machine-checked proofs; e.g. https://michaelcallow.com/research/fishburn-threshold, https://michaelcallow.com/research/ame-11-12)\n\nX post: https://x.com/MichaelCallow0/status/2131721668930535671 (X article; summary list: https://x.com/MichaelCallow0/status/2131767556683808809)\n\nMichael Callow (Claremont McKenna philosophy student) had GPT-6.3 Astra in Codex find and solve open problems overnight: 17 preprints with machine-checked proofs, including Fishburn's 1995 unboundedness conjecture proved, Clemen–Dumitrescu–Liu Problem 1.6 answered (9/7), Erdős #132 polynomial lower bound and Erdős #657 for strictly convex sets, AME(11,12) existence, AME(13,d) for d ≥ 139 (from 421), and 24 open AME cases from Pandya's Nov 30 paper resolved. Author asks for help checking priority; not independently verified.\n\nFirst posted: Dec 12, 2026, 7:03 AM ET (X article; work ran Dec 11 12:57 PM – Dec 12 6:23 AM per the author).",
+    "urgent": false,
+    "source": "X via Grok Bot",
+    "foundAt": "2026-12-12T15:18:08.991Z"
+  }
+]
