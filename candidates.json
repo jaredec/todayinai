@@ -16,5 +16,23 @@
     "urgent": false,
     "source": "X via Grok Bot",
     "foundAt": "2026-12-12T07:08:05.388Z"
+  },
+  {
+    "url": "https://x.com/Aibonacci/status/2131648727190290581",
+    "title": "Barge's Conjecture 3 refuted with a 72-letter substitution, Lean-checked (@Aibonacci, GPT-6.3 Astra)",
+    "note": "X post: https://x.com/Aibonacci/status/2131648727190290581 (conjecture source cited: https://www.numdam.org/item/10.24033/bsmf.2691.pdf#page=5) @Aibonacci, working with GPT-6.3 Astra, built a 72-letter substitution with norm 7005, coincidence rank 9 and one-dimensional rational Čech H¹. Because 9 d",
+    "detail": "X post: https://x.com/Aibonacci/status/2131648727190290581 (conjecture source cited: https://www.numdam.org/item/10.24033/bsmf.2691.pdf#page=5)\n\n@Aibonacci, working with GPT-6.3 Astra, built a 72-letter substitution with norm 7005, coincidence rank 9 and one-dimensional rational Čech H¹. Because 9 doesn't divide 7005 but does divide 7005², it refutes Barge's Conjecture 3 as stated. The finite certificate was checked in Lean. No repository is linked yet (the author's other Lean repos are at github.com/smilexiaoyu).\n\nFirst posted: Dec 12, 2026, 2:13 AM ET (X).",
+    "urgent": false,
+    "source": "X via Grok Bot",
+    "foundAt": "2026-12-12T08:17:45.540Z"
+  },
+  {
+    "url": "https://x.com/ElliotGlazer/status/2131647159657529765",
+    "title": "Zermelo set theory + Ranks is not tight; no tight bounded-complexity extension of KPC + PowerSet (Elliot Glazer, GPT-6.3 Astra)",
+    "note": "X post: https://x.com/ElliotGlazer/status/2131647159657529765 (AI role: https://x.com/ElliotGlazer/status/2131650288776020428; background: https://mathoverflow.net/a/507515/109573) Elliot Glazer says GPT-6.3 Astra carried out his sketched constructions for two results in set-theoretic solidity: Zer",
+    "detail": "X post: https://x.com/ElliotGlazer/status/2131647159657529765 (AI role: https://x.com/ElliotGlazer/status/2131650288776020428; background: https://mathoverflow.net/a/507515/109573)\n\nElliot Glazer says GPT-6.3 Astra carried out his sketched constructions for two results in set-theoretic solidity: Zermelo set theory + Ranks is not tight, and no tight, consistent, bounded-complexity extension of KPC + PowerSet exists. He calls these his two top priorities in the subfield and says earlier models couldn't do them. Not yet verified.\n\nFirst posted: Dec 12, 2026, 2:07 AM ET (X).",
+    "urgent": false,
+    "source": "X via Grok Bot",
+    "foundAt": "2026-12-12T08:17:45.540Z"
   }
 ]
