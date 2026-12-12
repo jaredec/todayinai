@@ -1,1 +1,11 @@
-[]
+[
+  {
+    "url": "https://zenodo.org/records/25118662",
+    "title": "Erdős #142 / Elsholtz–Roth Open Problem 4, upper bound v_2 ≤ 9/25 (from 2/5) via GPT-6.3 Astra + Claude cross-check",
+    "note": "Primary source: https://zenodo.org/records/25118662 (note, code, logs, LRAT certificates) X post: https://x.com/erenciracioglu/status/2131813426175389883 Eren C (@erenciracioglu) used GPT-6.3 Astra to run the searches and propose the case analyses, and Claude independently re-implemented every com",
+    "detail": "Primary source: https://zenodo.org/records/25118662 (note, code, logs, LRAT certificates)\n\nX post: https://x.com/erenciracioglu/status/2131813426175389883\n\nEren C (@erenciracioglu) used GPT-6.3 Astra to run the searches and propose the case analyses, and Claude independently re-implemented every computation; the two agree exactly. Results: M((Z/7)^2) = 19, M((Z/9)^2) = 30, M(C3^2 × C9) = 26 and 77 ≤ M((Z/15)^2) ≤ 81. These improve the upper bound in Elsholtz–Roth's Open Problem 4 (Erdős #142, non-midpoint-reducible sets in the torus) from v_2 ≤ 2/5 to v_2 ≤ 9/25, and give v_3 ≤ 25/81. The (Z/7)^2 bound has LRAT certificates. Not peer reviewed.\n\nFirst posted: Dec 12, 2026, 1:08 PM ET.",
+    "urgent": false,
+    "source": "X via Grok Bot",
+    "foundAt": "2026-12-12T19:17:56.774Z"
+  }
+]
