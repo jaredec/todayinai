@@ -2227,9 +2227,23 @@
     "title": "Anthropic risk report",
     "topic": "research",
     "days": [
-      "2026-12-10"
+      "2026-12-10",
+      "2026-12-11"
     ],
     "updates": [
+      {
+        "date": "2026-12-11",
+        "headline": "Elon Musk puts the chance of superintelligence by 2028 at about 100 percent",
+        "why": "Elon Musk replies \"The probability is ~100%\" to a post on X by @scaling01 about the odds of artificial superintelligence arriving by the end of 2028, as Anthropic's risk report update circulates.",
+        "org": "Elon Musk",
+        "url": "https://x.com/elonmusk/status/2131491934745264224",
+        "rank": 3,
+        "image": {
+          "src": "/news/2026-12-11-anthropic-risk-report-musk.jpg",
+          "alt": "Header image of Anthropic's post on its risk report updates.",
+          "from": "https://assets.claude.com/b045a1480ff2256200b6f35aa7ed5cf75a3fda97.jpg"
+        }
+      },
       {
         "date": "2026-12-10",
         "headline": "Anthropic rates the risk from automated AI research \"uncertain\" and delays its next pretraining",
@@ -2257,7 +2271,6 @@
         "why": "Anthropic debuts Inside Anthropic, hosted by Alex Albert, with Jack Clark's onboarding talk \"Anthropic Is Not a Normal Company\" and an episode on how Claude agents mine biological databases for new findings.",
         "org": "Anthropic",
         "url": "https://www.anthropic.com/podcast/welcome-to-anthropic",
-        "rank": 2,
         "image": {
           "src": "/news/2026-12-11-inside-anthropic-podcast.jpg",
           "alt": "Cover image of Anthropic's Inside Anthropic podcast launch.",
@@ -2284,6 +2297,51 @@
           "src": "/news/2026-12-11-gpt-6-3-astra.jpg",
           "alt": "Image from OpenAI's announcement of GPT-6.3 Astra.",
           "from": "https://cdn.openai.com/mdx-assets/53ee3208-92f2-4220-bf6a-045fcc4ed950/2766c59a-c71a-435d-959a-b8255c4e31a1.6ec9b1fa.jpg"
+        }
+      }
+    ]
+  },
+  {
+    "title": "Tom Brown's Anthropic share gift",
+    "topic": "business",
+    "days": [
+      "2026-12-11"
+    ],
+    "updates": [
+      {
+        "date": "2026-12-11",
+        "headline": "Anthropic co-founder Tom Brown gives his Anthropic shares to nearly 20 million American children",
+        "why": "Tom Brown, Anthropic's co-founder and chief compute officer, and his wife Michelle announce a gift of personal Anthropic shares to every American child born from 2022 through 2026, through their Trump Accounts.",
+        "org": "Tom Brown",
+        "url": "https://x.com/NotTomBrown/status/2131402783832056235",
+        "rank": 2,
+        "image": {
+          "src": "/news/2026-12-11-tom-browns-anthropic-share-gift.jpg",
+          "alt": "Anthropic's mark.",
+          "from": "https://cdn.simpleicons.org/anthropic/191919.png",
+          "tile": true
+        }
+      }
+    ]
+  },
+  {
+    "title": "Inkling 2 Mini Base",
+    "topic": "releases",
+    "days": [
+      "2026-12-11"
+    ],
+    "updates": [
+      {
+        "date": "2026-12-11",
+        "headline": "Thinking Machines releases the base model behind Inkling 2 Mini",
+        "why": "Thinking Machines Lab releases Inkling 2 Mini Base, the pretrained checkpoint Inkling 2 Mini was built from, as open weights under Apache 2.0 on Hugging Face and on Tinker, for research on how training shapes a model's character.",
+        "org": "Thinking Machines Lab",
+        "url": "https://thinkingmachines.ai/news/inkling-2-mini-base/",
+        "rank": 4,
+        "image": {
+          "src": "/news/2026-12-11-inkling-2-mini-base.jpg",
+          "alt": "Cover image of Thinking Machines' Inkling 2 Mini Base post.",
+          "from": "https://thinkingmachines.ai/news/inkling-2-mini-base/images/cover-social.png"
         }
       }
     ]
