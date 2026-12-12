@@ -1,1 +1,11 @@
-[]
+[
+  {
+    "url": "https://github.com/skyho0526/hexagon-three-polyiamonds",
+    "title": "Roldán's hexagon three-polyiamond minimum-defect conjecture proved in Lean (Ho Kim, Codex/Claude Code agents)",
+    "note": "Primary source: https://github.com/skyho0526/hexagon-three-polyiamonds (Palomar entry PALOMAR-2026-12-12-000020; conjecture from Roldán, arXiv:2612.12915, posted Dec 8) X post: none found (seen via @papexlabs/Palomar sweep) Ho Kim used LLM agents (OpenAI models through Codex CLI, run from Claude Co",
+    "detail": "Primary source: https://github.com/skyho0526/hexagon-three-polyiamonds (Palomar entry PALOMAR-2026-12-12-000020; conjecture from Roldán, arXiv:2612.12915, posted Dec 8)\nX post: none found (seen via @papexlabs/Palomar sweep)\n\nHo Kim used LLM agents (OpenAI models through Codex CLI, run from Claude Code) to produce a Lean 4 proof of Érika Roldán's exact formula for the smallest possible defect when a regular hexagon is split into three non-congruent convex polyiamonds, for all n ≥ 2. Only LLM referees have reviewed it so far; no human mathematician has.\n\nFirst posted: Palomar registration Dec 12, 2026, 12:21 AM ET.",
+    "urgent": false,
+    "source": "X via Grok Bot",
+    "foundAt": "2026-12-12T09:18:03.757Z"
+  }
+]
