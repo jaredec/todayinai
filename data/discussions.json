@@ -2015,9 +2015,23 @@
     "title": "Dario Amodei, Person of the Year",
     "topic": "business",
     "days": [
-      "2026-12-10"
+      "2026-12-10",
+      "2026-12-12"
     ],
     "updates": [
+      {
+        "date": "2026-12-12",
+        "headline": "David Sacks says Anthropic's donor network bought Washington, citing TIME's cover",
+        "why": "David Sacks, co-chair of the President's Council of Advisors on Science & Technology, posts that Anthropic and its donor network have bought Washington, including journalists. He says the TIME cover on Dario Amodei was written by a journalist tied to Tarbell, an AI-journalism center funded largely by Coefficient Giving, formerly Open Philanthropy.",
+        "org": "David Sacks",
+        "url": "https://x.com/DavidSacks/status/2131776475410100377",
+        "rank": 3,
+        "image": {
+          "src": "/news/2026-12-10-dario-amodei-person-of-the-year.jpg",
+          "alt": "TIME's cover image for its 2026 Person of the Year, Dario Amodei.",
+          "from": "https://static.time.com/v3/assets/bltea6093859af6183b/blt81d7d37670e2a07c/6b1a9b97d0ef4363fe4ed7eb/social-main.jpg?branch=production&width=1200&quality=75&auto=webp&crop=16:9"
+        }
+      },
       {
         "date": "2026-12-10",
         "headline": "TIME names Dario Amodei its 2026 Person of the Year",
@@ -2283,9 +2297,23 @@
     "title": "GPT-6.3 Astra",
     "topic": "releases",
     "days": [
-      "2026-12-11"
+      "2026-12-11",
+      "2026-12-12"
     ],
     "updates": [
+      {
+        "date": "2026-12-12",
+        "headline": "Thomas Ricouard builds a browser global-illumination demo with GPT-6.3 Astra",
+        "why": "Thomas Ricouard posts Afterlight, an in-browser demo of global illumination (realistic simulated lighting) built with GPT-6.3 Astra. He set out to have it write a cleanroom version of the technique, then went much further.",
+        "org": "Thomas Ricouard",
+        "url": "https://x.com/Dimillian/status/2131676819099361417",
+        "rank": 1,
+        "image": {
+          "src": "/news/2026-12-11-gpt-6-3-astra.jpg",
+          "alt": "Image from OpenAI's announcement of GPT-6.3 Astra.",
+          "from": "https://cdn.openai.com/mdx-assets/53ee3208-92f2-4220-bf6a-045fcc4ed950/2766c59a-c71a-435d-959a-b8255c4e31a1.6ec9b1fa.jpg"
+        }
+      },
       {
         "date": "2026-12-11",
         "headline": "OpenAI launches GPT-6.3 Astra",
@@ -2366,6 +2394,23 @@
           "from": "https://upload.wikimedia.org/wikipedia/commons/1/1a/Seal_of_the_United_States_House_of_Representatives.svg",
           "tile": true
         }
+      }
+    ]
+  },
+  {
+    "title": "Software is becoming disposable",
+    "topic": "business",
+    "days": [
+      "2026-12-12"
+    ],
+    "updates": [
+      {
+        "date": "2026-12-12",
+        "headline": "Greg Brockman says software is becoming disposable and taste the moat",
+        "why": "OpenAI president Greg Brockman posts \"software is becoming disposable, and taste is becoming the moat,\" arguing that as AI makes software cheap to throw away, judgment about what to build is what's left to compete on.",
+        "org": "Greg Brockman",
+        "url": "https://x.com/gdb/status/2131686169880809662",
+        "rank": 2
       }
     ]
   }
