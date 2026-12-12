@@ -16,5 +16,23 @@
     "urgent": false,
     "source": "Web search via Grok Bot",
     "foundAt": "2026-12-12T17:17:49.858Z"
+  },
+  {
+    "url": "https://github.com/CaptainSude/logarithmically-averaged-Chowla-conjecture",
+    "title": "Logarithmically averaged Chowla conjecture proved by GPT-6.3 Astra in Lean, conditional on Alpöge's GRH (@captain_sude)",
+    "note": "Primary source: https://github.com/CaptainSude/logarithmically-averaged-Chowla-conjecture (Lean, release v1.0.0) X post: https://x.com/captain_sude/status/2131804664261693508 @captain_sude says GPT-6.3 Astra proved, with Lean verification, a stronger statement that implies the logarithmically aver",
+    "detail": "Primary source: https://github.com/CaptainSude/logarithmically-averaged-Chowla-conjecture (Lean, release v1.0.0)\n\nX post: https://x.com/captain_sude/status/2131804664261693508\n\n@captain_sude says GPT-6.3 Astra proved, with Lean verification, a stronger statement that implies the logarithmically averaged Chowla conjecture for the Liouville function. The proof depends on Alpöge's Lean GRH result. The author says to trust the Lean over the paper. It follows his same-day Lean result that the Liouville-sign constant is binary disjunctive (https://github.com/CaptainSude/binary-disjunctivity-of-liouville-sign-constant). Not independently verified.\n\nFirst posted: Dec 12, 2026, 12:33 PM ET.",
+    "urgent": false,
+    "source": "X via Grok Bot",
+    "foundAt": "2026-12-12T17:45:39.735Z"
+  },
+  {
+    "url": "https://github.com/openai/math/blob/main/history.md#december-12-2026",
+    "title": "OpenAI posts proofs of Schanuel's conjecture, ERH for Dedekind zeta functions, an abc bound and 9 more (openai/math, Dec 12)",
+    "note": "Primary source: https://github.com/openai/math/blob/main/history.md#december-12-2026 (12 new manuscripts dated Dec 11, e.g. https://github.com/openai/math/blob/main/preprints/Schanuels-conjecture-December-11-2026/paper.pdf and https://github.com/openai/math/blob/main/preprints/The-extended-Riemann-h",
+    "detail": "Primary source: https://github.com/openai/math/blob/main/history.md#december-12-2026 (12 new manuscripts dated Dec 11, e.g. https://github.com/openai/math/blob/main/preprints/Schanuels-conjecture-December-11-2026/paper.pdf and https://github.com/openai/math/blob/main/preprints/The-extended-Riemann-hypothesis-for-Dedekind-zeta-functions-December-11-2026/paper.pdf)\n\nX post: https://x.com/danintheory/status/2131803672946630736\n\nOpenAI added 12 AI-produced manuscripts to openai/math in three families. Family 382 (transcendence, built on arithmetic tensor geometry) covers Schanuel's conjecture, the p-adic Schanuel conjecture, Mumford–Tate for abelian varieties, algebraic independence of odd zeta values, and the Leopoldt and Gross–Kuz'min conjectures. Family 383 gives an explicit abc bound, effective Vojta/strong Bombieri–Lang and effective Zilber–Pink. Family 384 proves ERH for Dedekind zeta functions of every number field. Posted by Dan Roberts (OpenAI). These are claims and not yet peer reviewed. The site already has Axiom's ERH for totally real/CM fields and Alpöge's RH; Schanuel and abc are listed there as open problems.\n\nFirst posted: Dec 12, 2026, 12:29 PM ET (X; manuscripts dated Dec 11).",
+    "urgent": true,
+    "source": "X via Grok Bot",
+    "foundAt": "2026-12-12T17:45:39.735Z"
   }
 ]
