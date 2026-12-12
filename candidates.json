@@ -34,5 +34,14 @@
     "urgent": false,
     "source": "X via Grok Bot",
     "foundAt": "2026-12-12T03:18:05.327Z"
+  },
+  {
+    "url": "https://x.com/ElliotGlazer/status/2131590057677279713",
+    "title": "Consistent that V=HOD is forceable but V is not a forcing extension of a V=HOD model, GPT-6.3 (Elliot Glazer)",
+    "note": "Primary source: none yet (Glazer says he is uploading his results; proof shown as image in post) X post: https://x.com/ElliotGlazer/status/2131590057677279713 What: Elliot Glazer says GPT-6.3 found a counterexample to an open set-theory question: it is consistent that V=HOD is forceable while V is n",
+    "detail": "Primary source: none yet (Glazer says he is uploading his results; proof shown as image in post)\nX post: https://x.com/ElliotGlazer/status/2131590057677279713\nWhat: Elliot Glazer says GPT-6.3 found a counterexample to an open set-theory question: it is consistent that V=HOD is forceable while V is not a forcing extension of any model of V=HOD (question called open in https://x.com/i/status/2090645080952418693, Aug 2026). Not independently verified yet.\nFirst posted: Dec 11, 2026, 10:20 PM ET (X)",
+    "urgent": false,
+    "source": "X via Grok Bot",
+    "foundAt": "2026-12-12T04:18:06.447Z"
   }
 ]
