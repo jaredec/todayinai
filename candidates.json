@@ -34,5 +34,14 @@
     "urgent": false,
     "source": "X via Grok Bot",
     "foundAt": "2026-12-12T10:18:04.495Z"
+  },
+  {
+    "url": "https://x.com/Aibonacci/status/2131704255459582223",
+    "title": "Coincidence Rank Conjecture (Barge–Bruin–Jones–Sadun) proved for 1D homological Pisot substitutions, Lean (@Aibonacci)",
+    "note": "Primary source: none linked in the post (no paper, preprint or repository yet). The author's other Lean repositories are at github.com/smilexiaoyu. X post: https://x.com/Aibonacci/status/2131704255459582223 @Aibonacci says they have a Lean 4.36 proof of the original Coincidence Rank Conjecture of ",
+    "detail": "Primary source: none linked in the post (no paper, preprint or repository yet). The author's other Lean repositories are at github.com/smilexiaoyu.\n\nX post: https://x.com/Aibonacci/status/2131704255459582223\n\n@Aibonacci says they have a Lean 4.36 proof of the original Coincidence Rank Conjecture of Barge, Bruin, Jones and Sadun: for every one-dimensional homological Pisot substitution, the coincidence rank divides some positive power of the absolute norm of the inflation factor. This is a follow-up to #149, the Conjecture 3 counterexample that was credited to GPT-6.3 Astra. This post doesn't name an AI system for the proof itself, and the author says the work hasn't been independently peer-reviewed.\n\nFirst posted: Dec 12, 2026, 5:54 AM ET (X).",
+    "urgent": false,
+    "source": "X via Grok Bot",
+    "foundAt": "2026-12-12T11:18:06.137Z"
   }
 ]
