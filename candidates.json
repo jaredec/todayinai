@@ -1,1 +1,47 @@
-[]
+[
+  {
+    "url": "https://github.com/devvv1337/mathematical-results",
+    "title": "GPT-6.3 Astra settles 14 open problems incl. Trybuła's 1965 cyclic-probabilities question (TrefoilMath)",
+    "note": "Primary source: https://github.com/devvv1337/mathematical-results X post: https://x.com/TrefoilMath/status/2131886622690193413 @TrefoilMath says GPT-6.3 Astra settled 14 open problems, 2 of them Lean-verified, and asks for independent checks of the rest. The highlights listed: Trybuła's 1965 cyclic",
+    "detail": "Primary source: https://github.com/devvv1337/mathematical-results\nX post: https://x.com/TrefoilMath/status/2131886622690193413\n\n@TrefoilMath says GPT-6.3 Astra settled 14 open problems, 2 of them Lean-verified, and asks for independent checks of the rest. The highlights listed: Trybuła's 1965 cyclic-probabilities question with the exact exponential rate conjectured by Vuksanovic & Hildebrand; Breen et al. (2022) on non-backtracking random walks; Nadeau's Conjecture 5 on Kemeny's constant; several graph-theory conjectures (Ding–Zuo–Jahanbani 1 & 3, Lau 3.2 & 3.3, Silva et al. 3 on fullerenes). The thread also mentions Erdős #708, the 1/3–2/3 conjecture for height ≤ 3 posets, and an Erdős #1192 bound.\n\nFirst posted: Dec 12, 2026, 5:59 PM ET",
+    "urgent": false,
+    "source": "X via Grok Bot",
+    "foundAt": "2026-12-12T23:17:57.727Z"
+  },
+  {
+    "url": "https://github.com/PatricioPortillo/lean-math-results",
+    "title": "Exact maximum of 239 triangles for 28 affine pseudolines, beating the conjectured 238 (GPT-6.3 Astra, Lean)",
+    "note": "Primary source: https://github.com/PatricioPortillo/lean-math-results X post: https://x.com/PATRICKPORTlLLO/status/2131888115946266781 Patricio Portillo (per the repo owner name) says he used GPT-6.3 Astra in Codex to settle an open problem rated 99/100 on Left to Solve. The conjectured maximum was",
+    "detail": "Primary source: https://github.com/PatricioPortillo/lean-math-results\nX post: https://x.com/PATRICKPORTlLLO/status/2131888115946266781\n\nPatricio Portillo (per the repo owner name) says he used GPT-6.3 Astra in Codex to settle an open problem rated 99/100 on Left to Solve. The conjectured maximum was 238 triangles for 28 affine pseudolines; they prove the exact maximum is 239. Both results are verified in Lean 4. Independent review requested.\n\nFirst posted: Dec 12, 2026, 6:05 PM ET",
+    "urgent": false,
+    "source": "X via Grok Bot",
+    "foundAt": "2026-12-12T23:17:57.727Z"
+  },
+  {
+    "url": "https://github.com/truth-mines/unit-distance-density-7d-11d",
+    "title": "Measurable chromatic number of R^7 ≥ 110 and R^11 ≥ 1501, improving Oct 2026 bounds (agentic LLMs, Lean)",
+    "note": "Primary source: https://github.com/truth-mines/unit-distance-density-7d-11d (Palomar PALOMAR-2026-12-12-000078) X post: none found Toru Tanaka, with agentic LLM workflows credited in the README as material contributors, proves in Lean 4 that m_1(R^7) ≤ 0.009165 (so χ_m(R^7) ≥ 110) and m_1(R^11) ≤ 0",
+    "detail": "Primary source: https://github.com/truth-mines/unit-distance-density-7d-11d (Palomar PALOMAR-2026-12-12-000078)\nX post: none found\n\nToru Tanaka, with agentic LLM workflows credited in the README as material contributors, proves in Lean 4 that m_1(R^7) ≤ 0.009165 (so χ_m(R^7) ≥ 110) and m_1(R^11) ≤ 0.0006666 (so χ_m(R^11) ≥ 1501). That beats Davies's Oct 2026 preprint (≥98, ≥1384) and Crocker's Oct 2026 Arb certificate (≥108, ≥1492). Not independently checked.\n\nFirst posted: Dec 12, 2026, 5:59 PM ET (Palomar registry)",
+    "urgent": false,
+    "source": "X via Grok Bot",
+    "foundAt": "2026-12-12T23:17:57.727Z"
+  },
+  {
+    "url": "https://github.com/LuminaBench/solved-conjectures;",
+    "title": "GPT-6.3 Astra settles 14 more open conjectures (5–11 years old) in 3 hours, Lean-verified (LuminaBench)",
+    "note": "Primary source: not linked in the post (LuminaBench's earlier batches are at https://github.com/LuminaBench/solved-conjectures; the list is in the post's screenshots) X post: https://x.com/LuminaBench/status/2131875616488042689 LuminaBench says GPT-6.3 Astra, running for 3 hours on its open-math se",
+    "detail": "Primary source: not linked in the post (LuminaBench's earlier batches are at https://github.com/LuminaBench/solved-conjectures; the list is in the post's screenshots)\nX post: https://x.com/LuminaBench/status/2131875616488042689\n\nLuminaBench says GPT-6.3 Astra, running for 3 hours on its open-math setup, solved 14 open conjectures in combinatorics and number theory from the last 5 to 11 years, including catching an index mistake in one. Each proof is verified in Lean 4 and blind-audited by Gemini 4 Neon. Their public tally is now 137 solved problems; this is a new batch beyond #26.\n\nFirst posted: Dec 12, 2026, 5:15 PM ET",
+    "urgent": false,
+    "source": "X via Grok Bot",
+    "foundAt": "2026-12-12T23:17:57.727Z"
+  },
+  {
+    "url": "https://github.com/SatoriYoukai/farber-postnikov-counterexamples",
+    "title": "Farber–Postnikov Conjecture 5.7 (Adv. Math. 2016) refuted (GPT-6.3 Astra, Lean)",
+    "note": "Primary source: https://github.com/SatoriYoukai/farber-postnikov-counterexamples X post: https://x.com/SatoriSociety/status/2131877208293785635 Siyuan Li (@SatoriSociety) says GPT-6.3 Astra found counterexamples to Farber–Postnikov Conjecture 5.7 (Advances in Mathematics, 2016), breaking both the k",
+    "detail": "Primary source: https://github.com/SatoriYoukai/farber-postnikov-counterexamples\nX post: https://x.com/SatoriSociety/status/2131877208293785635\n\nSiyuan Li (@SatoriSociety) says GPT-6.3 Astra found counterexamples to Farber–Postnikov Conjecture 5.7 (Advances in Mathematics, 2016), breaking both the k(n−k)+1 bound (exceeded by 491,940 on a 4,555×24,172 instance) and weak separation at equality, in about 83 minutes. Lean 4 verified with leanchecker --fresh. Not yet independently checked. (Same author as #165 and #173.)\n\nFirst posted: Dec 12, 2026, 5:21 PM ET",
+    "urgent": false,
+    "source": "X via Grok Bot",
+    "foundAt": "2026-12-12T23:17:57.727Z"
+  }
+]
