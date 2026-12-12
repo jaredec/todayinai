@@ -42,6 +42,20 @@
       "org": "Levent Alpöge",
       "url": "https://x.com/__alpoge__/status/2130080183470411888",
       "status": "claimed"
+    },
+    {
+      "date": "2026-12-11",
+      "title": "Schanuel's conjecture",
+      "org": "OpenAI",
+      "url": "https://github.com/openai/math/blob/main/preprints/Schanuels-conjecture-December-11-2026/paper.pdf",
+      "status": "claimed"
+    },
+    {
+      "date": "2026-12-11",
+      "title": "Extended Riemann hypothesis for Dedekind zeta functions",
+      "org": "OpenAI",
+      "url": "https://github.com/openai/math/blob/main/preprints/The-extended-Riemann-hypothesis-for-Dedekind-zeta-functions-December-11-2026/paper.pdf",
+      "status": "claimed"
     }
   ],
   "forces": {
