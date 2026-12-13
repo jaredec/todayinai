@@ -92,7 +92,7 @@ async function render(page: Page, day: string, titles: string[]) {
     foot.textContent = "todayinai.org";
     foot.style.cssText = "margin:16px 0 0;color:#999;font-size:14px";
     card.append(ul, foot);
-    document.querySelector("#today")!.appendChild(card);
+    document.querySelector("#today section")!.appendChild(card);
   }, titles);
   return page.locator("#card").screenshot();
 }

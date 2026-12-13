@@ -166,16 +166,6 @@
   color: #9a5b00;
 }
 
-.field {
-  display: block;
-  margin-bottom: 3px;
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-  color: #999;
-}
-
 .section ul {
   margin: 12px 0 0;
   padding: 0;
@@ -187,18 +177,26 @@
   border-top: 1px solid #eee;
 }
 
-.headline {
+.section li p {
   margin: 0;
-  font-size: 17px;
+  font-size: 15px;
+  line-height: 1.55;
+  color: #444;
+}
+
+.section li b {
   font-weight: 600;
-  line-height: 1.35;
   color: #111;
 }
 
-.headline svg {
-  width: 15px;
-  height: 15px;
-  margin-right: 6px;
+.section li a {
+  color: #444;
+}
+
+.section li svg {
+  width: 14px;
+  height: 14px;
+  margin-right: 5px;
   vertical-align: -1px;
   fill: none;
   stroke: #111;
@@ -207,15 +205,10 @@
   stroke-linejoin: round;
 }
 
-.why {
-  margin: 4px 0 0;
-  font-size: 15px;
-  line-height: 1.5;
-  color: #555;
-}
-
-.why a {
-  color: #555;
+.field {
+  margin-left: 8px;
+  font-size: 13px;
+  font-weight: 600;
   white-space: nowrap;
 }
 

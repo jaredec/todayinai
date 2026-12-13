@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { Star } from "@/components/Star";
-import { section, type Entry } from "@/lib/log";
+import { fieldColor, section, type Entry } from "@/lib/log";
 import { formatDay, toDay } from "@/lib/metrics";
 import { Picker } from "./Picker";
 import s from "./day.module.css";
@@ -54,19 +54,20 @@ export function Day({ date, days, entries }: { date: string; days: string[]; ent
                 <ul>
                   {items.map((e) => (
                     <li key={e.title} data-title={e.title}>
-                      {e.field && <span className={s.field}>{e.field}</span>}
-                      <p className={s.headline}>
+                      <p>
                         {e.breakthrough && <Star />}
-                        {e.headline ?? e.title}
-                      </p>
-                      <p className={s.why}>
-                        {e.why}{" "}
+                        <b>{e.headline ?? e.title}.</b> {e.why}{" "}
                         {e.url ? (
                           <a href={e.url} target="_blank" rel="noopener noreferrer">
                             {e.org}
                           </a>
                         ) : (
                           e.org
+                        )}
+                        {e.field && (
+                          <span className={s.field} style={{ color: fieldColor(e.field) }}>
+                            {e.field[0].toUpperCase() + e.field.slice(1)}
+                          </span>
                         )}
                       </p>
                     </li>

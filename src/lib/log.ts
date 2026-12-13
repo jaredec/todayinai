@@ -1,4 +1,5 @@
 import { loadDataset } from "./data";
+import { FIELD_COLORS } from "./logos";
 
 export type Entry = {
   date: string;
@@ -34,3 +35,14 @@ export function section(entries: Entry[], date: string, status: Entry["status"])
   const day = entries.filter((e) => e.date === date && e.status === status);
   return [...day.filter((e) => e.breakthrough), ...day.filter((e) => !e.breakthrough).reverse()];
 }
+
+const OTHER_COLORS: Record<string, string> = {
+  "computer science": "#7a4fa0",
+  engineering: "#8a6d3b",
+  software: "#5b6b7c",
+  security: "#a0405f",
+  history: "#8a6a4a",
+};
+
+export const fieldColor = (field: string) =>
+  (FIELD_COLORS as Record<string, string>)[field] ?? OTHER_COLORS[field] ?? "#888";
