@@ -38,6 +38,11 @@ export const dailySchema = z.array(
     why: z.string().min(1),
     field: z.enum(DAILY_FIELDS),
     url: z.url(),
+    /**
+     * `proven` once something beyond the authors' word checks it: a computer-checked proof, peer review, someone
+     * independent confirming it, or a certificate anyone can check. Otherwise `claimed`.
+     */
+    status: z.enum(["proven", "claimed"]),
     /** When it went on the page, set by `npm run stamp`; each day shows its newest first. */
     added: z.iso.datetime({ offset: true }).optional(),
   }),

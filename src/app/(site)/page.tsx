@@ -1,21 +1,7 @@
-import type { Metadata } from "next";
-import { logDays } from "@/lib/today";
-import { Progress, Releases, Ribbon, Side } from "./Boxes";
-import { Front } from "./Front";
-
-export const metadata: Metadata = { title: "Today in AI" };
+import { loadLog } from "@/lib/log";
+import { Day } from "./Day";
 
 export default function Page() {
-  return (
-    <Front
-      days={logDays()}
-      ribbon={<Ribbon />}
-      side={
-        <Side>
-          <Releases />
-          <Progress title="Open problems" href="/problems" />
-        </Side>
-      }
-    />
-  );
+  const { days, entries } = loadLog();
+  return <Day date={days[0]} days={days} entries={entries} />;
 }

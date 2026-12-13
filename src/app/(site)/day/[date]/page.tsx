@@ -1,16 +1,11 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { Log, log } from "@/components/Log";
-import { loadDataset } from "@/lib/data";
+import { loadLog } from "@/lib/log";
 import { formatDay, toDay } from "@/lib/metrics";
-
-function days() {
-  const { daily, tracks } = loadDataset();
-  return log(daily, tracks.breakthroughs);
-}
+import { Day } from "../../Day";
 
 export function generateStaticParams() {
-  return days().days.map((date) => ({ date }));
+  return loadLog().days.map((date) => ({ date }));
 }
 
 export async function generateMetadata({ params }: PageProps<"/day/[date]">): Promise<Metadata> {
@@ -20,7 +15,7 @@ export async function generateMetadata({ params }: PageProps<"/day/[date]">): Pr
 
 export default async function Page({ params }: PageProps<"/day/[date]">) {
   const { date } = await params;
-  const { items, days: all } = days();
-  if (!all.includes(date)) notFound();
-  return <Log date={date} items={items} days={all} />;
+  const { days, entries } = loadLog();
+  if (!days.includes(date)) notFound();
+  return <Day date={date} days={days} entries={entries} />;
 }

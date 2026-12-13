@@ -2,23 +2,12 @@
 
 import { useState } from "react";
 import { formatDay, fromDay, isoDay, toDay } from "@/lib/metrics";
-import { Chevron } from "./icons";
-import s from "./today.module.css";
+import s from "./day.module.css";
 
 const WEEKDAYS = ["S", "M", "T", "W", "T", "F", "S"];
 
-/** A month at a time; only days with entries can be picked. Remount it (by `key`) to jump to the picked day's month. */
-export function Calendar({
-  dates,
-  date,
-  setDate,
-  className,
-}: {
-  dates: string[];
-  date: string;
-  setDate: (d: string) => void;
-  className?: string;
-}) {
+/** A month at a time, opening on the shown day's; only days with entries can be picked. */
+export function Calendar({ dates, date, setDate }: { dates: string[]; date: string; setDate: (d: string) => void }) {
   const months = [...new Set(dates.map((d) => d.slice(0, 7)))].sort();
   const [month, setMonth] = useState(date.slice(0, 7));
   const i = months.indexOf(month);
@@ -29,11 +18,11 @@ export function Calendar({
   const have = new Set(dates);
 
   return (
-    <div className={`${s.calendar} ${className ?? ""}`}>
+    <div className={s.calendar}>
       <div className={s.month}>
         <span>{formatDay(first, { month: "long", year: "numeric" })}</span>
         <button type="button" aria-label="Previous month" disabled={i <= 0} onClick={() => setMonth(months[i - 1])}>
-          <Chevron left />
+          ‹
         </button>
         <button
           type="button"
@@ -41,7 +30,7 @@ export function Calendar({
           disabled={i >= months.length - 1}
           onClick={() => setMonth(months[i + 1])}
         >
-          <Chevron />
+          ›
         </button>
       </div>
       <div className={s.grid}>

@@ -150,10 +150,9 @@ async function repos(seen: Record<string, string>): Promise<Item[]> {
 }
 
 /**
- * Leads a Grok Bot files from X as issues titled "Lead: …" or "Urgent lead: …" in this repository, plus three lists:
- * the day's AI topics most discussed on X, titled "Top stories: …", what a Grok Bot's search of the web turned up,
- * titled "Leads: …", and the index's sources' latest figures, titled "Index: …". Only issues opened by the
- * repository's owner count, since anyone can open one.
+ * Leads a Grok Bot files from X as issues titled "Lead: …" or "Urgent lead: …" in this repository, plus the lists of
+ * what a Grok Bot's search of the web turned up, titled "Leads: …". Only issues opened by the repository's owner count,
+ * since anyone can open one.
  */
 async function botLeads(): Promise<{ issue: number; candidate: Candidate }[]> {
   const repo = process.env.GITHUB_REPOSITORY;
@@ -169,13 +168,11 @@ async function botLeads(): Promise<{ issue: number; candidate: Candidate }[]> {
     pull_request?: unknown;
   }[];
   return issues
-    .filter((i) => !i.pull_request && /^((urgent )?lead|leads|top stories|index):/i.test(i.title) && !i.labels.some((l) => l.name === QUEUED))
+    .filter((i) => !i.pull_request && /^((urgent )?lead|leads):/i.test(i.title) && !i.labels.some((l) => l.name === QUEUED))
     .map((i) => {
       const body = i.body ?? "";
       const links = body.match(/https?:\/\/[^\s)>\]]+/g) ?? [];
-      const stories = /^top stories:/i.test(i.title);
-      const index = /^index:/i.test(i.title);
-      const list = stories || index || /^leads:/i.test(i.title);
+      const list = /^leads:/i.test(i.title);
       return {
         issue: i.number,
         candidate: {
@@ -184,13 +181,7 @@ async function botLeads(): Promise<{ issue: number; candidate: Candidate }[]> {
           note: body.slice(0, 300).replace(/\s+/g, " "),
           detail: body.slice(0, list ? 8000 : 2000),
           urgent: /^urgent/i.test(i.title),
-          source: stories
-            ? "X top stories via Grok Bot"
-            : index
-              ? "Index sources via Grok Bot"
-              : list
-                ? "Web search via Grok Bot"
-                : "X via Grok Bot",
+          source: list ? "Web search via Grok Bot" : "X via Grok Bot",
           foundAt: now.toISOString(),
         },
       };
@@ -242,7 +233,7 @@ function bar() {
   const agents = readFileSync("AGENTS.md", "utf8");
   return agents
     .split("\n")
-    .filter((l) => /^- (A breakthrough is|A release is|`data\/daily\.json` feeds)/.test(l))
+    .filter((l) => /^- (A breakthrough is|`data\/daily\.json` feeds)/.test(l))
     .join("\n");
 }
 
@@ -259,11 +250,10 @@ function onSite() {
 
 async function judge(items: Item[], recentEntries: string[], pending: Candidate[]) {
   const system = [
-    "You screen news for Today in AI, a site that logs what AI itself achieved each day and every frontier model release. Here is its bar:",
+    "You screen news for Today in AI, a site that logs what AI itself achieved each day. Here is its bar:",
     bar(),
     "Keep only items that might clear this bar: a new result, discovery, real-world first or record, or a notable thing an agent did on its own, including small ones known mainly to specialists.",
-    "Also keep every frontier release as the site defines it above: a lab's new most capable model that people can use, from the lab's own announcement or release notes, and mark it urgent so the site lists it the same day.",
-    "Drop other model launches, products, funding, policy, opinion, tutorials, benchmarks, and anything already on the site or already pending. But keep a launch or product post that reports a new result found with it, such as a drug, material, proof or discovery; the result is what counts.",
+    "Drop model launches, products, funding, policy, opinion, tutorials, benchmarks, and anything already on the site or already pending. But keep a launch or product post that reports a new result found with it, such as a drug, material, proof or discovery; the result is what counts.",
     "When unsure, keep it; a careful editor checks every item you keep. Otherwise mark urgent only for something that could be a historic breakthrough.",
     'Reply with JSON: {"candidates":[{"url":"...","title":"short subject","note":"one line on what was shown and by whom","urgent":false}]}. Use an empty list when nothing qualifies.',
   ].join("\n\n");
@@ -353,7 +343,7 @@ async function main() {
   writeStatus(status);
   const runsToday = status.curateDay === etDay(now) ? (status.curateRuns ?? 0) : 0;
   const hoursSince = status.lastCurate ? (now.getTime() - Date.parse(status.lastCurate)) / 36e5 : Infinity;
-  const urgent = candidates.some((c) => c.urgent || /top stories/i.test(c.source));
+  const urgent = candidates.some((c) => c.urgent);
   const due = candidates.length > 0 && (urgent || (runsToday < MAX_RUNS_PER_DAY && hoursSince >= MIN_GAP_HOURS));
   setOutput("curate", due ? "true" : "false");
   setOutput("pending", String(candidates.length));
