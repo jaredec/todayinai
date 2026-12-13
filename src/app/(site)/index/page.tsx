@@ -1,49 +1,47 @@
 import type { Metadata } from "next";
 import { loadDataset, loadSeries } from "@/lib/data";
-import { arcPath, needlePoints, polar, zoneArcs } from "@/lib/gauge";
+import { arcPath, needlePoints, zoneArcs } from "@/lib/gauge";
 import { countIn, formatInterval, gaps, TRACK_INFO, TRACKS, yearsWord } from "@/lib/metrics";
-import { loadTakeoff, paceFor, readIndex, ZONES } from "@/lib/takeoff";
+import { loadTakeoff, paceFor, readIndex } from "@/lib/takeoff";
 import s from "../day.module.css";
 
 export const metadata: Metadata = { title: "Singularity Index · Today in AI" };
 
-const CX = 160;
-const CY = 152;
-const R = 104;
-const BAND = 28;
-const HUB = 23;
+const ACCENT = "#1d3461";
 
-function Dial({ score, zoneName }: { score: number; zoneName: string }) {
-  const inner = R - BAND / 2;
-  const arcs = zoneArcs(CX, CY, R, ZONES, 0.025);
-  const ticks = Array.from({ length: 41 }, (_, k) => {
-    const a = Math.PI - (k / 40) * Math.PI;
-    const [x1, y1] = polar(CX, CY, inner - 3, a);
-    const [x2, y2] = polar(CX, CY, inner - (k % 10 ? 7 : 11), a);
-    return (
-      <line
-        key={k}
-        x1={x1}
-        y1={y1}
-        x2={x2}
-        y2={y2}
-        stroke="#c9c7be"
-        strokeWidth={k % 10 ? 0.8 : 1.2}
-      />
-    );
-  });
+/**
+ * The index's readings, styled as before: navy accent for the active zone, neutral gray for the rest.
+ * 50 is AI's old pace; the extremes are about three times faster (90) and three times slower (10).
+ */
+const READINGS = [
+  { name: "AI winter", from: 0, to: 10, color: ACCENT, means: "AI is improving at a third of the pace it used to, or less." },
+  { name: "Slowing", from: 10, to: 50, color: ACCENT, means: "AI is improving more slowly than it used to." },
+  { name: "Speeding up", from: 50, to: 90, color: ACCENT, means: "AI is improving faster than it used to." },
+  { name: "Singularity", from: 90, to: 100, color: ACCENT, means: "AI is improving three or more times faster than it used to." },
+] as const;
+
+const readingFor = (score: number) => READINGS.find((r) => score < r.to) ?? READINGS[READINGS.length - 1];
+
+const CX = 190;
+const CY = 186;
+const R = 132;
+const BAND = 36;
+const HUB = 30;
+
+function Dial({ score, readingName }: { score: number; readingName: string }) {
+  const arcs = zoneArcs(CX, CY, R, READINGS, 0.032);
 
   return (
-    <svg className={s.dialSvg} viewBox="0 0 320 180" aria-hidden="true">
+    <svg className={s.dialSvg} viewBox="0 0 380 222" aria-hidden="true">
       {arcs.map(({ zone: z, d, mid }, i) => {
-        const half = Math.max(0.42, ((z.to - z.from) / 200) * Math.PI);
-        const active = z.name === zoneName;
+        const half = Math.max(0.45, ((z.to - z.from) / 200) * Math.PI);
+        const active = z.name === readingName;
         return (
           <g key={z.name}>
-            <path d={d} stroke={active ? z.color : "#e8e7e0"} strokeWidth={BAND} fill="none" />
-            <path id={`si-zone-${i}`} d={arcPath(CX, CY, R + BAND / 2 + 10, mid + half, mid - half)} fill="none" />
+            <path d={d} stroke={active ? z.color : "#ebebe8"} strokeWidth={BAND} fill="none" />
+            <path id={`si-zone-${i}`} d={arcPath(CX, CY, R + BAND / 2 + 12, mid + half, mid - half)} fill="none" />
             <text
-              fontSize="10"
+              fontSize="11.5"
               fontWeight={active ? 600 : 400}
               fill={active ? "#161614" : "#8a8982"}
               letterSpacing="0.01em"
@@ -55,17 +53,16 @@ function Dial({ score, zoneName }: { score: number; zoneName: string }) {
           </g>
         );
       })}
-      {ticks}
-      <polygon points={needlePoints(CX, CY, inner - 14, score / 100, 3.5)} fill="#161614" />
-      <circle cx={CX} cy={CY} r={HUB} fill="#161614" />
+      <polygon points={needlePoints(CX, CY, R - 10, score / 100, 4.5)} fill="#161614" />
+      <circle cx={CX} cy={CY} r={HUB} fill="#fcfcfa" stroke="#d4d3cc" strokeWidth={1.5} />
       <text
         x={CX}
-        y={CY + 0.5}
+        y={CY + 1}
         textAnchor="middle"
         dominantBaseline="central"
-        fontSize="16"
+        fontSize="22"
         fontWeight="600"
-        fill="#fcfcfa"
+        fill="#161614"
       >
         {Math.round(score)}
       </text>
@@ -80,7 +77,8 @@ export default function Page() {
     breakthroughs: loadSeries("breakthroughs"),
     releases: loadSeries("releases"),
   };
-  const { score, zone, signals } = readIndex(takeoff, series);
+  const { score, signals } = readIndex(takeoff, series);
+  const reading = readingFor(score);
 
   const b = series.breakthroughs;
   const bYears = TRACK_INFO.breakthroughs.baselineYears;
@@ -97,9 +95,9 @@ export default function Page() {
       </div>
 
       <section className={s.indexHero}>
-        <Dial score={score} zoneName={zone.name} />
+        <Dial score={score} readingName={reading.name} />
         <p className={s.indexSummary}>
-          <b>{zone.name}.</b> {zone.means} By the five measures below, AI is moving {paceFor(score)}.
+          <b>{reading.name}.</b> {reading.means} By the five measures below, it is moving {paceFor(score)}.
         </p>
       </section>
 
@@ -189,8 +187,8 @@ export default function Page() {
 
       <p className={s.method}>
         <b>Method.</b> The index is the plain mean of five signals, each scored 50 at its historical baseline and moving
-        25 points for every doubling or halving of pace (0–10 AI winter, 10–45 Slow takeoff, 45–55 Steady, 55–90 Fast
-        takeoff, 90–100 Singularity).
+        25 points for every doubling or halving of pace (0–10 AI winter, 10–50 Slowing, 50–90 Speeding up, 90–100
+        Singularity).
         {activeClaims.length > 0 &&
           ` Credible unverified claims on famous problems (${activeClaims.length} active) count as half a breakthrough until checked.`}
         {" "}Based on {tracks.breakthroughs.length} breakthroughs and {tracks.releases.length} frontier releases as of{" "}

@@ -354,20 +354,22 @@
 /* Singularity Index */
 .indexHero {
   display: flex;
+  flex-direction: column;
   align-items: center;
-  gap: 24px;
-  margin-bottom: 28px;
-  padding-bottom: 24px;
+  text-align: center;
+  gap: 14px;
+  margin-bottom: 32px;
+  padding: 6px 0 28px;
   border-bottom: 1px solid #e6e5de;
 }
 
 .dialSvg {
-  width: 210px;
-  flex-shrink: 0;
+  width: min(380px, 100%);
   display: block;
 }
 
 .indexSummary {
+  max-width: 520px;
   margin: 0;
   font-size: 15.5px;
   line-height: 1.6;
@@ -572,13 +574,7 @@
     font-size: 18.5px;
   }
 
-  .indexHero {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 16px;
-  }
-
   .dialSvg {
-    width: 190px;
+    width: min(320px, 100%);
   }
 }
