@@ -21,8 +21,8 @@ export function Day({ date, days, entries }: { date: string; days: string[]; ent
         <span className={s.sub}>Daily log of AI accomplishments</span>
       </header>
       <p className={s.note}>
-        Early work in progress—layout and entries are updated frequently. Entries marked <em>claimed, not proven</em>{" "}
-        have not yet been computer-checked (e.g., in Lean) or independently verified.
+        Note: Today in AI is in its very early stages and is actively being changed and updated. Entries marked{" "}
+        <em>claimed, not proven</em> have not yet been computer-checked (e.g., in Lean) or independently verified.
       </p>
       <div className={s.date}>
         <h1>{formatDay(toDay(date), { weekday: "long", month: "long", day: "numeric", year: "numeric" })}</h1>
