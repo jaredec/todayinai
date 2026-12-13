@@ -1,9 +1,11 @@
 import { existsSync } from "node:fs";
 import { loadDataset, loadDiscussions } from "../src/lib/data";
+import { loadIndexLive } from "../src/lib/index-live";
 import { creditMarks, logosFor, SCIENCES } from "../src/lib/logos";
 import { TRACKS, toDay } from "../src/lib/metrics";
 
 const { meta, tracks, daily, problems: openProblems, takeoff } = loadDataset();
+loadIndexLive();
 const asOf = toDay(meta.asOf);
 const untracked = meta.untracked.map(([a, b]) => [toDay(a), toDay(b)] as const);
 const problems: string[] = [];

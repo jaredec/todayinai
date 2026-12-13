@@ -190,24 +190,27 @@ function TimelineChart({ points }: { points: TimelinePoint[] }) {
         ))}
       </svg>
       <p className={s.timelineNote}>
-        One-year 5-signal index (breakthroughs and frontier releases updated daily; METR, Epoch AI, and Metaculus held
-        at latest published readings).
+        One-year daily index combining AI compute momentum, daily research pace, prediction markets, X consensus, and
+        long-term capability trends.
       </p>
     </div>
   );
 }
 
+const COUNT_WORDS = ["", "one", "two", "three", "four", "five"];
+
 export function IndexView({
   score,
-  pace,
+  activeCount,
   points,
 }: {
   score: number;
-  pace: string;
+  activeCount: number;
   points: TimelinePoint[];
 }) {
   const [view, setView] = useState<"overview" | "timeline">("overview");
   const reading = readingFor(score);
+  const countWord = COUNT_WORDS[activeCount] ?? String(activeCount);
 
   return (
     <section className={s.indexHero}>
@@ -234,7 +237,7 @@ export function IndexView({
         <>
           <Dial score={score} readingName={reading.name} />
           <p className={s.indexReading}>
-            <b>{reading.name}.</b> {reading.means} By the five measures below, it is moving {pace}.
+            <b>{reading.name}.</b> {reading.means} Average of the {countWord}{activeCount < 5 ? " active" : ""} signals below, updated daily.
           </p>
         </>
       ) : (

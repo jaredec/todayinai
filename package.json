@@ -11,7 +11,8 @@
     "validate-data": "tsx scripts/validate.ts",
     "stamp": "tsx scripts/automation/stamp.ts",
     "models": "tsx scripts/models.ts",
-    "markets": "tsx scripts/markets.ts"
+    "markets": "tsx scripts/markets.ts",
+    "index": "tsx scripts/index.ts"
   },
   "dependencies": {
     "next": "16.4.6",

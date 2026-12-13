@@ -523,6 +523,22 @@
   color: #1d3461;
 }
 
+.indPending {
+  font-size: 13px;
+  font-weight: 400;
+  color: #9c9a92;
+}
+
+.indicator[data-pending="true"] .indName,
+.indicator[data-pending="true"] .indScore {
+  color: #6f6e69;
+}
+
+.indSources {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
 .indScore {
   min-width: 24px;
   text-align: right;
