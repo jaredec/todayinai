@@ -50,6 +50,32 @@
   font-weight: 600;
 }
 
+.menuBtn {
+  display: none;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  margin-right: -4px;
+  color: #161614;
+  border-radius: 2px;
+}
+
+.menuBtn:hover {
+  background: #f0efe9;
+}
+
+.menuBtn svg {
+  width: 18px;
+  height: 18px;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+}
+
+.mobileNav {
+  display: none;
+}
+
 .date,
 .head {
   display: flex;
@@ -558,15 +584,44 @@
   }
 
   .header {
-    padding-top: 28px;
+    padding-top: 24px;
+  }
+
+  .top {
+    align-items: center;
+    flex-wrap: nowrap;
   }
 
   .tabs {
-    gap: 14px;
+    display: none;
   }
 
-  .tabs a {
-    font-size: 13px;
+  .menuBtn {
+    display: grid;
+  }
+
+  .mobileNav {
+    display: flex;
+    flex-direction: column;
+    border-bottom: 1px solid #e6e5de;
+    padding: 4px 0;
+  }
+
+  .mobileNav a {
+    padding: 10px 0;
+    font-size: 14.5px;
+    color: #5c5b56;
+    text-decoration: none;
+    border-top: 1px solid #f0efe9;
+  }
+
+  .mobileNav a:first-child {
+    border-top: 0;
+  }
+
+  .mobileNav a[aria-current="page"] {
+    color: #161614;
+    font-weight: 600;
   }
 
   .date h1,
