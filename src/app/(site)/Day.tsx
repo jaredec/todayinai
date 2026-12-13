@@ -44,14 +44,17 @@ export function Day({ date, days, entries }: { date: string; days: string[]; ent
           {top(entries, date).map((e) => (
             <li key={e.title} data-title={e.title} data-status={e.status}>
               {e.breakthrough && <Star />}
-              {e.url ? (
-                <a href={e.url} target="_blank" rel="noopener noreferrer">
-                  {e.headline ?? e.title}
-                </a>
-              ) : (
-                (e.headline ?? e.title)
-              )}
-{" "}
+              <b>
+                {e.url ? (
+                  <a href={e.url} target="_blank" rel="noopener noreferrer">
+                    {e.headline ?? e.title}
+                  </a>
+                ) : (
+                  (e.headline ?? e.title)
+                )}
+                .
+              </b>{" "}
+              {e.why}{" "}
               <span className={s.tags}>
                 {e.field && (
                   <span className={s.field} style={{ color: fieldColor(e.field) }}>

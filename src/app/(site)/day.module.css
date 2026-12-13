@@ -157,13 +157,18 @@
 }
 
 .list li {
-  font-size: 17px;
-  line-height: 1.45;
-  color: #111;
+  font-size: 16px;
+  line-height: 1.55;
+  color: #444;
 }
 
 .list li + li {
-  margin-top: 16px;
+  margin-top: 20px;
+}
+
+.list b {
+  font-weight: 600;
+  color: #111;
 }
 
 .list a {
