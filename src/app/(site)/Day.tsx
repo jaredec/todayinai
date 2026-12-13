@@ -7,23 +7,27 @@ import s from "./day.module.css";
 
 const href = (date: string, days: string[]) => (date === days[0] ? "/" : `/day/${date}`);
 
-/** One day of the log: plain single-paragraph entries with inline field, model, pilot, and verification status. */
+function creditsFor(e: Entry): { text: string; link?: boolean }[] {
+  if (e.pilot) {
+    return [...(e.model ? [{ text: e.model }] : []), { text: e.pilot, link: true }];
+  }
+  if (e.model) {
+    const orgHead = e.org.toLowerCase().split(" ")[0];
+    if (e.model.toLowerCase().includes(orgHead)) {
+      return [{ text: e.model, link: true }];
+    }
+    return [{ text: e.model }, { text: e.org, link: true }];
+  }
+  return [{ text: e.org, link: true }];
+}
+
+/** One day of the log: plain single-paragraph entries with inline field, model, linked person/lab, and claim status. */
 export function Day({ date, days, entries }: { date: string; days: string[]; entries: Entry[] }) {
   const i = days.indexOf(date);
   const [before, after] = [days[i + 1], days[i - 1]];
 
   return (
     <main className={s.page}>
-      <header className={s.top}>
-        <Link href="/" className={s.name}>
-          Today in AI
-        </Link>
-        <span className={s.sub}>Daily log of AI accomplishments</span>
-      </header>
-      <p className={s.note}>
-        Note: Today in AI is in its very early stages and is actively being changed and updated. Entries marked{" "}
-        <em>claimed, not proven</em> have not yet been computer-checked (e.g., in Lean) or independently verified.
-      </p>
       <div className={s.date}>
         <h1>{formatDay(toDay(date), { weekday: "long", month: "long", day: "numeric", year: "numeric" })}</h1>
         <nav className={s.step} aria-label="Navigate days">
@@ -47,22 +51,12 @@ export function Day({ date, days, entries }: { date: string; days: string[]; ent
       <section id="today" className={s.list}>
         <ul>
           {top(entries, date).map((e) => {
-            const credits = [e.model, e.pilot].filter(Boolean) as string[];
+            const credits = creditsFor(e);
             return (
               <li key={e.title} data-title={e.title} data-status={e.status}>
                 <p>
                   {e.breakthrough && <Star />}
-                  <b>
-                    {e.url ? (
-                      <a href={e.url} target="_blank" rel="noopener noreferrer">
-                        {e.title}
-                      </a>
-                    ) : (
-                      e.title
-                    )}
-                    .
-                  </b>{" "}
-                  {e.why}{" "}
+                  <b>{e.title}.</b> {e.why}{" "}
                   <span className={s.meta}>
                     {e.field && (
                       <span className={s.field} style={{ color: fieldColor(e.field) }}>
@@ -76,16 +70,20 @@ export function Day({ date, days, entries }: { date: string; days: string[]; ent
                             ·
                           </span>
                         )}
-                        {c}
+                        {c.link && e.url ? (
+                          <a href={e.url} target="_blank" rel="noopener noreferrer">
+                            {c.text}
+                          </a>
+                        ) : (
+                          c.text
+                        )}
                       </span>
                     ))}
                     {e.status === "claimed" && (
                       <span>
-                        {(e.field || credits.length > 0) && (
-                          <span className={s.sep} aria-hidden="true">
-                            ·
-                          </span>
-                        )}
+                        <span className={s.sep} aria-hidden="true">
+                          ·
+                        </span>
                         <em className={s.claimed}>Claimed, not proven</em>
                       </span>
                     )}
