@@ -1,11 +1,1 @@
-[
-  {
-    "url": "https://github.com/evnsnclr/solved-conjectures",
-    "title": "Strong form of Erdős #364 claimed proved (polynomial gaps between three powerful numbers), Lean (Evan Sinclair Smith + Codex/Claude Code)",
-    "note": "- Primary source: https://github.com/evnsnclr/solved-conjectures (proof: https://github.com/evnsnclr/solved-conjectures/blob/HEAD/results/erdos-364-strong/PROOF.md, Lean: https://github.com/evnsnclr/solved-conjectures/blob/HEAD/lean/GapStrong.lean); author's post: https://x.com/evnsnclr/status/21321",
-    "detail": "- Primary source: https://github.com/evnsnclr/solved-conjectures (proof: https://github.com/evnsnclr/solved-conjectures/blob/HEAD/results/erdos-364-strong/PROOF.md, Lean: https://github.com/evnsnclr/solved-conjectures/blob/HEAD/lean/GapStrong.lean); author's post: https://x.com/evnsnclr/status/2132143151418687756\n- Who did it: Evan Sinclair Smith (@evnsnclr)\n- AI used: OpenAI Codex and Anthropic Claude Code (the README credits them for research assistance)\n- First shown: Dec 13, 2026 (repo release v1.0.0, first called erdos-364-strong)\n- Status: Only claimed so far. The author says Lean checks the target `Erdos364.erdos_364.variants.strong`, with kernel and lean4lean replay logs in the repo. The repo's REVIEW.md says the math reviews were \"internal and AI-assisted\" and there's no peer review. The proof relies on OpenAI's Lean theorem `LinearForms.uniformFormsBound` from the Dec 12 openai/math drop (commit 0a7d702). I found no independent check.\n\nClaims the strong form of Erdős Problem #364 (Erdős 1976): there is a c > 0 such that n_{k+2} − n_k > n_k^c for every k, where n_k are the powerful numbers. So three powerful numbers have polynomially large gaps. The constant c isn't made explicit, and ruling out three consecutive powerful integers is still open. Found via https://x.com/GuillaumeAIinSF/status/2132040537318547958, which also mentions a Left to Solve Erdős #114 claim by @bigdegenenergy. I couldn't trace that one to a primary source, so it isn't filed.",
-    "urgent": false,
-    "source": "X via Grok Bot",
-    "foundAt": "2026-12-13T16:18:01.781Z"
-  }
-]
+[]
