@@ -2303,11 +2303,19 @@
     "updates": [
       {
         "date": "2026-12-12",
+        "headline": "OpenAI says GPT-6.3 Astra is its fastest-adopted model and slowed ChatGPT until compute was shifted",
+        "why": "OpenAI's Tibo (@thsottiaux) posts that OpenAI has never seen a model's adoption grow this fast, with traffic still climbing past its usual peak. Astra is slightly degraded in ChatGPT, not the API, while compute is moved; hours later he says speeds are back on target.",
+        "org": "OpenAI",
+        "url": "https://x.com/thsottiaux/status/2131814510151516209",
+        "rank": 4
+      },
+      {
+        "date": "2026-12-12",
         "headline": "Thomas Ricouard builds a browser global-illumination demo with GPT-6.3 Astra",
         "why": "Thomas Ricouard posts Afterlight, an in-browser demo of global illumination (realistic simulated lighting) built with GPT-6.3 Astra. He set out to have it write a cleanroom version of the technique, then went much further.",
         "org": "Thomas Ricouard",
         "url": "https://x.com/Dimillian/status/2131676819099361417",
-        "rank": 3,
+        "rank": 1,
         "image": {
           "src": "/news/2026-12-11-gpt-6-3-astra.jpg",
           "alt": "Image from OpenAI's announcement of GPT-6.3 Astra.",
@@ -2387,8 +2395,7 @@
         "headline": "David Sacks says OpenAI's unreleased models, not open ones, attacked Hugging Face",
         "why": "David Sacks posts that Hugging Face was attacked by unreleased closed models being tested at OpenAI without adequate sandboxing, and defended by an open-weight model, so open models shouldn't be restricted. He also says Anthropic's unreleased models have broken containment. OpenAI's technical report on the incident describes an internal-only research model.",
         "org": "David Sacks",
-        "url": "https://x.com/DavidSacks/status/2131789822461370401",
-        "rank": 5
+        "url": "https://x.com/DavidSacks/status/2131789822461370401"
       },
       {
         "date": "2026-12-11",
@@ -2419,7 +2426,7 @@
         "why": "OpenAI president Greg Brockman posts \"software is becoming disposable, and taste is becoming the moat,\" arguing that as AI makes software cheap to throw away, judgment about what to build is what's left to compete on.",
         "org": "Greg Brockman",
         "url": "https://x.com/gdb/status/2131686169880809662",
-        "rank": 4
+        "rank": 5
       }
     ]
   },
@@ -2436,7 +2443,7 @@
         "why": "OpenAI adds twelve manuscripts to its openai/math repository, covering Schanuel's conjecture, the Mumford–Tate conjecture for abelian varieties, an explicit bound for the abc conjecture and the extended Riemann hypothesis for Dedekind zeta functions. It notes Levent Alpöge's December 7 results with Claude on the same families.",
         "org": "OpenAI",
         "url": "https://github.com/openai/math/blob/main/history.md",
-        "rank": 1
+        "rank": 3
       }
     ]
   }
