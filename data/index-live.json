@@ -1180,5 +1180,12 @@
       }
     ]
   },
-  "sentiment": []
+  "sentiment": [
+    {
+      "date": "2026-12-13",
+      "score": 72,
+      "summary": "GPT-6.3 Astra's launch and Opus 5.6/Gemini 4 leaks fuel a sense that frontier releases are accelerating",
+      "url": "https://x.com/emollick/status/2132230802851414264"
+    }
+  ]
 }
