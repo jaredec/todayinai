@@ -7,5 +7,14 @@
     "urgent": false,
     "source": "X via Grok Bot",
     "foundAt": "2026-12-13T03:18:10.032Z"
+  },
+  {
+    "url": "https://github.com/Gusanidas/lonely-runner-classification",
+    "title": "Lonely-runner strict speed-set classification, Lean (Alejandro Alvarez + Claude/Codex)",
+    "note": "Primary source: https://github.com/Gusanidas/lonely-runner-classification (commit 05bdb43; Palomar registry entry PALOMAR-2026-12-13-000014, https://data.palomar-registry.org/entries/PALOMAR-2026-12-13-000014-v1.json) X post: none found Alejandro Alvarez, directing Claude and Codex agents, gives a",
+    "detail": "Primary source: https://github.com/Gusanidas/lonely-runner-classification (commit 05bdb43; Palomar registry entry PALOMAR-2026-12-13-000014, https://data.palomar-registry.org/entries/PALOMAR-2026-12-13-000014-v1.json)\n\nX post: none found\n\nAlejandro Alvarez, directing Claude and Codex agents, gives a Lean-verified classification of which speed sets (removing r speeds from {1,…,N−1}, 256r ≤ N) are \"strict\" lonely-runner sets: the converse of Goddyn–Wong's gcd criterion and strictness of all others for r ≥ 3, plus an explicit two-prime strictness criterion (\"Tight lonely runner sets near the consecutive speeds: classification when 256 r <= N\"). AI-written math, proofs and text; not refereed; no claim on the general lonely runner conjecture.\n\nFirst posted: Dec 12, 2026, 10:47 PM ET (Palomar registration 03:47Z Dec 13)",
+    "urgent": false,
+    "source": "X via Grok Bot",
+    "foundAt": "2026-12-13T04:18:02.501Z"
   }
 ]
