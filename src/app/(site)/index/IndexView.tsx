@@ -2,7 +2,7 @@
 
 import { useState, type PointerEvent } from "react";
 import { arcPath, needlePoints, polar } from "@/lib/gauge";
-import { READINGS, readingFor } from "./readings";
+import { READINGS, readingFor, visualPosFor } from "./readings";
 import s from "../day.module.css";
 
 export type TimelinePoint = {
@@ -30,7 +30,7 @@ function wedgePath(from: number, to: number, gap = 0.016) {
 }
 
 function Dial({ score, readingName }: { score: number; readingName: string }) {
-  const frac = Math.max(0, Math.min(1, score / 100));
+  const frac = visualPosFor(score) / 100;
   const halfHubFill = `M${CX - HUB} ${CY} A${HUB} ${HUB} 0 0 1 ${CX + HUB} ${CY} Z`;
   const halfHubArc = `M${CX - HUB} ${CY} A${HUB} ${HUB} 0 0 1 ${CX + HUB} ${CY}`;
 
@@ -42,17 +42,16 @@ function Dial({ score, readingName }: { score: number; readingName: string }) {
         </clipPath>
       </defs>
 
-      {/* Hollowed-out annular wedges in true 0–100 proportions */}
+      {/* Hollowed-out annular wedges with generous visual end bands mapped cleanly to score thresholds */}
       {READINGS.map((z, i) => {
         const active = z.name === readingName;
-        const a1 = Math.PI * (1 - z.from / 100);
-        const a2 = Math.PI * (1 - z.to / 100);
-        const narrow = z.to - z.from <= 12;
+        const a1 = Math.PI * (1 - z.arcFrom / 100);
+        const a2 = Math.PI * (1 - z.arcTo / 100);
 
         return (
           <g key={z.name}>
             <path
-              d={wedgePath(z.from, z.to)}
+              d={wedgePath(z.arcFrom, z.arcTo)}
               fill={active ? z.fill : "#fcfcfa"}
               stroke={active ? z.stroke : "#d6d4cc"}
               strokeWidth={active ? 2 : 1.35}
@@ -60,14 +59,14 @@ function Dial({ score, readingName }: { score: number; readingName: string }) {
             />
             <path
               id={`si-band-${i}`}
-              d={arcPath(CX, CY, R_MID + (narrow ? 3.5 : 5), a1 - 0.012, a2 + 0.012)}
+              d={arcPath(CX, CY, R_MID + 4.5, a1 - 0.012, a2 + 0.012)}
               fill="none"
             />
             <text
-              fontSize={narrow ? "9.2" : "13.5"}
+              fontSize="12.5"
               fontWeight={active ? 700 : 500}
               fill={active ? z.stroke : "#7a7973"}
-              letterSpacing={narrow ? "0.02em" : "0.08em"}
+              letterSpacing="0.07em"
             >
               <textPath href={`#si-band-${i}`} startOffset="50%" textAnchor="middle">
                 {z.name.toUpperCase()}
