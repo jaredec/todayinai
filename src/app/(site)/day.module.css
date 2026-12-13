@@ -1,6 +1,6 @@
 .page,
 .footer {
-  width: min(632px, calc(100% - 48px));
+  width: min(640px, calc(100% - 48px));
   margin: 0 auto;
 }
 
@@ -33,11 +33,11 @@
 
 .note {
   margin: 0;
-  padding: 12px 0;
-  border-bottom: 1px solid #e4e3dc;
+  padding: 11px 0;
+  border-bottom: 1px solid #e6e5de;
   font-size: 13px;
-  line-height: 1.55;
-  color: #5c5b56;
+  line-height: 1.5;
+  color: #66655f;
 }
 
 .note em {
@@ -48,13 +48,13 @@
   display: flex;
   align-items: center;
   gap: 12px;
-  margin: 28px 0 22px;
+  margin: 28px 0 8px;
 }
 
 .date h1 {
   flex: 1;
   margin: 0;
-  font-size: 21px;
+  font-size: 20px;
   font-weight: 600;
   line-height: 1.25;
   letter-spacing: -0.015em;
@@ -175,36 +175,30 @@
   font-weight: 600;
 }
 
-.list ol {
+.list ul {
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
 .list li {
-  display: grid;
-  grid-template-columns: 24px 1fr;
-  gap: 6px;
-  align-items: baseline;
+  padding: 18px 0;
 }
 
 .list li + li {
-  margin-top: 24px;
+  border-top: 1px solid #ecebe4;
 }
 
-.num {
-  font-size: 13.5px;
-  color: #8a8982;
-  font-variant-numeric: tabular-nums;
-}
-
-.body {
-  min-width: 0;
+.head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
 }
 
 .title {
   margin: 0;
-  font-size: 16px;
+  font-size: 15.5px;
   font-weight: 600;
   line-height: 1.4;
   color: #161614;
@@ -213,7 +207,7 @@
 .list a {
   color: #161614;
   text-decoration: underline;
-  text-decoration-color: #cbc9c0;
+  text-decoration-color: #d2d0c7;
   text-underline-offset: 3px;
   text-decoration-thickness: 1px;
 }
@@ -234,26 +228,18 @@
   stroke-linejoin: round;
 }
 
+.field {
+  flex-shrink: 0;
+  font-size: 12.5px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
 .byline {
-  margin-top: 3px;
+  margin-top: 2px;
   font-size: 13px;
   line-height: 1.45;
-  color: #7a7973;
-}
-
-.why {
-  margin: 6px 0 0;
-  font-size: 15px;
-  line-height: 1.58;
-  color: #383834;
-}
-
-.field {
-  font-weight: 500;
-}
-
-.val {
-  color: #464640;
+  color: #6f6e69;
 }
 
 .sep {
@@ -268,14 +254,21 @@
   white-space: nowrap;
 }
 
+.why {
+  margin: 6px 0 0;
+  font-size: 14.5px;
+  line-height: 1.58;
+  color: #383834;
+}
+
 .footer {
   display: flex;
   justify-content: space-between;
   gap: 12px;
-  margin-top: 52px;
+  margin-top: 32px;
   padding-top: 16px;
   padding-bottom: 40px;
-  border-top: 1px solid #e4e3dc;
+  border-top: 1px solid #e6e5de;
   font-size: 12.5px;
   color: #8a8982;
   font-variant-numeric: tabular-nums;
@@ -302,12 +295,7 @@
     padding-top: 28px;
   }
 
-  .list li {
-    grid-template-columns: 20px 1fr;
-    gap: 4px;
-  }
-
   .date h1 {
-    font-size: 19px;
+    font-size: 18.5px;
   }
 }
