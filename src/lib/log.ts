@@ -7,6 +7,8 @@ export type Entry = {
   title: string;
   headline?: string;
   org: string;
+  model?: string;
+  pilot?: string;
   why: string;
   field?: string;
   url?: string;

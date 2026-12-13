@@ -2,7 +2,7 @@ export type Track = "breakthroughs" | "releases";
 export const TRACKS: Track[] = ["breakthroughs", "releases"];
 
 /** `weight` is how much an event counts in the index's gaps: 1 unless it's a claim not yet verified. */
-export type AiEvent = { date: string; title: string; headline?: string; org: string; why: string; field?: string; icon?: string; url?: string; added?: string; weight?: number };
+export type AiEvent = { date: string; title: string; headline?: string; org: string; model?: string; pilot?: string; why: string; field?: string; icon?: string; url?: string; added?: string; weight?: number };
 export type Meta = { asOf: string; updated: string; untracked: [string, string][] };
 export type DayEvent = AiEvent & { day: number };
 

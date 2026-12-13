@@ -20,6 +20,8 @@ export const eventsSchema = z.array(
     /** What happened, in a few plain words, for the Today page. */
     headline: z.string().min(1).optional(),
     org: z.string().min(1),
+    model: z.string().min(1).optional(),
+    pilot: z.string().min(1).optional(),
     why: z.string().min(1),
     field: z.enum(FIELDS).optional(),
     icon: z.string().regex(/^[a-z0-9-]+$/).optional(),
@@ -35,6 +37,8 @@ export const dailySchema = z.array(
     title: z.string().min(1),
     headline: z.string().min(1).optional(),
     org: z.string().min(1),
+    model: z.string().min(1).optional(),
+    pilot: z.string().min(1).optional(),
     why: z.string().min(1),
     field: z.enum(DAILY_FIELDS),
     url: z.url(),

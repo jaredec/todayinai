@@ -189,7 +189,7 @@
 }
 
 .list li + li {
-  margin-top: 22px;
+  margin-top: 24px;
 }
 
 .num {
@@ -198,15 +198,15 @@
   font-variant-numeric: tabular-nums;
 }
 
-.list p {
-  margin: 0;
-  font-size: 15.5px;
-  line-height: 1.62;
-  color: #383834;
+.body {
+  min-width: 0;
 }
 
-.list b {
+.title {
+  margin: 0;
+  font-size: 16px;
   font-weight: 600;
+  line-height: 1.4;
   color: #161614;
 }
 
@@ -234,26 +234,38 @@
   stroke-linejoin: round;
 }
 
-.meta {
-  display: inline;
-  margin-left: 4px;
-  font-size: 13.5px;
-  white-space: nowrap;
+.byline {
+  margin-top: 3px;
+  font-size: 13px;
+  line-height: 1.45;
+  color: #7a7973;
+}
+
+.why {
+  margin: 6px 0 0;
+  font-size: 15px;
+  line-height: 1.58;
+  color: #383834;
 }
 
 .field {
   font-weight: 500;
 }
 
+.val {
+  color: #464640;
+}
+
 .sep {
-  margin: 0 5px;
-  color: #b5b3aa;
+  margin: 0 6px;
+  color: #c2c0b8;
 }
 
 .claimed {
   font-style: italic;
   font-weight: 500;
   color: #8a4300;
+  white-space: nowrap;
 }
 
 .footer {

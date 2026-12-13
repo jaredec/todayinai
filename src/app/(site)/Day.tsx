@@ -7,7 +7,7 @@ import s from "./day.module.css";
 
 const href = (date: string, days: string[]) => (date === days[0] ? "/" : `/day/${date}`);
 
-/** One day of the log: its top five things AI accomplished, unverified claims marked inline. */
+/** One day of the log: its top five things AI accomplished, with field, model, pilot, and verification status. */
 export function Day({ date, days, entries }: { date: string; days: string[]; entries: Entry[] }) {
   const i = days.indexOf(date);
   const [before, after] = [days[i + 1], days[i - 1]];
@@ -51,9 +51,9 @@ export function Day({ date, days, entries }: { date: string; days: string[]; ent
               <span className={s.num} aria-hidden="true">
                 {idx + 1}.
               </span>
-              <p>
-                {e.breakthrough && <Star />}
-                <b>
+              <div className={s.body}>
+                <h2 className={s.title}>
+                  {e.breakthrough && <Star />}
                   {e.url ? (
                     <a href={e.url} target="_blank" rel="noopener noreferrer">
                       {e.title}
@@ -61,23 +61,34 @@ export function Day({ date, days, entries }: { date: string; days: string[]; ent
                   ) : (
                     e.title
                   )}
-                  .
-                </b>{" "}
-                {e.why}{" "}
-                <span className={s.meta}>
+                </h2>
+                <div className={s.byline}>
                   {e.field && (
                     <span className={s.field} style={{ color: fieldColor(e.field) }}>
                       {e.field[0].toUpperCase() + e.field.slice(1)}
                     </span>
                   )}
-                  {e.status === "claimed" && (
-                    <>
-                      {e.field && <span className={s.sep} aria-hidden="true">·</span>}
-                      <em className={s.claimed}>Claimed, not proven</em>
-                    </>
+                  {e.model && (
+                    <span>
+                      <span className={s.sep} aria-hidden="true">·</span>
+                      Model: <span className={s.val}>{e.model}</span>
+                    </span>
                   )}
-                </span>
-              </p>
+                  {e.pilot && (
+                    <span>
+                      <span className={s.sep} aria-hidden="true">·</span>
+                      Piloted by <span className={s.val}>{e.pilot}</span>
+                    </span>
+                  )}
+                  {e.status === "claimed" && (
+                    <span>
+                      <span className={s.sep} aria-hidden="true">·</span>
+                      <em className={s.claimed}>Claimed, not proven</em>
+                    </span>
+                  )}
+                </div>
+                <p className={s.why}>{e.why}</p>
+              </div>
             </li>
           ))}
         </ol>
