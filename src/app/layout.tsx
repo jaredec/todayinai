@@ -1,8 +1,16 @@
 import type { Metadata, Viewport } from "next";
+import { IBM_Plex_Sans } from "next/font/google";
 import "./globals.css";
 
+const sans = IBM_Plex_Sans({
+  subsets: ["latin"],
+  weight: ["400", "500", "600"],
+  style: ["normal", "italic"],
+  display: "swap",
+});
+
 const title = "Today in AI";
-const description = "What AI accomplished each day, proven and claimed.";
+const description = "A daily log of AI accomplishments in math, science, and engineering.";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://todayinai.org"),
@@ -14,13 +22,13 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#ffffff",
+  themeColor: "#fcfcfa",
   colorScheme: "only light",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en">
+    <html lang="en" className={sans.className}>
       <body>{children}</body>
     </html>
   );

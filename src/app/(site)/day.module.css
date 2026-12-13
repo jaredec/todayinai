@@ -1,48 +1,70 @@
 .page,
 .footer {
-  max-width: 680px;
+  width: min(632px, calc(100% - 48px));
   margin: 0 auto;
-  padding: 0 20px;
 }
 
 .page {
-  padding-top: 36px;
+  padding-top: 44px;
 }
 
 .top {
   display: flex;
   align-items: baseline;
+  justify-content: space-between;
   gap: 12px;
   flex-wrap: wrap;
-  font-size: 14px;
-  color: #777;
+  padding-bottom: 12px;
+  border-bottom: 1.5px solid #161614;
 }
 
 .name {
-  font-size: 18px;
-  font-weight: 700;
-  color: #111;
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  color: #161614;
   text-decoration: none;
+}
+
+.sub {
+  font-size: 13px;
+  color: #6f6e69;
+}
+
+.note {
+  margin: 0;
+  padding: 12px 0;
+  border-bottom: 1px solid #e4e3dc;
+  font-size: 13px;
+  line-height: 1.55;
+  color: #5c5b56;
+}
+
+.note em {
+  color: #8a4300;
 }
 
 .date {
   display: flex;
   align-items: center;
   gap: 12px;
-  margin: 28px 0 8px;
+  margin: 28px 0 22px;
 }
 
 .date h1 {
   flex: 1;
   margin: 0;
-  font-size: 26px;
-  line-height: 1.2;
-  letter-spacing: -0.01em;
+  font-size: 21px;
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+  font-variant-numeric: tabular-nums;
 }
 
 .step {
   display: flex;
   align-items: center;
+  gap: 2px;
 }
 
 .step > a,
@@ -51,25 +73,26 @@
 .month button {
   display: grid;
   place-items: center;
-  width: 30px;
-  height: 30px;
-  border-radius: 6px;
-  font-size: 22px;
+  width: 28px;
+  height: 28px;
+  border-radius: 2px;
+  font-size: 20px;
   line-height: 1;
-  color: #444;
+  color: #5c5b56;
   text-decoration: none;
 }
 
 .step > span,
 .month button:disabled {
-  color: #ccc;
+  color: #cbc9c0;
   cursor: default;
 }
 
 .step > a:hover,
 .picker > button:hover,
 .picker > button[aria-expanded="true"] {
-  background: #f2f2f2;
+  color: #161614;
+  background: #f0efe9;
 }
 
 .picker {
@@ -77,11 +100,11 @@
 }
 
 .picker svg {
-  width: 17px;
-  height: 17px;
+  width: 15px;
+  height: 15px;
   fill: none;
   stroke: currentColor;
-  stroke-width: 2;
+  stroke-width: 1.8;
   stroke-linecap: round;
   stroke-linejoin: round;
 }
@@ -91,30 +114,32 @@
   top: calc(100% + 6px);
   right: 0;
   z-index: 1;
-  width: 264px;
-  padding: 10px 12px 8px;
-  border: 1px solid #e6e6e6;
-  border-radius: 10px;
-  background: #fff;
-  box-shadow: 0 8px 24px rgb(0 0 0 / 8%);
+  width: 256px;
+  padding: 12px;
+  border: 1px solid #d4d3cc;
+  border-radius: 2px;
+  background: #fcfcfa;
+  box-shadow: 0 6px 20px rgb(0 0 0 / 6%);
   font-size: 13px;
+  font-variant-numeric: tabular-nums;
 }
 
 .month {
   display: flex;
   align-items: center;
-  margin-bottom: 4px;
+  margin-bottom: 6px;
 }
 
 .month span {
   flex: 1;
   font-weight: 600;
+  color: #161614;
 }
 
 .month button {
-  width: 26px;
-  height: 26px;
-  font-size: 18px;
+  width: 24px;
+  height: 24px;
+  font-size: 17px;
 }
 
 .grid {
@@ -126,105 +151,151 @@
 .grid small {
   padding: 4px 0;
   font-size: 11px;
-  color: #999;
+  color: #8a8982;
 }
 
 .grid span,
 .grid button {
   height: 28px;
   line-height: 28px;
-  border-radius: 6px;
+  border-radius: 2px;
 }
 
 .grid span {
-  color: #ccc;
+  color: #cbc9c0;
 }
 
 .grid button:hover {
-  background: #f2f2f2;
+  background: #eeede7;
 }
 
 .grid button[aria-pressed="true"] {
-  background: #111;
-  color: #fff;
+  background: #161614;
+  color: #fcfcfa;
   font-weight: 600;
 }
 
-.list ul {
-  margin: 28px 0 0;
+.list ol {
+  margin: 0;
   padding: 0;
   list-style: none;
 }
 
 .list li {
-  font-size: 16px;
-  line-height: 1.55;
-  color: #444;
+  display: grid;
+  grid-template-columns: 24px 1fr;
+  gap: 6px;
+  align-items: baseline;
 }
 
 .list li + li {
-  margin-top: 20px;
+  margin-top: 22px;
+}
+
+.num {
+  font-size: 13.5px;
+  color: #8a8982;
+  font-variant-numeric: tabular-nums;
+}
+
+.list p {
+  margin: 0;
+  font-size: 15.5px;
+  line-height: 1.62;
+  color: #383834;
 }
 
 .list b {
   font-weight: 600;
-  color: #111;
+  color: #161614;
 }
 
 .list a {
-  color: #111;
-  text-decoration: none;
+  color: #161614;
+  text-decoration: underline;
+  text-decoration-color: #cbc9c0;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
 }
 
 .list a:hover {
-  text-decoration: underline;
-  text-underline-offset: 3px;
+  text-decoration-color: #161614;
 }
 
 .list svg {
-  width: 15px;
-  height: 15px;
-  margin-right: 6px;
+  width: 13px;
+  height: 13px;
+  margin-right: 5px;
   vertical-align: -1px;
   fill: none;
-  stroke: #111;
+  stroke: #161614;
   stroke-width: 2;
   stroke-linecap: round;
   stroke-linejoin: round;
 }
 
-.tags {
-  display: inline-flex;
-  align-items: baseline;
-  gap: 8px;
-  margin-left: 2px;
+.meta {
+  display: inline;
+  margin-left: 4px;
+  font-size: 13.5px;
   white-space: nowrap;
 }
 
-.field,
-.claimed {
-  font-size: 13px;
-  font-weight: 600;
+.field {
+  font-weight: 500;
+}
+
+.sep {
+  margin: 0 5px;
+  color: #b5b3aa;
 }
 
 .claimed {
-  padding: 1px 6px;
-  border-radius: 4px;
-  background: #fdf1e0;
-  color: #9a5b00;
+  font-style: italic;
+  font-weight: 500;
+  color: #8a4300;
 }
 
 .footer {
   display: flex;
   justify-content: space-between;
   gap: 12px;
-  margin-top: 48px;
-  padding-top: 20px;
-  padding-bottom: 32px;
-  font-size: 13px;
-  color: #999;
+  margin-top: 52px;
+  padding-top: 16px;
+  padding-bottom: 40px;
+  border-top: 1px solid #e4e3dc;
+  font-size: 12.5px;
+  color: #8a8982;
+  font-variant-numeric: tabular-nums;
 }
 
 .footer a {
-  color: #999;
+  color: #6f6e69;
+  text-decoration: none;
+}
+
+.footer a:hover {
+  color: #161614;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+@media (max-width: 520px) {
+  .page,
+  .footer {
+    width: calc(100% - 36px);
+  }
+
+  .page {
+    padding-top: 28px;
+  }
+
+  .list li {
+    grid-template-columns: 20px 1fr;
+    gap: 4px;
+  }
+
+  .date h1 {
+    font-size: 19px;
+  }
 }

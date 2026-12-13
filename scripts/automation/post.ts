@@ -74,18 +74,18 @@ async function render(page: Page, day: string, titles: string[]) {
     const card = document.createElement("div");
     card.id = "card";
     card.className = document.querySelector("#today")!.className;
-    card.style.cssText = "width:640px;padding:36px 48px 32px;background:#fff";
-    const ul = document.createElement("ul");
-    ul.style.cssText = "margin:0;padding:0;list-style:none";
+    card.style.cssText = "width:640px;padding:36px 48px 32px;background:#fcfcfa";
+    const ol = document.createElement("ol");
+    ol.style.cssText = "margin:0;padding:0;list-style:none";
     for (const t of titles) {
       const found = lis.find((l) => l.dataset.title === t)!;
       const li = found.cloneNode(true) as HTMLElement;
-      ul.appendChild(li);
+      ol.appendChild(li);
     }
     const foot = document.createElement("p");
     foot.textContent = "todayinai.org";
-    foot.style.cssText = "margin:16px 0 0;color:#999;font-size:14px";
-    card.append(ul, foot);
+    foot.style.cssText = "margin:24px 0 0;padding-top:12px;border-top:1px solid #e4e3dc;color:#8a8982;font-size:13px";
+    card.append(ol, foot);
     document.body.replaceChildren(card);
   }, titles);
   return page.locator("#card").screenshot();
