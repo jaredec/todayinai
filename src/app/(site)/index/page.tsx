@@ -1,72 +1,62 @@
 import type { Metadata } from "next";
-import { loadSeries } from "@/lib/data";
-import { arcPath, needlePoints, zoneArcs } from "@/lib/gauge";
-import { formatDay, formatInterval, gaps, toDay, TRACK_INFO } from "@/lib/metrics";
-import { loadTakeoff, paceFor, readIndex } from "@/lib/takeoff";
+import { loadDataset, loadSeries } from "@/lib/data";
+import { formatDay, formatInterval, gaps, isoDay, makeSeries, toDay, TRACK_INFO } from "@/lib/metrics";
+import { CLAIM_WEIGHT, loadTakeoff, paceFor, readIndex, scoreFor } from "@/lib/takeoff";
+import { IndexView, type TimelinePoint } from "./IndexView";
 import s from "../day.module.css";
 
 export const metadata: Metadata = { title: "Singularity Index · Today in AI" };
 
-const ACCENT = "#1d3461";
-
-const READINGS = [
-  { name: "AI winter", from: 0, to: 10, color: ACCENT },
-  { name: "Slowing", from: 10, to: 50, color: ACCENT },
-  { name: "Speeding up", from: 50, to: 90, color: ACCENT },
-  { name: "Singularity", from: 90, to: 100, color: ACCENT },
+const READING_NAMES = [
+  { name: "AI winter", to: 10 },
+  { name: "Slowing", to: 50 },
+  { name: "Speeding up", to: 90 },
+  { name: "Singularity", to: 100 },
 ] as const;
 
-const readingFor = (score: number) => READINGS.find((r) => score < r.to) ?? READINGS[READINGS.length - 1];
-
-const CX = 210;
-const CY = 204;
-const R = 148;
-const BAND = 40;
-const HUB = 34;
-
-function Dial({ score, readingName }: { score: number; readingName: string }) {
-  const arcs = zoneArcs(CX, CY, R, READINGS, 0.032);
-
-  return (
-    <svg className={s.dialSvg} viewBox="0 0 420 244" aria-hidden="true">
-      {arcs.map(({ zone: z, d, mid }, i) => {
-        const half = Math.max(0.45, ((z.to - z.from) / 200) * Math.PI);
-        const active = z.name === readingName;
-        return (
-          <g key={z.name}>
-            <path d={d} stroke={active ? z.color : "#ebebe8"} strokeWidth={BAND} fill="none" />
-            <path id={`si-zone-${i}`} d={arcPath(CX, CY, R + BAND / 2 + 13, mid + half, mid - half)} fill="none" />
-            <text
-              fontSize="12"
-              fontWeight={active ? 600 : 400}
-              fill={active ? "#161614" : "#8a8982"}
-              letterSpacing="0.01em"
-            >
-              <textPath href={`#si-zone-${i}`} startOffset="50%" textAnchor="middle">
-                {z.name}
-              </textPath>
-            </text>
-          </g>
-        );
-      })}
-      <polygon points={needlePoints(CX, CY, R - 10, score / 100, 5)} fill="#161614" />
-      <circle cx={CX} cy={CY} r={HUB} fill="#fcfcfa" stroke="#d4d3cc" strokeWidth={1.5} />
-      <text
-        x={CX}
-        y={CY + 1}
-        textAnchor="middle"
-        dominantBaseline="central"
-        fontSize="25"
-        fontWeight="600"
-        fill="#161614"
-      >
-        {Math.round(score)}
-      </text>
-    </svg>
-  );
-}
-
+const readingName = (score: number) => (READING_NAMES.find((r) => score < r.to) ?? READING_NAMES[3]).name;
 const month = (iso: string) => formatDay(toDay(iso), { month: "short", year: "numeric" });
+
+function buildTimeline(): TimelinePoint[] {
+  const { meta, tracks, takeoff } = loadDataset();
+  const claims = takeoff.claims
+    .filter((c) => c.status === "claimed")
+    .map((c) => ({ ...c, why: "", weight: CLAIM_WEIGHT }));
+  const bAll = [...tracks.breakthroughs, ...claims];
+  const rAll = tracks.releases;
+
+  const end = toDay(meta.asOf);
+  const start = end - 365;
+  const days: number[] = [];
+  for (let d = start; d < end; d += 5) days.push(d);
+  days.push(end);
+
+  const out: TimelinePoint[] = [];
+  for (const d of days) {
+    const m = { ...meta, asOf: isoDay(d) };
+    const bs = makeSeries(
+      bAll.filter((e) => toDay(e.date) <= d),
+      m,
+    );
+    const rs = makeSeries(
+      rAll.filter((e) => toDay(e.date) <= d),
+      m,
+    );
+    const bg = gaps(bs, TRACK_INFO.breakthroughs.baselineYears);
+    const rg = gaps(rs, TRACK_INFO.releases.baselineYears);
+    if (!bg.recent || !bg.before || !rg.recent || !rg.before) continue;
+    const bScore = scoreFor(bg.before / bg.recent);
+    const rScore = scoreFor(rg.before / rg.recent);
+    out.push({
+      date: isoDay(d),
+      label: formatDay(d, { month: "short", day: "numeric", year: "numeric" }),
+      score: Math.round((bScore + rScore) / 2),
+      breakthroughs: Math.round(bScore),
+      releases: Math.round(rScore),
+    });
+  }
+  return out;
+}
 
 export default function Page() {
   const takeoff = loadTakeoff();
@@ -75,7 +65,7 @@ export default function Page() {
     releases: loadSeries("releases"),
   };
   const { score, signals } = readIndex(takeoff, series);
-  const reading = readingFor(score);
+  const points = buildTimeline();
 
   const bGaps = gaps(series.breakthroughs, TRACK_INFO.breakthroughs.baselineYears);
   const rGaps = gaps(series.releases, TRACK_INFO.releases.baselineYears);
@@ -92,24 +82,17 @@ export default function Page() {
 
   return (
     <main className={s.page}>
-      <section className={s.indexHero}>
-        <Dial score={score} readingName={reading.name} />
-        <p className={s.indexReading}>
-          <b>{reading.name}</b>
-          <span>{paceFor(score)[0].toUpperCase() + paceFor(score).slice(1)}</span>
-        </p>
-      </section>
+      <IndexView score={score} pace={paceFor(score)} points={points} />
 
       <ul className={s.indicators}>
         {signals.map((sig) => {
-          const r = readingFor(sig.score);
           const pct = Math.round(sig.score);
           return (
             <li key={sig.name} className={s.indicator}>
               <div className={s.indTop}>
                 <span className={s.indName}>{sig.name}</span>
                 <span className={s.indRight}>
-                  <span className={s.indReading}>{r.name}</span>
+                  <span className={s.indReading}>{readingName(sig.score)}</span>
                   <span className={s.indScore}>{pct}</span>
                 </span>
               </div>
