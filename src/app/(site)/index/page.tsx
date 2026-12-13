@@ -3,18 +3,11 @@ import { loadDataset, loadSeries } from "@/lib/data";
 import { formatDay, formatInterval, gaps, isoDay, makeSeries, toDay, TRACK_INFO } from "@/lib/metrics";
 import { CLAIM_WEIGHT, loadTakeoff, paceFor, readIndex, scoreFor, type Signal } from "@/lib/takeoff";
 import { IndexView, type TimelinePoint } from "./IndexView";
+import { readingFor } from "./readings";
 import s from "../day.module.css";
 
 export const metadata: Metadata = { title: "Singularity Index · Today in AI" };
 
-const READING_NAMES = [
-  { name: "AI winter", to: 10 },
-  { name: "Slowing", to: 50 },
-  { name: "Speeding up", to: 90 },
-  { name: "Singularity", to: 100 },
-] as const;
-
-const readingName = (score: number) => (READING_NAMES.find((r) => score < r.to) ?? READING_NAMES[3]).name;
 const month = (iso: string) => formatDay(toDay(iso), { month: "short", year: "numeric" });
 
 function buildTimeline(signals: Signal[]): TimelinePoint[] {
@@ -89,18 +82,21 @@ export default function Page() {
       <ul className={s.indicators}>
         {signals.map((sig) => {
           const pct = Math.round(sig.score);
+          const r = readingFor(sig.score);
           return (
             <li key={sig.name} className={s.indicator}>
               <div className={s.indTop}>
                 <span className={s.indName}>{sig.name}</span>
                 <span className={s.indRight}>
-                  <span className={s.indReading}>{readingName(sig.score)}</span>
+                  <span className={s.indReading} style={{ color: r.stroke }}>
+                    {r.name}
+                  </span>
                   <span className={s.indScore}>{pct}</span>
                 </span>
               </div>
               <div className={s.indBar} aria-hidden="true">
                 <span className={s.indMid} />
-                <span className={s.indFill} style={{ width: `${pct}%` }} />
+                <span className={s.indFill} style={{ width: `${pct}%`, background: r.stroke }} />
               </div>
               <div className={s.indSub}>
                 <span>{shortStat[sig.name] || sig.now}</span>

@@ -415,7 +415,7 @@
 }
 
 .dialSvg {
-  width: min(500px, 100%);
+  width: min(600px, 100%);
   display: block;
 }
 
@@ -751,6 +751,6 @@
   }
 
   .dialSvg {
-    width: min(320px, 100%);
+    width: 100%;
   }
 }
