@@ -1,3 +1,4 @@
+import queue from "../../posts/queue.json";
 import { loadDataset } from "./data";
 import { FIELD_COLORS } from "./logos";
 
@@ -30,10 +31,15 @@ export function loadLog() {
   return { days, entries };
 }
 
-/** One day's entries in a section: breakthroughs first, then newest announced first. */
-export function section(entries: Entry[], date: string, status: Entry["status"]) {
-  const day = entries.filter((e) => e.date === date && e.status === status);
-  return [...day.filter((e) => e.breakthrough), ...day.filter((e) => !e.breakthrough).reverse()];
+/** How many entries a day shows, the same five its morning post on X does. */
+export const TOP = 5;
+
+/** A day's top entries: breakthroughs first, then the ranking in posts/queue.json, then newest announced first. */
+export function top(entries: Entry[], date: string) {
+  const day = entries.filter((e) => e.date === date).reverse();
+  const ranking = (queue as Record<string, string[]>)[date] ?? [];
+  const rank = (e: Entry) => (ranking.includes(e.title) ? ranking.indexOf(e.title) : ranking.length + day.indexOf(e));
+  return day.sort((a, b) => Number(!!b.breakthrough) - Number(!!a.breakthrough) || rank(a) - rank(b)).slice(0, TOP);
 }
 
 const OTHER_COLORS: Record<string, string> = {

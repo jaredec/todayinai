@@ -73,25 +73,20 @@ async function render(page: Page, day: string, titles: string[]) {
     const lis = [...document.querySelectorAll<HTMLElement>("#today li[data-title]")];
     const card = document.createElement("div");
     card.id = "card";
-    card.style.cssText = "position:absolute;top:0;left:0;width:640px;padding:36px 48px 32px;background:#fff;z-index:9999";
+    card.className = document.querySelector("#today")!.className;
+    card.style.cssText = "width:640px;padding:36px 48px 32px;background:#fff";
     const ul = document.createElement("ul");
     ul.style.cssText = "margin:0;padding:0;list-style:none";
     for (const t of titles) {
       const found = lis.find((l) => l.dataset.title === t)!;
       const li = found.cloneNode(true) as HTMLElement;
-      if (found.closest("[data-status=claimed]")) {
-        const tag = document.createElement("span");
-        tag.textContent = "Claimed, not proven · ";
-        tag.style.cssText = "color:#9a5b00;font-weight:600";
-        li.querySelector("p")!.prepend(tag);
-      }
       ul.appendChild(li);
     }
     const foot = document.createElement("p");
     foot.textContent = "todayinai.org";
     foot.style.cssText = "margin:16px 0 0;color:#999;font-size:14px";
     card.append(ul, foot);
-    document.querySelector("#today section")!.appendChild(card);
+    document.body.replaceChildren(card);
   }, titles);
   return page.locator("#card").screenshot();
 }

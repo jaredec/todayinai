@@ -150,51 +150,36 @@
   font-weight: 600;
 }
 
-.section {
-  margin-top: 40px;
-}
-
-.section h2 {
-  margin: 0;
-  font-size: 18px;
-  font-weight: 700;
-  letter-spacing: -0.01em;
-}
-
-.section[data-status="claimed"] h2 {
-  color: #9a5b00;
-}
-
-.section ul {
-  margin: 14px 0 0;
+.list ul {
+  margin: 28px 0 0;
   padding: 0;
   list-style: none;
 }
 
-.section li + li {
-  margin-top: 16px;
-}
-
-.section li p {
-  margin: 0;
-  font-size: 15px;
-  line-height: 1.55;
-  color: #444;
-}
-
-.section li b {
-  font-weight: 600;
+.list li {
+  font-size: 17px;
+  line-height: 1.45;
   color: #111;
 }
 
-.section li a {
-  color: #444;
+.list li + li {
+  margin-top: 16px;
 }
 
-.section li svg {
-  width: 14px;
-  height: 14px;
-  margin-right: 5px;
+.list a {
+  color: #111;
+  text-decoration: none;
+}
+
+.list a:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.list svg {
+  width: 15px;
+  height: 15px;
+  margin-right: 6px;
   vertical-align: -1px;
   fill: none;
   stroke: #111;
@@ -203,11 +188,25 @@
   stroke-linejoin: round;
 }
 
-.field {
-  margin-left: 8px;
+.tags {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 8px;
+  margin-left: 2px;
+  white-space: nowrap;
+}
+
+.field,
+.claimed {
   font-size: 13px;
   font-weight: 600;
-  white-space: nowrap;
+}
+
+.claimed {
+  padding: 1px 6px;
+  border-radius: 4px;
+  background: #fdf1e0;
+  color: #9a5b00;
 }
 
 .footer {

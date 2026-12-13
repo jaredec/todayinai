@@ -72,11 +72,11 @@
     "Triangular chocolate bar games"
   ],
   "2026-12-07": [
-    "Spherical Bernstein problem",
     "Smooth 4D Poincaré conjecture",
+    "abc conjecture",
     "Sausage conjecture",
-    "Edge coloring",
-    "Hyperbolic polynomials"
+    "Spherical Bernstein problem",
+    "Edge coloring"
   ],
   "2026-12-08": [
     "Nonconvex Chebyshev sets",
@@ -104,14 +104,13 @@
     "Inhomogeneous Littlewood conjecture",
     "Reed's partition conjecture",
     "Symmetric q-stability conjecture",
-    "Busy Beaver independence records",
-    "Absolutely integrally closed local ring"
+    "Busy Beaver independence records"
   ],
   "2026-12-12": [
+    "Extended Riemann hypothesis for Dedekind zeta functions",
+    "abc conjecture with an explicit bound",
+    "Schanuel's conjecture",
     "Skolem problem for recurrences of any order",
-    "Kaplansky's sixth conjecture",
-    "Strassen's direct sum conjecture over F2",
-    "Hadwiger's conjecture for prime-order graphs",
-    "Rado's boundedness conjecture"
+    "Strassen's direct sum conjecture over F2"
   ]
 }
