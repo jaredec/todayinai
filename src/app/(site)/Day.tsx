@@ -56,10 +56,10 @@ export function Day({ date, days, entries }: { date: string; days: string[]; ent
                 <b>
                   {e.url ? (
                     <a href={e.url} target="_blank" rel="noopener noreferrer">
-                      {e.headline ?? e.title}
+                      {e.title}
                     </a>
                   ) : (
-                    (e.headline ?? e.title)
+                    e.title
                   )}
                   .
                 </b>{" "}
