@@ -7,7 +7,7 @@ import s from "./day.module.css";
 
 const href = (date: string, days: string[]) => (date === days[0] ? "/" : `/day/${date}`);
 
-/** One day of the log: plain single-paragraph entries with inline field, model, pilot, and verification status. */
+/** One day of the log: plain single-paragraph entries, starting with the field for quick scanning. */
 export function Day({ date, days, entries }: { date: string; days: string[]; entries: Entry[] }) {
   const i = days.indexOf(date);
   const [before, after] = [days[i + 1], days[i - 1]];
@@ -51,6 +51,11 @@ export function Day({ date, days, entries }: { date: string; days: string[]; ent
             return (
               <li key={e.title} data-title={e.title} data-status={e.status}>
                 <p>
+                  {e.field && (
+                    <span className={s.field} style={{ color: fieldColor(e.field) }}>
+                      {e.field[0].toUpperCase() + e.field.slice(1)}
+                    </span>
+                  )}
                   {e.breakthrough && <Star />}
                   <b>
                     {e.url ? (
@@ -62,34 +67,34 @@ export function Day({ date, days, entries }: { date: string; days: string[]; ent
                     )}
                     .
                   </b>{" "}
-                  {e.why}{" "}
-                  <span className={s.meta}>
-                    {e.field && (
-                      <span className={s.field} style={{ color: fieldColor(e.field) }}>
-                        {e.field[0].toUpperCase() + e.field.slice(1)}
-                      </span>
-                    )}
-                    {credits.map((c, j) => (
-                      <span key={j}>
-                        {(e.field || j > 0) && (
-                          <span className={s.sep} aria-hidden="true">
-                            ·
+                  {e.why}
+                  {(credits.length > 0 || e.status === "claimed") && (
+                    <>
+                      {" "}
+                      <span className={s.meta}>
+                        {credits.map((c, j) => (
+                          <span key={j}>
+                            {j > 0 && (
+                              <span className={s.sep} aria-hidden="true">
+                                ·
+                              </span>
+                            )}
+                            {c}
+                          </span>
+                        ))}
+                        {e.status === "claimed" && (
+                          <span>
+                            {credits.length > 0 && (
+                              <span className={s.sep} aria-hidden="true">
+                                ·
+                              </span>
+                            )}
+                            <em className={s.claimed}>Claimed, not proven</em>
                           </span>
                         )}
-                        {c}
                       </span>
-                    ))}
-                    {e.status === "claimed" && (
-                      <span>
-                        {(e.field || credits.length > 0) && (
-                          <span className={s.sep} aria-hidden="true">
-                            ·
-                          </span>
-                        )}
-                        <em className={s.claimed}>Claimed, not proven</em>
-                      </span>
-                    )}
-                  </span>
+                    </>
+                  )}
                 </p>
               </li>
             );
