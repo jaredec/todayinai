@@ -1169,23 +1169,23 @@
       {
         "slug": "anthropic-announces-it-has-achieved-agi-before-2028",
         "label": "Anthropic AGI <2028",
-        "prob": 0.305
+        "prob": 0.31
       }
     ],
     "history": [
       {
         "date": "2026-12-13",
-        "agiBefore2028": 0.5517,
-        "polyScore": 55.2
+        "agiBefore2028": 0.555,
+        "polyScore": 55.5
       }
     ]
   },
   "sentiment": [
     {
       "date": "2026-12-13",
-      "score": 66,
-      "summary": "GPT-6.3 Astra's launch and AI math proofs like ERH drive acceleration talk; skeptics stay a vocal minority",
-      "url": "https://x.com/simonw/status/2132162157269876744"
+      "score": 69,
+      "summary": "GPT-6.3 Astra's rapid uptake and AI proofs like ERH drive acceleration talk; a few experts flag adoption gaps",
+      "url": "https://x.com/tszzl/status/2131971564229021815"
     }
   ]
 }
