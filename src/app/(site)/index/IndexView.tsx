@@ -5,14 +5,6 @@ import { arcPath, needlePoints, polar } from "@/lib/gauge";
 import { READINGS, readingFor } from "./readings";
 import s from "../day.module.css";
 
-/** Maps a 0–100 score onto the gauge's visual angle fraction (0–1) so every segment fits its inner label cleanly. */
-function visualFraction(score: number) {
-  const clamped = Math.max(0, Math.min(100, score));
-  const r = readingFor(clamped);
-  const t = (clamped - r.from) / (r.to - r.from);
-  return (r.vFrom + t * (r.vTo - r.vFrom)) / 100;
-}
-
 export type TimelinePoint = {
   date: string;
   label: string;
@@ -20,16 +12,16 @@ export type TimelinePoint = {
 };
 
 const CX = 280;
-const CY = 250;
-const R_OUT = 236;
-const R_IN = 172;
+const CY = 264;
+const R_OUT = 252;
+const R_IN = 178;
 const R_MID = (R_OUT + R_IN) / 2;
-const HUB = 46;
+const HUB = 68;
 
-/** Closed hollowed-out annular wedge along the upper semicircle. */
-function wedgePath(vFrom: number, vTo: number, gap = 0.02) {
-  const a1 = Math.PI * (1 - vFrom / 100) - (vFrom === 0 ? 0 : gap / 2);
-  const a2 = Math.PI * (1 - vTo / 100) + (vTo === 100 ? 0 : gap / 2);
+/** Closed hollowed-out annular wedge matching each reading's true 0–100 proportion. */
+function wedgePath(from: number, to: number, gap = 0.016) {
+  const a1 = Math.PI * (1 - from / 100) - (from === 0 ? 0 : gap / 2);
+  const a2 = Math.PI * (1 - to / 100) + (to === 100 ? 0 : gap / 2);
   const [ox1, oy1] = polar(CX, CY, R_OUT, a1);
   const [ox2, oy2] = polar(CX, CY, R_OUT, a2);
   const [ix2, iy2] = polar(CX, CY, R_IN, a2);
@@ -38,36 +30,44 @@ function wedgePath(vFrom: number, vTo: number, gap = 0.02) {
 }
 
 function Dial({ score, readingName }: { score: number; readingName: string }) {
-  const frac = visualFraction(score);
+  const frac = Math.max(0, Math.min(1, score / 100));
+  const halfHubFill = `M${CX - HUB} ${CY} A${HUB} ${HUB} 0 0 1 ${CX + HUB} ${CY} Z`;
+  const halfHubArc = `M${CX - HUB} ${CY} A${HUB} ${HUB} 0 0 1 ${CX + HUB} ${CY}`;
 
   return (
-    <svg className={s.dialSvg} viewBox="0 0 560 304" aria-hidden="true">
+    <svg className={s.dialSvg} viewBox="0 0 560 270" aria-hidden="true">
       <defs>
-        <filter id="si-hub-shadow" x="-30%" y="-30%" width="160%" height="160%">
-          <feDropShadow dx="0" dy="2" stdDeviation="4" floodColor="#161614" floodOpacity="0.08" />
-        </filter>
+        <clipPath id="si-above-base">
+          <rect x="0" y="0" width="560" height={CY} />
+        </clipPath>
       </defs>
 
+      {/* Hollowed-out annular wedges in true 0–100 proportions */}
       {READINGS.map((z, i) => {
         const active = z.name === readingName;
-        const a1 = Math.PI * (1 - z.vFrom / 100);
-        const a2 = Math.PI * (1 - z.vTo / 100);
+        const a1 = Math.PI * (1 - z.from / 100);
+        const a2 = Math.PI * (1 - z.to / 100);
+        const narrow = z.to - z.from <= 12;
 
         return (
           <g key={z.name}>
             <path
-              d={wedgePath(z.vFrom, z.vTo)}
+              d={wedgePath(z.from, z.to)}
               fill={active ? z.fill : "#fcfcfa"}
               stroke={active ? z.stroke : "#d6d4cc"}
               strokeWidth={active ? 2 : 1.35}
               strokeLinejoin="round"
             />
-            <path id={`si-band-${i}`} d={arcPath(CX, CY, R_MID + 5, a1 - 0.03, a2 + 0.03)} fill="none" />
+            <path
+              id={`si-band-${i}`}
+              d={arcPath(CX, CY, R_MID + (narrow ? 3.5 : 5), a1 - 0.012, a2 + 0.012)}
+              fill="none"
+            />
             <text
-              fontSize="13.5"
+              fontSize={narrow ? "9.2" : "13.5"}
               fontWeight={active ? 700 : 500}
               fill={active ? z.stroke : "#7a7973"}
-              letterSpacing="0.08em"
+              letterSpacing={narrow ? "0.02em" : "0.08em"}
             >
               <textPath href={`#si-band-${i}`} startOffset="50%" textAnchor="middle">
                 {z.name.toUpperCase()}
@@ -77,23 +77,18 @@ function Dial({ score, readingName }: { score: number; readingName: string }) {
         );
       })}
 
-      <polygon points={needlePoints(CX, CY, R_IN - 10, frac, 6)} fill="#161614" />
+      {/* Tapered pointer overlapping onto the active hollowed-out wedge, clipped cleanly at the baseline */}
+      <polygon points={needlePoints(CX, CY, R_IN + 14, frac, 7)} fill="#161614" clipPath="url(#si-above-base)" />
 
-      <circle
-        cx={CX}
-        cy={CY}
-        r={HUB}
-        fill="#fcfcfa"
-        stroke="#d6d4cc"
-        strokeWidth={1.6}
-        filter="url(#si-hub-shadow)"
-      />
+      {/* Half-circle center hub sitting seamlessly on the baseline */}
+      <path d={halfHubFill} fill="#fcfcfa" />
+      <path d={halfHubArc} fill="none" stroke="#d6d4cc" strokeWidth={1.5} />
       <text
         x={CX}
-        y={CY + 1}
+        y={CY - 20}
         textAnchor="middle"
         dominantBaseline="central"
-        fontSize="34"
+        fontSize="40"
         fontWeight="700"
         fill="#161614"
       >
