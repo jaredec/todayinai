@@ -32,26 +32,26 @@ const since = new Date(now.getTime() - WINDOW_DAYS * 864e5);
 const recent = (d?: string) => !d || Number.isNaN(Date.parse(d)) || new Date(d) >= since;
 
 const SEARCHES = [
-  "AI proves open conjecture",
-  "GPT-6 proof open problem mathematician",
-  "Claude proof conjecture mathematician",
-  "Gemini solves open problem",
-  "Erdős problem solved AI",
-  "AI discovered new antibiotic",
-  "AI designed drug clinical result",
-  "AI discovers new material",
-  "AI agent finds vulnerability zero-day",
-  "AI physics discovery paper",
-  "Lean formalization AI proof",
-  "AI biology discovery protein",
-  "AI-assisted proof arXiv",
+  "AI discovered new drug clinical trial results",
+  "AI discovers new material battery catalyst synthesis",
+  "AI biology discovery protein genome experiment",
+  "AI astronomy physics discovery telescope particle accelerator",
+  "AI agent finds zero-day vulnerability bugs patched",
+  "AI autonomous agent real-world engineering feat",
+  "AI robot autonomous breakthrough real world",
+  "AI chip design hardware optimization tapeout",
+  "AI writes software discovers scientific result",
+  "AI proves famous open conjecture mathematician",
+  "AI agent autonomously completes complex task record",
   "site:anthropic.com research",
-  "AI real-world first record",
-  "AI chip design autonomous",
-  "AlphaProof AlphaEvolve new result",
-  "AI found counterexample conjecture",
-  "new flagship AI model released",
-  "lab releases its most capable model",
+  "site:deepmind.google discover blog",
+  "site:openai.com index research",
+  "AI security research vulnerability disclosure",
+  "AI medical diagnosis treatment trial breakthrough",
+  "AI chemistry synthesis lab automation discovery",
+  "AI formal verification software bugs found",
+  "AlphaProof AlphaEvolve AlphaFold new result",
+  "AI real-world first record benchmark surpassed",
 ];
 
 const RSS = [
@@ -59,6 +59,8 @@ const RSS = [
   ["Google DeepMind", "https://deepmind.google/blog/rss.xml"],
   ["Google Research", "https://research.google/blog/rss/"],
   ["Google AI blog", "https://blog.google/technology/ai/rss/"],
+  ["Quanta Magazine", "https://www.quantamagazine.org/feed/"],
+  ["MIT News AI", "https://news.mit.edu/topic/mitartificial-intelligence2-rss.xml"],
   ["Vibe Math Lab", "https://vibemathlab.com/feed.xml"],
   ["AI Proved What?", "https://aiprovedwhat.com/updates/feed.xml"],
 ] as const;
@@ -71,8 +73,8 @@ const REPOS = [
 ] as const;
 
 const ARXIV_QUERY =
-  '(abs:"GPT-6" OR abs:"GPT-5" OR abs:"Claude" OR abs:"Gemini" OR abs:"AlphaProof" OR abs:"AlphaEvolve" OR abs:"large language model" OR abs:"AI-assisted") AND ' +
-  "(cat:math.* OR cat:cs.CC OR cat:cs.DS OR cat:cs.DM OR cat:quant-ph OR cat:hep-th OR cat:gr-qc OR cat:cond-mat.* OR cat:physics.* OR cat:q-bio.*)";
+  '(abs:"GPT-6" OR abs:"GPT-5" OR abs:"Claude" OR abs:"Gemini" OR abs:"AlphaProof" OR abs:"AlphaEvolve" OR abs:"AI agent" OR abs:"AI-assisted") AND ' +
+  "(cat:q-bio.* OR cat:astro-ph.* OR cat:physics.* OR cat:quant-ph OR cat:cond-mat.* OR cat:cs.CR OR cat:cs.SE OR cat:cs.RO OR cat:cs.CC OR cat:cs.DS OR cat:math.*)";
 
 async function get(url: string, headers: Record<string, string> = {}) {
   const res = await fetch(url, { headers: { "user-agent": "todayinai-finder", ...headers }, signal: AbortSignal.timeout(30_000) });
