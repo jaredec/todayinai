@@ -16,7 +16,7 @@ on:
         default: find
 
 concurrency:
-  group: today-in-ai
+  group: ${{ (github.event_name != 'issues' || (github.event.issue.user.login == github.repository_owner && startsWith(github.event.issue.title, 'Urgent lead:'))) && 'today-in-ai' || format('skip-{0}', github.run_id) }}
   cancel-in-progress: false
 
 permissions:
@@ -62,7 +62,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A
           git commit -qm "Finder state" || exit 0
-          git push -q
+          git pull -q --rebase && git push -q
 
   curate:
     needs: find
@@ -124,7 +124,8 @@ jobs:
           git commit -qF "$RUNNER_TEMP/msg"
           if [ "$PUBLISH_MODE" = push ]; then
             for try in 1 2 3; do
-              git pull -q --rebase origin main && git push -q origin HEAD:main && break
+              if git pull -q --rebase origin main && git push -q origin HEAD:main; then break; fi
+              git rebase --abort 2>/dev/null || true
               [ "$try" = 3 ] && exit 1
               sleep 5
             done
@@ -138,7 +139,7 @@ jobs:
         run: cat .finder/summary.md >> "$GITHUB_STEP_SUMMARY" 2>/dev/null || true
       - name: Save Claude's transcript
         if: always() && steps.prep.outputs.pending != '0'
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: claude-transcript
           path: ${{ runner.temp }}/claude-execution-output.json
@@ -159,7 +160,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A
           git commit -qm "Settle candidates" || exit 0
-          git push -q
+          git pull -q --rebase && git push -q
         env:
           STATE_DIR: .
 
@@ -194,4 +195,4 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A
           git commit -qm "Posted" || exit 0
-          git push -q
+          git pull -q --rebase && git push -q

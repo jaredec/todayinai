@@ -44,7 +44,8 @@ for (const track of TRACKS) {
   }
 }
 
-const today = toDay(meta.updated.slice(0, 10));
+const etDate = new Intl.DateTimeFormat("en-CA", { timeZone: "America/New_York" }).format(new Date(meta.updated));
+const today = Math.max(toDay(meta.updated.slice(0, 10)), toDay(etDate));
 const seen = new Set<string>();
 for (const e of daily) {
   const day = toDay(e.date);

@@ -1,5 +1,5 @@
 /**
- * Sets data/meta.json `updated` to now (Pacific time, with its offset) and `asOf` to today, as AGENTS.md asks, and
+ * Sets data/meta.json `updated` to now (US Eastern time, with its offset) and `asOf` to today, as AGENTS.md asks, and
  * gives each entry new since the last commit an `added` time of now, which places breakthroughs among a day's entries.
  */
 import { execSync } from "node:child_process";
@@ -8,7 +8,7 @@ import { readFileSync, writeFileSync } from "node:fs";
 const now = new Date();
 const parts = Object.fromEntries(
   new Intl.DateTimeFormat("en-US", {
-    timeZone: "America/Los_Angeles",
+    timeZone: "America/New_York",
     year: "numeric",
     month: "2-digit",
     day: "2-digit",
