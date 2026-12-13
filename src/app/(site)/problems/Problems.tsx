@@ -60,7 +60,7 @@ export function Problems({ problems }: { problems: Problem[] }) {
       <ol className={s.problems}>
         {ranked.map((p, i) => (
           <li key={p.title} data-settled={p.status ? "true" : undefined}>
-            <span className={s.rank}>{i + 1}</span>
+            <span className={s.rank}>{i + 1}.</span>
             <span className={s.probBody}>
               <span className={s.probTitle}>{p.title}</span>
               {p.status && p.by && (

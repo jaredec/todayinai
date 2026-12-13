@@ -221,17 +221,34 @@
   font-weight: 600;
 }
 
-.list ul {
+.list ol {
   margin: 0;
   padding: 0;
   list-style: none;
+}
+
+.list li {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
 }
 
 .list li + li {
   margin-top: 20px;
 }
 
+.num {
+  width: 18px;
+  flex-shrink: 0;
+  text-align: left;
+  font-size: 13.5px;
+  color: #9c9a92;
+  font-variant-numeric: tabular-nums;
+}
+
 .list p {
+  flex: 1;
+  min-width: 0;
   margin: 0;
   font-size: 15.5px;
   line-height: 1.62;
@@ -332,7 +349,7 @@
 .problems li {
   display: flex;
   align-items: baseline;
-  gap: 12px;
+  gap: 8px;
   padding: 7px 0;
   border-bottom: 1px solid #f0efe9;
   font-size: 14.5px;
@@ -344,9 +361,9 @@
 }
 
 .rank {
-  width: 26px;
+  width: 30px;
   flex-shrink: 0;
-  text-align: right;
+  text-align: left;
   font-size: 12.5px;
   color: #9c9a92;
   font-variant-numeric: tabular-nums;

@@ -49,11 +49,12 @@ export function Day({ date, days, entries }: { date: string; days: string[]; ent
         </nav>
       </div>
       <section id="today" className={s.list}>
-        <ul>
-          {top(entries, date).map((e) => {
+        <ol>
+          {top(entries, date).map((e, idx) => {
             const credits = creditsFor(e);
             return (
               <li key={e.title} data-title={e.title} data-status={e.status}>
+                <span className={s.num}>{idx + 1}.</span>
                 <p>
                   {e.breakthrough && <Star />}
                   <b>{e.title}.</b> {e.why}{" "}
@@ -92,7 +93,7 @@ export function Day({ date, days, entries }: { date: string; days: string[]; ent
               </li>
             );
           })}
-        </ul>
+        </ol>
       </section>
     </main>
   );
