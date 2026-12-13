@@ -221,17 +221,15 @@
   stroke-linejoin: round;
 }
 
-.field {
-  margin-right: 8px;
-  font-size: 13px;
-  font-weight: 600;
-  white-space: nowrap;
-}
-
 .meta {
   margin-left: 4px;
   font-size: 13px;
   color: #7a7973;
+}
+
+.field {
+  font-weight: 500;
+  white-space: nowrap;
 }
 
 .sep {
