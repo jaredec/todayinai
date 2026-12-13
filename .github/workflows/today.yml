@@ -6,7 +6,7 @@ name: Today in AI
 # at once; a "Sentiment:" issue refreshes the Singularity Index directly without invoking Claude.
 on:
   issues:
-    types: [opened]
+    types: [opened, edited]
   workflow_dispatch:
     inputs:
       mode:
@@ -16,7 +16,7 @@ on:
         default: find
 
 concurrency:
-  group: ${{ (github.event_name != 'issues' || (github.event.issue.user.login == github.repository_owner && (startsWith(github.event.issue.title, 'Urgent lead:') || startsWith(github.event.issue.title, 'Sentiment:')))) && 'today-in-ai' || format('skip-{0}', github.run_id) }}
+  group: ${{ (github.event_name != 'issues' || (github.event.issue.user.login == github.repository_owner && ((github.event.action == 'opened' && startsWith(github.event.issue.title, 'Urgent lead:')) || startsWith(github.event.issue.title, 'Sentiment:')))) && 'today-in-ai' || format('skip-{0}', github.run_id) }}
   cancel-in-progress: false
 
 permissions:
@@ -30,7 +30,7 @@ env:
 
 jobs:
   find:
-    if: ${{ inputs.mode != 'sweep' && (github.event_name != 'issues' || (github.event.issue.user.login == github.repository_owner && startsWith(github.event.issue.title, 'Urgent lead:'))) }}
+    if: ${{ inputs.mode != 'sweep' && (github.event_name != 'issues' || (github.event.action == 'opened' && github.event.issue.user.login == github.repository_owner && startsWith(github.event.issue.title, 'Urgent lead:'))) }}
     runs-on: ubuntu-latest
     timeout-minutes: 15
     outputs:

@@ -212,26 +212,32 @@ async function refreshSentiment(existing: IndexLive["sentiment"]): Promise<Index
     const byDate = new Map(existing.map((s) => [s.date, s]));
     let ingested = 0;
 
-    for (const issue of issues) {
+    for (const issue of [...issues].reverse()) {
       if (issue.pull_request) continue;
       if (!/^sentiment:/i.test(issue.title)) continue;
-      if (issue.labels.some((l) => l.name === "queued")) continue;
 
       const parsed = parseSentimentIssue(issue);
       if (!parsed) {
         console.warn(`sentiment: could not parse score from issue #${issue.number} (${issue.title})`);
         continue;
       }
-      byDate.set(parsed.date, parsed);
-      ingested++;
 
-      // Label `queued` without commenting or closing so the owner doesn't get emailed.
-      await fetch(`https://api.github.com/repos/${repo}/issues/${issue.number}/labels`, {
-        method: "POST",
-        headers: { ...headers, "content-type": "application/json" },
-        body: JSON.stringify({ labels: ["queued"] }),
-      });
-      console.log(`sentiment: ingested #${issue.number} -> ${parsed.date} (${parsed.score})`);
+      const prev = byDate.get(parsed.date);
+      const changed = !prev || prev.score !== parsed.score || prev.summary !== parsed.summary || prev.url !== parsed.url;
+      if (changed) {
+        byDate.set(parsed.date, parsed);
+        ingested++;
+        console.log(`sentiment: synced #${issue.number} -> ${parsed.date} (${parsed.score})`);
+      }
+
+      if (!issue.labels.some((l) => l.name === "queued")) {
+        // Label `queued` without commenting or closing so the owner doesn't get emailed.
+        await fetch(`https://api.github.com/repos/${repo}/issues/${issue.number}/labels`, {
+          method: "POST",
+          headers: { ...headers, "content-type": "application/json" },
+          body: JSON.stringify({ labels: ["queued"] }),
+        });
+      }
     }
 
     const sorted = [...byDate.values()].sort((a, b) => a.date.localeCompare(b.date));

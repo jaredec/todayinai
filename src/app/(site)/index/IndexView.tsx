@@ -248,20 +248,15 @@ function TimelineChart({ points }: { points: TimelinePoint[] }) {
   );
 }
 
-const COUNT_WORDS = ["", "one", "two", "three", "four", "five"];
-
 export function IndexView({
   score,
-  activeCount,
   points,
 }: {
   score: number;
-  activeCount: number;
   points: TimelinePoint[];
 }) {
   const [view, setView] = useState<"overview" | "timeline">("overview");
   const reading = readingFor(score);
-  const countWord = COUNT_WORDS[activeCount] ?? String(activeCount);
 
   return (
     <section className={s.indexHero}>
@@ -288,7 +283,9 @@ export function IndexView({
         <>
           <Dial score={score} readingName={reading.name} />
           <p className={s.indexReading}>
-            <b>{reading.name}.</b> {reading.means} Average of the {countWord}{activeCount < 5 ? " active" : ""} signals below, updated daily.
+            {reading.headline.before}
+            <b style={{ color: reading.stroke }}>{reading.headline.accent}</b>
+            {reading.headline.after}
           </p>
         </>
       ) : (

@@ -6,7 +6,7 @@ export const READINGS = [
     to: 20,
     stroke: "#b9382c",
     fill: "#f9e8e6",
-    means: "AI progress has sharply slowed from its earlier pace.",
+    headline: { before: "", accent: "Extreme slowdown", after: " in AI progress" },
   },
   {
     name: "Slowing",
@@ -15,7 +15,7 @@ export const READINGS = [
     to: 45,
     stroke: "#b58105",
     fill: "#fbf3da",
-    means: "AI is improving more slowly than it used to.",
+    headline: { before: "AI progress is ", accent: "slowing", after: "" },
   },
   {
     name: "Steady",
@@ -24,7 +24,7 @@ export const READINGS = [
     to: 55,
     stroke: "#6f6e69",
     fill: "#f0efe9",
-    means: "AI is improving at roughly its earlier pace.",
+    headline: { before: "AI progress is ", accent: "steady", after: "" },
   },
   {
     name: "Accelerating",
@@ -33,7 +33,7 @@ export const READINGS = [
     to: 80,
     stroke: "#2b7a4b",
     fill: "#e5f3ea",
-    means: "AI is improving faster than it used to.",
+    headline: { before: "AI progress is ", accent: "accelerating", after: "" },
   },
   {
     name: "Extreme acceleration",
@@ -42,7 +42,7 @@ export const READINGS = [
     to: 100,
     stroke: "#1b6238",
     fill: "#d7eee0",
-    means: "AI is improving far faster than its historical pace.",
+    headline: { before: "", accent: "Extreme acceleration", after: " in AI progress" },
   },
 ] as const;
 

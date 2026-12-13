@@ -14,7 +14,7 @@ export default function Page() {
 
   return (
     <main className={s.page}>
-      <IndexView score={score} activeCount={activeCount} points={timeline} />
+      <IndexView score={score} points={timeline} />
 
       <ul className={s.indicators}>
         {ordered.map((ind) => {

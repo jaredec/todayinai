@@ -1169,23 +1169,23 @@
       {
         "slug": "anthropic-announces-it-has-achieved-agi-before-2028",
         "label": "Anthropic AGI <2028",
-        "prob": 0.305
+        "prob": 0.31
       }
     ],
     "history": [
       {
         "date": "2026-12-13",
-        "agiBefore2028": 0.5517,
-        "polyScore": 55.2
+        "agiBefore2028": 0.555,
+        "polyScore": 55.5
       }
     ]
   },
   "sentiment": [
     {
       "date": "2026-12-13",
-      "score": 72,
-      "summary": "GPT-6.3 Astra's launch and Opus 5.6/Gemini 4 leaks fuel a sense that frontier releases are accelerating",
-      "url": "https://x.com/emollick/status/2132230802851414264"
+      "score": 71,
+      "summary": "AI math proofs (ERH, abc, 4D Poincaré) win mathematicians' respect as GPT-6.3 Astra lands; skeptics stay unmoved",
+      "url": "https://x.com/littmath/status/2132153949733961854"
     }
   ]
 }
