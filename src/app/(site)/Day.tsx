@@ -1,7 +1,7 @@
 import Link from "next/link";
-import { Star } from "@/components/Star";
-import { fieldColor, section, type Entry } from "@/lib/log";
+import { fieldColor, section, type Entry as Item } from "@/lib/log";
 import { formatDay, toDay } from "@/lib/metrics";
+import { Entry } from "./Entry";
 import { Picker } from "./Picker";
 import s from "./day.module.css";
 
@@ -13,7 +13,7 @@ const SECTIONS = [
 ] as const;
 
 /** One day of the log: what AI accomplished, proven first, then claimed. Arrows and a calendar step to other days. */
-export function Day({ date, days, entries }: { date: string; days: string[]; entries: Entry[] }) {
+export function Day({ date, days, entries }: { date: string; days: string[]; entries: Item[] }) {
   const i = days.indexOf(date);
   const [before, after] = [days[i + 1], days[i - 1]];
 
@@ -52,25 +52,13 @@ export function Day({ date, days, entries }: { date: string; days: string[]; ent
               <section key={status} className={s.section} data-status={status}>
                 <h2>{title}</h2>
                 <ul>
-                  {items.map((e) => (
-                    <li key={e.title} data-title={e.title}>
-                      <p>
-                        {e.breakthrough && <Star />}
-                        <b>{e.headline ?? e.title}.</b> {e.why}{" "}
-                        {e.url ? (
-                          <a href={e.url} target="_blank" rel="noopener noreferrer">
-                            {e.org}
-                          </a>
-                        ) : (
-                          e.org
-                        )}
-                        {e.field && (
-                          <span className={s.field} style={{ color: fieldColor(e.field) }}>
-                            {e.field[0].toUpperCase() + e.field.slice(1)}
-                          </span>
-                        )}
-                      </p>
-                    </li>
+                  {items.map((e, n) => (
+                    <Entry
+                      key={e.title}
+                      entry={e}
+                      color={e.field && fieldColor(e.field)}
+                      open={status === "proven" && n === 0}
+                    />
                   ))}
                 </ul>
               </section>
