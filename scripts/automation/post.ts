@@ -79,7 +79,7 @@ async function render(page: Page, day: string, titles: string[]) {
     for (const t of titles) {
       const found = lis.find((l) => l.dataset.title === t)!;
       const li = found.cloneNode(true) as HTMLElement;
-      li.style.cssText = ul.children.length ? "padding:12px 0;border-top:1px solid #eee" : "padding:0 0 12px";
+      li.style.cssText = ul.children.length ? "padding:12px 0;border-top:1px solid #eee" : "padding:0 0 12px;border-top:0";
       if (found.closest("[data-status=claimed]")) {
         const tag = document.createElement("span");
         tag.textContent = "Claimed, not proven · ";
