@@ -2,7 +2,7 @@
 
 import { useState, type PointerEvent } from "react";
 import { arcPath, needlePoints, polar } from "@/lib/gauge";
-import { READINGS, readingFor, visualPosFor } from "./readings";
+import { READINGS, readingFor } from "./readings";
 import s from "../day.module.css";
 
 export type TimelinePoint = {
@@ -14,12 +14,12 @@ export type TimelinePoint = {
 const CX = 280;
 const CY = 264;
 const R_OUT = 252;
-const R_IN = 178;
+const R_IN = 176;
 const R_MID = (R_OUT + R_IN) / 2;
 const HUB = 68;
 
 /** Closed hollowed-out annular wedge matching each reading's true 0–100 proportion. */
-function wedgePath(from: number, to: number, gap = 0.016) {
+function wedgePath(from: number, to: number, gap = 0.015) {
   const a1 = Math.PI * (1 - from / 100) - (from === 0 ? 0 : gap / 2);
   const a2 = Math.PI * (1 - to / 100) + (to === 100 ? 0 : gap / 2);
   const [ox1, oy1] = polar(CX, CY, R_OUT, a1);
@@ -30,7 +30,7 @@ function wedgePath(from: number, to: number, gap = 0.016) {
 }
 
 function Dial({ score, readingName }: { score: number; readingName: string }) {
-  const frac = visualPosFor(score) / 100;
+  const frac = Math.max(0, Math.min(1, score / 100));
   const halfHubFill = `M${CX - HUB} ${CY} A${HUB} ${HUB} 0 0 1 ${CX + HUB} ${CY} Z`;
   const halfHubArc = `M${CX - HUB} ${CY} A${HUB} ${HUB} 0 0 1 ${CX + HUB} ${CY}`;
 
@@ -42,36 +42,67 @@ function Dial({ score, readingName }: { score: number; readingName: string }) {
         </clipPath>
       </defs>
 
-      {/* Hollowed-out annular wedges with generous visual end bands mapped cleanly to score thresholds */}
+      {/* Hollowed-out annular wedges in true 0–100 CNN-style proportions (25 / 20 / 10 / 20 / 25) */}
       {READINGS.map((z, i) => {
         const active = z.name === readingName;
-        const a1 = Math.PI * (1 - z.arcFrom / 100);
-        const a2 = Math.PI * (1 - z.arcTo / 100);
+        const a1 = Math.PI * (1 - z.from / 100);
+        const a2 = Math.PI * (1 - z.to / 100);
+        const narrow = z.to - z.from <= 12;
+        const twoLine = z.lines.length === 2;
 
         return (
           <g key={z.name}>
             <path
-              d={wedgePath(z.arcFrom, z.arcTo)}
+              d={wedgePath(z.from, z.to)}
               fill={active ? z.fill : "#fcfcfa"}
               stroke={active ? z.stroke : "#d6d4cc"}
               strokeWidth={active ? 2 : 1.35}
               strokeLinejoin="round"
             />
-            <path
-              id={`si-band-${i}`}
-              d={arcPath(CX, CY, R_MID + 4.5, a1 - 0.012, a2 + 0.012)}
-              fill="none"
-            />
-            <text
-              fontSize="12.5"
-              fontWeight={active ? 700 : 500}
-              fill={active ? z.stroke : "#7a7973"}
-              letterSpacing="0.07em"
-            >
-              <textPath href={`#si-band-${i}`} startOffset="50%" textAnchor="middle">
-                {z.name.toUpperCase()}
-              </textPath>
-            </text>
+            {twoLine ? (
+              <>
+                <path id={`si-band-${i}-a`} d={arcPath(CX, CY, R_MID + 12, a1 - 0.012, a2 + 0.012)} fill="none" />
+                <path id={`si-band-${i}-b`} d={arcPath(CX, CY, R_MID - 5, a1 - 0.012, a2 + 0.012)} fill="none" />
+                <text
+                  fontSize="11.5"
+                  fontWeight={active ? 700 : 500}
+                  fill={active ? z.stroke : "#7a7973"}
+                  letterSpacing="0.06em"
+                >
+                  <textPath href={`#si-band-${i}-a`} startOffset="50%" textAnchor="middle">
+                    {z.lines[0]}
+                  </textPath>
+                </text>
+                <text
+                  fontSize="11.5"
+                  fontWeight={active ? 700 : 500}
+                  fill={active ? z.stroke : "#7a7973"}
+                  letterSpacing="0.06em"
+                >
+                  <textPath href={`#si-band-${i}-b`} startOffset="50%" textAnchor="middle">
+                    {z.lines[1]}
+                  </textPath>
+                </text>
+              </>
+            ) : (
+              <>
+                <path
+                  id={`si-band-${i}`}
+                  d={arcPath(CX, CY, R_MID + 4, a1 - 0.01, a2 + 0.01)}
+                  fill="none"
+                />
+                <text
+                  fontSize={narrow ? "10.5" : "12"}
+                  fontWeight={active ? 700 : 500}
+                  fill={active ? z.stroke : "#7a7973"}
+                  letterSpacing={narrow ? "0.04em" : "0.07em"}
+                >
+                  <textPath href={`#si-band-${i}`} startOffset="50%" textAnchor="middle">
+                    {z.lines[0]}
+                  </textPath>
+                </text>
+              </>
+            )}
           </g>
         );
       })}
@@ -141,16 +172,16 @@ function TimelineChart({ points }: { points: TimelinePoint[] }) {
         onPointerMove={onMove}
         onPointerLeave={() => setHover(null)}
       >
-        <rect x={PAD.left} y={yAt(100)} width={iw} height={yAt(90) - yAt(100)} fill="#2b7a4b" fillOpacity="0.06" />
-        {[0, 10, 50, 90, 100].map((v) => (
+        <rect x={PAD.left} y={yAt(100)} width={iw} height={yAt(75) - yAt(100)} fill="#2b7a4b" fillOpacity="0.06" />
+        {[0, 25, 50, 75, 100].map((v) => (
           <g key={v}>
             <line
               x1={PAD.left}
               x2={W - PAD.right}
               y1={yAt(v)}
               y2={yAt(v)}
-              stroke={v === 50 || v === 90 ? "#d8d6ce" : "#eeede7"}
-              strokeDasharray={v === 50 || v === 90 ? "3 3" : undefined}
+              stroke={v === 50 || v === 75 ? "#d8d6ce" : "#eeede7"}
+              strokeDasharray={v === 50 || v === 75 ? "3 3" : undefined}
               strokeWidth={1}
             />
             <text x={PAD.left - 8} y={yAt(v) + 3.5} textAnchor="end" fontSize="10.5" fill="#8a8982">
@@ -158,11 +189,11 @@ function TimelineChart({ points }: { points: TimelinePoint[] }) {
             </text>
           </g>
         ))}
-        <text x={PAD.left + 6} y={yAt(95) + 3} textAnchor="start" fontSize="9.5" fill="#7a7973">
-          Singularity
+        <text x={PAD.left + 6} y={yAt(88) + 3} textAnchor="start" fontSize="9.5" fill="#7a7973">
+          Extreme acceleration
         </text>
         <text x={PAD.left + 6} y={yAt(50) - 5} textAnchor="start" fontSize="9.5" fill="#8a8982">
-          Speeding up
+          Steady
         </text>
         <path d={area} fill="#2b7a4b" fillOpacity="0.08" />
         <path d={line} fill="none" stroke="#2b7a4b" strokeWidth={2} strokeLinejoin="round" strokeLinecap="round" />

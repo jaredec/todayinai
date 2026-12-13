@@ -70,7 +70,7 @@ export default function Page() {
       </ul>
 
       <p className={s.indexFoot}>
-        Mean of {activeCount === 5 ? "5 signals" : `${activeCount} active signals`} · updated daily · 50 = baseline, 90+ = Singularity.
+        Mean of {activeCount === 5 ? "5 signals" : `${activeCount} active signals`} · updated daily · 50 = steady, 75+ = extreme acceleration.
       </p>
     </main>
   );
