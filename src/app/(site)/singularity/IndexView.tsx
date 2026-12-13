@@ -241,8 +241,8 @@ function TimelineChart({ points }: { points: TimelinePoint[] }) {
         ))}
       </svg>
       <p className={s.timelineNote}>
-        One-year daily index combining AI compute momentum, daily research pace, prediction markets, X consensus, and
-        long-term capability trends.
+        One-year daily index combining X consensus, daily research pace, prediction markets, and long-term capability
+        trends.
       </p>
     </div>
   );

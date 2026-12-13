@@ -8,18 +8,6 @@ const isoDate = z.string().regex(/^\d{4}-\d{2}-\d{2}$/);
 
 export const indexLiveSchema = z.object({
   updated: isoDate,
-  compute: z.object({
-    source: z.string().min(1),
-    url: z.url(),
-    windowDays: z.number().int().positive(),
-    history: z.array(
-      z.object({
-        date: isoDate,
-        excessPct: z.number(),
-        score: z.number().min(0).max(100),
-      }),
-    ),
-  }),
   forecasters: z.object({
     source: z.string().min(1),
     url: z.url(),
@@ -54,11 +42,8 @@ export const loadIndexLive = (): IndexLive => indexLiveSchema.parse(raw);
 
 export const clampScore = (v: number) => Math.max(0, Math.min(100, v));
 
-/** Maps 21-trading-day relative return of AI compute basket vs S&P 500 to 0–100 (0% = 50, ±10% = 85 / 15). */
-export const computeMomentumScore = (excessPct: number) => clampScore(50 + excessPct * 3.5);
-
 export type IndexIndicator = {
-  id: "sentiment" | "daily" | "compute" | "forecasters" | "structural";
+  id: "sentiment" | "daily" | "forecasters" | "structural";
   name: string;
   score: number | null;
   stat: string;
@@ -105,7 +90,6 @@ function dailyPaceAt(
   const baselineRate = priorSum / priorSpan;
   if (baselineRate <= 0) return null;
 
-  // Exponential decay over the last 7 days (half-life = 3.5 days) so today's entries move the dial smoothly.
   let recentW = 0;
   let recentSum = 0;
   for (let k = 0; k < 7; k++) {
@@ -145,23 +129,19 @@ export function buildSingularityIndex() {
 
   const { byDay: dailyMap, minDay: dailyMinDay, maxDay: dailyMaxDay } = dailyWeightsByDay(daily);
 
-  // Use the newest day covered by meta.asOf, daily.json, or live index feeds.
   const latestCandidates = [toDay(meta.asOf), toDay(live.updated)];
   if (Number.isFinite(dailyMaxDay)) latestCandidates.push(dailyMaxDay);
   const asOfDay = Math.max(...latestCandidates);
 
-  // Static structural components from METR and Epoch.
   const metrScore = scoreFor(takeoff.metr.baselineDays / takeoff.metr.doublingDays);
   const epochScore = scoreFor(takeoff.epoch.perYear / takeoff.epoch.baselinePerYear);
 
-  // Metaculus #5121 speed.
   const { now: mcNow, before: mcBefore } = takeoff.metaculus;
   const away = (r: { read: string; median: string }) => (toDay(r.median) - toDay(r.read)) / YEAR;
   const elapsed = (toDay(mcNow.read) - toDay(mcBefore.read)) / YEAR;
   const metaculusScore = scoreFor((away(mcBefore) - away(mcNow)) / elapsed);
 
   const earliestForecaster = live.forecasters.history[0] ?? null;
-  const earliestCompute = live.compute.history[0] ?? null;
 
   function evaluateAt(day: number) {
     const m = { ...meta, asOf: isoDay(day) };
@@ -182,13 +162,11 @@ export function buildSingularityIndex() {
     const structuralScore = structParts.reduce((a, b) => a + b, 0) / structParts.length;
 
     const dailyPace = dailyPaceAt(dailyMap, dailyMinDay, day);
-    const computePt = latestOnOrBefore(live.compute.history, day) ?? earliestCompute;
     const forecasterPt = latestOnOrBefore(live.forecasters.history, day) ?? earliestForecaster;
     const forecastersScore = forecasterPt ? (forecasterPt.polyScore + metaculusScore) / 2 : metaculusScore;
     const sentimentPt = latestOnOrBefore(live.sentiment, day, 7);
 
     const activeScores = [structuralScore, forecastersScore];
-    if (computePt) activeScores.push(computePt.score);
     if (dailyPace) activeScores.push(dailyPace.score);
     if (sentimentPt) activeScores.push(sentimentPt.score);
 
@@ -200,7 +178,6 @@ export function buildSingularityIndex() {
       bg,
       rg,
       dailyPace,
-      computePt,
       forecasterPt,
       forecastersScore,
       sentimentPt,
@@ -233,15 +210,6 @@ export function buildSingularityIndex() {
       sources: [{ label: "Today in AI", url: "/" }],
     },
     {
-      id: "compute",
-      name: "AI compute momentum",
-      score: today.computePt ? today.computePt.score : null,
-      stat: today.computePt
-        ? `Chips & hyperscalers ${today.computePt.excessPct >= 0 ? "+" : ""}${today.computePt.excessPct.toFixed(1)}% vs S&P 500 (${live.compute.windowDays}d)`
-        : "Waiting for market data",
-      sources: [{ label: live.compute.source, url: live.compute.url }],
-    },
-    {
       id: "forecasters",
       name: "Forecasters",
       score: today.forecastersScore,
@@ -272,7 +240,6 @@ export function buildSingularityIndex() {
     },
   ];
 
-  // Build 1-year timeline: every 3 days across the year, plus daily over the last 30 days so daily shifts show crisply.
   const startDay = asOfDay - 365;
   const days: number[] = [];
   for (let d = startDay; d < asOfDay - 30; d += 3) days.push(d);

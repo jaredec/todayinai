@@ -1,19 +1,14 @@
 /**
  * Refreshes data/index-live.json from live daily sources:
- * 1. Yahoo Finance: 21-trading-day relative momentum of AI compute basket (50% SOXX + 50% equal-weight MSFT, AMZN, GOOGL, META, ORCL) vs SPY.
- * 2. Polymarket Gamma API: live AGI-before-2028 market odds (OpenAI & Anthropic).
- * 3. GitHub Issues: ingests daily owner-filed "Sentiment: YYYY-MM-DD" issues (from Grok Bot) and labels them `queued` without commenting or closing.
+ * 1. Polymarket Gamma API: live AGI-before-2028 market odds (OpenAI & Anthropic).
+ * 2. GitHub Issues: ingests daily owner-filed "Sentiment: YYYY-MM-DD" issues (from Grok Bot) and labels them `queued` without commenting or closing.
  *
  * Resilient by design: if any single upstream fails, keeps its prior data and warns instead of breaking CI.
  */
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
-import { clampScore, computeMomentumScore, indexLiveSchema, type IndexLive } from "../src/lib/index-live";
+import { clampScore, indexLiveSchema, type IndexLive } from "../src/lib/index-live";
 
 const PATH = "data/index-live.json";
-const WINDOW_DAYS = 21;
-const BENCHMARK = "SPY";
-const CHIPS = "SOXX";
-const HYPERSCALERS = ["MSFT", "AMZN", "GOOGL", "META", "ORCL"] as const;
 const POLYMARKET_MARKETS = [
   { slug: "openai-announces-it-has-achieved-agi-before-2028", label: "OpenAI AGI <2028" },
   { slug: "anthropic-announces-it-has-achieved-agi-before-2028", label: "Anthropic AGI <2028" },
@@ -23,16 +18,15 @@ const etToday = () => new Intl.DateTimeFormat("en-CA", { timeZone: "America/New_
 
 function loadExisting(): IndexLive {
   if (existsSync(PATH)) {
-    return indexLiveSchema.parse(JSON.parse(readFileSync(PATH, "utf8")));
+    const raw = JSON.parse(readFileSync(PATH, "utf8")) as Record<string, unknown>;
+    return indexLiveSchema.parse({
+      updated: raw.updated ?? etToday(),
+      forecasters: raw.forecasters,
+      sentiment: raw.sentiment ?? [],
+    });
   }
   return {
     updated: etToday(),
-    compute: {
-      source: "Yahoo Finance",
-      url: "https://finance.yahoo.com/quote/SOXX/",
-      windowDays: WINDOW_DAYS,
-      history: [],
-    },
     forecasters: {
       source: "Polymarket · Metaculus",
       url: `https://polymarket.com/event/${POLYMARKET_MARKETS[0].slug}`,
@@ -41,72 +35,6 @@ function loadExisting(): IndexLive {
     },
     sentiment: [],
   };
-}
-
-async function fetchYahooDaily(symbol: string): Promise<Map<string, number>> {
-  const url = `https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(symbol)}?range=1y&interval=1d`;
-  const res = await fetch(url, {
-    headers: { "user-agent": "Mozilla/5.0 (compatible; todayinai-index/1.0)" },
-    signal: AbortSignal.timeout(20_000),
-  });
-  if (!res.ok) throw new Error(`Yahoo ${symbol}: HTTP ${res.status}`);
-  const data = (await res.json()) as {
-    chart?: { result?: [{ timestamp?: number[]; indicators?: { quote?: [{ close?: (number | null)[] }] } }] };
-  };
-  const r = data.chart?.result?.[0];
-  const ts = r?.timestamp ?? [];
-  const closes = r?.indicators?.quote?.[0]?.close ?? [];
-  const out = new Map<string, number>();
-  for (let i = 0; i < ts.length; i++) {
-    const c = closes[i];
-    if (typeof c !== "number" || !Number.isFinite(c) || c <= 0) continue;
-    const day = new Intl.DateTimeFormat("en-CA", { timeZone: "America/New_York" }).format(new Date(ts[i] * 1000));
-    out.set(day, c);
-  }
-  return out;
-}
-
-async function refreshCompute(existing: IndexLive["compute"]): Promise<IndexLive["compute"]> {
-  try {
-    const symbols = [BENCHMARK, CHIPS, ...HYPERSCALERS];
-    const series = new Map<string, Map<string, number>>();
-    for (const sym of symbols) series.set(sym, await fetchYahooDaily(sym));
-
-    const spy = series.get(BENCHMARK)!;
-    const soxx = series.get(CHIPS)!;
-    const dates = [...spy.keys()].filter((d) => soxx.has(d)).sort();
-    if (dates.length <= WINDOW_DAYS) throw new Error(`Not enough overlapping trading days (${dates.length})`);
-
-    const byDate = new Map(existing.history.map((h) => [h.date, h]));
-
-    for (let i = WINDOW_DAYS; i < dates.length; i++) {
-      const d = dates[i];
-      const d0 = dates[i - WINDOW_DAYS];
-      const spyRet = spy.get(d)! / spy.get(d0)! - 1;
-      const soxxRet = soxx.get(d)! / soxx.get(d0)! - 1;
-
-      const hyperRets: number[] = [];
-      for (const h of HYPERSCALERS) {
-        const m = series.get(h)!;
-        const p1 = m.get(d);
-        const p0 = m.get(d0);
-        if (p1 && p0) hyperRets.push(p1 / p0 - 1);
-      }
-      if (!hyperRets.length) continue;
-      const hyperAvg = hyperRets.reduce((a, b) => a + b, 0) / hyperRets.length;
-      const basketRet = 0.5 * soxxRet + 0.5 * hyperAvg;
-      const excessPct = Number(((basketRet - spyRet) * 100).toFixed(2));
-      const score = Number(computeMomentumScore(excessPct).toFixed(1));
-      byDate.set(d, { date: d, excessPct, score });
-    }
-
-    const history = [...byDate.values()].sort((a, b) => a.date.localeCompare(b.date));
-    console.log(`compute: ${history.length} trading days, latest ${history.at(-1)?.date} (${history.at(-1)?.excessPct}% -> ${history.at(-1)?.score})`);
-    return { ...existing, windowDays: WINDOW_DAYS, history };
-  } catch (err) {
-    console.warn(`compute skipped: ${(err as Error).message}`);
-    return existing;
-  }
 }
 
 async function refreshForecasters(existing: IndexLive["forecasters"], today: string): Promise<IndexLive["forecasters"]> {
@@ -127,7 +55,6 @@ async function refreshForecasters(existing: IndexLive["forecasters"], today: str
       markets.push({ slug: m.slug, label: m.label, prob: Number(yes.toFixed(4)) });
     }
 
-    // Probability at least one leading lab announces AGI before 2028 (treating markets as independent).
     const agiBefore2028 = Number((1 - markets.reduce((acc, m) => acc * (1 - m.prob), 1)).toFixed(4));
     const polyScore = Number(clampScore(agiBefore2028 * 100).toFixed(1));
 
@@ -151,7 +78,6 @@ function parseSentimentIssue(issue: { title: string; body: string | null; html_u
   const createdEt = new Intl.DateTimeFormat("en-CA", { timeZone: "America/New_York" }).format(new Date(issue.created_at));
   const date = titleDate ?? createdEt;
 
-  // Match "Score: 78", "Score: 78/100", `"score": 78`, or "**Score:** 78".
   const scoreMatch =
     body.match(/(?:\*\*)?score(?:\*\*)?\s*[:=]\s*(\d{1,3}(?:\.\d+)?)/i) ??
     body.match(/"score"\s*:\s*(\d{1,3}(?:\.\d+)?)/i) ??
@@ -159,7 +85,6 @@ function parseSentimentIssue(issue: { title: string; body: string | null; html_u
   if (!scoreMatch) return null;
   const score = Number(clampScore(Number(scoreMatch[1])).toFixed(1));
 
-  // Match "Summary: ..." or `"summary": "..."`, falling back to first descriptive line.
   const summaryMatch =
     body.match(/(?:\*\*)?summary(?:\*\*)?\s*[:=]\s*(.+)/i) ??
     body.match(/"summary"\s*:\s*"([^"]+)"/i);
@@ -231,7 +156,6 @@ async function refreshSentiment(existing: IndexLive["sentiment"]): Promise<Index
       }
 
       if (!issue.labels.some((l) => l.name === "queued")) {
-        // Label `queued` without commenting or closing so the owner doesn't get emailed.
         await fetch(`https://api.github.com/repos/${repo}/issues/${issue.number}/labels`, {
           method: "POST",
           headers: { ...headers, "content-type": "application/json" },
@@ -252,15 +176,13 @@ async function refreshSentiment(existing: IndexLive["sentiment"]): Promise<Index
 async function main() {
   const today = etToday();
   const existing = loadExisting();
-  const [compute, forecasters, sentiment] = await Promise.all([
-    refreshCompute(existing.compute),
+  const [forecasters, sentiment] = await Promise.all([
     refreshForecasters(existing.forecasters, today),
     refreshSentiment(existing.sentiment),
   ]);
 
   const next: IndexLive = indexLiveSchema.parse({
     updated: today,
-    compute,
     forecasters,
     sentiment,
   });
