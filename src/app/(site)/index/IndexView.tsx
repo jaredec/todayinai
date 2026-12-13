@@ -1,16 +1,16 @@
 "use client";
 
 import { useState, type PointerEvent } from "react";
-import { arcPath, needlePoints, zoneArcs } from "@/lib/gauge";
+import { arcPath, needlePoints, polar } from "@/lib/gauge";
 import s from "../day.module.css";
 
 const ACCENT = "#1d3461";
 
 const READINGS = [
-  { name: "AI winter", from: 0, to: 10, color: ACCENT, means: "AI is improving at a third of the pace it used to, or less." },
-  { name: "Slowing", from: 10, to: 50, color: ACCENT, means: "AI is improving more slowly than it used to." },
-  { name: "Speeding up", from: 50, to: 90, color: ACCENT, means: "AI is improving faster than it used to." },
-  { name: "Singularity", from: 90, to: 100, color: ACCENT, means: "AI is improving three or more times faster than it used to." },
+  { name: "AI winter", from: 0, to: 10, means: "AI is improving at a third of the pace it used to, or less." },
+  { name: "Slowing", from: 10, to: 50, means: "AI is improving more slowly than it used to." },
+  { name: "Speeding up", from: 50, to: 90, means: "AI is improving faster than it used to." },
+  { name: "Singularity", from: 90, to: 100, means: "AI is improving three or more times faster than it used to." },
 ] as const;
 
 const readingFor = (score: number) => READINGS.find((r) => score < r.to) ?? READINGS[READINGS.length - 1];
@@ -19,50 +19,149 @@ export type TimelinePoint = {
   date: string;
   label: string;
   score: number;
-  breakthroughs: number;
-  releases: number;
 };
 
-const CX = 210;
-const CY = 204;
-const R = 148;
-const BAND = 40;
-const HUB = 34;
+const CX = 270;
+const CY = 218;
+const R_OUT = 176;
+const R_IN = 128;
+const R_MID = (R_OUT + R_IN) / 2;
+const R_TICK = 118;
+const R_NUM = 98;
+const HUB = 36;
+
+/** Closed hollowed-out annular wedge for a [from, to] percentage segment along the upper semicircle. */
+function wedgePath(from: number, to: number, gap = 0.022) {
+  const a1 = Math.PI * (1 - from / 100) - (from === 0 ? 0 : gap / 2);
+  const a2 = Math.PI * (1 - to / 100) + (to === 100 ? 0 : gap / 2);
+  const [ox1, oy1] = polar(CX, CY, R_OUT, a1);
+  const [ox2, oy2] = polar(CX, CY, R_OUT, a2);
+  const [ix2, iy2] = polar(CX, CY, R_IN, a2);
+  const [ix1, iy1] = polar(CX, CY, R_IN, a1);
+  return `M${ox1.toFixed(1)} ${oy1.toFixed(1)} A${R_OUT} ${R_OUT} 0 0 1 ${ox2.toFixed(1)} ${oy2.toFixed(1)} L${ix2.toFixed(1)} ${iy2.toFixed(1)} A${R_IN} ${R_IN} 0 0 0 ${ix1.toFixed(1)} ${iy1.toFixed(1)} Z`;
+}
 
 function Dial({ score, readingName }: { score: number; readingName: string }) {
-  const arcs = zoneArcs(CX, CY, R, READINGS, 0.032);
+  const ticks = Array.from({ length: 51 }, (_, k) => {
+    const pct = k * 2;
+    const a = Math.PI * (1 - pct / 100);
+    const major = pct % 25 === 0;
+    const boundary = pct === 10 || pct === 90;
+    const len = major ? 8 : boundary ? 6 : 4;
+    const [x1, y1] = polar(CX, CY, R_TICK, a);
+    const [x2, y2] = polar(CX, CY, R_TICK - len, a);
+    return (
+      <line
+        key={pct}
+        x1={x1}
+        y1={y1}
+        x2={x2}
+        y2={y2}
+        stroke={major ? "#8a8982" : boundary ? "#b5b3aa" : "#d8d6ce"}
+        strokeWidth={major ? 1.3 : 0.9}
+      />
+    );
+  });
+
+  const numTicks = [0, 25, 50, 75, 100];
 
   return (
-    <svg className={s.dialSvg} viewBox="0 0 420 244" aria-hidden="true">
-      {arcs.map(({ zone: z, d, mid }, i) => {
-        const half = Math.max(0.45, ((z.to - z.from) / 200) * Math.PI);
+    <svg className={s.dialSvg} viewBox="0 0 540 264" aria-hidden="true">
+      <defs>
+        <filter id="si-hub-shadow" x="-30%" y="-30%" width="160%" height="160%">
+          <feDropShadow dx="0" dy="2" stdDeviation="3" floodColor="#161614" floodOpacity="0.08" />
+        </filter>
+      </defs>
+
+      {/* Hollowed-out annular wedge segments */}
+      {READINGS.map((z, i) => {
         const active = z.name === readingName;
+        const a1 = Math.PI * (1 - z.from / 100);
+        const a2 = Math.PI * (1 - z.to / 100);
+        const narrow = z.to - z.from <= 15;
+        const [lx, ly] = polar(CX, CY, R_OUT + 10, (a1 + a2) / 2);
+
         return (
           <g key={z.name}>
-            <path d={d} stroke={active ? z.color : "#ebebe8"} strokeWidth={BAND} fill="none" />
-            <path id={`si-zone-${i}`} d={arcPath(CX, CY, R + BAND / 2 + 13, mid + half, mid - half)} fill="none" />
-            <text
-              fontSize="12"
-              fontWeight={active ? 600 : 400}
-              fill={active ? "#161614" : "#8a8982"}
-              letterSpacing="0.01em"
-            >
-              <textPath href={`#si-zone-${i}`} startOffset="50%" textAnchor="middle">
-                {z.name}
-              </textPath>
-            </text>
+            <path
+              d={wedgePath(z.from, z.to)}
+              fill={active ? "#e6ebf3" : "#fcfcfa"}
+              stroke={active ? ACCENT : "#d4d3cc"}
+              strokeWidth={active ? 1.75 : 1.25}
+              strokeLinejoin="round"
+            />
+            {narrow ? (
+              <text
+                x={z.from === 0 ? lx - 4 : lx + 4}
+                y={ly + 3.5}
+                textAnchor={z.from === 0 ? "end" : "start"}
+                fontSize="10.5"
+                fontWeight={active ? 700 : 500}
+                fill={active ? ACCENT : "#7a7973"}
+                letterSpacing="0.06em"
+              >
+                {z.name.toUpperCase()}
+              </text>
+            ) : (
+              <>
+                <path id={`si-band-${i}`} d={arcPath(CX, CY, R_MID + 4, a1 - 0.04, a2 + 0.04)} fill="none" />
+                <text
+                  fontSize="12"
+                  fontWeight={active ? 700 : 500}
+                  fill={active ? ACCENT : "#7a7973"}
+                  letterSpacing="0.08em"
+                >
+                  <textPath href={`#si-band-${i}`} startOffset="50%" textAnchor="middle">
+                    {z.name.toUpperCase()}
+                  </textPath>
+                </text>
+              </>
+            )}
           </g>
         );
       })}
-      <polygon points={needlePoints(CX, CY, R - 10, score / 100, 5)} fill="#161614" />
-      <circle cx={CX} cy={CY} r={HUB} fill="#fcfcfa" stroke="#d4d3cc" strokeWidth={1.5} />
+
+      {/* Inner graduated speedometer scale */}
+      <path d={arcPath(CX, CY, R_TICK, Math.PI, 0)} fill="none" stroke="#e4e2da" strokeWidth={1} />
+      {ticks}
+      {numTicks.map((n) => {
+        const a = Math.PI * (1 - n / 100);
+        const [x, y] = polar(CX, CY, R_NUM, a);
+        return (
+          <text
+            key={n}
+            x={x}
+            y={y + (n === 0 || n === 100 ? 0 : 3.5)}
+            textAnchor="middle"
+            fontSize="11"
+            fontWeight="500"
+            fill="#8a8982"
+          >
+            {n}
+          </text>
+        );
+      })}
+
+      {/* Tapered speedometer needle */}
+      <polygon points={needlePoints(CX, CY, R_TICK - 2, score / 100, 4.6)} fill="#161614" />
+
+      {/* Center hollowed-out hub with crisp score */}
+      <circle
+        cx={CX}
+        cy={CY}
+        r={HUB}
+        fill="#fcfcfa"
+        stroke="#d4d3cc"
+        strokeWidth={1.5}
+        filter="url(#si-hub-shadow)"
+      />
       <text
         x={CX}
         y={CY + 1}
         textAnchor="middle"
         dominantBaseline="central"
-        fontSize="25"
-        fontWeight="600"
+        fontSize="27"
+        fontWeight="700"
         fill="#161614"
       >
         {Math.round(score)}
@@ -97,7 +196,6 @@ function TimelineChart({ points }: { points: TimelinePoint[] }) {
     setHover(Math.round(t * (points.length - 1)));
   };
 
-  // Pick 5 evenly spaced x-axis labels (start, 3 middle, end)
   const tickIdxs = [0, 0.25, 0.5, 0.75, 1].map((t) => Math.round(t * (points.length - 1)));
 
   return (
@@ -112,12 +210,11 @@ function TimelineChart({ points }: { points: TimelinePoint[] }) {
         className={s.timelineSvg}
         viewBox={`0 0 ${W} ${H}`}
         role="img"
-        aria-label="One-year timeline of breakthrough and frontier release pace"
+        aria-label="One-year Singularity Index timeline"
         onPointerMove={onMove}
         onPointerLeave={() => setHover(null)}
       >
-        {/* Subtle band for Singularity (90–100) */}
-        <rect x={PAD.left} y={yAt(100)} width={iw} height={yAt(90) - yAt(100)} fill="#1d3461" fillOpacity="0.05" />
+        <rect x={PAD.left} y={yAt(100)} width={iw} height={yAt(90) - yAt(100)} fill={ACCENT} fillOpacity="0.05" />
         {[0, 10, 50, 90, 100].map((v) => (
           <g key={v}>
             <line
@@ -140,8 +237,8 @@ function TimelineChart({ points }: { points: TimelinePoint[] }) {
         <text x={PAD.left + 6} y={yAt(50) - 5} textAnchor="start" fontSize="9.5" fill="#8a8982">
           Speeding up
         </text>
-        <path d={area} fill="#1d3461" fillOpacity="0.07" />
-        <path d={line} fill="none" stroke="#1d3461" strokeWidth={2} strokeLinejoin="round" strokeLinecap="round" />
+        <path d={area} fill={ACCENT} fillOpacity="0.07" />
+        <path d={line} fill="none" stroke={ACCENT} strokeWidth={2} strokeLinejoin="round" strokeLinecap="round" />
         <line
           x1={xAt(shownIndex)}
           x2={xAt(shownIndex)}
@@ -150,7 +247,7 @@ function TimelineChart({ points }: { points: TimelinePoint[] }) {
           stroke="#c2c0b8"
           strokeWidth={1}
         />
-        <circle cx={xAt(shownIndex)} cy={yAt(shown.score)} r={4} fill="#1d3461" stroke="#fcfcfa" strokeWidth={2} />
+        <circle cx={xAt(shownIndex)} cy={yAt(shown.score)} r={4} fill={ACCENT} stroke="#fcfcfa" strokeWidth={2} />
         {tickIdxs.map((idx, k) => (
           <text
             key={k}
@@ -165,7 +262,8 @@ function TimelineChart({ points }: { points: TimelinePoint[] }) {
         ))}
       </svg>
       <p className={s.timelineNote}>
-        One-year pace of breakthroughs &amp; frontier releases (the two continuously dated signals).
+        One-year 5-signal index (breakthroughs and frontier releases updated daily; METR, Epoch AI, and Metaculus held
+        at latest published readings).
       </p>
     </div>
   );

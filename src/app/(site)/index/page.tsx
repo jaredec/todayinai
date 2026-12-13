@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { loadDataset, loadSeries } from "@/lib/data";
 import { formatDay, formatInterval, gaps, isoDay, makeSeries, toDay, TRACK_INFO } from "@/lib/metrics";
-import { CLAIM_WEIGHT, loadTakeoff, paceFor, readIndex, scoreFor } from "@/lib/takeoff";
+import { CLAIM_WEIGHT, loadTakeoff, paceFor, readIndex, scoreFor, type Signal } from "@/lib/takeoff";
 import { IndexView, type TimelinePoint } from "./IndexView";
 import s from "../day.module.css";
 
@@ -17,8 +17,12 @@ const READING_NAMES = [
 const readingName = (score: number) => (READING_NAMES.find((r) => score < r.to) ?? READING_NAMES[3]).name;
 const month = (iso: string) => formatDay(toDay(iso), { month: "short", year: "numeric" });
 
-function buildTimeline(): TimelinePoint[] {
+function buildTimeline(signals: Signal[]): TimelinePoint[] {
   const { meta, tracks, takeoff } = loadDataset();
+  const staticSignals = signals.filter((sig) => sig.name !== "Breakthroughs" && sig.name !== "Frontier releases");
+  const staticSum = staticSignals.reduce((sum, sig) => sum + sig.score, 0);
+  const totalCount = staticSignals.length + 2;
+
   const claims = takeoff.claims
     .filter((c) => c.status === "claimed")
     .map((c) => ({ ...c, why: "", weight: CLAIM_WEIGHT }));
@@ -50,9 +54,7 @@ function buildTimeline(): TimelinePoint[] {
     out.push({
       date: isoDay(d),
       label: formatDay(d, { month: "short", day: "numeric", year: "numeric" }),
-      score: Math.round((bScore + rScore) / 2),
-      breakthroughs: Math.round(bScore),
-      releases: Math.round(rScore),
+      score: Math.round((staticSum + bScore + rScore) / totalCount),
     });
   }
   return out;
@@ -65,7 +67,7 @@ export default function Page() {
     releases: loadSeries("releases"),
   };
   const { score, signals } = readIndex(takeoff, series);
-  const points = buildTimeline();
+  const points = buildTimeline(signals);
 
   const bGaps = gaps(series.breakthroughs, TRACK_INFO.breakthroughs.baselineYears);
   const rGaps = gaps(series.releases, TRACK_INFO.releases.baselineYears);
