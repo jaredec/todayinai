@@ -11,6 +11,11 @@ const nextConfig: NextConfig = {
         permanent: false,
       })),
       {
+        source: "/index",
+        destination: "/singularity",
+        permanent: true,
+      },
+      {
         source: "/:path*",
         has: [{ type: "host", value: "(www\\.)?whataididtoday\\.com" }],
         destination: "https://todayinai.org/:path*",

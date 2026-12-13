@@ -8,7 +8,7 @@ import s from "./day.module.css";
 const TABS = [
   { href: "/", label: "Today", match: (p: string) => p === "/" || p.startsWith("/day/") },
   { href: "/problems", label: "Open problems", match: (p: string) => p === "/problems" },
-  { href: "/index", label: "Singularity Index", match: (p: string) => p === "/index" },
+  { href: "/singularity", label: "Singularity Index", match: (p: string) => p === "/singularity" },
 ] as const;
 
 export function Header() {
