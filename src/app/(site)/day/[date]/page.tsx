@@ -4,6 +4,8 @@ import { loadLog } from "@/lib/log";
 import { formatDay, toDay } from "@/lib/metrics";
 import { Day } from "../../Day";
 
+export const instant = false;
+
 export function generateStaticParams() {
   return loadLog().days.map((date) => ({ date }));
 }

@@ -166,10 +166,14 @@
   color: #9a5b00;
 }
 
-.note {
-  margin: 4px 0 0;
-  font-size: 14px;
-  color: #888;
+.field {
+  display: block;
+  margin-bottom: 3px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: #999;
 }
 
 .section ul {
@@ -213,14 +217,6 @@
 .why a {
   color: #555;
   white-space: nowrap;
-}
-
-.none {
-  margin: 12px 0 0;
-  padding-top: 14px;
-  border-top: 1px solid #eee;
-  font-size: 15px;
-  color: #999;
 }
 
 .footer {

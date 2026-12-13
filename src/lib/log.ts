@@ -6,6 +6,7 @@ export type Entry = {
   headline?: string;
   org: string;
   why: string;
+  field?: string;
   url?: string;
   status: "proven" | "claimed";
   breakthrough?: boolean;
