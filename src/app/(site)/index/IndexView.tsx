@@ -16,7 +16,9 @@ const CY = 264;
 const R_OUT = 252;
 const R_IN = 176;
 const R_MID = (R_OUT + R_IN) / 2;
+const R_NUM = R_IN - 16;
 const HUB = 68;
+const BOUNDARIES = [0, 20, 45, 55, 80, 100] as const;
 
 /** Closed hollowed-out annular wedge matching each reading's true 0–100 proportion. */
 function wedgePath(from: number, to: number, gap = 0.015) {
@@ -64,20 +66,20 @@ function Dial({ score, readingName }: { score: number; readingName: string }) {
                 <path id={`si-band-${i}-a`} d={arcPath(CX, CY, R_MID + 12, a1 - 0.012, a2 + 0.012)} fill="none" />
                 <path id={`si-band-${i}-b`} d={arcPath(CX, CY, R_MID - 5, a1 - 0.012, a2 + 0.012)} fill="none" />
                 <text
-                  fontSize="11.5"
+                  fontSize="10.5"
                   fontWeight={active ? 700 : 500}
                   fill={active ? z.stroke : "#7a7973"}
-                  letterSpacing="0.06em"
+                  letterSpacing="0.05em"
                 >
                   <textPath href={`#si-band-${i}-a`} startOffset="50%" textAnchor="middle">
                     {z.lines[0]}
                   </textPath>
                 </text>
                 <text
-                  fontSize="11.5"
+                  fontSize="10.5"
                   fontWeight={active ? 700 : 500}
                   fill={active ? z.stroke : "#7a7973"}
-                  letterSpacing="0.06em"
+                  letterSpacing="0.05em"
                 >
                   <textPath href={`#si-band-${i}-b`} startOffset="50%" textAnchor="middle">
                     {z.lines[1]}
@@ -104,6 +106,25 @@ function Dial({ score, readingName }: { score: number; readingName: string }) {
               </>
             )}
           </g>
+        );
+      })}
+
+      {/* Clean inner boundary numbers aligned to each band divider */}
+      {BOUNDARIES.map((v) => {
+        const a = Math.PI * (1 - v / 100);
+        const [x, y] = polar(CX, CY, R_NUM, a);
+        return (
+          <text
+            key={v}
+            x={v === 0 ? x + 4 : v === 100 ? x - 4 : x}
+            y={v === 0 || v === 100 ? CY - 5 : y}
+            textAnchor="middle"
+            dominantBaseline="central"
+            fontSize="10.5"
+            fill="#9a9890"
+          >
+            {v}
+          </text>
         );
       })}
 
@@ -172,16 +193,16 @@ function TimelineChart({ points }: { points: TimelinePoint[] }) {
         onPointerMove={onMove}
         onPointerLeave={() => setHover(null)}
       >
-        <rect x={PAD.left} y={yAt(100)} width={iw} height={yAt(75) - yAt(100)} fill="#2b7a4b" fillOpacity="0.06" />
-        {[0, 25, 50, 75, 100].map((v) => (
+        <rect x={PAD.left} y={yAt(100)} width={iw} height={yAt(80) - yAt(100)} fill="#2b7a4b" fillOpacity="0.06" />
+        {[0, 20, 50, 80, 100].map((v) => (
           <g key={v}>
             <line
               x1={PAD.left}
               x2={W - PAD.right}
               y1={yAt(v)}
               y2={yAt(v)}
-              stroke={v === 50 || v === 75 ? "#d8d6ce" : "#eeede7"}
-              strokeDasharray={v === 50 || v === 75 ? "3 3" : undefined}
+              stroke={v === 50 || v === 80 ? "#d8d6ce" : "#eeede7"}
+              strokeDasharray={v === 50 || v === 80 ? "3 3" : undefined}
               strokeWidth={1}
             />
             <text x={PAD.left - 8} y={yAt(v) + 3.5} textAnchor="end" fontSize="10.5" fill="#8a8982">
@@ -189,7 +210,7 @@ function TimelineChart({ points }: { points: TimelinePoint[] }) {
             </text>
           </g>
         ))}
-        <text x={PAD.left + 6} y={yAt(88) + 3} textAnchor="start" fontSize="9.5" fill="#7a7973">
+        <text x={PAD.left + 6} y={yAt(90) + 3} textAnchor="start" fontSize="9.5" fill="#7a7973">
           Extreme acceleration
         </text>
         <text x={PAD.left + 6} y={yAt(50) - 5} textAnchor="start" fontSize="9.5" fill="#8a8982">
