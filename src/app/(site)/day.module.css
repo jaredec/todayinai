@@ -48,7 +48,7 @@
   display: flex;
   align-items: center;
   gap: 12px;
-  margin: 28px 0 8px;
+  margin: 28px 0 22px;
 }
 
 .date h1 {
@@ -181,26 +181,19 @@
   list-style: none;
 }
 
-.list li {
-  padding: 18px 0;
-}
-
 .list li + li {
-  border-top: 1px solid #ecebe4;
+  margin-top: 20px;
 }
 
-.head {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 16px;
-}
-
-.title {
+.list p {
   margin: 0;
   font-size: 15.5px;
+  line-height: 1.62;
+  color: #383834;
+}
+
+.list b {
   font-weight: 600;
-  line-height: 1.4;
   color: #161614;
 }
 
@@ -228,22 +221,19 @@
   stroke-linejoin: round;
 }
 
+.meta {
+  margin-left: 4px;
+  font-size: 13px;
+  color: #7a7973;
+}
+
 .field {
-  flex-shrink: 0;
-  font-size: 12.5px;
   font-weight: 500;
   white-space: nowrap;
 }
 
-.byline {
-  margin-top: 2px;
-  font-size: 13px;
-  line-height: 1.45;
-  color: #6f6e69;
-}
-
 .sep {
-  margin: 0 6px;
+  margin: 0 5px;
   color: #c2c0b8;
 }
 
@@ -254,18 +244,11 @@
   white-space: nowrap;
 }
 
-.why {
-  margin: 6px 0 0;
-  font-size: 14.5px;
-  line-height: 1.58;
-  color: #383834;
-}
-
 .footer {
   display: flex;
   justify-content: space-between;
   gap: 12px;
-  margin-top: 32px;
+  margin-top: 48px;
   padding-top: 16px;
   padding-bottom: 40px;
   border-top: 1px solid #e6e5de;

@@ -7,7 +7,7 @@ import s from "./day.module.css";
 
 const href = (date: string, days: string[]) => (date === days[0] ? "/" : `/day/${date}`);
 
-/** One day of the log: its top entries with field, model, pilot, and verification status. */
+/** One day of the log: plain single-paragraph entries with inline field, model, pilot, and verification status. */
 export function Day({ date, days, entries }: { date: string; days: string[]; entries: Entry[] }) {
   const i = days.indexOf(date);
   const [before, after] = [days[i + 1], days[i - 1]];
@@ -47,12 +47,12 @@ export function Day({ date, days, entries }: { date: string; days: string[]; ent
       <section id="today" className={s.list}>
         <ul>
           {top(entries, date).map((e) => {
-            const parts = [e.model, e.pilot].filter(Boolean) as string[];
+            const credits = [e.model, e.pilot].filter(Boolean) as string[];
             return (
               <li key={e.title} data-title={e.title} data-status={e.status}>
-                <div className={s.head}>
-                  <h2 className={s.title}>
-                    {e.breakthrough && <Star />}
+                <p>
+                  {e.breakthrough && <Star />}
+                  <b>
                     {e.url ? (
                       <a href={e.url} target="_blank" rel="noopener noreferrer">
                         {e.title}
@@ -60,28 +60,28 @@ export function Day({ date, days, entries }: { date: string; days: string[]; ent
                     ) : (
                       e.title
                     )}
-                  </h2>
-                  {e.field && (
-                    <span className={s.field} style={{ color: fieldColor(e.field) }}>
-                      {e.field[0].toUpperCase() + e.field.slice(1)}
-                    </span>
-                  )}
-                </div>
-                {(parts.length > 0 || e.status === "claimed") && (
-                  <div className={s.byline}>
-                    {parts.map((part, j) => (
+                    .
+                  </b>{" "}
+                  {e.why}{" "}
+                  <span className={s.meta}>
+                    {e.field && (
+                      <span className={s.field} style={{ color: fieldColor(e.field) }}>
+                        {e.field[0].toUpperCase() + e.field.slice(1)}
+                      </span>
+                    )}
+                    {credits.map((c, j) => (
                       <span key={j}>
-                        {j > 0 && (
+                        {(e.field || j > 0) && (
                           <span className={s.sep} aria-hidden="true">
                             ·
                           </span>
                         )}
-                        {part}
+                        {c}
                       </span>
                     ))}
                     {e.status === "claimed" && (
                       <span>
-                        {parts.length > 0 && (
+                        {(e.field || credits.length > 0) && (
                           <span className={s.sep} aria-hidden="true">
                             ·
                           </span>
@@ -89,9 +89,8 @@ export function Day({ date, days, entries }: { date: string; days: string[]; ent
                         <em className={s.claimed}>Claimed, not proven</em>
                       </span>
                     )}
-                  </div>
-                )}
-                <p className={s.why}>{e.why}</p>
+                  </span>
+                </p>
               </li>
             );
           })}
