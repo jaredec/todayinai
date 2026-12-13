@@ -79,15 +79,12 @@ async function render(page: Page, day: string, titles: string[]) {
     for (const t of titles) {
       const found = lis.find((l) => l.dataset.title === t)!;
       const li = found.cloneNode(true) as HTMLElement;
-      li.style.cssText = ul.children.length ? "border-top:1px solid #eee" : "border-top:0";
-      li.querySelector("button")!.setAttribute("aria-expanded", "false");
-      li.querySelector("p")!.hidden = false;
-      li.querySelector("p")!.style.display = "block";
+      li.style.cssText = ul.children.length ? "padding:16px 0 0" : "padding:0";
       if (found.closest("[data-status=claimed]")) {
         const tag = document.createElement("span");
         tag.textContent = "Claimed, not proven · ";
         tag.style.cssText = "color:#9a5b00;font-weight:600";
-        li.querySelector("button > span")!.prepend(tag);
+        li.querySelector("p")!.prepend(tag);
       }
       ul.appendChild(li);
     }

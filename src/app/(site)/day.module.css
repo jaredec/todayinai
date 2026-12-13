@@ -19,8 +19,7 @@
 }
 
 .name {
-  font-family: Georgia, "Times New Roman", serif;
-  font-size: 20px;
+  font-size: 18px;
   font-weight: 700;
   color: #111;
   text-decoration: none;
@@ -37,9 +36,8 @@
   flex: 1;
   margin: 0;
   font-size: 26px;
-  font-weight: 700;
   line-height: 1.2;
-  letter-spacing: -0.015em;
+  letter-spacing: -0.01em;
 }
 
 .step {
@@ -153,77 +151,50 @@
 }
 
 .section {
-  margin-top: 36px;
+  margin-top: 40px;
 }
 
 .section h2 {
-  margin: 0 0 6px;
-  padding-bottom: 8px;
-  border-bottom: 2px solid #111;
-  font-family: Georgia, "Times New Roman", serif;
-  font-size: 22px;
-  font-weight: 400;
-  letter-spacing: -0.005em;
+  margin: 0;
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.section[data-status="claimed"] h2 {
+  color: #9a5b00;
 }
 
 .section ul {
-  margin: 0;
+  margin: 14px 0 0;
   padding: 0;
   list-style: none;
 }
 
 .section li + li {
-  border-top: 1px solid #eee;
+  margin-top: 16px;
 }
 
-.row {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  align-items: baseline;
-  width: 100%;
-  padding: 11px 0;
-  font-size: 16px;
-  line-height: 1.4;
-  text-align: left;
+.section li p {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.55;
+  color: #444;
 }
 
-.row::after {
-  content: "";
-  align-self: center;
-  width: 6px;
-  height: 6px;
-  margin: -4px 4px 0 16px;
-  border: solid #b5b5b5;
-  border-width: 0 1.5px 1.5px 0;
-  transform: rotate(45deg);
-  transition:
-    transform 0.15s,
-    opacity 0.15s;
+.section li b {
+  font-weight: 600;
+  color: #111;
 }
 
-@media (hover: hover) {
-  .row::after {
-    opacity: 0;
-  }
-  .row:hover::after,
-  .row[aria-expanded="true"]::after {
-    opacity: 1;
-  }
+.section li a {
+  color: #444;
 }
 
-.row:hover::after {
-  border-color: #111;
-}
-
-.row[aria-expanded="true"]::after {
-  margin-top: 4px;
-  transform: rotate(-135deg);
-}
-
-.row svg {
+.section li svg {
   width: 14px;
   height: 14px;
-  margin-right: 6px;
+  margin-right: 5px;
   vertical-align: -1px;
   fill: none;
   stroke: #111;
@@ -237,27 +208,6 @@
   font-size: 13px;
   font-weight: 600;
   white-space: nowrap;
-}
-
-.detail {
-  margin: -3px 0 14px;
-  font-size: 15px;
-  line-height: 1.5;
-  color: #555;
-}
-
-.detail a {
-  color: #555;
-}
-
-@media (max-width: 600px) {
-  [data-auto] > .detail {
-    display: none;
-  }
-  [data-auto] > .row::after {
-    margin-top: -4px;
-    transform: rotate(45deg);
-  }
 }
 
 .footer {
