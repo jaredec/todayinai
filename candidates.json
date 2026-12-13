@@ -1,1 +1,20 @@
-[]
+[
+  {
+    "url": "https://github.com/long-mathematics/frankl-union-closed-sets",
+    "title": "Frankl union-closed conjecture: AI agents show a counterexample needs at least 425 sets (Christopher Long)",
+    "note": "Primary source: https://github.com/long-mathematics/frankl-union-closed-sets (earlier 203-set preprint: https://hexagonmath.org/2612.01184) X post: https://x.com/octonion/status/2132006167710753028 Christopher D. Long's AI agents (with Gurobi/CPLEX/COPT/MOSEK solvers) raise the lower bound on the ",
+    "detail": "Primary source: https://github.com/long-mathematics/frankl-union-closed-sets (earlier 203-set preprint: https://hexagonmath.org/2612.01184)\n\nX post: https://x.com/octonion/status/2132006167710753028\n\nChristopher D. Long's AI agents (with Gurobi/CPLEX/COPT/MOSEK solvers) raise the lower bound on the size of a smallest counterexample to Frankl's union-closed sets conjecture to 425 sets, up from 67 a few days ago (151 on Dec 11, 179 and 203 on Dec 12).\n\nFirst posted: Dec 13, 2026, 1:54 AM ET (425 bound; the series started Dec 10, 8:17 PM ET)",
+    "urgent": false,
+    "source": "X via Grok Bot",
+    "foundAt": "2026-12-13T07:18:00.735Z"
+  },
+  {
+    "url": "https://github.com/anotb/collatz-density",
+    "title": "Collatz log-time density bound improved to 1 in 2^862,127,422 with GPT/Codex, Lean-verified (Rahil Banthia)",
+    "note": "Primary source: https://github.com/anotb/collatz-density (README dated 13 December 2026; new proof at https://github.com/anotb/collatz-density-local/tree/aeca071a5b02e89c5947f41018f67d0acfd660b0#counting-paths-through-5) X post: https://x.com/Anot/status/2132000904417014202 Rahil Banthia, with GPT",
+    "detail": "Primary source: https://github.com/anotb/collatz-density (README dated 13 December 2026; new proof at https://github.com/anotb/collatz-density-local/tree/aeca071a5b02e89c5947f41018f67d0acfd660b0#counting-paths-through-5)\n\nX post: https://x.com/Anot/status/2132000904417014202\n\nRahil Banthia, with GPT via Codex writing the estimates and Lean proofs (reviewed by Claude Opus), proves that for every N at least N/2^862,127,422 odd numbers below N reach 1 in O(log n) Collatz steps, verified in Lean. That is a singly-exponential denominator, down from 1/2^(2^2560) (#134) and 1/2^(2^(2^33)) (#78) earlier this week.\n\nFirst posted: Dec 13, 2026, 1:33 AM ET (X post; README update dated Dec 13)",
+    "urgent": false,
+    "source": "X via Grok Bot",
+    "foundAt": "2026-12-13T07:18:00.735Z"
+  }
+]
