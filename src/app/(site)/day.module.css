@@ -369,12 +369,9 @@
   font-variant-numeric: tabular-nums;
 }
 
-.probBody {
+.probTitle {
   flex: 1;
   min-width: 0;
-}
-
-.probTitle {
   color: #383834;
 }
 
@@ -383,10 +380,22 @@
   font-weight: 500;
 }
 
-.probCredit {
-  margin-left: 6px;
+.probRight {
+  flex-shrink: 0;
+  margin-left: auto;
+  text-align: right;
   font-size: 13px;
-  color: #7a7973;
+  white-space: nowrap;
+}
+
+a.probRight {
+  text-decoration: none;
+}
+
+a.probRight:hover {
+  text-decoration: underline;
+  text-underline-offset: 2.5px;
+  text-decoration-thickness: 1px;
 }
 
 .probStatus {
@@ -398,6 +407,10 @@
   font-style: italic;
   font-weight: 500;
   color: #8a4300;
+}
+
+.probOpen {
+  color: #9c9a92;
 }
 
 /* Singularity Index */

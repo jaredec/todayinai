@@ -14,7 +14,7 @@ const FIELDS = [
 
 type FieldId = (typeof FIELDS)[number]["id"];
 
-/** Ranked open problems by science, with links on the solver's name or lab. */
+/** Ranked open problems by science with clean right-aligned status. */
 export function Problems({ problems }: { problems: Problem[] }) {
   const [field, setField] = useState<FieldId>("math");
 
@@ -62,30 +62,20 @@ export function Problems({ problems }: { problems: Problem[] }) {
         {ranked.map((p, i) => {
           const isSettled = p.status === "Solved" || p.status === "Disproved";
           const isClaimed = p.status === "Claimed";
+          const label = p.status ?? "Open";
+          const href = p.by?.[0]?.url;
+          const statusClass = isSettled ? s.probStatus : isClaimed ? s.probClaimed : s.probOpen;
           return (
             <li key={p.title} data-settled={isSettled ? "true" : undefined} data-claimed={isClaimed ? "true" : undefined}>
               <span className={s.rank}>{i + 1}.</span>
-              <span className={s.probBody}>
-                <span className={s.probTitle}>{p.title}</span>
-                {p.status && p.by && (
-                  <span className={s.probCredit}>
-                    {" "}
-                    <span className={isClaimed ? s.probClaimed : s.probStatus}>{p.status}</span>
-                    <span className={s.sep} aria-hidden="true">
-                      ·
-                    </span>
-                    {p.by.map((c, j) => (
-                      <span key={`${c.name}-${j}`}>
-                        {j > 0 && ", "}
-                        <a href={c.url} target="_blank" rel="noopener noreferrer">
-                          {c.name}
-                        </a>
-                        {c.with ? ` (${c.with})` : ""}
-                      </span>
-                    ))}
-                  </span>
-                )}
-              </span>
+              <span className={s.probTitle}>{p.title}</span>
+              {href ? (
+                <a className={`${s.probRight} ${statusClass}`} href={href} target="_blank" rel="noopener noreferrer">
+                  {label}
+                </a>
+              ) : (
+                <span className={`${s.probRight} ${statusClass}`}>{label}</span>
+              )}
             </li>
           );
         })}
