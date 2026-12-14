@@ -356,16 +356,13 @@ export function IndicatorCard({ ind }: { ind: IndicatorItem }) {
         <div className={s.indTop}>
           <span className={s.indName}>{ind.name}</span>
           <span className={s.indRight}>
-            {hover !== null && shownPt && (
-              <span className={s.indHoverMeta}>
-                {shownPt.label.replace(/, \d{4}$/, "")}
-                {shownPt.detail ? ` · ${shownPt.detail}` : ""}
-              </span>
-            )}
             {displayReading && displayScore !== null ? (
               <>
-                <span className={s.indReading} style={{ color: displayReading.stroke }}>
-                  {displayReading.name}
+                <span
+                  className={s.indReading}
+                  style={{ color: hover !== null ? "#7a7973" : displayReading.stroke }}
+                >
+                  {hover !== null && shownPt ? shownPt.label.replace(/, \d{4}$/, "") : displayReading.name}
                 </span>
                 <span className={s.indScore}>{displayScore}</span>
               </>

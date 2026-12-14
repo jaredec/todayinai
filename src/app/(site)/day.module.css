@@ -629,12 +629,7 @@ a.probRight:hover {
   justify-content: space-between;
   gap: 8px;
   margin-bottom: 8px;
-}
-
-.indHoverMeta {
-  font-size: 11.5px;
-  color: #8a8982;
-  margin-right: 4px;
+  white-space: nowrap;
 }
 
 .indDesc {
