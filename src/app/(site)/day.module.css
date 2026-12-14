@@ -514,11 +514,18 @@
 .probTitle {
   flex: 1;
   min-width: 0;
-  color: #383834;
+  color: #161614;
+}
+
+.problems li[data-settled="true"] .rank {
+  color: #c7c5bc;
 }
 
 .problems li[data-settled="true"] .probTitle {
-  color: #9c9a92;
+  color: #a8a69e;
+  text-decoration: line-through;
+  text-decoration-color: #c7c5bc;
+  text-decoration-thickness: 1px;
 }
 
 .probRight {

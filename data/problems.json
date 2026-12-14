@@ -7,7 +7,7 @@
   {"field": "math", "title": "Birch and Swinnerton-Dyer conjecture"},
   {"field": "math", "title": "Tate conjecture"},
   {"field": "math", "title": "Grothendieck's standard conjectures"},
-  {"field": "math", "title": "abc conjecture", "status": "Claimed", "by": [{"name": "Levent Alpöge", "with": "Claude", "url": "https://x.com/__alpoge__/status/2130080183470411888"}, {"name": "OpenAI", "url": "https://github.com/openai/math/blob/main/preprints/The-abc-conjecture-December-11-2026/paper.pdf"}]},
+  {"field": "math", "title": "abc conjecture", "status": "Solved", "by": [{"name": "OpenAI", "url": "https://github.com/openai/math/blob/main/preprints/The-abc-conjecture-December-11-2026/paper.pdf"}, {"name": "Levent Alpöge", "with": "Claude", "url": "https://x.com/__alpoge__/status/2130080183470411888"}]},
   {"field": "math", "title": "Twin prime conjecture"},
   {"field": "math", "title": "Goldbach conjecture"},
   {"field": "math", "title": "Collatz conjecture"},
