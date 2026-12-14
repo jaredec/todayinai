@@ -193,7 +193,6 @@ function TimelineChart({ points }: { points: TimelinePoint[] }) {
   const yAt = (v: number) => PAD.top + (1 - v / 100) * ih;
 
   const line = points.map((p, i) => `${i === 0 ? "M" : "L"}${xAt(i).toFixed(1)} ${yAt(p.score).toFixed(1)}`).join(" ");
-  const area = `${line} L${xAt(points.length - 1).toFixed(1)} ${(PAD.top + ih).toFixed(1)} L${xAt(0).toFixed(1)} ${(PAD.top + ih).toFixed(1)} Z`;
 
   const shownIndex = hover ?? points.length - 1;
   const shown = points[shownIndex];
@@ -268,7 +267,6 @@ function TimelineChart({ points }: { points: TimelinePoint[] }) {
         <text x={PAD.left + 6} y={yAt(50) - 5} textAnchor="start" fontSize="9.5" fill="#8a8982">
           Steady
         </text>
-        <path d={area} fill="#2b7a4b" fillOpacity="0.08" />
         <path d={line} fill="none" stroke="#2b7a4b" strokeWidth={2} strokeLinejoin="round" strokeLinecap="round" />
         <line
           x1={xAt(shownIndex)}
@@ -327,7 +325,6 @@ export function IndicatorChart({
   const yAt = (v: number) => CPAD.top + (1 - v / 100) * ih;
 
   const line = points.map((p, i) => `${i === 0 ? "M" : "L"}${xAt(i).toFixed(1)} ${yAt(p.score).toFixed(1)}`).join(" ");
-  const area = `${line} L${xAt(points.length - 1).toFixed(1)} ${(CPAD.top + ih).toFixed(1)} L${xAt(0).toFixed(1)} ${(CPAD.top + ih).toFixed(1)} Z`;
 
   const shownIdx = hover ?? points.length - 1;
   const shown = points[shownIdx];
@@ -403,7 +400,6 @@ export function IndicatorChart({
             )}
           </g>
         ))}
-        <path d={area} fill={accent} fillOpacity="0.08" />
         <path d={line} fill="none" stroke={accent} strokeWidth={1.75} strokeLinejoin="round" strokeLinecap="round" />
         {hover !== null && (
           <line

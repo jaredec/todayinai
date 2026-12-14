@@ -366,7 +366,7 @@ export function buildSingularityIndex(liveOverride?: IndexLive) {
       id: "sentiment",
       name: "X consensus",
       description:
-        "Daily sentiment among AI researchers, labs, and builders on X on whether progress is accelerating or slowing.",
+        "Tracks daily sentiment among AI researchers and builders on X. They often pick up on real shifts before papers or benchmarks catch up, though short-term hype can swing fast.",
       score: today.sentimentPt ? today.sentimentPt.score : null,
       stat: today.sentimentPt
         ? `${today.sentimentPt.summary} (${formatDay(toDay(today.sentimentPt.date), { month: "short", day: "numeric" })})`
@@ -382,7 +382,7 @@ export function buildSingularityIndex(liveOverride?: IndexLive) {
       id: "daily",
       name: "Daily research pace",
       description:
-        "Rolling 7-day pace of verified AI discoveries, proofs, and records in Today in AI versus the prior 30-day baseline.",
+        "Compares the past week's verified discoveries, proofs, and records in Today in AI against the prior 30 days. Proven results count twice as much as unverified claims, though multi-paper lab drops can briefly spike a single week.",
       score: today.dailyPace ? today.dailyPace.score : null,
       stat: today.dailyPace
         ? `${today.dailyPace.recentRate.toFixed(1)} weighted results/day this week · baseline ${today.dailyPace.baselineRate.toFixed(1)}/day`
@@ -394,7 +394,7 @@ export function buildSingularityIndex(liveOverride?: IndexLive) {
       id: "forecasters",
       name: "Forecasters",
       description:
-        "Real-money Polymarket odds that OpenAI or Anthropic announces AGI before 2028, blended with Metaculus's median AGI date.",
+        "Blends real-money Polymarket odds of AGI before 2028 with Metaculus's median AGI date. Markets react within minutes to major news, while Metaculus anchors slower long-range consensus.",
       score: today.forecastersScore,
       stat: today.forecasterPt
         ? `${Math.round(today.forecasterPt.agiBefore2028 * 100)}% AGI before 2028 (Polymarket) · ${month(mcNow.median)} (Metaculus)`
@@ -409,7 +409,7 @@ export function buildSingularityIndex(liveOverride?: IndexLive) {
       id: "structural",
       name: "Long-term trend",
       description:
-        "Structural rate of AI breakthroughs, frontier model releases, METR autonomous task length, and Epoch capability gains.",
+        "Combines METR's autonomous task horizon, Epoch's capability index, and the pace of breakthroughs and frontier releases. It smooths out week-to-week noise, though major lab gains can stay internal for months.",
       score: today.structuralScore,
       stat: [
         `METR ${takeoff.metr.doublingDays}d`,
