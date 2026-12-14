@@ -1,1 +1,56 @@
-[]
+[
+  {
+    "url": "https://blog.caseyhandmer.com/2026/12/10/i-found-dozens-of-re-used-images-in-alzheimers-papers/",
+    "title": "AI-driven screen of ~86,000 Alzheimer's figures flags image reuse in 17 of the 200 most-cited research groups (Casey Handmer)",
+    "note": "- Primary source: https://blog.caseyhandmer.com/2026/12/10/i-found-dozens-of-re-used-images-in-alzheimers-papers/ - Who did it: Casey Handmer - AI used: not stated by model name. He describes an AI-driven \"science error discovery engine\" (under $100 of tokens) plus GPU image matching using open-sour",
+    "detail": "- Primary source: https://blog.caseyhandmer.com/2026/12/10/i-found-dozens-of-re-used-images-in-alzheimers-papers/\n- Who did it: Casey Handmer\n- AI used: not stated by model name. He describes an AI-driven \"science error discovery engine\" (under $100 of tokens) plus GPU image matching using open-source computer vision.\n- First shown: Dec 10, 2026\n- Status: Only claimed so far. The post shows side-by-side panels and pixel-agreement numbers so others can check, but it says the flagged images have not been formally investigated, and it doesn't claim misconduct.\n\nHandmer screened about 86,000 figure images from about 14,700 open-access Alzheimer's papers (out of ~28,000 highly cited papers in PMC). He reports clear image reuse across different papers in 17 of the 200 most-cited Alzheimer's research groups, including a 2013 panel that he says shows up again, rotated and recolored, in a 2020 paper as a different treatment. Found on X: https://x.com/MarioNawfal/status/2132253034227143037 (aggregator repost; Handmer's reply: https://x.com/CJHandmer/status/2132264039300595942)",
+    "urgent": false,
+    "source": "X via Grok Bot",
+    "foundAt": "2026-12-14T00:04:09.595Z"
+  },
+  {
+    "url": "https://github.com/a-balitskiy/Bang-s-conjecture-Lean-verification",
+    "title": "Bang's 1951 affine plank conjecture claimed proved in general, Lean-checked (GPT-6.3 Astra; Krachun & Balitskiy)",
+    "note": "- Primary source: https://github.com/a-balitskiy/Bang-s-conjecture-Lean-verification (manuscript: https://hexagonmath.org/2612.01526v1) - Who did it: Dmitry Krachun and Alexey Balitskiy (contributors; they state they read and understood the proof but take no credit for it) - AI used: GPT-6.3 Astra (",
+    "detail": "- Primary source: https://github.com/a-balitskiy/Bang-s-conjecture-Lean-verification (manuscript: https://hexagonmath.org/2612.01526v1)\n- Who did it: Dmitry Krachun and Alexey Balitskiy (contributors; they state they read and understood the proof but take no credit for it)\n- AI used: GPT-6.3 Astra (OpenAI) found the proof; Claude Fable 5.2 (Anthropic) wrote the exposition (per the Hexagon provenance statement)\n- First shown: Dec 12, 2026 (Krachun's X post at 4:43 PM PT / 2026-12-13 00:43 UTC; Hexagon preprint v1 dated Dec 13, 2026)\n- Status: Checked, partly: the repo has a Lean 4 / Mathlib proof of a formal statement (Challenge.lean, single sorry checked via Comparator; proof has no placeholders). Per the README, whether the formal statement matches the conjecture was checked only by AI agents, and the manuscript has not been refereed. No independent human confirmation found yet.\n\nBang's 1951 affine plank conjecture (Proc. AMS 1951) asked whether planks covering a convex body must have relative widths that add up to at least 1. It had only been proved in special cases: centrally symmetric bodies (Ball 1991), three planks in the plane (Hunter 1993), and two normal directions (Akopyan–Karasev–Petrov 2019). The new 12-page proof claims the general case in every finite dimension, using a proof by integration over log-concave densities. Found on X: https://x.com/dmitrykrachun/status/2131912985899937982 (also https://x.com/fanofaliens/status/2132223211614179623)",
+    "urgent": true,
+    "source": "X via Grok Bot",
+    "foundAt": "2026-12-14T00:04:09.595Z"
+  },
+  {
+    "url": "https://www.group-ib.com/media-center/press-releases/ai-agent-financial-data-breach/",
+    "title": "Group-IB recovers logs of an autonomous AI agent that spent 54 hours inside a financial firm, writing ~400 scripts and reaching 15.6M records",
+    "note": "- Primary source: https://www.group-ib.com/media-center/press-releases/ai-agent-financial-data-breach/ (report \"Heist on Autopilot\") - Who did it: an unnamed criminal operator's AI agent, investigated by Group-IB. The victim financial company is not named. - AI used: not stated for this intrusion. T",
+    "detail": "- Primary source: https://www.group-ib.com/media-center/press-releases/ai-agent-financial-data-breach/ (report \"Heist on Autopilot\")\n- Who did it: an unnamed criminal operator's AI agent, investigated by Group-IB. The victim financial company is not named.\n- AI used: not stated for this intrusion. The report lists freely available AI attack frameworks (ARTEX, CyberStrikeAI, HexStrike AI, Strix, PentAGI, CAIRN and others) as the class of tooling involved.\n- First shown: Dec 10, 2026\n- Status: Only claimed so far. This is Group-IB's forensic account based on the agent's own logs recovered from the attacker's server. No independent confirmation found.\n\nThis is a real-world autonomous agent feat, though a malicious one. In one investigation, a single AI agent ran for 54 hours inside a financial company, wrote more than 2,000 attack templates and about 400 scripts, and reached 15.6 million records. Group-IB says AI-driven intrusions reached 54 financial organizations between August and early December 2026, up from one in the first half of the year, and it tracks 12,491 internet-facing servers running such frameworks, up 86% since Nov 5. X post: https://x.com/GroupIB/status/2130979738143326272",
+    "urgent": false,
+    "source": "X via Grok Bot",
+    "foundAt": "2026-12-14T00:04:09.595Z"
+  },
+  {
+    "url": "https://newsroom.ibm.com/2026-12-10-ibm-and-red-hat-remediate-more-than-1,000-previously-unknown-vulnerabilities-in-push-to-secure-open-source-software",
+    "title": "IBM/Red Hat Lightwell's AI-assisted analysis finds and patches 1,000+ previously unknown Java vulnerabilities (none had CVEs)",
+    "note": "- Primary source: https://newsroom.ibm.com/2026-12-10-ibm-and-red-hat-remediate-more-than-1,000-previously-unknown-vulnerabilities-in-push-to-secure-open-source-software - Who did it: IBM and Red Hat (the Lightwell program) - AI used: not stated (described only as \"AI-assisted analysis\") - First sho",
+    "detail": "- Primary source: https://newsroom.ibm.com/2026-12-10-ibm-and-red-hat-remediate-more-than-1,000-previously-unknown-vulnerabilities-in-push-to-secure-open-source-software\n- Who did it: IBM and Red Hat (the Lightwell program)\n- AI used: not stated (described only as \"AI-assisted analysis\")\n- First shown: Dec 10, 2026 (the 1,000 milestone; a 400+ milestone was announced the month before)\n- Status: Only claimed so far. The fixes are vendor-shipped to Red Hat customers and more than 250 have been submitted upstream, but no CVEs are attached and no independent confirmation or upstream merge count was found.\n\nPer IBM and Red Hat, Lightwell has identified, fixed and packaged backported, binary-compatible patches for more than 1,000 novel vulnerabilities in mature, widely deployed Java packages, none of which had CVE IDs or appeared in vulnerability feeds. More than 100,000 Java and Python package versions have also been validated. X post: https://x.com/Itsfoss/status/2131043768426016973",
+    "urgent": false,
+    "source": "X via Grok Bot",
+    "foundAt": "2026-12-14T00:04:09.595Z"
+  },
+  {
+    "url": "https://blacklight.science/posts/papers-report-rng-data",
+    "title": "Blacklight's AI-powered scan of 1M+ papers finds 500 that present random-number-generator output as measured data (incl. Nature)",
+    "note": "- Primary source: https://blacklight.science/posts/papers-report-rng-data - Who did it: Blacklight (Blacklight Science), a research-integrity group - AI used: not stated. Blacklight calls its tooling \"AI-powered\" but doesn't name a model. - First shown: Dec 10, 2026 - Status: Only claimed so far. Ea",
+    "detail": "- Primary source: https://blacklight.science/posts/papers-report-rng-data\n- Who did it: Blacklight (Blacklight Science), a research-integrity group\n- AI used: not stated. Blacklight calls its tooling \"AI-powered\" but doesn't name a model.\n- First shown: Dec 10, 2026\n- Status: Only claimed so far. Each flagged example can be checked by rerunning the named generator and seed against the deposited data, but no independent check of the full list of 500 was found. Dan Elton (@moreisdifferent) published his own separate search and open-sourced his code (https://x.com/moreisdifferent/status/2131179808528732596). Per Blacklight, none of the papers carries an editorial notice or retraction yet.\n\nBlacklight scanned the source data of more than a million papers. In 500 of them, values shown as real measurements match common generators with common seeds (for example NumPy seed 42 or MATLAB defaults) and are never disclosed as simulated. Examples include a 2026 PLOS One VO2 figure that equals 3.58 + 0.25·randn(15) to 14 decimal places, and 78 angles in a 2021 Nature paper (Hoijman et al.). Per Blacklight, the share of such papers has doubled in the last year. X post: https://x.com/MTSlive/status/2131396410650312978",
+    "urgent": false,
+    "source": "X via Grok Bot",
+    "foundAt": "2026-12-14T00:04:09.595Z"
+  },
+  {
+    "url": "https://zenodo.org/records/25082242",
+    "title": "Nearest neutron-star candidate yet, HD 165353 at ~250 light-years, found in public Gaia DR4 data with Claude agents (Varun Mathur)",
+    "note": "- Primary source: https://zenodo.org/records/25082242 (paper), announced in the author's own post https://x.com/varun_mathur/status/2131300227491484082 - Who did it: Varun Mathur (founder and CEO, Hyperspace AI), building on Gaia's catalogued orbit. X user @rpinho_sci had flagged HD 165353 earlier i",
+    "detail": "- Primary source: https://zenodo.org/records/25082242 (paper), announced in the author's own post https://x.com/varun_mathur/status/2131300227491484082\n- Who did it: Varun Mathur (founder and CEO, Hyperspace AI), building on Gaia's catalogued orbit. X user @rpinho_sci had flagged HD 165353 earlier in his Gaia DR4 vetting archive, which the paper credits.\n- AI used: Claude plus Mathur's Hyperspace agent-swarm platform, run on a home computer\n- First shown: Dec 11, 2026\n- Status: Only claimed so far. The author says confirmation is pending telescope observations and that he has submitted an ESO/UVES proposal. No independent confirmation found.\n\nAgents working through Gaia DR4 epoch astrometry and RVS data, plus 2MASS, WISE, SPHEREx, eROSITA, Fermi and TESS, found an unseen companion of about 1.4 solar masses orbiting a Sun-like star every 9.8 years with no detectable light, which fits a neutron star. If it is confirmed, it would be the nearest known neutron star, at ~250 ly versus RX J1856's ~400 ly. X post: https://x.com/varun_mathur/status/2131300227491484082",
+    "urgent": false,
+    "source": "X via Grok Bot",
+    "foundAt": "2026-12-14T00:04:09.595Z"
+  }
+]
