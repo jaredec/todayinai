@@ -391,9 +391,16 @@
   text-decoration-color: #161614;
 }
 
+.entryBody {
+  flex: 1;
+  min-width: 0;
+}
+
 .meta {
-  margin-left: 4px;
-  font-size: 13px;
+  margin-top: 3px;
+  font-size: 12.5px;
+  font-style: italic;
+  line-height: 1.45;
   color: #7a7973;
 }
 

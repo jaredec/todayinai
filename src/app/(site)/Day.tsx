@@ -42,13 +42,15 @@ export function Day({ date, days, entries }: { date: string; days: string[]; ent
             return (
               <li key={e.title} data-title={e.title} data-status={e.status}>
                 <span className={s.num}>{idx + 1}.</span>
-                <p>
-                  {e.breakthrough && <Star />}
-                  <b>
-                    <MathText text={e.title} />.
-                  </b>{" "}
-                  <MathText text={e.why} />{" "}
-                  <span className={s.meta}>
+                <div className={s.entryBody}>
+                  <p>
+                    {e.breakthrough && <Star />}
+                    <b>
+                      <MathText text={e.title} />.
+                    </b>{" "}
+                    <MathText text={e.why} />
+                  </p>
+                  <div className={s.meta}>
                     {e.field && (
                       <span className={s.field} style={{ color: fieldColor(e.field) }}>
                         {e.field[0].toUpperCase() + e.field.slice(1)}
@@ -75,11 +77,11 @@ export function Day({ date, days, entries }: { date: string; days: string[]; ent
                         <span className={s.sep} aria-hidden="true">
                           ·
                         </span>
-                        <em className={s.claimed}>Claimed</em>
+                        <span className={s.claimed}>Claimed</span>
                       </span>
                     )}
-                  </span>
-                </p>
+                  </div>
+                </div>
               </li>
             );
           })}

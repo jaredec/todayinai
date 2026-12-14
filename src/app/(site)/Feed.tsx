@@ -22,13 +22,15 @@ const PAGE_DAYS = 7;
 function EntryText({ e }: { e: Entry }) {
   const credits = creditsFor(e);
   return (
-    <p>
-      {e.breakthrough && <Star />}
-      <b>
-        <MathText text={e.title} />.
-      </b>{" "}
-      <MathText text={e.why} />{" "}
-      <span className={s.meta}>
+    <div className={s.entryBody}>
+      <p>
+        {e.breakthrough && <Star />}
+        <b>
+          <MathText text={e.title} />.
+        </b>{" "}
+        <MathText text={e.why} />
+      </p>
+      <div className={s.meta}>
         {e.field && (
           <span className={s.field} style={{ color: fieldColor(e.field) }}>
             {e.field[0].toUpperCase() + e.field.slice(1)}
@@ -55,11 +57,11 @@ function EntryText({ e }: { e: Entry }) {
             <span className={s.sep} aria-hidden="true">
               ·
             </span>
-            <em className={s.claimed}>Claimed</em>
+            <span className={s.claimed}>Claimed</span>
           </span>
         )}
-      </span>
-    </p>
+      </div>
+    </div>
   );
 }
 
