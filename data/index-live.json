@@ -12,14 +12,684 @@
       {
         "slug": "anthropic-announces-it-has-achieved-agi-before-2028",
         "label": "Anthropic AGI <2028",
-        "prob": 0.31
+        "prob": 0.305
       }
     ],
     "history": [
       {
+        "date": "2025-12-13",
+        "agiBefore2028": 0.2002,
+        "polyScore": 20
+      },
+      {
+        "date": "2025-12-15",
+        "agiBefore2028": 0.2016,
+        "polyScore": 20.2
+      },
+      {
+        "date": "2025-12-18",
+        "agiBefore2028": 0.1969,
+        "polyScore": 19.7
+      },
+      {
+        "date": "2025-12-21",
+        "agiBefore2028": 0.1974,
+        "polyScore": 19.7
+      },
+      {
+        "date": "2025-12-24",
+        "agiBefore2028": 0.1797,
+        "polyScore": 18
+      },
+      {
+        "date": "2025-12-27",
+        "agiBefore2028": 0.1671,
+        "polyScore": 16.7
+      },
+      {
+        "date": "2025-12-30",
+        "agiBefore2028": 0.1547,
+        "polyScore": 15.5
+      },
+      {
+        "date": "2026-01-02",
+        "agiBefore2028": 0.1215,
+        "polyScore": 12.1
+      },
+      {
+        "date": "2026-01-05",
+        "agiBefore2028": 0.1218,
+        "polyScore": 12.2
+      },
+      {
+        "date": "2026-01-08",
+        "agiBefore2028": 0.1163,
+        "polyScore": 11.6
+      },
+      {
+        "date": "2026-01-11",
+        "agiBefore2028": 0.124,
+        "polyScore": 12.4
+      },
+      {
+        "date": "2026-01-14",
+        "agiBefore2028": 0.125,
+        "polyScore": 12.5
+      },
+      {
+        "date": "2026-01-17",
+        "agiBefore2028": 0.1336,
+        "polyScore": 13.4
+      },
+      {
+        "date": "2026-01-20",
+        "agiBefore2028": 0.1416,
+        "polyScore": 14.2
+      },
+      {
+        "date": "2026-01-23",
+        "agiBefore2028": 0.1354,
+        "polyScore": 13.5
+      },
+      {
+        "date": "2026-01-26",
+        "agiBefore2028": 0.1365,
+        "polyScore": 13.7
+      },
+      {
+        "date": "2026-01-29",
+        "agiBefore2028": 0.1599,
+        "polyScore": 16
+      },
+      {
+        "date": "2026-02-01",
+        "agiBefore2028": 0.2048,
+        "polyScore": 20.5
+      },
+      {
+        "date": "2026-02-04",
+        "agiBefore2028": 0.1996,
+        "polyScore": 20
+      },
+      {
+        "date": "2026-02-07",
+        "agiBefore2028": 0.2086,
+        "polyScore": 20.9
+      },
+      {
+        "date": "2026-02-10",
+        "agiBefore2028": 0.2399,
+        "polyScore": 24
+      },
+      {
+        "date": "2026-02-13",
+        "agiBefore2028": 0.227,
+        "polyScore": 22.7
+      },
+      {
+        "date": "2026-02-17",
+        "agiBefore2028": 0.2133,
+        "polyScore": 21.3
+      },
+      {
+        "date": "2026-02-22",
+        "agiBefore2028": 0.2021,
+        "polyScore": 20.2
+      },
+      {
+        "date": "2026-02-25",
+        "agiBefore2028": 0.2044,
+        "polyScore": 20.4
+      },
+      {
+        "date": "2026-02-28",
+        "agiBefore2028": 0.2134,
+        "polyScore": 21.3
+      },
+      {
+        "date": "2026-03-03",
+        "agiBefore2028": 0.1995,
+        "polyScore": 20
+      },
+      {
+        "date": "2026-03-06",
+        "agiBefore2028": 0.2408,
+        "polyScore": 24.1
+      },
+      {
+        "date": "2026-03-09",
+        "agiBefore2028": 0.2886,
+        "polyScore": 28.9
+      },
+      {
+        "date": "2026-03-12",
+        "agiBefore2028": 0.291,
+        "polyScore": 29.1
+      },
+      {
+        "date": "2026-03-18",
+        "agiBefore2028": 0.2662,
+        "polyScore": 26.6
+      },
+      {
+        "date": "2026-03-21",
+        "agiBefore2028": 0.2605,
+        "polyScore": 26.1
+      },
+      {
+        "date": "2026-03-24",
+        "agiBefore2028": 0.3335,
+        "polyScore": 33.3
+      },
+      {
+        "date": "2026-03-27",
+        "agiBefore2028": 0.3661,
+        "polyScore": 36.6
+      },
+      {
+        "date": "2026-04-12",
+        "agiBefore2028": 0.4078,
+        "polyScore": 40.8
+      },
+      {
+        "date": "2026-04-19",
+        "agiBefore2028": 0.3881,
+        "polyScore": 38.8
+      },
+      {
+        "date": "2026-04-24",
+        "agiBefore2028": 0.3659,
+        "polyScore": 36.6
+      },
+      {
+        "date": "2026-04-27",
+        "agiBefore2028": 0.3194,
+        "polyScore": 31.9
+      },
+      {
+        "date": "2026-04-30",
+        "agiBefore2028": 0.2861,
+        "polyScore": 28.6
+      },
+      {
+        "date": "2026-05-03",
+        "agiBefore2028": 0.2439,
+        "polyScore": 24.4
+      },
+      {
+        "date": "2026-05-06",
+        "agiBefore2028": 0.2178,
+        "polyScore": 21.8
+      },
+      {
+        "date": "2026-05-09",
+        "agiBefore2028": 0.2673,
+        "polyScore": 26.7
+      },
+      {
+        "date": "2026-05-12",
+        "agiBefore2028": 0.2702,
+        "polyScore": 27
+      },
+      {
+        "date": "2026-05-15",
+        "agiBefore2028": 0.2922,
+        "polyScore": 29.2
+      },
+      {
+        "date": "2026-05-18",
+        "agiBefore2028": 0.2943,
+        "polyScore": 29.4
+      },
+      {
+        "date": "2026-05-21",
+        "agiBefore2028": 0.2587,
+        "polyScore": 25.9
+      },
+      {
+        "date": "2026-05-24",
+        "agiBefore2028": 0.2637,
+        "polyScore": 26.4
+      },
+      {
+        "date": "2026-05-27",
+        "agiBefore2028": 0.2758,
+        "polyScore": 27.6
+      },
+      {
+        "date": "2026-05-30",
+        "agiBefore2028": 0.279,
+        "polyScore": 27.9
+      },
+      {
+        "date": "2026-06-02",
+        "agiBefore2028": 0.2824,
+        "polyScore": 28.2
+      },
+      {
+        "date": "2026-06-05",
+        "agiBefore2028": 0.2858,
+        "polyScore": 28.6
+      },
+      {
+        "date": "2026-06-08",
+        "agiBefore2028": 0.2892,
+        "polyScore": 28.9
+      },
+      {
+        "date": "2026-06-11",
+        "agiBefore2028": 0.2928,
+        "polyScore": 29.3
+      },
+      {
+        "date": "2026-06-14",
+        "agiBefore2028": 0.2977,
+        "polyScore": 29.8
+      },
+      {
+        "date": "2026-06-17",
+        "agiBefore2028": 0.3108,
+        "polyScore": 31.1
+      },
+      {
+        "date": "2026-06-20",
+        "agiBefore2028": 0.3147,
+        "polyScore": 31.5
+      },
+      {
+        "date": "2026-06-23",
+        "agiBefore2028": 0.2872,
+        "polyScore": 28.7
+      },
+      {
+        "date": "2026-06-26",
+        "agiBefore2028": 0.2884,
+        "polyScore": 28.8
+      },
+      {
+        "date": "2026-06-29",
+        "agiBefore2028": 0.2461,
+        "polyScore": 24.6
+      },
+      {
+        "date": "2026-07-02",
+        "agiBefore2028": 0.2508,
+        "polyScore": 25.1
+      },
+      {
+        "date": "2026-07-05",
+        "agiBefore2028": 0.2299,
+        "polyScore": 23
+      },
+      {
+        "date": "2026-07-08",
+        "agiBefore2028": 0.2069,
+        "polyScore": 20.7
+      },
+      {
+        "date": "2026-07-11",
+        "agiBefore2028": 0.2111,
+        "polyScore": 21.1
+      },
+      {
+        "date": "2026-07-14",
+        "agiBefore2028": 0.2906,
+        "polyScore": 29.1
+      },
+      {
+        "date": "2026-07-17",
+        "agiBefore2028": 0.2949,
+        "polyScore": 29.5
+      },
+      {
+        "date": "2026-07-20",
+        "agiBefore2028": 0.2754,
+        "polyScore": 27.5
+      },
+      {
+        "date": "2026-07-23",
+        "agiBefore2028": 0.2912,
+        "polyScore": 29.1
+      },
+      {
+        "date": "2026-07-26",
+        "agiBefore2028": 0.3104,
+        "polyScore": 31
+      },
+      {
+        "date": "2026-07-29",
+        "agiBefore2028": 0.3249,
+        "polyScore": 32.5
+      },
+      {
+        "date": "2026-08-01",
+        "agiBefore2028": 0.3318,
+        "polyScore": 33.2
+      },
+      {
+        "date": "2026-08-04",
+        "agiBefore2028": 0.2985,
+        "polyScore": 29.9
+      },
+      {
+        "date": "2026-08-07",
+        "agiBefore2028": 0.3019,
+        "polyScore": 30.2
+      },
+      {
+        "date": "2026-08-10",
+        "agiBefore2028": 0.2802,
+        "polyScore": 28
+      },
+      {
+        "date": "2026-08-13",
+        "agiBefore2028": 0.2835,
+        "polyScore": 28.4
+      },
+      {
+        "date": "2026-08-16",
+        "agiBefore2028": 0.3035,
+        "polyScore": 30.4
+      },
+      {
+        "date": "2026-08-19",
+        "agiBefore2028": 0.2941,
+        "polyScore": 29.4
+      },
+      {
+        "date": "2026-08-22",
+        "agiBefore2028": 0.2978,
+        "polyScore": 29.8
+      },
+      {
+        "date": "2026-08-25",
+        "agiBefore2028": 0.2737,
+        "polyScore": 27.4
+      },
+      {
+        "date": "2026-08-28",
+        "agiBefore2028": 0.6008,
+        "polyScore": 60.1
+      },
+      {
+        "date": "2026-08-31",
+        "agiBefore2028": 0.563,
+        "polyScore": 56.3
+      },
+      {
+        "date": "2026-09-03",
+        "agiBefore2028": 0.6262,
+        "polyScore": 62.6
+      },
+      {
+        "date": "2026-09-06",
+        "agiBefore2028": 0.7054,
+        "polyScore": 70.5
+      },
+      {
+        "date": "2026-09-09",
+        "agiBefore2028": 0.6937,
+        "polyScore": 69.4
+      },
+      {
+        "date": "2026-09-12",
+        "agiBefore2028": 0.7842,
+        "polyScore": 78.4
+      },
+      {
+        "date": "2026-09-15",
+        "agiBefore2028": 0.6816,
+        "polyScore": 68.2
+      },
+      {
+        "date": "2026-09-18",
+        "agiBefore2028": 0.5627,
+        "polyScore": 56.3
+      },
+      {
+        "date": "2026-09-21",
+        "agiBefore2028": 0.5288,
+        "polyScore": 52.9
+      },
+      {
+        "date": "2026-09-24",
+        "agiBefore2028": 0.5973,
+        "polyScore": 59.7
+      },
+      {
+        "date": "2026-09-27",
+        "agiBefore2028": 0.63,
+        "polyScore": 63
+      },
+      {
+        "date": "2026-09-30",
+        "agiBefore2028": 0.6615,
+        "polyScore": 66.1
+      },
+      {
+        "date": "2026-10-03",
+        "agiBefore2028": 0.6578,
+        "polyScore": 65.8
+      },
+      {
+        "date": "2026-10-06",
+        "agiBefore2028": 0.6538,
+        "polyScore": 65.4
+      },
+      {
+        "date": "2026-10-09",
+        "agiBefore2028": 0.6539,
+        "polyScore": 65.4
+      },
+      {
+        "date": "2026-10-12",
+        "agiBefore2028": 0.6453,
+        "polyScore": 64.5
+      },
+      {
+        "date": "2026-10-15",
+        "agiBefore2028": 0.6215,
+        "polyScore": 62.2
+      },
+      {
+        "date": "2026-10-18",
+        "agiBefore2028": 0.4702,
+        "polyScore": 47
+      },
+      {
+        "date": "2026-10-21",
+        "agiBefore2028": 0.4795,
+        "polyScore": 48
+      },
+      {
+        "date": "2026-10-24",
+        "agiBefore2028": 0.5149,
+        "polyScore": 51.5
+      },
+      {
+        "date": "2026-10-27",
+        "agiBefore2028": 0.6672,
+        "polyScore": 66.7
+      },
+      {
+        "date": "2026-10-30",
+        "agiBefore2028": 0.5677,
+        "polyScore": 56.8
+      },
+      {
+        "date": "2026-11-02",
+        "agiBefore2028": 0.4785,
+        "polyScore": 47.8
+      },
+      {
+        "date": "2026-11-05",
+        "agiBefore2028": 0.4642,
+        "polyScore": 46.4
+      },
+      {
+        "date": "2026-11-08",
+        "agiBefore2028": 0.5026,
+        "polyScore": 50.3
+      },
+      {
+        "date": "2026-11-11",
+        "agiBefore2028": 0.4505,
+        "polyScore": 45.1
+      },
+      {
+        "date": "2026-11-13",
+        "agiBefore2028": 0.5161,
+        "polyScore": 51.6
+      },
+      {
+        "date": "2026-11-14",
+        "agiBefore2028": 0.5234,
+        "polyScore": 52.3
+      },
+      {
+        "date": "2026-11-15",
+        "agiBefore2028": 0.5308,
+        "polyScore": 53.1
+      },
+      {
+        "date": "2026-11-16",
+        "agiBefore2028": 0.5385,
+        "polyScore": 53.8
+      },
+      {
+        "date": "2026-11-17",
+        "agiBefore2028": 0.6085,
+        "polyScore": 60.8
+      },
+      {
+        "date": "2026-11-18",
+        "agiBefore2028": 0.6085,
+        "polyScore": 60.8
+      },
+      {
+        "date": "2026-11-19",
+        "agiBefore2028": 0.5713,
+        "polyScore": 57.1
+      },
+      {
+        "date": "2026-11-20",
+        "agiBefore2028": 0.5713,
+        "polyScore": 57.1
+      },
+      {
+        "date": "2026-11-21",
+        "agiBefore2028": 0.58,
+        "polyScore": 58
+      },
+      {
+        "date": "2026-11-22",
+        "agiBefore2028": 0.589,
+        "polyScore": 58.9
+      },
+      {
+        "date": "2026-11-23",
+        "agiBefore2028": 0.5983,
+        "polyScore": 59.8
+      },
+      {
+        "date": "2026-11-24",
+        "agiBefore2028": 0.5983,
+        "polyScore": 59.8
+      },
+      {
+        "date": "2026-11-25",
+        "agiBefore2028": 0.6277,
+        "polyScore": 62.8
+      },
+      {
+        "date": "2026-11-26",
+        "agiBefore2028": 0.6277,
+        "polyScore": 62.8
+      },
+      {
+        "date": "2026-11-27",
+        "agiBefore2028": 0.6315,
+        "polyScore": 63.1
+      },
+      {
+        "date": "2026-11-28",
+        "agiBefore2028": 0.6321,
+        "polyScore": 63.2
+      },
+      {
+        "date": "2026-11-29",
+        "agiBefore2028": 0.5772,
+        "polyScore": 57.7
+      },
+      {
+        "date": "2026-11-30",
+        "agiBefore2028": 0.5601,
+        "polyScore": 56
+      },
+      {
+        "date": "2026-12-01",
+        "agiBefore2028": 0.5206,
+        "polyScore": 52.1
+      },
+      {
+        "date": "2026-12-02",
+        "agiBefore2028": 0.5168,
+        "polyScore": 51.7
+      },
+      {
+        "date": "2026-12-03",
+        "agiBefore2028": 0.5206,
+        "polyScore": 52.1
+      },
+      {
+        "date": "2026-12-04",
+        "agiBefore2028": 0.5735,
+        "polyScore": 57.3
+      },
+      {
+        "date": "2026-12-05",
+        "agiBefore2028": 0.5629,
+        "polyScore": 56.3
+      },
+      {
+        "date": "2026-12-06",
+        "agiBefore2028": 0.574,
+        "polyScore": 57.4
+      },
+      {
+        "date": "2026-12-07",
+        "agiBefore2028": 0.574,
+        "polyScore": 57.4
+      },
+      {
+        "date": "2026-12-08",
+        "agiBefore2028": 0.5527,
+        "polyScore": 55.3
+      },
+      {
+        "date": "2026-12-09",
+        "agiBefore2028": 0.546,
+        "polyScore": 54.6
+      },
+      {
+        "date": "2026-12-10",
+        "agiBefore2028": 0.5317,
+        "polyScore": 53.2
+      },
+      {
+        "date": "2026-12-11",
+        "agiBefore2028": 0.535,
+        "polyScore": 53.5
+      },
+      {
+        "date": "2026-12-12",
+        "agiBefore2028": 0.5614,
+        "polyScore": 56.1
+      },
+      {
         "date": "2026-12-13",
-        "agiBefore2028": 0.555,
-        "polyScore": 55.5
+        "agiBefore2028": 0.5517,
+        "polyScore": 55.2
       }
     ]
   },
@@ -29,6 +699,73 @@
       "score": 85,
       "summary": "AI math breakthroughs are outpacing even recent forecasts; ERH proof checks and Astra's uptake nudged it up",
       "url": "https://x.com/tszzl/status/2131971564229021815"
+    }
+  ],
+  "historicalSentiment": [
+    {
+      "date": "2025-12-13",
+      "score": 74,
+      "note": "DeepSeek-V3.2 and GPT-5.2 reasoning wave"
+    },
+    {
+      "date": "2026-01-14",
+      "score": 56,
+      "note": "Winter lull as Polymarket AGI odds fell to 8.5%"
+    },
+    {
+      "date": "2026-03-15",
+      "score": 68,
+      "note": "Claude Opus 4.6 and GPT-5.4 release wave"
+    },
+    {
+      "date": "2026-05-15",
+      "score": 48,
+      "note": "Spring scaling-plateau debate during five-month breakthrough drought"
+    },
+    {
+      "date": "2026-07-10",
+      "score": 52,
+      "note": "Mid-summer capability lull prior to Jacobian conjecture"
+    },
+    {
+      "date": "2026-09-10",
+      "score": 82,
+      "note": "GPT-6 Astra release and Navier-Stokes breakthrough"
+    },
+    {
+      "date": "2026-10-18",
+      "score": 70,
+      "note": "Mid-October pause before late-month breakthroughs"
+    },
+    {
+      "date": "2026-10-27",
+      "score": 84,
+      "note": "Yang-Mills, Kakeya, and Exponential Time Hypothesis proofs"
+    },
+    {
+      "date": "2026-11-06",
+      "score": 44,
+      "note": "Post-midterm AI backlash, regulatory push, and LifeVal slowdown debate"
+    },
+    {
+      "date": "2026-11-12",
+      "score": 48,
+      "note": "Continued post-midterm regulatory jitters prior to GPT-6.2"
+    },
+    {
+      "date": "2026-11-21",
+      "score": 81,
+      "note": "GPT-6.2 Astra, METR Q4 jump, and Riemann hypothesis breakthrough"
+    },
+    {
+      "date": "2026-12-05",
+      "score": 83,
+      "note": "Matrix multiplication and Smooth 4D Poincare breakthroughs"
+    },
+    {
+      "date": "2026-12-12",
+      "score": 84,
+      "note": "GPT-6.3 Astra and OpenAI math proofs (ERH, abc, Schanuel)"
     }
   ],
   "history": [

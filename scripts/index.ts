@@ -23,6 +23,7 @@ function loadExisting(): IndexLive {
       updated: raw.updated ?? etToday(),
       forecasters: raw.forecasters,
       sentiment: raw.sentiment ?? [],
+      historicalSentiment: raw.historicalSentiment ?? [],
       history: raw.history ?? [],
     });
   }
@@ -35,6 +36,7 @@ function loadExisting(): IndexLive {
       history: [],
     },
     sentiment: [],
+    historicalSentiment: [],
     history: [],
   };
 }
@@ -187,6 +189,7 @@ async function main() {
     updated: today,
     forecasters,
     sentiment,
+    historicalSentiment: existing.historicalSentiment,
     history: existing.history,
   });
 

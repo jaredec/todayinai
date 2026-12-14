@@ -34,6 +34,16 @@ export const indexLiveSchema = z.object({
       url: z.url(),
     }),
   ),
+  /** Key 2026 public/X sentiment milestones used only for pre-live Timeline history (never shown as today's live reading). */
+  historicalSentiment: z
+    .array(
+      z.object({
+        date: isoDate,
+        score: z.number().min(0).max(100),
+        note: z.string().min(1),
+      }),
+    )
+    .default([]),
   /** Official daily composite readings recorded from Dec 13, 2026 onward so past days are never retroactively rewritten. */
   history: z
     .array(
@@ -254,12 +264,33 @@ export function buildSingularityIndex(liveOverride?: IndexLive) {
   ];
 
   // Build 1-year timeline:
-  // - Before recorded daily history began, plot the consistent empirical structural trend (breakthroughs, frontier releases, METR, Epoch)
-  //   so there are no artificial discontinuities from newly added daily signals.
-  // - From the first recorded live snapshot onward, use the exact recorded daily composite scores (plus today's live score).
+  // - From the first recorded live snapshot (Dec 13, 2026) onward, use the exact recorded daily 4-signal composite scores.
+  // - Before recorded daily history began, combine the empirical structural trend, historical Polymarket + Metaculus
+  //   forecaster odds, and smoothly interpolated 2026 sentiment milestones.
   const recordedByDate = new Map(live.history.map((h) => [h.date, h.score]));
   recordedByDate.set(isoDay(asOfDay), Math.round(today.score));
   const firstRecordedDay = Math.min(...[...recordedByDate.keys()].map(toDay));
+
+  const sentimentKnots = [
+    ...live.historicalSentiment.map((a) => ({ day: toDay(a.date), score: a.score })),
+    ...live.sentiment.slice(0, 1).map((s) => ({ day: toDay(s.date), score: s.score })),
+  ].sort((a, b) => a.day - b.day);
+
+  function historicalSentimentAt(day: number): number | null {
+    if (!sentimentKnots.length) return null;
+    if (day <= sentimentKnots[0].day) return sentimentKnots[0].score;
+    for (let i = 0; i < sentimentKnots.length - 1; i++) {
+      const a = sentimentKnots[i];
+      const b = sentimentKnots[i + 1];
+      if (day >= a.day && day <= b.day) {
+        if (b.day === a.day) return b.score;
+        const t = (day - a.day) / (b.day - a.day);
+        const eased = 0.5 - 0.5 * Math.cos(Math.PI * t);
+        return a.score + (b.score - a.score) * eased;
+      }
+    }
+    return sentimentKnots[sentimentKnots.length - 1].score;
+  }
 
   const startDay = asOfDay - 365;
   const days: number[] = [];
@@ -275,7 +306,12 @@ export function buildSingularityIndex(liveOverride?: IndexLive) {
     } else if (d >= firstRecordedDay) {
       ptScore = Math.round(evaluateLiveAt(d).score);
     } else {
-      ptScore = Math.round(structuralAt(d).structuralScore);
+      const parts = [structuralAt(d).structuralScore];
+      const fcPt = latestOnOrBefore(live.forecasters.history, d) ?? earliestForecaster;
+      if (fcPt) parts.push((fcPt.polyScore + metaculusScore) / 2);
+      const histSent = historicalSentimentAt(d);
+      if (histSent !== null) parts.push(histSent);
+      ptScore = Math.round(parts.reduce((a, b) => a + b, 0) / parts.length);
     }
     return {
       date: iso,

@@ -177,7 +177,12 @@ function TimelineChart({ points }: { points: TimelinePoint[] }) {
   const iw = W - PAD.left - PAD.right;
   const ih = H - PAD.top - PAD.bottom;
 
-  const xAt = (i: number) => PAD.left + (points.length > 1 ? (i / (points.length - 1)) * iw : iw / 2);
+  const times = points.map((p) => Date.parse(`${p.date}T00:00:00Z`));
+  const tMin = times[0] ?? 0;
+  const tMax = times[times.length - 1] ?? tMin;
+  const tSpan = Math.max(1, tMax - tMin);
+
+  const xAt = (i: number) => PAD.left + (points.length > 1 ? ((times[i] - tMin) / tSpan) * iw : iw / 2);
   const yAt = (v: number) => PAD.top + (1 - v / 100) * ih;
 
   const line = points.map((p, i) => `${i === 0 ? "M" : "L"}${xAt(i).toFixed(1)} ${yAt(p.score).toFixed(1)}`).join(" ");
@@ -190,11 +195,32 @@ function TimelineChart({ points }: { points: TimelinePoint[] }) {
   const onMove = (e: PointerEvent<SVGSVGElement>) => {
     const rect = e.currentTarget.getBoundingClientRect();
     const rx = ((e.clientX - rect.left) / rect.width) * W;
-    const t = Math.max(0, Math.min(1, (rx - PAD.left) / iw));
-    setHover(Math.round(t * (points.length - 1)));
+    const targetT = tMin + Math.max(0, Math.min(1, (rx - PAD.left) / iw)) * tSpan;
+    let best = 0;
+    let bestDist = Infinity;
+    for (let i = 0; i < times.length; i++) {
+      const dist = Math.abs(times[i] - targetT);
+      if (dist < bestDist) {
+        bestDist = dist;
+        best = i;
+      }
+    }
+    setHover(best);
   };
 
-  const tickIdxs = [0, 0.25, 0.5, 0.75, 1].map((t) => Math.round(t * (points.length - 1)));
+  const tickIdxs = [0, 0.25, 0.5, 0.75, 1].map((frac) => {
+    const targetT = tMin + frac * tSpan;
+    let best = 0;
+    let bestDist = Infinity;
+    for (let i = 0; i < times.length; i++) {
+      const dist = Math.abs(times[i] - targetT);
+      if (dist < bestDist) {
+        bestDist = dist;
+        best = i;
+      }
+    }
+    return best;
+  });
 
   return (
     <div className={s.timelineWrap}>
@@ -260,8 +286,8 @@ function TimelineChart({ points }: { points: TimelinePoint[] }) {
         ))}
       </svg>
       <p className={s.timelineNote}>
-        Daily 4-signal readings recorded from Dec 13, 2026; earlier history tracks empirical breakthrough, frontier
-        release, and capability trends.
+        Daily 4-signal readings recorded from Dec 13, 2026; earlier history combines Polymarket AGI odds, empirical
+        capability trends, and key 2026 sentiment milestones.
       </p>
     </div>
   );
