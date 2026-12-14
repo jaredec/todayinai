@@ -419,15 +419,15 @@ a.probRight:hover {
   flex-direction: column;
   align-items: center;
   text-align: center;
-  gap: 12px;
-  margin: 22px 0 36px;
+  gap: 14px;
+  margin: 20px 0 48px;
 }
 
 .viewToggle {
   display: flex;
   gap: 18px;
   align-self: flex-start;
-  margin-bottom: 4px;
+  margin-bottom: 6px;
 }
 
 .viewToggle button {
@@ -449,12 +449,12 @@ a.probRight:hover {
 }
 
 .dialSvg {
-  width: min(600px, 100%);
+  width: min(460px, 100%);
   display: block;
 }
 
 .indexReading {
-  margin: 2px 0 0;
+  margin: 4px 0 0;
   font-size: 18px;
   font-weight: 500;
   line-height: 1.4;
@@ -467,44 +467,54 @@ a.probRight:hover {
 }
 
 .comparisons {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  width: min(400px, 100%);
-  margin: 14px 0 0;
-  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px 32px;
+  width: 100%;
+  margin: 10px 0 0;
+  padding: 16px 20px;
+  background: #f5f4ee;
+  border-radius: 6px;
   list-style: none;
   text-align: left;
 }
 
 .compRow {
-  display: grid;
-  grid-template-columns: 108px 1fr auto;
+  display: flex;
   align-items: baseline;
-  gap: 12px;
-  font-size: 13.5px;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 13px;
   font-variant-numeric: tabular-nums;
 }
 
 .compLabel {
-  color: #7a7973;
+  color: #6f6e69;
+  white-space: nowrap;
+}
+
+.compRight {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
   white-space: nowrap;
 }
 
 .compReading {
+  font-size: 12.5px;
   font-weight: 500;
-  white-space: nowrap;
 }
 
 .compScore {
+  font-size: 14px;
   font-weight: 600;
   color: #161614;
+  min-width: 20px;
   text-align: right;
-  min-width: 24px;
 }
 
 .indexSection {
-  margin: 36px 0 0;
+  margin: 48px 0 0;
 }
 
 .indexHero + .indexSection {
@@ -512,10 +522,10 @@ a.probRight:hover {
 }
 
 .indexHeading {
-  margin: 0 0 14px;
-  font-size: 16px;
+  margin: 0 0 22px;
+  font-size: 17px;
   font-weight: 600;
-  letter-spacing: -0.01em;
+  letter-spacing: -0.015em;
   color: #161614;
 }
 
@@ -580,18 +590,13 @@ a.probRight:hover {
   margin: 0;
   padding: 0;
   list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 36px;
 }
 
 .indicator {
-  padding: 18px 0;
-}
-
-.indicator:first-child {
-  padding-top: 0;
-}
-
-.indicator:last-child {
-  padding-bottom: 0;
+  padding: 0;
 }
 
 .indTop {
@@ -599,13 +604,19 @@ a.probRight:hover {
   align-items: baseline;
   justify-content: space-between;
   gap: 12px;
-  margin-bottom: 5px;
+  margin-bottom: 10px;
+}
+
+.indHoverMeta {
+  font-size: 12px;
+  color: #8a8982;
+  margin-right: 4px;
 }
 
 .indDesc {
-  margin: 0 0 10px;
+  margin: 10px 0 0;
   font-size: 13.5px;
-  line-height: 1.5;
+  line-height: 1.55;
   color: #666560;
 }
 
@@ -862,5 +873,11 @@ a.probRight:hover {
 
   .dialSvg {
     width: 100%;
+  }
+
+  .comparisons {
+    grid-template-columns: 1fr;
+    gap: 10px;
+    padding: 14px 16px;
   }
 }

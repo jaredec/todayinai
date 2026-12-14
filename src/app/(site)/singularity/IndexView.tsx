@@ -1,6 +1,7 @@
 "use client";
 
-import { useState, type PointerEvent } from "react";
+import Link from "next/link";
+import { Fragment, useState, type PointerEvent } from "react";
 import { arcPath, polar } from "@/lib/gauge";
 import { READINGS, readingFor } from "./readings";
 import s from "../day.module.css";
@@ -16,6 +17,15 @@ export type ComparisonItem = {
   label: string;
   dateLabel: string;
   score: number;
+};
+
+export type IndicatorItem = {
+  id: string;
+  name: string;
+  description: string;
+  score: number | null;
+  sources: { label: string; url?: string }[];
+  series: TimelinePoint[];
 };
 
 const CX = 280;
@@ -46,6 +56,7 @@ function roundedNeedlePath(cx: number, cy: number, length: number, frac: number,
   const bry = cy - py * baseHalf;
   return `M${blx.toFixed(1)} ${bly.toFixed(1)} L${tlx.toFixed(1)} ${tly.toFixed(1)} A${tipRadius} ${tipRadius} 0 0 0 ${trx.toFixed(1)} ${try_.toFixed(1)} L${brx.toFixed(1)} ${bry.toFixed(1)} Z`;
 }
+
 /** Closed hollowed-out annular wedge matching each reading's true 0–100 proportion. */
 function wedgePath(from: number, to: number, gap = 0.015) {
   const a1 = Math.PI * (1 - from / 100) - (from === 0 ? 0 : gap / 2);
@@ -70,7 +81,6 @@ function Dial({ score, readingName }: { score: number; readingName: string }) {
         </clipPath>
       </defs>
 
-      {/* Hollowed-out annular wedges in true 0–100 CNN-style proportions (25 / 20 / 10 / 20 / 25) */}
       {READINGS.map((z, i) => {
         const active = z.name === readingName;
         const a1 = Math.PI * (1 - z.from / 100);
@@ -114,11 +124,7 @@ function Dial({ score, readingName }: { score: number; readingName: string }) {
               </>
             ) : (
               <>
-                <path
-                  id={`si-band-${i}`}
-                  d={arcPath(CX, CY, R_MID + 4, a1 - 0.01, a2 + 0.01)}
-                  fill="none"
-                />
+                <path id={`si-band-${i}`} d={arcPath(CX, CY, R_MID + 4, a1 - 0.01, a2 + 0.01)} fill="none" />
                 <text
                   fontSize={narrow ? "10.5" : "12"}
                   fontWeight={active ? 700 : 500}
@@ -135,7 +141,6 @@ function Dial({ score, readingName }: { score: number; readingName: string }) {
         );
       })}
 
-      {/* Clean inner boundary numbers aligned to each band divider */}
       {BOUNDARIES.map((v) => {
         const a = Math.PI * (1 - v / 100);
         const [x, y] = polar(CX, CY, R_NUM, a);
@@ -154,21 +159,11 @@ function Dial({ score, readingName }: { score: number; readingName: string }) {
         );
       })}
 
-      {/* Smooth rounded-tip tapered pointer overlapping onto the active hollowed-out wedge, clipped cleanly at the baseline */}
       <path d={roundedNeedlePath(CX, CY, R_IN + 13, frac, 6.2, 3.1)} fill="#161614" clipPath="url(#si-above-base)" />
 
-      {/* Half-circle center hub sitting seamlessly on the baseline */}
       <path d={halfHubFill} fill="#fcfcfa" />
       <path d={halfHubArc} fill="none" stroke="#d6d4cc" strokeWidth={1.5} />
-      <text
-        x={CX}
-        y={CY - 20}
-        textAnchor="middle"
-        dominantBaseline="central"
-        fontSize="40"
-        fontWeight="700"
-        fill="#161614"
-      >
+      <text x={CX} y={CY - 20} textAnchor="middle" dominantBaseline="central" fontSize="40" fontWeight="700" fill="#161614">
         {Math.round(score)}
       </text>
     </svg>
@@ -244,7 +239,7 @@ function TimelineChart({ points }: { points: TimelinePoint[] }) {
         onPointerMove={onMove}
         onPointerLeave={() => setHover(null)}
       >
-        <rect x={PAD.left} y={yAt(100)} width={iw} height={yAt(80) - yAt(100)} fill="#2b7a4b" fillOpacity="0.06" />
+        <rect x={PAD.left} y={yAt(100)} width={iw} height={yAt(80) - yAt(100)} fill="#2b7a4b" fillOpacity="0.05" />
         {[0, 20, 50, 80, 100].map((v) => (
           <g key={v}>
             <line
@@ -268,14 +263,7 @@ function TimelineChart({ points }: { points: TimelinePoint[] }) {
           Steady
         </text>
         <path d={line} fill="none" stroke="#2b7a4b" strokeWidth={2} strokeLinejoin="round" strokeLinecap="round" />
-        <line
-          x1={xAt(shownIndex)}
-          x2={xAt(shownIndex)}
-          y1={PAD.top}
-          y2={PAD.top + ih}
-          stroke="#c2c0b8"
-          strokeWidth={1}
-        />
+        <line x1={xAt(shownIndex)} x2={xAt(shownIndex)} y1={PAD.top} y2={PAD.top + ih} stroke="#c2c0b8" strokeWidth={1} />
         <circle cx={xAt(shownIndex)} cy={yAt(shown.score)} r={4} fill={shownReading.stroke} stroke="#fcfcfa" strokeWidth={2} />
         {tickIdxs.map((idx, k) => (
           <text
@@ -298,37 +286,32 @@ function TimelineChart({ points }: { points: TimelinePoint[] }) {
   );
 }
 
-export function IndicatorChart({
-  name,
-  points,
-  accent,
-}: {
-  name: string;
-  points: TimelinePoint[];
-  accent: string;
-}) {
+export function IndicatorCard({ ind }: { ind: IndicatorItem }) {
   const [hover, setHover] = useState<number | null>(null);
-  if (points.length < 2) return null;
+  const active = ind.score !== null;
+  const points = ind.series;
+  const hasChart = active && points.length >= 2;
+
+  const shownIdx = hover ?? points.length - 1;
+  const shownPt = hasChart ? points[shownIdx] : null;
+  const displayScore = shownPt ? shownPt.score : active ? Math.round(ind.score!) : null;
+  const displayReading = displayScore !== null ? readingFor(displayScore) : null;
+  const baseReading = active ? readingFor(ind.score!) : null;
 
   const CW = 600;
-  const CH = 132;
-  const CPAD = { top: 10, right: 12, bottom: 22, left: 28 };
+  const CH = 152;
+  const CPAD = { top: 12, right: 10, bottom: 24, left: 28 };
   const iw = CW - CPAD.left - CPAD.right;
   const ih = CH - CPAD.top - CPAD.bottom;
 
   const times = points.map((p) => Date.parse(`${p.date}T00:00:00Z`));
-  const tMin = times[0];
-  const tMax = times[times.length - 1];
+  const tMin = times[0] ?? 0;
+  const tMax = times[times.length - 1] ?? tMin;
   const tSpan = Math.max(1, tMax - tMin);
 
   const xAt = (i: number) => CPAD.left + ((times[i] - tMin) / tSpan) * iw;
   const yAt = (v: number) => CPAD.top + (1 - v / 100) * ih;
-
   const line = points.map((p, i) => `${i === 0 ? "M" : "L"}${xAt(i).toFixed(1)} ${yAt(p.score).toFixed(1)}`).join(" ");
-
-  const shownIdx = hover ?? points.length - 1;
-  const shown = points[shownIdx];
-  const shownReading = readingFor(shown.score);
 
   const onMove = (e: PointerEvent<SVGSVGElement>) => {
     const rect = e.currentTarget.getBoundingClientRect();
@@ -346,19 +329,21 @@ export function IndicatorChart({
     setHover(best);
   };
 
-  const tickIdxs = [0, 0.5, 1].map((frac) => {
-    const targetT = tMin + frac * tSpan;
-    let best = 0;
-    let bestDist = Infinity;
-    for (let i = 0; i < times.length; i++) {
-      const dist = Math.abs(times[i] - targetT);
-      if (dist < bestDist) {
-        bestDist = dist;
-        best = i;
-      }
-    }
-    return best;
-  });
+  const tickIdxs = hasChart
+    ? [0, 0.5, 1].map((frac) => {
+        const targetT = tMin + frac * tSpan;
+        let best = 0;
+        let bestDist = Infinity;
+        for (let i = 0; i < times.length; i++) {
+          const dist = Math.abs(times[i] - targetT);
+          if (dist < bestDist) {
+            bestDist = dist;
+            best = i;
+          }
+        }
+        return best;
+      })
+    : [];
 
   const shortTick = (label: string) => {
     const spanDays = tSpan / 86_400_000;
@@ -366,66 +351,113 @@ export function IndicatorChart({
   };
 
   return (
-    <div className={s.indChartWrap}>
-      <div className={s.indChartMeta}>
-        <span>
-          <b style={{ color: shownReading.stroke }}>{shown.score}</b>
-          {shown.detail ? ` · ${shown.detail}` : ` · ${shownReading.name}`}
+    <li className={s.indicator} data-pending={!active || undefined}>
+      <div className={s.indTop}>
+        <span className={s.indName}>{ind.name}</span>
+        <span className={s.indRight}>
+          {hover !== null && shownPt && (
+            <span className={s.indHoverMeta}>
+              {shownPt.label.replace(/, \d{4}$/, "")}
+              {shownPt.detail ? ` · ${shownPt.detail}` : ""}
+            </span>
+          )}
+          {displayReading && displayScore !== null ? (
+            <>
+              <span className={s.indReading} style={{ color: displayReading.stroke }}>
+                {displayReading.name}
+              </span>
+              <span className={s.indScore}>{displayScore}</span>
+            </>
+          ) : (
+            <>
+              <span className={s.indPending}>Pending</span>
+              <span className={s.indScore}>—</span>
+            </>
+          )}
         </span>
-        <span className={s.indChartDate}>{shown.label}</span>
       </div>
-      <svg
-        className={s.indChartSvg}
-        viewBox={`0 0 ${CW} ${CH}`}
-        role="img"
-        aria-label={`${name} historical chart`}
-        onPointerMove={onMove}
-        onPointerLeave={() => setHover(null)}
-      >
-        {[0, 50, 80, 100].map((v) => (
-          <g key={v}>
-            <line
-              x1={CPAD.left}
-              x2={CW - CPAD.right}
-              y1={yAt(v)}
-              y2={yAt(v)}
-              stroke={v === 50 || v === 80 ? "#dedcd4" : "#f0efe9"}
-              strokeDasharray={v === 50 || v === 80 ? "3 3" : undefined}
-              strokeWidth={1}
-            />
-            {v !== 80 && (
-              <text x={CPAD.left - 6} y={yAt(v) + 3} textAnchor="end" fontSize="9.5" fill="#9a9890">
+
+      {hasChart && baseReading && (
+        <svg
+          className={s.indChartSvg}
+          viewBox={`0 0 ${CW} ${CH}`}
+          role="img"
+          aria-label={`${ind.name} historical chart`}
+          onPointerMove={onMove}
+          onPointerLeave={() => setHover(null)}
+        >
+          {[0, 50, 100].map((v) => (
+            <g key={v}>
+              <line
+                x1={CPAD.left}
+                x2={CW - CPAD.right}
+                y1={yAt(v)}
+                y2={yAt(v)}
+                stroke={v === 50 ? "#dedcd4" : "#f0efe9"}
+                strokeDasharray={v === 50 ? "3 3" : undefined}
+                strokeWidth={1}
+              />
+              <text x={CPAD.left - 6} y={yAt(v) + 3.5} textAnchor="end" fontSize="10.5" fill="#9a9890">
                 {v}
               </text>
-            )}
-          </g>
-        ))}
-        <path d={line} fill="none" stroke={accent} strokeWidth={1.75} strokeLinejoin="round" strokeLinecap="round" />
-        {hover !== null && (
-          <line
-            x1={xAt(shownIdx)}
-            x2={xAt(shownIdx)}
-            y1={CPAD.top}
-            y2={CPAD.top + ih}
-            stroke="#c8c6be"
-            strokeWidth={1}
+            </g>
+          ))}
+          <path d={line} fill="none" stroke={baseReading.stroke} strokeWidth={2} strokeLinejoin="round" strokeLinecap="round" />
+          {hover !== null && (
+            <line
+              x1={xAt(shownIdx)}
+              x2={xAt(shownIdx)}
+              y1={CPAD.top}
+              y2={CPAD.top + ih}
+              stroke="#c8c6be"
+              strokeWidth={1}
+            />
+          )}
+          <circle
+            cx={xAt(shownIdx)}
+            cy={yAt(points[shownIdx].score)}
+            r={3.5}
+            fill={(displayReading ?? baseReading).stroke}
+            stroke="#fcfcfa"
+            strokeWidth={1.8}
           />
-        )}
-        <circle cx={xAt(shownIdx)} cy={yAt(shown.score)} r={3.5} fill={shownReading.stroke} stroke="#fcfcfa" strokeWidth={1.8} />
-        {tickIdxs.map((idx, k) => (
-          <text
-            key={k}
-            x={xAt(idx)}
-            y={CH - 5}
-            textAnchor={k === 0 ? "start" : k === tickIdxs.length - 1 ? "end" : "middle"}
-            fontSize="9.5"
-            fill="#9a9890"
-          >
-            {shortTick(points[idx].label)}
-          </text>
-        ))}
-      </svg>
-    </div>
+          {tickIdxs.map((idx, k) => (
+            <text
+              key={k}
+              x={xAt(idx)}
+              y={CH - 5}
+              textAnchor={k === 0 ? "start" : k === tickIdxs.length - 1 ? "end" : "middle"}
+              fontSize="10.5"
+              fill="#9a9890"
+            >
+              {shortTick(points[idx].label)}
+            </text>
+          ))}
+        </svg>
+      )}
+
+      <p className={s.indDesc}>
+        {ind.description}{" "}
+        <span className={s.indSources}>
+          (
+          {ind.sources.map((src, idx) => (
+            <Fragment key={src.label}>
+              {idx > 0 && " · "}
+              {src.url?.startsWith("http") ? (
+                <a href={src.url} target="_blank" rel="noopener noreferrer">
+                  {src.label}
+                </a>
+              ) : src.url ? (
+                <Link href={src.url}>{src.label}</Link>
+              ) : (
+                <span>{src.label}</span>
+              )}
+            </Fragment>
+          ))}
+          )
+        </span>
+      </p>
+    </li>
   );
 }
 
@@ -444,20 +476,10 @@ export function IndexView({
   return (
     <section className={s.indexHero}>
       <div className={s.viewToggle} role="tablist" aria-label="Index view">
-        <button
-          type="button"
-          role="tab"
-          aria-selected={view === "overview"}
-          onClick={() => setView("overview")}
-        >
+        <button type="button" role="tab" aria-selected={view === "overview"} onClick={() => setView("overview")}>
           Overview
         </button>
-        <button
-          type="button"
-          role="tab"
-          aria-selected={view === "timeline"}
-          onClick={() => setView("timeline")}
-        >
+        <button type="button" role="tab" aria-selected={view === "timeline"} onClick={() => setView("timeline")}>
           Timeline
         </button>
       </div>
@@ -476,10 +498,12 @@ export function IndexView({
               return (
                 <li key={c.label} className={s.compRow}>
                   <span className={s.compLabel}>{c.label}</span>
-                  <span className={s.compReading} style={{ color: r.stroke }}>
-                    {r.name}
+                  <span className={s.compRight}>
+                    <span className={s.compReading} style={{ color: r.stroke }}>
+                      {r.name}
+                    </span>
+                    <span className={s.compScore}>{c.score}</span>
                   </span>
-                  <span className={s.compScore}>{c.score}</span>
                 </li>
               );
             })}
