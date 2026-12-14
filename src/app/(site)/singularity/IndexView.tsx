@@ -299,8 +299,8 @@ export function IndicatorCard({ ind }: { ind: IndicatorItem }) {
   const baseReading = active ? readingFor(ind.score!) : null;
 
   const CW = 600;
-  const CH = 152;
-  const CPAD = { top: 12, right: 10, bottom: 24, left: 28 };
+  const CH = 176;
+  const CPAD = { top: 14, right: 10, bottom: 28, left: 34 };
   const iw = CW - CPAD.left - CPAD.right;
   const ih = CH - CPAD.top - CPAD.bottom;
 
@@ -398,12 +398,12 @@ export function IndicatorCard({ ind }: { ind: IndicatorItem }) {
                   strokeDasharray={v === 50 ? "3 3" : undefined}
                   strokeWidth={1}
                 />
-                <text x={CPAD.left - 6} y={yAt(v) + 3.5} textAnchor="end" fontSize="11" fill="#9a9890">
+                <text x={CPAD.left - 8} y={yAt(v) + 4.5} textAnchor="end" fontSize="14" fill="#8a8982">
                   {v}
                 </text>
               </g>
             ))}
-            <path d={line} fill="none" stroke={baseReading.stroke} strokeWidth={2.1} strokeLinejoin="round" strokeLinecap="round" />
+            <path d={line} fill="none" stroke={baseReading.stroke} strokeWidth={2.5} strokeLinejoin="round" strokeLinecap="round" />
             {hover !== null && (
               <line
                 x1={xAt(shownIdx)}
@@ -411,25 +411,25 @@ export function IndicatorCard({ ind }: { ind: IndicatorItem }) {
                 y1={CPAD.top}
                 y2={CPAD.top + ih}
                 stroke="#c8c6be"
-                strokeWidth={1}
+                strokeWidth={1.2}
               />
             )}
             <circle
               cx={xAt(shownIdx)}
               cy={yAt(points[shownIdx].score)}
-              r={3.8}
+              r={4.5}
               fill={(displayReading ?? baseReading).stroke}
               stroke="#fcfcfa"
-              strokeWidth={1.8}
+              strokeWidth={2}
             />
             {tickIdxs.map((idx, k) => (
               <text
                 key={k}
                 x={xAt(idx)}
-                y={CH - 5}
+                y={CH - 6}
                 textAnchor={k === 0 ? "start" : k === tickIdxs.length - 1 ? "end" : "middle"}
-                fontSize="11"
-                fill="#9a9890"
+                fontSize="14"
+                fill="#8a8982"
               >
                 {shortTick(points[idx].label)}
               </text>

@@ -5,16 +5,6 @@
   margin: 0 auto;
 }
 
-.indexPage {
-  width: min(900px, calc(100% - 48px));
-  margin: 0 auto;
-}
-
-:global(body:has([data-wide="true"])) .header,
-:global(body:has([data-wide="true"])) .footer {
-  width: min(900px, calc(100% - 48px));
-}
-
 .header {
   padding-top: 44px;
 }
@@ -433,8 +423,8 @@ a.probRight:hover {
 
 .heroGrid {
   display: grid;
-  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
-  gap: 28px 44px;
+  grid-template-columns: minmax(0, 1.28fr) minmax(0, 1fr);
+  gap: 20px 24px;
   align-items: center;
   width: 100%;
 }
@@ -444,7 +434,7 @@ a.probRight:hover {
   flex-direction: column;
   align-items: center;
   text-align: center;
-  gap: 10px;
+  gap: 8px;
 }
 
 .viewToggle {
@@ -473,13 +463,13 @@ a.probRight:hover {
 }
 
 .dialSvg {
-  width: min(460px, 100%);
+  width: min(360px, 100%);
   display: block;
 }
 
 .indexReading {
-  margin: 4px 0 0;
-  font-size: 18px;
+  margin: 2px 0 0;
+  font-size: 15.5px;
   font-weight: 500;
   line-height: 1.4;
   letter-spacing: -0.01em;
@@ -493,10 +483,10 @@ a.probRight:hover {
 .comparisons {
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 11px;
   width: 100%;
   margin: 0;
-  padding: 20px 22px;
+  padding: 15px 16px;
   background: #f5f4ee;
   border-radius: 6px;
   list-style: none;
@@ -507,8 +497,8 @@ a.probRight:hover {
   display: flex;
   align-items: baseline;
   justify-content: space-between;
-  gap: 12px;
-  font-size: 13.5px;
+  gap: 8px;
+  font-size: 12px;
   font-variant-numeric: tabular-nums;
 }
 
@@ -520,20 +510,20 @@ a.probRight:hover {
 .compRight {
   display: flex;
   align-items: baseline;
-  gap: 10px;
+  gap: 7px;
   white-space: nowrap;
 }
 
 .compReading {
-  font-size: 13px;
+  font-size: 11.5px;
   font-weight: 500;
 }
 
 .compScore {
-  font-size: 15px;
+  font-size: 13.5px;
   font-weight: 600;
   color: #161614;
-  min-width: 22px;
+  min-width: 18px;
   text-align: right;
 }
 
@@ -617,13 +607,13 @@ a.probRight:hover {
   list-style: none;
   display: flex;
   flex-direction: column;
-  gap: 40px;
+  gap: 34px;
 }
 
 .indicator {
   display: grid;
-  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
-  gap: 16px 40px;
+  grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+  gap: 14px 26px;
   align-items: center;
   padding: 0;
 }
@@ -636,20 +626,20 @@ a.probRight:hover {
   display: flex;
   align-items: baseline;
   justify-content: space-between;
-  gap: 12px;
-  margin-bottom: 10px;
+  gap: 8px;
+  margin-bottom: 8px;
 }
 
 .indHoverMeta {
-  font-size: 12px;
+  font-size: 11.5px;
   color: #8a8982;
   margin-right: 4px;
 }
 
 .indDesc {
   margin: 0;
-  font-size: 13.5px;
-  line-height: 1.6;
+  font-size: 12.5px;
+  line-height: 1.55;
   color: #5c5b56;
 }
 
@@ -851,25 +841,26 @@ a.probRight:hover {
   text-underline-offset: 3px;
 }
 
-@media (max-width: 760px) {
+@media (max-width: 640px) {
   .heroGrid,
   .indicator {
     grid-template-columns: 1fr;
-    gap: 18px;
+    gap: 16px;
+  }
+
+  .dialSvg {
+    width: min(400px, 100%);
   }
 
   .comparisons {
-    padding: 16px 18px;
+    padding: 15px 16px;
   }
 }
 
 @media (max-width: 560px) {
   .header,
   .page,
-  .indexPage,
-  .footer,
-  :global(body:has([data-wide="true"])) .header,
-  :global(body:has([data-wide="true"])) .footer {
+  .footer {
     width: calc(100% - 36px);
   }
 
