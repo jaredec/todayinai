@@ -10,7 +10,7 @@ export default function Page() {
   const ordered = [...indicators].sort((a, b) => Number(a.score === null) - Number(b.score === null));
 
   return (
-    <main className={s.page}>
+    <main className={s.indexPage} data-wide="true">
       <IndexView score={score} points={timeline} comparisons={comparisons} />
 
       <section className={s.indexSection} aria-labelledby="si-indicators-heading">

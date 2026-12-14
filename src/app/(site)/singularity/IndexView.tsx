@@ -352,89 +352,91 @@ export function IndicatorCard({ ind }: { ind: IndicatorItem }) {
 
   return (
     <li className={s.indicator} data-pending={!active || undefined}>
-      <div className={s.indTop}>
-        <span className={s.indName}>{ind.name}</span>
-        <span className={s.indRight}>
-          {hover !== null && shownPt && (
-            <span className={s.indHoverMeta}>
-              {shownPt.label.replace(/, \d{4}$/, "")}
-              {shownPt.detail ? ` · ${shownPt.detail}` : ""}
-            </span>
-          )}
-          {displayReading && displayScore !== null ? (
-            <>
-              <span className={s.indReading} style={{ color: displayReading.stroke }}>
-                {displayReading.name}
+      <div className={s.indMain}>
+        <div className={s.indTop}>
+          <span className={s.indName}>{ind.name}</span>
+          <span className={s.indRight}>
+            {hover !== null && shownPt && (
+              <span className={s.indHoverMeta}>
+                {shownPt.label.replace(/, \d{4}$/, "")}
+                {shownPt.detail ? ` · ${shownPt.detail}` : ""}
               </span>
-              <span className={s.indScore}>{displayScore}</span>
-            </>
-          ) : (
-            <>
-              <span className={s.indPending}>Pending</span>
-              <span className={s.indScore}>—</span>
-            </>
-          )}
-        </span>
-      </div>
+            )}
+            {displayReading && displayScore !== null ? (
+              <>
+                <span className={s.indReading} style={{ color: displayReading.stroke }}>
+                  {displayReading.name}
+                </span>
+                <span className={s.indScore}>{displayScore}</span>
+              </>
+            ) : (
+              <>
+                <span className={s.indPending}>Pending</span>
+                <span className={s.indScore}>—</span>
+              </>
+            )}
+          </span>
+        </div>
 
-      {hasChart && baseReading && (
-        <svg
-          className={s.indChartSvg}
-          viewBox={`0 0 ${CW} ${CH}`}
-          role="img"
-          aria-label={`${ind.name} historical chart`}
-          onPointerMove={onMove}
-          onPointerLeave={() => setHover(null)}
-        >
-          {[0, 50, 100].map((v) => (
-            <g key={v}>
+        {hasChart && baseReading && (
+          <svg
+            className={s.indChartSvg}
+            viewBox={`0 0 ${CW} ${CH}`}
+            role="img"
+            aria-label={`${ind.name} historical chart`}
+            onPointerMove={onMove}
+            onPointerLeave={() => setHover(null)}
+          >
+            {[0, 50, 100].map((v) => (
+              <g key={v}>
+                <line
+                  x1={CPAD.left}
+                  x2={CW - CPAD.right}
+                  y1={yAt(v)}
+                  y2={yAt(v)}
+                  stroke={v === 50 ? "#dedcd4" : "#f0efe9"}
+                  strokeDasharray={v === 50 ? "3 3" : undefined}
+                  strokeWidth={1}
+                />
+                <text x={CPAD.left - 6} y={yAt(v) + 3.5} textAnchor="end" fontSize="11" fill="#9a9890">
+                  {v}
+                </text>
+              </g>
+            ))}
+            <path d={line} fill="none" stroke={baseReading.stroke} strokeWidth={2.1} strokeLinejoin="round" strokeLinecap="round" />
+            {hover !== null && (
               <line
-                x1={CPAD.left}
-                x2={CW - CPAD.right}
-                y1={yAt(v)}
-                y2={yAt(v)}
-                stroke={v === 50 ? "#dedcd4" : "#f0efe9"}
-                strokeDasharray={v === 50 ? "3 3" : undefined}
+                x1={xAt(shownIdx)}
+                x2={xAt(shownIdx)}
+                y1={CPAD.top}
+                y2={CPAD.top + ih}
+                stroke="#c8c6be"
                 strokeWidth={1}
               />
-              <text x={CPAD.left - 6} y={yAt(v) + 3.5} textAnchor="end" fontSize="10.5" fill="#9a9890">
-                {v}
-              </text>
-            </g>
-          ))}
-          <path d={line} fill="none" stroke={baseReading.stroke} strokeWidth={2} strokeLinejoin="round" strokeLinecap="round" />
-          {hover !== null && (
-            <line
-              x1={xAt(shownIdx)}
-              x2={xAt(shownIdx)}
-              y1={CPAD.top}
-              y2={CPAD.top + ih}
-              stroke="#c8c6be"
-              strokeWidth={1}
+            )}
+            <circle
+              cx={xAt(shownIdx)}
+              cy={yAt(points[shownIdx].score)}
+              r={3.8}
+              fill={(displayReading ?? baseReading).stroke}
+              stroke="#fcfcfa"
+              strokeWidth={1.8}
             />
-          )}
-          <circle
-            cx={xAt(shownIdx)}
-            cy={yAt(points[shownIdx].score)}
-            r={3.5}
-            fill={(displayReading ?? baseReading).stroke}
-            stroke="#fcfcfa"
-            strokeWidth={1.8}
-          />
-          {tickIdxs.map((idx, k) => (
-            <text
-              key={k}
-              x={xAt(idx)}
-              y={CH - 5}
-              textAnchor={k === 0 ? "start" : k === tickIdxs.length - 1 ? "end" : "middle"}
-              fontSize="10.5"
-              fill="#9a9890"
-            >
-              {shortTick(points[idx].label)}
-            </text>
-          ))}
-        </svg>
-      )}
+            {tickIdxs.map((idx, k) => (
+              <text
+                key={k}
+                x={xAt(idx)}
+                y={CH - 5}
+                textAnchor={k === 0 ? "start" : k === tickIdxs.length - 1 ? "end" : "middle"}
+                fontSize="11"
+                fill="#9a9890"
+              >
+                {shortTick(points[idx].label)}
+              </text>
+            ))}
+          </svg>
+        )}
+      </div>
 
       <p className={s.indDesc}>
         {ind.description}{" "}
@@ -485,13 +487,15 @@ export function IndexView({
       </div>
 
       {view === "overview" ? (
-        <>
-          <Dial score={score} readingName={reading.name} />
-          <p className={s.indexReading}>
-            {reading.headline.before}
-            <b style={{ color: reading.stroke }}>{reading.headline.accent}</b>
-            {reading.headline.after}
-          </p>
+        <div className={s.heroGrid}>
+          <div className={s.heroDial}>
+            <Dial score={score} readingName={reading.name} />
+            <p className={s.indexReading}>
+              {reading.headline.before}
+              <b style={{ color: reading.stroke }}>{reading.headline.accent}</b>
+              {reading.headline.after}
+            </p>
+          </div>
           <ul className={s.comparisons} aria-label="Historical Singularity Index comparisons">
             {comparisons.map((c) => {
               const r = readingFor(c.score);
@@ -508,7 +512,7 @@ export function IndexView({
               );
             })}
           </ul>
-        </>
+        </div>
       ) : (
         <TimelineChart points={points} />
       )}

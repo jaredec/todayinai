@@ -5,6 +5,16 @@
   margin: 0 auto;
 }
 
+.indexPage {
+  width: min(900px, calc(100% - 48px));
+  margin: 0 auto;
+}
+
+:global(body:has([data-wide="true"])) .header,
+:global(body:has([data-wide="true"])) .footer {
+  width: min(900px, calc(100% - 48px));
+}
+
 .header {
   padding-top: 44px;
 }
@@ -417,17 +427,31 @@ a.probRight:hover {
 .indexHero {
   display: flex;
   flex-direction: column;
+  gap: 14px;
+  margin: 22px 0 52px;
+}
+
+.heroGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  gap: 28px 44px;
+  align-items: center;
+  width: 100%;
+}
+
+.heroDial {
+  display: flex;
+  flex-direction: column;
   align-items: center;
   text-align: center;
-  gap: 14px;
-  margin: 20px 0 48px;
+  gap: 10px;
 }
 
 .viewToggle {
   display: flex;
   gap: 18px;
   align-self: flex-start;
-  margin-bottom: 6px;
+  margin-bottom: 4px;
 }
 
 .viewToggle button {
@@ -467,12 +491,12 @@ a.probRight:hover {
 }
 
 .comparisons {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 10px 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
   width: 100%;
-  margin: 10px 0 0;
-  padding: 16px 20px;
+  margin: 0;
+  padding: 20px 22px;
   background: #f5f4ee;
   border-radius: 6px;
   list-style: none;
@@ -483,8 +507,8 @@ a.probRight:hover {
   display: flex;
   align-items: baseline;
   justify-content: space-between;
-  gap: 10px;
-  font-size: 13px;
+  gap: 12px;
+  font-size: 13.5px;
   font-variant-numeric: tabular-nums;
 }
 
@@ -496,25 +520,25 @@ a.probRight:hover {
 .compRight {
   display: flex;
   align-items: baseline;
-  gap: 8px;
+  gap: 10px;
   white-space: nowrap;
 }
 
 .compReading {
-  font-size: 12.5px;
+  font-size: 13px;
   font-weight: 500;
 }
 
 .compScore {
-  font-size: 14px;
+  font-size: 15px;
   font-weight: 600;
   color: #161614;
-  min-width: 20px;
+  min-width: 22px;
   text-align: right;
 }
 
 .indexSection {
-  margin: 48px 0 0;
+  margin: 52px 0 0;
 }
 
 .indexHero + .indexSection {
@@ -522,7 +546,7 @@ a.probRight:hover {
 }
 
 .indexHeading {
-  margin: 0 0 22px;
+  margin: 0 0 24px;
   font-size: 17px;
   font-weight: 600;
   letter-spacing: -0.015em;
@@ -531,6 +555,7 @@ a.probRight:hover {
 
 .indexProse {
   margin: 0;
+  max-width: 640px;
   font-size: 14px;
   line-height: 1.65;
   color: #5c5b56;
@@ -592,11 +617,19 @@ a.probRight:hover {
   list-style: none;
   display: flex;
   flex-direction: column;
-  gap: 36px;
+  gap: 40px;
 }
 
 .indicator {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  gap: 16px 40px;
+  align-items: center;
   padding: 0;
+}
+
+.indMain {
+  min-width: 0;
 }
 
 .indTop {
@@ -614,10 +647,10 @@ a.probRight:hover {
 }
 
 .indDesc {
-  margin: 10px 0 0;
+  margin: 0;
   font-size: 13.5px;
-  line-height: 1.55;
-  color: #666560;
+  line-height: 1.6;
+  color: #5c5b56;
 }
 
 .indDesc a {
@@ -818,10 +851,25 @@ a.probRight:hover {
   text-underline-offset: 3px;
 }
 
+@media (max-width: 760px) {
+  .heroGrid,
+  .indicator {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .comparisons {
+    padding: 16px 18px;
+  }
+}
+
 @media (max-width: 560px) {
   .header,
   .page,
-  .footer {
+  .indexPage,
+  .footer,
+  :global(body:has([data-wide="true"])) .header,
+  :global(body:has([data-wide="true"])) .footer {
     width: calc(100% - 36px);
   }
 
