@@ -420,9 +420,7 @@ a.probRight:hover {
   align-items: center;
   text-align: center;
   gap: 12px;
-  margin: 22px 0 30px;
-  padding-bottom: 26px;
-  border-bottom: 1px solid #e6e5de;
+  margin: 22px 0 36px;
 }
 
 .viewToggle {
@@ -471,70 +469,46 @@ a.probRight:hover {
 .comparisons {
   display: flex;
   flex-direction: column;
-  gap: 12px;
-  width: min(460px, 100%);
-  margin: 12px 0 0;
-  padding: 18px 0 0;
-  border-top: 1px solid #f0efe9;
+  gap: 8px;
+  width: min(400px, 100%);
+  margin: 14px 0 0;
+  padding: 0;
   list-style: none;
   text-align: left;
 }
 
 .compRow {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-
-.compLeft {
-  display: flex;
-  flex-direction: column;
-  gap: 1px;
-  flex-shrink: 0;
-}
-
-.compLabel {
-  font-size: 12.5px;
-  line-height: 1.3;
-  color: #7a7973;
-}
-
-.compReading {
-  font-size: 14px;
-  font-weight: 600;
-  line-height: 1.3;
-  color: #161614;
-}
-
-.compLeader {
-  flex: 1;
-  min-width: 16px;
-  border-bottom: 1.5px dotted #d8d6ce;
-}
-
-.compBadge {
   display: grid;
-  place-items: center;
-  width: 36px;
-  height: 36px;
-  flex-shrink: 0;
-  border-radius: 999px;
-  border: 1.5px solid;
+  grid-template-columns: 108px 1fr auto;
+  align-items: baseline;
+  gap: 12px;
   font-size: 13.5px;
-  font-weight: 600;
   font-variant-numeric: tabular-nums;
 }
 
+.compLabel {
+  color: #7a7973;
+  white-space: nowrap;
+}
+
+.compReading {
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.compScore {
+  font-weight: 600;
+  color: #161614;
+  text-align: right;
+  min-width: 24px;
+}
+
 .indexSection {
-  margin: 28px 0 0;
-  padding-top: 24px;
-  border-top: 1px solid #e6e5de;
+  margin: 36px 0 0;
 }
 
 .indexHero + .indexSection {
   margin-top: 0;
-  padding-top: 0;
-  border-top: 0;
 }
 
 .indexHeading {
@@ -610,7 +584,6 @@ a.probRight:hover {
 
 .indicator {
   padding: 18px 0;
-  border-bottom: 1px solid #f0efe9;
 }
 
 .indicator:first-child {
@@ -618,7 +591,6 @@ a.probRight:hover {
 }
 
 .indicator:last-child {
-  border-bottom: 0;
   padding-bottom: 0;
 }
 

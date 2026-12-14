@@ -479,17 +479,11 @@ export function IndexView({
               const r = readingFor(c.score);
               return (
                 <li key={c.label} className={s.compRow}>
-                  <div className={s.compLeft}>
-                    <span className={s.compLabel}>{c.label}</span>
-                    <span className={s.compReading}>{r.name}</span>
-                  </div>
-                  <span className={s.compLeader} aria-hidden="true" />
-                  <span
-                    className={s.compBadge}
-                    style={{ background: r.fill, borderColor: r.stroke, color: r.stroke }}
-                  >
-                    {c.score}
+                  <span className={s.compLabel}>{c.label}</span>
+                  <span className={s.compReading} style={{ color: r.stroke }}>
+                    {r.name}
                   </span>
+                  <span className={s.compScore}>{c.score}</span>
                 </li>
               );
             })}
