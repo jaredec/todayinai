@@ -1,25 +1,12 @@
 import Link from "next/link";
 import { Star } from "@/components/Star";
-import { fieldColor, top, type Entry } from "@/lib/log";
+import { MathText } from "@/components/MathText";
+import { creditsFor, fieldColor, top, type Entry } from "@/lib/log";
 import { formatDay, toDay } from "@/lib/metrics";
 import { Picker } from "./Picker";
 import s from "./day.module.css";
 
-const href = (date: string, days: string[]) => (date === days[0] ? "/" : `/day/${date}`);
-
-function creditsFor(e: Entry): { text: string; link?: boolean }[] {
-  if (e.pilot) {
-    return [...(e.model ? [{ text: e.model }] : []), { text: e.pilot, link: true }];
-  }
-  if (e.model) {
-    const orgHead = e.org.toLowerCase().split(" ")[0];
-    if (e.model.toLowerCase().includes(orgHead)) {
-      return [{ text: e.model, link: true }];
-    }
-    return [{ text: e.model }, { text: e.org, link: true }];
-  }
-  return [{ text: e.org, link: true }];
-}
+const href = (date: string) => `/day/${date}`;
 
 /** One day of the log: plain single-paragraph entries with inline field, model, linked person/lab, and claim status. */
 export function Day({ date, days, entries }: { date: string; days: string[]; entries: Entry[] }) {
@@ -32,14 +19,14 @@ export function Day({ date, days, entries }: { date: string; days: string[]; ent
         <h1>{formatDay(toDay(date), { weekday: "long", month: "long", day: "numeric", year: "numeric" })}</h1>
         <nav className={s.step} aria-label="Navigate days">
           {before ? (
-            <Link href={href(before, days)} aria-label="Day before">
+            <Link href={href(before)} aria-label="Day before">
               ‹
             </Link>
           ) : (
             <span aria-hidden="true">‹</span>
           )}
           {after ? (
-            <Link href={href(after, days)} aria-label="Day after">
+            <Link href={href(after)} aria-label="Day after">
               ›
             </Link>
           ) : (
@@ -57,7 +44,10 @@ export function Day({ date, days, entries }: { date: string; days: string[]; ent
                 <span className={s.num}>{idx + 1}.</span>
                 <p>
                   {e.breakthrough && <Star />}
-                  <b>{e.title}.</b> {e.why}{" "}
+                  <b>
+                    <MathText text={e.title} />.
+                  </b>{" "}
+                  <MathText text={e.why} />{" "}
                   <span className={s.meta}>
                     {e.field && (
                       <span className={s.field} style={{ color: fieldColor(e.field) }}>
@@ -85,7 +75,7 @@ export function Day({ date, days, entries }: { date: string; days: string[]; ent
                         <span className={s.sep} aria-hidden="true">
                           ·
                         </span>
-                        <em className={s.claimed}>Claimed, not proven</em>
+                        <em className={s.claimed}>Claimed</em>
                       </span>
                     )}
                   </span>

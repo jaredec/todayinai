@@ -33,8 +33,19 @@ export function loadLog() {
   return { days, entries };
 }
 
-/** Maximum entries a day shows on the page (`posts/queue.json` sets the day's actual threshold up to this cap). */
+/** Maximum entries a day shows on the single-day page (`posts/queue.json` sets the day's actual threshold up to this cap). */
 export const TOP = 10;
+
+/** Default number of highlights per day in the rolling stream on `/`. */
+export const HIGHLIGHTS = 3;
+
+/** All entries for one day: breakthroughs first, then `posts/queue.json` order, then newest first. */
+export function dayEntries(entries: Entry[], date: string) {
+  const day = entries.filter((e) => e.date === date).reverse();
+  const ranking = (queue as Record<string, string[]>)[date] ?? [];
+  const rank = (e: Entry) => (ranking.includes(e.title) ? ranking.indexOf(e.title) : ranking.length + day.indexOf(e));
+  return [...day].sort((a, b) => Number(!!b.breakthrough) - Number(!!a.breakthrough) || rank(a) - rank(b));
+}
 
 /** A day's curated entries: breakthroughs first, then only the titles ranked in posts/queue.json (up to TOP); falls back to newest first if unranked. */
 export function top(entries: Entry[], date: string) {
@@ -43,6 +54,27 @@ export function top(entries: Entry[], date: string) {
   const chosen = ranking.length > 0 ? day.filter((e) => e.breakthrough || ranking.includes(e.title)) : day;
   const rank = (e: Entry) => (ranking.includes(e.title) ? ranking.indexOf(e.title) : ranking.length + day.indexOf(e));
   return chosen.sort((a, b) => Number(!!b.breakthrough) - Number(!!a.breakthrough) || rank(a) - rank(b)).slice(0, TOP);
+}
+
+/** A day's front-page highlights: all breakthroughs plus top-ranked entries up to HIGHLIGHTS. */
+export function highlights(entries: Entry[], date: string) {
+  const ranked = top(entries, date);
+  const btCount = ranked.filter((e) => e.breakthrough).length;
+  return ranked.slice(0, Math.max(HIGHLIGHTS, btCount));
+}
+
+export function creditsFor(e: Entry): { text: string; link?: boolean }[] {
+  if (e.pilot) {
+    return [...(e.model ? [{ text: e.model }] : []), { text: e.pilot, link: true }];
+  }
+  if (e.model) {
+    const orgHead = e.org.toLowerCase().split(" ")[0];
+    if (e.model.toLowerCase().includes(orgHead)) {
+      return [{ text: e.model, link: true }];
+    }
+    return [{ text: e.model }, { text: e.org, link: true }];
+  }
+  return [{ text: e.org, link: true }];
 }
 
 const OTHER_COLORS: Record<string, string> = {

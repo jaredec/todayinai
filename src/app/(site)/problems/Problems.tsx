@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { MathText } from "@/components/MathText";
 import type { Problem } from "@/lib/data";
 import s from "../day.module.css";
 
@@ -69,7 +70,9 @@ export function Problems({ problems }: { problems: Problem[] }) {
           return (
             <li key={p.title} data-settled={isSettled ? "true" : undefined} data-claimed={isClaimed ? "true" : undefined}>
               <span className={s.rank}>{i + 1}.</span>
-              <span className={s.probTitle}>{p.title}</span>
+              <span className={s.probTitle}>
+                <MathText text={p.title} />
+              </span>
               {href ? (
                 <a className={`${s.probRight} ${statusClass}`} href={href} target="_blank" rel="noopener noreferrer">
                   {label}

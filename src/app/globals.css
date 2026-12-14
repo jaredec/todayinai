@@ -25,3 +25,7 @@ button {
 a {
   color: inherit;
 }
+
+.katex {
+  font-size: 1em;
+}

@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { IBM_Plex_Sans } from "next/font/google";
+import "katex/dist/katex.min.css";
 import "./globals.css";
 
 const sans = IBM_Plex_Sans({

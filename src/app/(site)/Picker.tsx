@@ -38,7 +38,7 @@ export function Picker({ days, date }: { days: string[]; date: string }) {
           date={date}
           setDate={(d) => {
             setOpen(false);
-            router.push(d === days[0] ? "/" : `/day/${d}`);
+            router.push(`/day/${d}`);
           }}
         />
       )}
