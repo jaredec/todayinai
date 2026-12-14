@@ -93,6 +93,7 @@
     "Spanning tree polytope"
   ],
   "2026-12-10": [
+    "Brain Perception Decoder",
     "AlphaFold Kinome",
     "CryoAnalysisBench",
     "Clifford+T T-count bounds",
@@ -111,16 +112,15 @@
     "The abc conjecture",
     "Schanuel's conjecture",
     "Bang's plank conjecture",
-    "RSCode",
     "Skolem problem for recurrences of any order",
     "Strassen's direct sum conjecture over F₂"
   ],
   "2026-12-13": [
     "Krzyż coefficient conjecture",
-    "\"Beat It\" guitar physics simulation",
-    "1848 Cincinnati path tracer",
     "Erdős problem 967, finite case",
     "Ruzsa's question on four-term progressions",
-    "Relativized weak pigeonhole principle"
+    "Relativized weak pigeonhole principle",
+    "Collatz convergence density",
+    "Erdős problem 364, strong form"
   ]
 }
