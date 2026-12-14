@@ -68,6 +68,18 @@
   "forces": {
     "up": [
       {
+        "text": "OpenAI pretraining loss falling 4× to 10× faster since early 2026",
+        "source": "Anthropic / METR",
+        "url": "https://www.anthropic.com/research/measuring-capabilities-pacing-frontier",
+        "date": "2026-12-04"
+      },
+      {
+        "text": "most 2026 frontier Claude models trained under 1e26 FLOPs as algorithmic gains dominate",
+        "source": "Anthropic",
+        "url": "https://www.anthropic.com/research/measuring-capabilities-pacing-frontier",
+        "date": "2026-12-04"
+      },
+      {
         "text": "coding-agent use by OpenAI researchers doubling about every month",
         "source": "Epoch AI",
         "url": "https://epoch.ai/data-insights/openai-coding-agent-spending",

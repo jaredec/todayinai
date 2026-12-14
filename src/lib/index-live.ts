@@ -61,12 +61,27 @@ export const loadIndexLive = (): IndexLive => indexLiveSchema.parse(raw);
 
 export const clampScore = (v: number) => Math.max(0, Math.min(100, v));
 
+export type IndexSeriesPoint = {
+  date: string;
+  label: string;
+  score: number;
+  detail?: string;
+};
+
 export type IndexIndicator = {
   id: "sentiment" | "daily" | "forecasters" | "structural";
   name: string;
+  description: string;
   score: number | null;
   stat: string;
   sources: { label: string; url?: string }[];
+  series: IndexSeriesPoint[];
+};
+
+export type IndexComparison = {
+  label: string;
+  dateLabel: string;
+  score: number;
 };
 
 export type IndexTimelinePoint = {
@@ -209,67 +224,16 @@ export function buildSingularityIndex(liveOverride?: IndexLive) {
 
   const today = evaluateLiveAt(asOfDay);
 
-  const indicators: IndexIndicator[] = [
-    {
-      id: "sentiment",
-      name: "X consensus",
-      score: today.sentimentPt ? today.sentimentPt.score : null,
-      stat: today.sentimentPt
-        ? `${today.sentimentPt.summary} (${formatDay(toDay(today.sentimentPt.date), { month: "short", day: "numeric" })})`
-        : "Awaiting first daily Grok Bot sentiment reading",
-      sources: [
-        today.sentimentPt
-          ? { label: "X via Grok Bot", url: today.sentimentPt.url }
-          : { label: "X via Grok Bot" },
-      ],
-    },
-    {
-      id: "daily",
-      name: "Daily research pace",
-      score: today.dailyPace ? today.dailyPace.score : null,
-      stat: today.dailyPace
-        ? `${today.dailyPace.recentRate.toFixed(1)} weighted results/day this week · baseline ${today.dailyPace.baselineRate.toFixed(1)}/day`
-        : "Collecting daily log baseline",
-      sources: [{ label: "Today in AI", url: "/" }],
-    },
-    {
-      id: "forecasters",
-      name: "Forecasters",
-      score: today.forecastersScore,
-      stat: today.forecasterPt
-        ? `${Math.round(today.forecasterPt.agiBefore2028 * 100)}% AGI before 2028 (Polymarket) · ${month(mcNow.median)} (Metaculus)`
-        : `AGI ${month(mcNow.median)} · was ${month(mcBefore.median)}`,
-      sources: [
-        { label: "Polymarket", url: live.forecasters.url },
-        { label: takeoff.metaculus.source, url: takeoff.metaculus.url },
-      ],
-    },
-    {
-      id: "structural",
-      name: "Long-term trend",
-      score: today.structuralScore,
-      stat: [
-        `METR ${takeoff.metr.doublingDays}d`,
-        `Epoch +${takeoff.epoch.perYear}/yr`,
-        today.bg.recent ? `Breakthroughs ${formatInterval(today.bg.recent)}` : null,
-        today.rg.recent ? `Releases ${formatInterval(today.rg.recent)}` : null,
-      ]
-        .filter(Boolean)
-        .join(" · "),
-      sources: [
-        { label: takeoff.metr.source, url: takeoff.metr.url },
-        { label: takeoff.epoch.source, url: takeoff.epoch.url },
-      ],
-    },
-  ];
-
-  // Build 1-year timeline:
+  // Build 1-year timeline and per-indicator series:
   // - From the first recorded live snapshot (Dec 13, 2026) onward, use the exact recorded daily 4-signal composite scores.
   // - Before recorded daily history began, combine the empirical structural trend, historical Polymarket + Metaculus
   //   forecaster odds, and smoothly interpolated 2026 sentiment milestones.
   const recordedByDate = new Map(live.history.map((h) => [h.date, h.score]));
   recordedByDate.set(isoDay(asOfDay), Math.round(today.score));
   const firstRecordedDay = Math.min(...[...recordedByDate.keys()].map(toDay));
+  const firstLiveSentimentDay = live.sentiment.length
+    ? Math.min(...live.sentiment.map((s) => toDay(s.date)))
+    : Infinity;
 
   const sentimentKnots = [
     ...live.historicalSentiment.map((a) => ({ day: toDay(a.date), score: a.score })),
@@ -292,39 +256,184 @@ export function buildSingularityIndex(liveOverride?: IndexLive) {
     return sentimentKnots[sentimentKnots.length - 1].score;
   }
 
+  function compositeScoreAt(d: number): number {
+    const iso = isoDay(d);
+    const recorded = recordedByDate.get(iso);
+    if (recorded !== undefined) return Math.round(recorded);
+    if (d >= firstRecordedDay) return Math.round(evaluateLiveAt(d).score);
+    const parts = [structuralAt(d).structuralScore];
+    const fcPt = latestOnOrBefore(live.forecasters.history, d) ?? earliestForecaster;
+    if (fcPt) parts.push((fcPt.polyScore + metaculusScore) / 2);
+    const histSent = historicalSentimentAt(d);
+    if (histSent !== null) parts.push(histSent);
+    return Math.round(parts.reduce((a, b) => a + b, 0) / parts.length);
+  }
+
   const startDay = asOfDay - 365;
   const days: number[] = [];
   for (let d = startDay; d < asOfDay - 30; d += 3) days.push(d);
   for (let d = asOfDay - 30; d <= asOfDay; d++) days.push(d);
 
-  const timeline: IndexTimelinePoint[] = days.map((d) => {
-    const iso = isoDay(d);
-    const recorded = recordedByDate.get(iso);
-    let ptScore: number;
-    if (recorded !== undefined) {
-      ptScore = Math.round(recorded);
-    } else if (d >= firstRecordedDay) {
-      ptScore = Math.round(evaluateLiveAt(d).score);
-    } else {
-      const parts = [structuralAt(d).structuralScore];
-      const fcPt = latestOnOrBefore(live.forecasters.history, d) ?? earliestForecaster;
-      if (fcPt) parts.push((fcPt.polyScore + metaculusScore) / 2);
-      const histSent = historicalSentimentAt(d);
-      if (histSent !== null) parts.push(histSent);
-      ptScore = Math.round(parts.reduce((a, b) => a + b, 0) / parts.length);
-    }
-    return {
-      date: iso,
+  const timeline: IndexTimelinePoint[] = days.map((d) => ({
+    date: isoDay(d),
+    label: formatDay(d, { month: "short", day: "numeric", year: "numeric" }),
+    score: compositeScoreAt(d),
+  }));
+
+  const comparisons: IndexComparison[] = [
+    { label: "Previous day", day: asOfDay - 1 },
+    { label: "1 week ago", day: asOfDay - 7 },
+    { label: "1 month ago", day: asOfDay - 30 },
+    { label: "1 year ago", day: asOfDay - 365 },
+  ].map(({ label, day }) => ({
+    label,
+    dateLabel: formatDay(day, { month: "short", day: "numeric", year: day <= asOfDay - 180 ? "numeric" : undefined }),
+    score: compositeScoreAt(day),
+  }));
+
+  // Per-indicator series for CNN-style mini line charts
+  const sentimentSeries: IndexSeriesPoint[] = [];
+  for (const d of days) {
+    const livePt = d >= firstLiveSentimentDay ? latestOnOrBefore(live.sentiment, d, 7) : null;
+    const score = livePt ? livePt.score : historicalSentimentAt(d);
+    if (score === null) continue;
+    sentimentSeries.push({
+      date: isoDay(d),
       label: formatDay(d, { month: "short", day: "numeric", year: "numeric" }),
-      score: ptScore,
+      score: Math.round(score),
+    });
+  }
+
+  const dailySeries: IndexSeriesPoint[] = [];
+  if (Number.isFinite(dailyMinDay) && today.dailyPace) {
+    const fallbackBase = today.dailyPace.baselineRate;
+    const dailyStart = Math.max(startDay, dailyMinDay + 6);
+    for (let d = dailyStart; d <= asOfDay; d++) {
+      const pace = dailyPaceAt(dailyMap, dailyMinDay, d);
+      if (pace) {
+        dailySeries.push({
+          date: isoDay(d),
+          label: formatDay(d, { month: "short", day: "numeric", year: "numeric" }),
+          score: Math.round(pace.score),
+          detail: `${pace.recentRate.toFixed(1)} results/day`,
+        });
+      } else {
+        let wSum = 0;
+        let valSum = 0;
+        for (let k = 0; k < 7; k++) {
+          const w = 0.5 ** (k / 3.5);
+          wSum += w;
+          valSum += (dailyMap.get(d - k) ?? 0) * w;
+        }
+        const rate = valSum / wSum;
+        dailySeries.push({
+          date: isoDay(d),
+          label: formatDay(d, { month: "short", day: "numeric", year: "numeric" }),
+          score: Math.round(scoreFor(rate / fallbackBase)),
+          detail: `${rate.toFixed(1)} results/day`,
+        });
+      }
+    }
+  }
+
+  const forecastersSeries: IndexSeriesPoint[] = days.map((d) => {
+    const fcPt = latestOnOrBefore(live.forecasters.history, d) ?? earliestForecaster;
+    const sc = fcPt ? (fcPt.polyScore + metaculusScore) / 2 : metaculusScore;
+    return {
+      date: isoDay(d),
+      label: formatDay(d, { month: "short", day: "numeric", year: "numeric" }),
+      score: Math.round(sc),
+      detail: fcPt ? `${Math.round(fcPt.agiBefore2028 * 100)}% AGI <2028` : undefined,
     };
   });
+
+  const structuralSeries: IndexSeriesPoint[] = days.map((d) => {
+    const st = structuralAt(d);
+    const parts = [
+      st.bg.recent ? `Breakthroughs ${formatInterval(st.bg.recent)}` : null,
+      st.rg.recent ? `Releases ${formatInterval(st.rg.recent)}` : null,
+    ].filter(Boolean);
+    return {
+      date: isoDay(d),
+      label: formatDay(d, { month: "short", day: "numeric", year: "numeric" }),
+      score: Math.round(st.structuralScore),
+      detail: parts.length ? parts.join(" · ") : undefined,
+    };
+  });
+
+  const indicators: IndexIndicator[] = [
+    {
+      id: "sentiment",
+      name: "X consensus",
+      description:
+        "Daily sentiment among AI researchers, labs, and builders on X on whether progress is accelerating or slowing.",
+      score: today.sentimentPt ? today.sentimentPt.score : null,
+      stat: today.sentimentPt
+        ? `${today.sentimentPt.summary} (${formatDay(toDay(today.sentimentPt.date), { month: "short", day: "numeric" })})`
+        : "Awaiting first daily Grok Bot sentiment reading",
+      sources: [
+        today.sentimentPt
+          ? { label: "X via Grok Bot", url: today.sentimentPt.url }
+          : { label: "X via Grok Bot" },
+      ],
+      series: sentimentSeries,
+    },
+    {
+      id: "daily",
+      name: "Daily research pace",
+      description:
+        "Rolling 7-day pace of verified AI discoveries, proofs, and records in Today in AI versus the prior 30-day baseline.",
+      score: today.dailyPace ? today.dailyPace.score : null,
+      stat: today.dailyPace
+        ? `${today.dailyPace.recentRate.toFixed(1)} weighted results/day this week · baseline ${today.dailyPace.baselineRate.toFixed(1)}/day`
+        : "Collecting daily log baseline",
+      sources: [{ label: "Today in AI", url: "/" }],
+      series: dailySeries,
+    },
+    {
+      id: "forecasters",
+      name: "Forecasters",
+      description:
+        "Real-money Polymarket odds that OpenAI or Anthropic announces AGI before 2028, blended with Metaculus's median AGI date.",
+      score: today.forecastersScore,
+      stat: today.forecasterPt
+        ? `${Math.round(today.forecasterPt.agiBefore2028 * 100)}% AGI before 2028 (Polymarket) · ${month(mcNow.median)} (Metaculus)`
+        : `AGI ${month(mcNow.median)} · was ${month(mcBefore.median)}`,
+      sources: [
+        { label: "Polymarket", url: live.forecasters.url },
+        { label: takeoff.metaculus.source, url: takeoff.metaculus.url },
+      ],
+      series: forecastersSeries,
+    },
+    {
+      id: "structural",
+      name: "Long-term trend",
+      description:
+        "Structural rate of AI breakthroughs, frontier model releases, METR autonomous task length, and Epoch capability gains.",
+      score: today.structuralScore,
+      stat: [
+        `METR ${takeoff.metr.doublingDays}d`,
+        `Epoch +${takeoff.epoch.perYear}/yr`,
+        today.bg.recent ? `Breakthroughs ${formatInterval(today.bg.recent)}` : null,
+        today.rg.recent ? `Releases ${formatInterval(today.rg.recent)}` : null,
+      ]
+        .filter(Boolean)
+        .join(" · "),
+      sources: [
+        { label: takeoff.metr.source, url: takeoff.metr.url },
+        { label: takeoff.epoch.source, url: takeoff.epoch.url },
+      ],
+      series: structuralSeries,
+    },
+  ];
 
   return {
     score: today.score,
     activeCount: today.activeCount,
     asOf: isoDay(asOfDay),
+    comparisons,
     indicators,
     timeline,
+    forces: takeoff.forces,
   };
 }

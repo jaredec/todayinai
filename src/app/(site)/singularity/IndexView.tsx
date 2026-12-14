@@ -9,6 +9,13 @@ export type TimelinePoint = {
   date: string;
   label: string;
   score: number;
+  detail?: string;
+};
+
+export type ComparisonItem = {
+  label: string;
+  dateLabel: string;
+  score: number;
 };
 
 const CX = 280;
@@ -293,12 +300,147 @@ function TimelineChart({ points }: { points: TimelinePoint[] }) {
   );
 }
 
+export function IndicatorChart({
+  name,
+  points,
+  accent,
+}: {
+  name: string;
+  points: TimelinePoint[];
+  accent: string;
+}) {
+  const [hover, setHover] = useState<number | null>(null);
+  if (points.length < 2) return null;
+
+  const CW = 600;
+  const CH = 132;
+  const CPAD = { top: 10, right: 12, bottom: 22, left: 28 };
+  const iw = CW - CPAD.left - CPAD.right;
+  const ih = CH - CPAD.top - CPAD.bottom;
+
+  const times = points.map((p) => Date.parse(`${p.date}T00:00:00Z`));
+  const tMin = times[0];
+  const tMax = times[times.length - 1];
+  const tSpan = Math.max(1, tMax - tMin);
+
+  const xAt = (i: number) => CPAD.left + ((times[i] - tMin) / tSpan) * iw;
+  const yAt = (v: number) => CPAD.top + (1 - v / 100) * ih;
+
+  const line = points.map((p, i) => `${i === 0 ? "M" : "L"}${xAt(i).toFixed(1)} ${yAt(p.score).toFixed(1)}`).join(" ");
+  const area = `${line} L${xAt(points.length - 1).toFixed(1)} ${(CPAD.top + ih).toFixed(1)} L${xAt(0).toFixed(1)} ${(CPAD.top + ih).toFixed(1)} Z`;
+
+  const shownIdx = hover ?? points.length - 1;
+  const shown = points[shownIdx];
+  const shownReading = readingFor(shown.score);
+
+  const onMove = (e: PointerEvent<SVGSVGElement>) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    const rx = ((e.clientX - rect.left) / rect.width) * CW;
+    const targetT = tMin + Math.max(0, Math.min(1, (rx - CPAD.left) / iw)) * tSpan;
+    let best = 0;
+    let bestDist = Infinity;
+    for (let i = 0; i < times.length; i++) {
+      const dist = Math.abs(times[i] - targetT);
+      if (dist < bestDist) {
+        bestDist = dist;
+        best = i;
+      }
+    }
+    setHover(best);
+  };
+
+  const tickIdxs = [0, 0.5, 1].map((frac) => {
+    const targetT = tMin + frac * tSpan;
+    let best = 0;
+    let bestDist = Infinity;
+    for (let i = 0; i < times.length; i++) {
+      const dist = Math.abs(times[i] - targetT);
+      if (dist < bestDist) {
+        bestDist = dist;
+        best = i;
+      }
+    }
+    return best;
+  });
+
+  const shortTick = (label: string) => {
+    const spanDays = tSpan / 86_400_000;
+    return spanDays > 120 ? label.replace(/ \d+,/, "") : label.replace(/, \d{4}$/, "");
+  };
+
+  return (
+    <div className={s.indChartWrap}>
+      <div className={s.indChartMeta}>
+        <span>
+          <b style={{ color: shownReading.stroke }}>{shown.score}</b>
+          {shown.detail ? ` · ${shown.detail}` : ` · ${shownReading.name}`}
+        </span>
+        <span className={s.indChartDate}>{shown.label}</span>
+      </div>
+      <svg
+        className={s.indChartSvg}
+        viewBox={`0 0 ${CW} ${CH}`}
+        role="img"
+        aria-label={`${name} historical chart`}
+        onPointerMove={onMove}
+        onPointerLeave={() => setHover(null)}
+      >
+        {[0, 50, 80, 100].map((v) => (
+          <g key={v}>
+            <line
+              x1={CPAD.left}
+              x2={CW - CPAD.right}
+              y1={yAt(v)}
+              y2={yAt(v)}
+              stroke={v === 50 || v === 80 ? "#dedcd4" : "#f0efe9"}
+              strokeDasharray={v === 50 || v === 80 ? "3 3" : undefined}
+              strokeWidth={1}
+            />
+            {v !== 80 && (
+              <text x={CPAD.left - 6} y={yAt(v) + 3} textAnchor="end" fontSize="9.5" fill="#9a9890">
+                {v}
+              </text>
+            )}
+          </g>
+        ))}
+        <path d={area} fill={accent} fillOpacity="0.08" />
+        <path d={line} fill="none" stroke={accent} strokeWidth={1.75} strokeLinejoin="round" strokeLinecap="round" />
+        {hover !== null && (
+          <line
+            x1={xAt(shownIdx)}
+            x2={xAt(shownIdx)}
+            y1={CPAD.top}
+            y2={CPAD.top + ih}
+            stroke="#c8c6be"
+            strokeWidth={1}
+          />
+        )}
+        <circle cx={xAt(shownIdx)} cy={yAt(shown.score)} r={3.5} fill={shownReading.stroke} stroke="#fcfcfa" strokeWidth={1.8} />
+        {tickIdxs.map((idx, k) => (
+          <text
+            key={k}
+            x={xAt(idx)}
+            y={CH - 5}
+            textAnchor={k === 0 ? "start" : k === tickIdxs.length - 1 ? "end" : "middle"}
+            fontSize="9.5"
+            fill="#9a9890"
+          >
+            {shortTick(points[idx].label)}
+          </text>
+        ))}
+      </svg>
+    </div>
+  );
+}
+
 export function IndexView({
   score,
   points,
+  comparisons,
 }: {
   score: number;
   points: TimelinePoint[];
+  comparisons: ComparisonItem[];
 }) {
   const [view, setView] = useState<"overview" | "timeline">("overview");
   const reading = readingFor(score);
@@ -332,6 +474,22 @@ export function IndexView({
             <b style={{ color: reading.stroke }}>{reading.headline.accent}</b>
             {reading.headline.after}
           </p>
+          <dl className={s.comparisons}>
+            {comparisons.map((c) => {
+              const r = readingFor(c.score);
+              return (
+                <div key={c.label} className={s.compItem}>
+                  <dt className={s.compLabel}>{c.label}</dt>
+                  <dd className={s.compBody}>
+                    <span className={s.compScore}>{c.score}</span>
+                    <span className={s.compReading} style={{ color: r.stroke }}>
+                      {r.name}
+                    </span>
+                  </dd>
+                </div>
+              );
+            })}
+          </dl>
         </>
       ) : (
         <TimelineChart points={points} />
