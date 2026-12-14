@@ -1,1 +1,29 @@
-[]
+[
+  {
+    "url": "https://github.com/johnaziz23/property-b-41",
+    "title": "Erdős–Hajnal Property B lower bound raised to m(5) ≥ 41 (from 35), Lean (John Aziz, GPT-6.3 Astra)",
+    "note": "- Primary source: https://github.com/johnaziz23/property-b-41 - Who did it: John Aziz (@aziz0nomics) - AI used: GPT-6.3 Astra (the README says \"ChatGPT\") - First shown: Dec 13, 2026 Pacific (repo created and X post made Dec 14 UTC) - Status: Only claimed so far. The Lean 4 proof has 228 files. My sc",
+    "detail": "- Primary source: https://github.com/johnaziz23/property-b-41\n- Who did it: John Aziz (@aziz0nomics)\n- AI used: GPT-6.3 Astra (the README says \"ChatGPT\")\n- First shown: Dec 13, 2026 Pacific (repo created and X post made Dec 14 UTC)\n- Status: Only claimed so far. The Lean 4 proof has 228 files. My scan found no sorry and no custom axioms, but the proof uses native_decide, implemented_by or extern 139 times, so it trusts compiled code and not just the kernel. I did not build it, and I found no independent check.\n\nThe claim: every family of at most 40 five-element sets can be 2-coloured so that no set is monochromatic, so m(5) ≥ 41. Per the README, the previous bound was 35, reported by Shuai Li's team at Shanghai Innovation Institute in Nov 2026 (Grill–Linzmayer had 32). The best upper bound is 51 (Abbott–Hanson 1969), so m(5) now lies in [41, 51]. The method merges vertices that never appear together, which leaves at most 28 points, then uses weighted counting of how four sets overlap. X post: https://x.com/aziz0nomics/status/2132289537829425485",
+    "urgent": false,
+    "source": "X via Grok Bot",
+    "foundAt": "2026-12-14T21:17:47.803Z"
+  },
+  {
+    "url": "https://github.com/jakobschw17/polynomial-gowers-u5",
+    "title": "Polynomial inverse theorem for the U⁵(F_p^n) Gowers norm claimed, full Lean proof (Jakob Schwarzmaier, OpenAI Codex)",
+    "note": "- Primary source: https://github.com/jakobschw17/polynomial-gowers-u5 (preprint: paper/polynomial.pdf in the repo) - Who did it: Jakob Schwarzmaier (project direction and curation); the repo says OpenAI Codex developed the argument, the manuscript and the Lean proofs - AI used: OpenAI Codex (model v",
+    "detail": "- Primary source: https://github.com/jakobschw17/polynomial-gowers-u5 (preprint: paper/polynomial.pdf in the repo)\n- Who did it: Jakob Schwarzmaier (project direction and curation); the repo says OpenAI Codex developed the argument, the manuscript and the Lean proofs\n- AI used: OpenAI Codex (model version not stated)\n- First shown: Dec 13, 2026 (preprint dated 13 December 2026; repo created Dec 13)\n- Status: Only claimed so far. The repo has 447 Lean files (~2.1M characters). My source scan found no sorry or admit, no custom axioms, no native_decide, and no unsafe or opaque definitions. The README says the closed results use only propext, Classical.choice and Quot.sound, and that four additional checkers accepted the base proof. I did not build it myself. The top-level statement (lean/five-spec/FiveEndpointSpec.lean, FiveSpec.Polynomial) looks like the standard statement on every finite F_p vector space. The README says there has been no independent human review, and I found no expert comment yet. One caution: the X post that led here had 2 likes, from a 4-follower account.\n\nThe claim: for each prime p there is C_p such that every 1-bounded f on F_p^n with ‖f‖_{U⁵} ≥ δ correlates at least δ^{C_p} with a phase polynomial of degree ≤ 4. The Lean proof gives an explicit C_p = 2^44122·p^5280, plus an obstruction showing that no single exponent works for all primes. This would extend Green–Peluse's U⁴ result (see #118) to order five. X post: https://x.com/vx_trader_/status/2132443453229511142",
+    "urgent": false,
+    "source": "X via Grok Bot",
+    "foundAt": "2026-12-14T21:17:47.803Z"
+  },
+  {
+    "url": "https://hexagonmath.org/2612.01610v3",
+    "title": "Better-than-2 approximation for weighted 2-edge-connected spanning subgraph (Lukas Vogl, EPFL, GPT-6.3 Astra, Lean)",
+    "note": "- Primary source: https://hexagonmath.org/2612.01610v3 (Lean: https://github.com/luvogl/2-edge-connected) - Who did it: Lukas Vogl (contributor on Hexagon), a student of Ola Svensson (EPFL), who announced it - AI used: OpenAI GPT-6.3 Astra found the result, building on earlier GPT-6.2 Astra results ",
+    "detail": "- Primary source: https://hexagonmath.org/2612.01610v3 (Lean: https://github.com/luvogl/2-edge-connected)\n- Who did it: Lukas Vogl (contributor on Hexagon), a student of Ola Svensson (EPFL), who announced it\n- AI used: OpenAI GPT-6.3 Astra found the result, building on earlier GPT-6.2 Astra results for the bounded-weights variant and forest augmentation; GPT-6.2 Sol wrote the Lean 4 formalization; Claude Opus 5.5 wrote the paper text (per the provenance statement)\n- First shown: Hexagon v3 is dated Dec 13, 2026 (I couldn't find dates for earlier versions); Svensson posted it Dec 14, 2026\n- Status: Only claimed so far. The authors say Theorem 1.1 is proved in Lean 4 using only the standard axioms, that Lean's comparator tool matches the proofs to a self-contained Challenge file that imports only Mathlib, and that three independent kernels (Lean, NanoDa, con-ron) accept it. I did not re-run the check (the repo has 1,735 Lean files). Vogl says he understands the high-level strategy but has not checked the technical details. No independent human check found yet.\n\nA deterministic polynomial-time algorithm for weighted 2-ECSS (equivalently, weighted forest augmentation) that returns a solution costing at most (2−ε) times the optimum of a strengthened cut relaxation, with ε an absolute (very small, unoptimized) constant. This beats the long-standing factor 2 from packing two arborescences or iterative rounding. X post: https://x.com/AlgoSvensson/status/2132452221874815161",
+    "urgent": false,
+    "source": "X via Grok Bot",
+    "foundAt": "2026-12-14T21:17:47.803Z"
+  }
+]
