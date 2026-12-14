@@ -100,7 +100,7 @@ export const problemsSchema = z.array(
   z.object({
     field: z.enum(SCIENCES),
     title: z.string().min(1),
-    status: z.enum(["Solved", "Disproved"]).optional(),
+    status: z.enum(["Solved", "Disproved", "Claimed"]).optional(),
     by: z.array(z.object({ name: z.string().min(1), with: z.string().min(1).optional(), url: z.url() })).min(1).optional(),
   }),
 );
