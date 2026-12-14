@@ -323,9 +323,24 @@
 }
 
 .subtabs button {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
   font-size: 13.5px;
   color: #6f6e69;
   padding: 2px 0;
+  white-space: nowrap;
+}
+
+.subtabs button::after,
+.viewToggle button::after {
+  content: attr(data-label);
+  font-weight: 600;
+  height: 0;
+  visibility: hidden;
+  overflow: hidden;
+  pointer-events: none;
+  user-select: none;
 }
 
 .subtabs button:hover {
@@ -446,9 +461,13 @@ a.probRight:hover {
 }
 
 .viewToggle button {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
   font-size: 13.5px;
   color: #6f6e69;
   padding: 2px 0;
+  white-space: nowrap;
 }
 
 .viewToggle button:hover {
@@ -817,6 +836,24 @@ a.probRight:hover {
   .date h1,
   .head h1 {
     font-size: 18.5px;
+  }
+
+  .head {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+    margin: 22px 0 16px;
+  }
+
+  .subtabs {
+    flex-wrap: nowrap;
+    gap: 14px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .subtabs::-webkit-scrollbar {
+    display: none;
   }
 
   .dialSvg {

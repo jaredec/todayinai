@@ -475,10 +475,22 @@ export function IndexView({
   return (
     <section className={s.indexHero}>
       <div className={s.viewToggle} role="tablist" aria-label="Index view">
-        <button type="button" role="tab" aria-selected={view === "overview"} onClick={() => setView("overview")}>
+        <button
+          type="button"
+          role="tab"
+          aria-selected={view === "overview"}
+          data-label="Overview"
+          onClick={() => setView("overview")}
+        >
           Overview
         </button>
-        <button type="button" role="tab" aria-selected={view === "timeline"} onClick={() => setView("timeline")}>
+        <button
+          type="button"
+          role="tab"
+          aria-selected={view === "timeline"}
+          data-label="Timeline"
+          onClick={() => setView("timeline")}
+        >
           Timeline
         </button>
       </div>

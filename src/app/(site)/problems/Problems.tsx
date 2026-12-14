@@ -52,6 +52,7 @@ export function Problems({ problems }: { problems: Problem[] }) {
             type="button"
             role="tab"
             aria-selected={f.id === field}
+            data-label={f.label}
             onClick={() => pick(f.id)}
           >
             {f.label}
