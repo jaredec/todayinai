@@ -20,5 +20,5 @@ export default function Page() {
     };
   });
 
-  return <Feed days={days} groups={groups} totalEntries={entries.length} />;
+  return <Feed days={days} groups={groups} />;
 }

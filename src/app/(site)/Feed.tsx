@@ -17,7 +17,6 @@ export type DayGroup = {
   total: number;
 };
 
-type Mode = "highlights" | "all";
 const PAGE_DAYS = 7;
 
 function EntryText({ e }: { e: Entry }) {
@@ -64,16 +63,7 @@ function EntryText({ e }: { e: Entry }) {
   );
 }
 
-export function Feed({
-  days,
-  groups,
-  totalEntries,
-}: {
-  days: string[];
-  groups: DayGroup[];
-  totalEntries: number;
-}) {
-  const [mode, setMode] = useState<Mode>("highlights");
+export function Feed({ days, groups }: { days: string[]; groups: DayGroup[] }) {
   const [shown, setShown] = useState(PAGE_DAYS);
   const [expanded, setExpanded] = useState<Record<string, boolean>>({});
 
@@ -85,41 +75,9 @@ export function Feed({
 
   return (
     <main className={s.page}>
-      <div className={s.feedTop}>
-        <div className={s.viewToggle} role="tablist" aria-label="Feed view">
-          <button
-            type="button"
-            role="tab"
-            aria-selected={mode === "highlights"}
-            data-label="Highlights"
-            onClick={() => setMode("highlights")}
-          >
-            Highlights
-          </button>
-          <button
-            type="button"
-            role="tab"
-            aria-selected={mode === "all"}
-            data-label="Full log"
-            onClick={() => setMode("all")}
-          >
-            Full log
-          </button>
-        </div>
-        <div className={s.feedTools}>
-          {mode === "all" && (
-            <span className={s.count}>
-              {totalEntries} across {days.length} days
-            </span>
-          )}
-          <Picker days={days} date={days[0]} />
-        </div>
-      </div>
-
-      <div id="today">
-        {visible.map((g) => {
+      <div id="today" className={s.feed}>
+        {visible.map((g, idx) => {
           const isOpen = !!expanded[g.date];
-          const allForDay = [...g.highlights, ...g.rest];
 
           return (
             <section key={g.date} className={s.feedDay}>
@@ -127,53 +85,44 @@ export function Feed({
                 <h2>
                   <Link href={`/day/${g.date}`}>{g.label}</Link>
                 </h2>
-                <span className={s.count}>
-                  {g.total} {g.total === 1 ? "entry" : "entries"}
-                </span>
+                <div className={s.dayBarRight}>
+                  <span className={s.count}>
+                    {g.total} {g.total === 1 ? "entry" : "entries"}
+                  </span>
+                  {idx === 0 && <Picker days={days} date={days[0]} />}
+                </div>
               </div>
 
-              {mode === "highlights" ? (
-                <>
-                  <ul className={s.feedList}>
-                    {g.highlights.map((e) => (
-                      <li key={e.title} data-title={e.title} data-status={e.status}>
-                        <EntryText e={e} />
-                      </li>
-                    ))}
-                  </ul>
+              <ul className={s.feedList}>
+                {g.highlights.map((e) => (
+                  <li key={e.title} data-title={e.title} data-status={e.status}>
+                    <EntryText e={e} />
+                  </li>
+                ))}
+              </ul>
 
-                  {g.rest.length > 0 && (
-                    <div className={s.moreWrap}>
-                      {isOpen && (
-                        <ul className={s.wireList}>
-                          {g.rest.map((e) => (
-                            <li key={e.title} data-title={e.title} data-status={e.status}>
-                              <EntryText e={e} />
-                            </li>
-                          ))}
-                        </ul>
-                      )}
-                      <button
-                        type="button"
-                        className={s.moreBtn}
-                        aria-expanded={isOpen}
-                        onClick={() => toggleDay(g.date)}
-                      >
-                        {isOpen
-                          ? `Hide ${g.rest.length} more`
-                          : `+ ${g.rest.length} more from ${g.shortLabel}`}
-                      </button>
-                    </div>
+              {g.rest.length > 0 && (
+                <div className={s.moreWrap}>
+                  {isOpen && (
+                    <ul className={s.wireList}>
+                      {g.rest.map((e) => (
+                        <li key={e.title} data-title={e.title} data-status={e.status}>
+                          <EntryText e={e} />
+                        </li>
+                      ))}
+                    </ul>
                   )}
-                </>
-              ) : (
-                <ul className={s.wireList}>
-                  {allForDay.map((e) => (
-                    <li key={e.title} data-title={e.title} data-status={e.status}>
-                      <EntryText e={e} />
-                    </li>
-                  ))}
-                </ul>
+                  <button
+                    type="button"
+                    className={s.moreBtn}
+                    aria-expanded={isOpen}
+                    onClick={() => toggleDay(g.date)}
+                  >
+                    {isOpen
+                      ? `Hide ${g.rest.length} more`
+                      : `+ ${g.rest.length} more from ${g.shortLabel}`}
+                  </button>
+                </div>
               )}
             </section>
           );

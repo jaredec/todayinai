@@ -275,34 +275,26 @@
 }
 
 /* Rolling Today feed */
-.feedTop {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  margin: 22px 0 26px;
-}
-
-.feedTop .viewToggle {
-  margin-bottom: 0;
-}
-
-.feedTools {
-  display: flex;
-  align-items: center;
-  gap: 10px;
+.feed {
+  margin-top: 26px;
 }
 
 .feedDay + .feedDay {
-  margin-top: 42px;
+  margin-top: 38px;
 }
 
 .dayBar {
   display: flex;
-  align-items: baseline;
+  align-items: center;
   justify-content: space-between;
   gap: 12px;
   margin-bottom: 14px;
+}
+
+.dayBarRight {
+  display: flex;
+  align-items: center;
+  gap: 8px;
 }
 
 .dayBar h2 {
