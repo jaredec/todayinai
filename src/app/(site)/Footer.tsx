@@ -1,5 +1,4 @@
 import { loadDataset } from "@/lib/data";
-import { NoteTrigger } from "./Disclaimer";
 import s from "./day.module.css";
 
 export function Footer() {
@@ -15,7 +14,6 @@ export function Footer() {
     <footer className={s.footer}>
       <span>Updated {updated} ET</span>
       <span className={s.footerLinks}>
-        <NoteTrigger />
         <a href="https://x.com/solvedbyai" target="_blank" rel="noreferrer">
           @solvedbyai
         </a>

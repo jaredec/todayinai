@@ -725,86 +725,6 @@ a.probRight:hover {
   cursor: crosshair;
 }
 
-/* Quick popup disclaimer */
-.backdrop {
-  position: fixed;
-  inset: 0;
-  z-index: 50;
-  display: grid;
-  place-items: center;
-  padding: 20px;
-  background: rgb(22 22 20 / 22%);
-}
-
-.popup {
-  width: min(420px, 100%);
-  padding: 18px 20px 16px;
-  border: 1px solid #d4d3cc;
-  border-radius: 2px;
-  background: #fcfcfa;
-  box-shadow: 0 12px 32px rgb(0 0 0 / 12%);
-  font-size: 14px;
-  line-height: 1.55;
-  color: #383834;
-}
-
-.popupHead {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-bottom: 8px;
-}
-
-.popupHead strong {
-  font-size: 14px;
-  font-weight: 600;
-  color: #161614;
-}
-
-.popupClose {
-  width: 24px;
-  height: 24px;
-  display: grid;
-  place-items: center;
-  font-size: 18px;
-  line-height: 1;
-  color: #7a7973;
-  border-radius: 2px;
-}
-
-.popupClose:hover {
-  color: #161614;
-  background: #f0efe9;
-}
-
-.popup p {
-  margin: 0;
-}
-
-.popup em {
-  color: #8a4300;
-}
-
-.popupActions {
-  display: flex;
-  justify-content: flex-end;
-  margin-top: 14px;
-}
-
-.popupOk {
-  padding: 5px 12px;
-  border: 1px solid #161614;
-  border-radius: 2px;
-  background: #161614;
-  color: #fcfcfa;
-  font-size: 13px;
-  font-weight: 500;
-}
-
-.popupOk:hover {
-  background: #33332e;
-}
-
 .footer {
   display: flex;
   justify-content: space-between;
@@ -824,14 +744,12 @@ a.probRight:hover {
   gap: 14px;
 }
 
-.footer a,
-.noteBtn {
+.footer a {
   color: #6f6e69;
   text-decoration: none;
 }
 
-.footer a:hover,
-.noteBtn:hover {
+.footer a:hover {
   color: #161614;
   text-decoration: underline;
   text-underline-offset: 3px;
