@@ -6,7 +6,7 @@
  * Resilient by design: if any single upstream fails, keeps its prior data and warns instead of breaking CI.
  */
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
-import { clampScore, indexLiveSchema, type IndexLive } from "../src/lib/index-live";
+import { buildSingularityIndex, clampScore, indexLiveSchema, type IndexLive } from "../src/lib/index-live";
 
 const PATH = "data/index-live.json";
 const POLYMARKET_MARKETS = [
@@ -23,6 +23,7 @@ function loadExisting(): IndexLive {
       updated: raw.updated ?? etToday(),
       forecasters: raw.forecasters,
       sentiment: raw.sentiment ?? [],
+      history: raw.history ?? [],
     });
   }
   return {
@@ -34,6 +35,7 @@ function loadExisting(): IndexLive {
       history: [],
     },
     sentiment: [],
+    history: [],
   };
 }
 
@@ -181,14 +183,23 @@ async function main() {
     refreshSentiment(existing.sentiment),
   ]);
 
-  const next: IndexLive = indexLiveSchema.parse({
+  const draft: IndexLive = indexLiveSchema.parse({
     updated: today,
     forecasters,
     sentiment,
+    history: existing.history,
   });
 
+  // Snapshot today's live composite score so past days remain permanent on the Timeline.
+  const computed = buildSingularityIndex(draft);
+  const byDate = new Map(existing.history.map((h) => [h.date, h]));
+  byDate.set(today, { date: today, score: Math.round(computed.score) });
+  const history = [...byDate.values()].sort((a, b) => a.date.localeCompare(b.date));
+
+  const next: IndexLive = indexLiveSchema.parse({ ...draft, history });
+
   writeFileSync(PATH, `${JSON.stringify(next, null, 2)}\n`);
-  console.log(`wrote ${PATH} (updated ${today})`);
+  console.log(`wrote ${PATH} (updated ${today}, composite ${Math.round(computed.score)})`);
 }
 
 main().catch((err) => {

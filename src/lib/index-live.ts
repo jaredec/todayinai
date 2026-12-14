@@ -34,6 +34,15 @@ export const indexLiveSchema = z.object({
       url: z.url(),
     }),
   ),
+  /** Official daily composite readings recorded from Dec 13, 2026 onward so past days are never retroactively rewritten. */
+  history: z
+    .array(
+      z.object({
+        date: isoDate,
+        score: z.number().min(0).max(100),
+      }),
+    )
+    .default([]),
 });
 
 export type IndexLive = z.infer<typeof indexLiveSchema>;
@@ -74,7 +83,7 @@ function dailyWeightsByDay(daily: Daily[]) {
   return { byDay, minDay, maxDay };
 }
 
-/** Rolling 7-day exponentially weighted daily research pace vs prior 30-day baseline. */
+/** Rolling 7-day exponentially weighted daily research pace vs prior 30-day baseline (requires ≥14 prior days). */
 function dailyPaceAt(
   byDay: Map<number, number>,
   minDay: number,
@@ -83,7 +92,7 @@ function dailyPaceAt(
   const priorEnd = day - 7;
   const priorStart = Math.max(minDay, priorEnd - 29);
   const priorSpan = priorEnd - priorStart + 1;
-  if (priorSpan < 7) return null;
+  if (priorSpan < 14) return null;
 
   let priorSum = 0;
   for (let d = priorStart; d <= priorEnd; d++) priorSum += byDay.get(d) ?? 0;
@@ -117,9 +126,9 @@ function latestOnOrBefore<T extends { date: string }>(arr: T[], day: number, max
   return best;
 }
 
-export function buildSingularityIndex() {
+export function buildSingularityIndex(liveOverride?: IndexLive) {
   const { meta, tracks, daily, takeoff } = loadDataset();
-  const live = loadIndexLive();
+  const live = liveOverride ?? loadIndexLive();
 
   const claims = takeoff.claims
     .filter((c) => c.status === "claimed")
@@ -143,7 +152,7 @@ export function buildSingularityIndex() {
 
   const earliestForecaster = live.forecasters.history[0] ?? null;
 
-  function evaluateAt(day: number) {
+  function structuralAt(day: number) {
     const m = { ...meta, asOf: isoDay(day) };
     const bs = makeSeries(
       bAll.filter((e) => toDay(e.date) <= day),
@@ -160,7 +169,11 @@ export function buildSingularityIndex() {
     if (bg.recent && bg.before) structParts.push(scoreFor(bg.before / bg.recent));
     if (rg.recent && rg.before) structParts.push(scoreFor(rg.before / rg.recent));
     const structuralScore = structParts.reduce((a, b) => a + b, 0) / structParts.length;
+    return { structuralScore, bg, rg };
+  }
 
+  function evaluateLiveAt(day: number) {
+    const { structuralScore, bg, rg } = structuralAt(day);
     const dailyPace = dailyPaceAt(dailyMap, dailyMinDay, day);
     const forecasterPt = latestOnOrBefore(live.forecasters.history, day) ?? earliestForecaster;
     const forecastersScore = forecasterPt ? (forecasterPt.polyScore + metaculusScore) / 2 : metaculusScore;
@@ -184,7 +197,7 @@ export function buildSingularityIndex() {
     };
   }
 
-  const today = evaluateAt(asOfDay);
+  const today = evaluateLiveAt(asOfDay);
 
   const indicators: IndexIndicator[] = [
     {
@@ -240,16 +253,36 @@ export function buildSingularityIndex() {
     },
   ];
 
+  // Build 1-year timeline:
+  // - Before recorded daily history began, plot the consistent empirical structural trend (breakthroughs, frontier releases, METR, Epoch)
+  //   so there are no artificial discontinuities from newly added daily signals.
+  // - From the first recorded live snapshot onward, use the exact recorded daily composite scores (plus today's live score).
+  const recordedByDate = new Map(live.history.map((h) => [h.date, h.score]));
+  recordedByDate.set(isoDay(asOfDay), Math.round(today.score));
+  const firstRecordedDay = Math.min(...[...recordedByDate.keys()].map(toDay));
+
   const startDay = asOfDay - 365;
   const days: number[] = [];
   for (let d = startDay; d < asOfDay - 30; d += 3) days.push(d);
   for (let d = asOfDay - 30; d <= asOfDay; d++) days.push(d);
 
-  const timeline: IndexTimelinePoint[] = days.map((d) => ({
-    date: isoDay(d),
-    label: formatDay(d, { month: "short", day: "numeric", year: "numeric" }),
-    score: Math.round(evaluateAt(d).score),
-  }));
+  const timeline: IndexTimelinePoint[] = days.map((d) => {
+    const iso = isoDay(d);
+    const recorded = recordedByDate.get(iso);
+    let ptScore: number;
+    if (recorded !== undefined) {
+      ptScore = Math.round(recorded);
+    } else if (d >= firstRecordedDay) {
+      ptScore = Math.round(evaluateLiveAt(d).score);
+    } else {
+      ptScore = Math.round(structuralAt(d).structuralScore);
+    }
+    return {
+      date: iso,
+      label: formatDay(d, { month: "short", day: "numeric", year: "numeric" }),
+      score: ptScore,
+    };
+  });
 
   return {
     score: today.score,

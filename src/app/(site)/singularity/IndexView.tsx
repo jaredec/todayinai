@@ -260,8 +260,8 @@ function TimelineChart({ points }: { points: TimelinePoint[] }) {
         ))}
       </svg>
       <p className={s.timelineNote}>
-        One-year daily index combining X consensus, daily research pace, prediction markets, and long-term capability
-        trends.
+        Daily 4-signal readings recorded from Dec 13, 2026; earlier history tracks empirical breakthrough, frontier
+        release, and capability trends.
       </p>
     </div>
   );
