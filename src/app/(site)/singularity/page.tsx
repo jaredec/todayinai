@@ -9,7 +9,7 @@ import s from "../day.module.css";
 export const metadata: Metadata = { title: "Singularity Index · Today in AI" };
 
 export default function Page() {
-  const { score, activeCount, comparisons, indicators, timeline, forces } = buildSingularityIndex();
+  const { score, activeCount, comparisons, indicators, timeline } = buildSingularityIndex();
   const ordered = [...indicators].sort((a, b) => Number(a.score === null) - Number(b.score === null));
 
   return (
@@ -88,52 +88,11 @@ export default function Page() {
           How the Singularity Index is calculated
         </h2>
         <p className={s.indexProse}>
-          The Singularity Index tracks whether AI progress is slowing down, holding steady, or accelerating on a 0 to
-          100 scale: <b>0–20</b> is extreme slowdown, <b>20–45</b> slowing, <b>45–55</b> steady, <b>55–80</b>{" "}
-          accelerating, and <b>80–100</b> extreme acceleration. It is updated daily as the equal-weighted average of
-          four independent AI signals: researcher sentiment on X, the 7-day pace of verified results in Today in AI,
-          AGI timelines from Polymarket and Metaculus, and long-term capability, breakthrough, and frontier release
-          trends.
-        </p>
-        <p className={s.indexProse}>
-          Every daily reading from Dec 13, 2026 onward is archived permanently on the Timeline. Earlier 1-year history
-          combines historical Polymarket AGI market odds, empirical breakthrough and release cadence, and major 2026
+          An equal-weighted daily average of the four signals above on a 0 to 100 scale, where <b>50</b> is steady
+          progress and <b>80+</b> is extreme acceleration. Daily readings are archived from Dec 13, 2026 onward;
+          earlier 1-year history blends historical Polymarket AGI odds, breakthrough and release pace, and key 2026
           sentiment milestones.
         </p>
-      </section>
-
-      <section className={s.indexSection} aria-labelledby="si-forces-heading">
-        <h2 id="si-forces-heading" className={s.indexHeading}>
-          What&apos;s driving the pace
-        </h2>
-        <div className={s.forcesGrid}>
-          <div>
-            <h3 className={s.forcesSub}>Accelerating</h3>
-            <ul className={s.forcesList}>
-              {forces.up.map((f) => (
-                <li key={f.text}>
-                  {f.text}{" "}
-                  <a href={f.url} target="_blank" rel="noopener noreferrer">
-                    {f.source}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </div>
-          <div>
-            <h3 className={s.forcesSub}>Holding back</h3>
-            <ul className={s.forcesList}>
-              {forces.down.map((f) => (
-                <li key={f.text}>
-                  {f.text}{" "}
-                  <a href={f.url} target="_blank" rel="noopener noreferrer">
-                    {f.source}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </div>
       </section>
     </main>
   );

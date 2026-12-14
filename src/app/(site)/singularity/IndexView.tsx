@@ -474,22 +474,26 @@ export function IndexView({
             <b style={{ color: reading.stroke }}>{reading.headline.accent}</b>
             {reading.headline.after}
           </p>
-          <dl className={s.comparisons}>
+          <ul className={s.comparisons} aria-label="Historical Singularity Index comparisons">
             {comparisons.map((c) => {
               const r = readingFor(c.score);
               return (
-                <div key={c.label} className={s.compItem}>
-                  <dt className={s.compLabel}>{c.label}</dt>
-                  <dd className={s.compBody}>
-                    <span className={s.compScore}>{c.score}</span>
-                    <span className={s.compReading} style={{ color: r.stroke }}>
-                      {r.name}
-                    </span>
-                  </dd>
-                </div>
+                <li key={c.label} className={s.compRow}>
+                  <div className={s.compLeft}>
+                    <span className={s.compLabel}>{c.label}</span>
+                    <span className={s.compReading}>{r.name}</span>
+                  </div>
+                  <span className={s.compLeader} aria-hidden="true" />
+                  <span
+                    className={s.compBadge}
+                    style={{ background: r.fill, borderColor: r.stroke, color: r.stroke }}
+                  >
+                    {c.score}
+                  </span>
+                </li>
               );
             })}
-          </dl>
+          </ul>
         </>
       ) : (
         <TimelineChart points={points} />
