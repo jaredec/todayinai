@@ -518,8 +518,7 @@
 }
 
 .problems li[data-settled="true"] .probTitle {
-  color: #161614;
-  font-weight: 500;
+  color: #9c9a92;
 }
 
 .probRight {
