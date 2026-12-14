@@ -665,17 +665,8 @@ a.probRight:hover {
   color: #161614;
 }
 
-.indBar {
-  position: relative;
-  height: 6px;
-  background: #ebebe8;
-  border-radius: 1px;
-  overflow: hidden;
-  margin-bottom: 12px;
-}
-
 .indChartWrap {
-  margin-top: 2px;
+  margin-top: 4px;
 }
 
 .indChartMeta {
@@ -702,51 +693,6 @@ a.probRight:hover {
   display: block;
   touch-action: none;
   cursor: crosshair;
-}
-
-.indFill {
-  display: block;
-  height: 100%;
-  background: #1d3461;
-}
-
-.indMid {
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  left: 50%;
-  width: 1px;
-  background: #fcfcfa;
-  z-index: 1;
-}
-
-.indSub {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 12px;
-  font-size: 12.5px;
-  color: #7a7973;
-  font-variant-numeric: tabular-nums;
-}
-
-.indSub a {
-  color: #5c5b56;
-  text-decoration: underline;
-  text-decoration-color: #d2d0c7;
-  text-underline-offset: 2.5px;
-  text-decoration-thickness: 1px;
-}
-
-.indSub a:hover {
-  color: #161614;
-  text-decoration-color: #161614;
-}
-
-.indexFoot {
-  margin: 22px 0 0;
-  font-size: 12.5px;
-  color: #8a8982;
 }
 
 /* Quick popup disclaimer */

@@ -69,11 +69,6 @@ export default function Page() {
                   </span>
                 </p>
 
-                <div className={s.indBar} aria-hidden="true">
-                  <span className={s.indMid} />
-                  {active && r && <span className={s.indFill} style={{ width: `${pct}%`, background: r.stroke }} />}
-                </div>
-
                 {active && r && ind.series.length >= 2 && (
                   <IndicatorChart name={ind.name} points={ind.series} accent={r.stroke} />
                 )}
