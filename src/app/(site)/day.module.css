@@ -234,14 +234,14 @@
 }
 
 .list li + li {
-  margin-top: 20px;
+  margin-top: 15px;
 }
 
 .num {
   width: 18px;
   flex-shrink: 0;
   text-align: left;
-  font-size: 13.5px;
+  font-size: 13px;
   color: #9c9a92;
   font-variant-numeric: tabular-nums;
 }
@@ -250,8 +250,8 @@
   flex: 1;
   min-width: 0;
   margin: 0;
-  font-size: 15.5px;
-  line-height: 1.62;
+  font-size: 14.25px;
+  line-height: 1.54;
   color: #383834;
 }
 
@@ -333,13 +333,13 @@
 }
 
 .feedList li + li {
-  margin-top: 18px;
+  margin-top: 13px;
 }
 
 .feedList p {
   margin: 0;
-  font-size: 15.5px;
-  line-height: 1.62;
+  font-size: 14.25px;
+  line-height: 1.54;
   color: #383834;
 }
 
