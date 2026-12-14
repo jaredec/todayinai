@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-13",
+  "updated": "2026-12-14",
   "forecasters": {
     "source": "Polymarket · Metaculus",
     "url": "https://polymarket.com/event/openai-announces-it-has-achieved-agi-before-2028",
@@ -690,6 +690,11 @@
         "date": "2026-12-13",
         "agiBefore2028": 0.555,
         "polyScore": 55.5
+      },
+      {
+        "date": "2026-12-14",
+        "agiBefore2028": 0.555,
+        "polyScore": 55.5
       }
     ]
   },
@@ -772,6 +777,10 @@
     {
       "date": "2026-12-13",
       "score": 87
+    },
+    {
+      "date": "2026-12-14",
+      "score": 86
     }
   ]
 }
