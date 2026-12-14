@@ -6,7 +6,7 @@ export const READINGS = [
     to: 20,
     stroke: "#b9382c",
     fill: "#f9e8e6",
-    headline: { before: "", accent: "Extreme slowdown", after: " has stalled AI progress" },
+    headline: { before: "AI progress is ", accent: "slowing sharply", after: "" },
   },
   {
     name: "Slowing",
@@ -42,7 +42,7 @@ export const READINGS = [
     to: 100,
     stroke: "#1b6238",
     fill: "#d7eee0",
-    headline: { before: "", accent: "Extreme acceleration", after: " is driving AI" },
+    headline: { before: "AI progress is ", accent: "accelerating rapidly", after: "" },
   },
 ] as const;
 
