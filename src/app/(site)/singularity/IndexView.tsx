@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, type PointerEvent } from "react";
-import { arcPath, needlePoints, polar } from "@/lib/gauge";
+import { arcPath, polar } from "@/lib/gauge";
 import { READINGS, readingFor } from "./readings";
 import s from "../day.module.css";
 
@@ -20,6 +20,25 @@ const R_NUM = R_IN - 16;
 const HUB = 68;
 const BOUNDARIES = [0, 20, 45, 55, 80, 100] as const;
 
+/** Smoothly tapered pointer with a rounded semicircular tip (CNN Fear & Greed style). */
+function roundedNeedlePath(cx: number, cy: number, length: number, frac: number, baseHalf = 6, tipRadius = 3) {
+  const a = Math.PI * (1 - frac);
+  const ux = Math.cos(a);
+  const uy = -Math.sin(a);
+  const px = -uy;
+  const py = ux;
+  const tx = cx + ux * (length - tipRadius);
+  const ty = cy + uy * (length - tipRadius);
+  const blx = cx + px * baseHalf;
+  const bly = cy + py * baseHalf;
+  const tlx = tx + px * tipRadius;
+  const tly = ty + py * tipRadius;
+  const trx = tx - px * tipRadius;
+  const try_ = ty - py * tipRadius;
+  const brx = cx - px * baseHalf;
+  const bry = cy - py * baseHalf;
+  return `M${blx.toFixed(1)} ${bly.toFixed(1)} L${tlx.toFixed(1)} ${tly.toFixed(1)} A${tipRadius} ${tipRadius} 0 0 0 ${trx.toFixed(1)} ${try_.toFixed(1)} L${brx.toFixed(1)} ${bry.toFixed(1)} Z`;
+}
 /** Closed hollowed-out annular wedge matching each reading's true 0–100 proportion. */
 function wedgePath(from: number, to: number, gap = 0.015) {
   const a1 = Math.PI * (1 - from / 100) - (from === 0 ? 0 : gap / 2);
@@ -128,8 +147,8 @@ function Dial({ score, readingName }: { score: number; readingName: string }) {
         );
       })}
 
-      {/* Tapered pointer overlapping onto the active hollowed-out wedge, clipped cleanly at the baseline */}
-      <polygon points={needlePoints(CX, CY, R_IN + 14, frac, 7)} fill="#161614" clipPath="url(#si-above-base)" />
+      {/* Smooth rounded-tip tapered pointer overlapping onto the active hollowed-out wedge, clipped cleanly at the baseline */}
+      <path d={roundedNeedlePath(CX, CY, R_IN + 13, frac, 6.2, 3.1)} fill="#161614" clipPath="url(#si-above-base)" />
 
       {/* Half-circle center hub sitting seamlessly on the baseline */}
       <path d={halfHubFill} fill="#fcfcfa" />
