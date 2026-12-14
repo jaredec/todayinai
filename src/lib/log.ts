@@ -33,15 +33,16 @@ export function loadLog() {
   return { days, entries };
 }
 
-/** How many entries a day shows, the same five its morning post on X does. */
-export const TOP = 5;
+/** Maximum entries a day shows on the page (`posts/queue.json` sets the day's actual threshold up to this cap). */
+export const TOP = 10;
 
-/** A day's top entries: breakthroughs first, then the ranking in posts/queue.json, then newest announced first. */
+/** A day's curated entries: breakthroughs first, then only the titles ranked in posts/queue.json (up to TOP); falls back to newest first if unranked. */
 export function top(entries: Entry[], date: string) {
   const day = entries.filter((e) => e.date === date).reverse();
   const ranking = (queue as Record<string, string[]>)[date] ?? [];
+  const chosen = ranking.length > 0 ? day.filter((e) => e.breakthrough || ranking.includes(e.title)) : day;
   const rank = (e: Entry) => (ranking.includes(e.title) ? ranking.indexOf(e.title) : ranking.length + day.indexOf(e));
-  return day.sort((a, b) => Number(!!b.breakthrough) - Number(!!a.breakthrough) || rank(a) - rank(b)).slice(0, TOP);
+  return chosen.sort((a, b) => Number(!!b.breakthrough) - Number(!!a.breakthrough) || rank(a) - rank(b)).slice(0, TOP);
 }
 
 const OTHER_COLORS: Record<string, string> = {
