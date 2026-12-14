@@ -56,6 +56,8 @@ for (const e of daily) {
   if (day > today) problems.push(`${where}: after the last update, ${meta.updated}`);
   if (tracks.breakthroughs.some((b) => b.date === e.date && b.title === e.title))
     problems.push(`${where}: already a breakthrough that day, which the page adds on its own`);
+  if (e.image && !existsSync(`public${e.image}`)) problems.push(`${where}: no image at public${e.image}`);
+  if (e.image && !e.imageCaption) problems.push(`${where}: image needs an imageCaption for context`);
   const key = `${e.date}|${e.title}`;
   if (seen.has(key)) problems.push(`${where}: duplicate`);
   seen.add(key);

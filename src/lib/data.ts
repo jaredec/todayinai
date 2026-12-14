@@ -47,6 +47,9 @@ export const dailySchema = z.array(
      * independent confirming it, or a certificate anyone can check. Otherwise `claimed`.
      */
     status: z.enum(["proven", "claimed"]),
+    /** Optional local primary-source visual (clean, non-technical, with clear context). */
+    image: z.string().regex(/^\/images\//).optional(),
+    imageCaption: z.string().min(1).optional(),
     /** When it went on the page, set by `npm run stamp`; each day shows its newest first. */
     added: z.iso.datetime({ offset: true }).optional(),
   }),

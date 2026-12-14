@@ -81,6 +81,12 @@ export function Day({ date, days, entries }: { date: string; days: string[]; ent
                       </span>
                     )}
                   </div>
+                  {e.image && (
+                    <figure className={s.entryFigure}>
+                      <img src={e.image} alt={e.imageCaption ?? e.title} loading="lazy" />
+                      {e.imageCaption && <figcaption>{e.imageCaption}</figcaption>}
+                    </figure>
+                  )}
                 </div>
               </li>
             );

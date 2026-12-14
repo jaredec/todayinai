@@ -438,6 +438,27 @@
   white-space: nowrap;
 }
 
+.entryFigure {
+  margin: 10px 0 2px;
+  max-width: 440px;
+}
+
+.entryFigure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 3px;
+  border: 1px solid #e5e3db;
+  background: #f5f4ee;
+}
+
+.entryFigure figcaption {
+  margin-top: 5px;
+  font-size: 12px;
+  line-height: 1.44;
+  color: #8a8982;
+}
+
 /* Open problems */
 .subtabs {
   display: flex;

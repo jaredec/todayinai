@@ -61,6 +61,12 @@ function EntryText({ e }: { e: Entry }) {
           </span>
         )}
       </div>
+      {e.image && (
+        <figure className={s.entryFigure}>
+          <img src={e.image} alt={e.imageCaption ?? e.title} loading="lazy" />
+          {e.imageCaption && <figcaption>{e.imageCaption}</figcaption>}
+        </figure>
+      )}
     </div>
   );
 }

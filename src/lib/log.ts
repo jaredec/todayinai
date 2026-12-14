@@ -12,6 +12,8 @@ export type Entry = {
   why: string;
   field?: string;
   url?: string;
+  image?: string;
+  imageCaption?: string;
   status: "proven" | "claimed";
   breakthrough?: boolean;
 };
