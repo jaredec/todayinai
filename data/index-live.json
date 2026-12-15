@@ -7,7 +7,7 @@
       {
         "slug": "openai-announces-it-has-achieved-agi-before-2028",
         "label": "OpenAI AGI <2028",
-        "prob": 0.375
+        "prob": 0.385
       },
       {
         "slug": "anthropic-announces-it-has-achieved-agi-before-2028",
@@ -698,8 +698,8 @@
       },
       {
         "date": "2026-12-15",
-        "agiBefore2028": 0.5656,
-        "polyScore": 56.6
+        "agiBefore2028": 0.5726,
+        "polyScore": 57.3
       }
     ]
   },
