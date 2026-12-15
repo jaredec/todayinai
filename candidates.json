@@ -1,11 +1,1 @@
-[
-  {
-    "url": "https://github.com/nitromannitol/Sandpile-Percolation-Ball",
-    "title": "Sandpile on supercritical percolation cluster has a Euclidean-ball scaling limit in every dimension, Lean (Ahmed Bou-Rabee, GPT-6.3 Astra)",
-    "note": "- **Primary source:** https://github.com/nitromannitol/Sandpile-Percolation-Ball (paper: paper/main.pdf, *The sandpile on the supercritical percolation cluster*, by Ahmed Bou-Rabee) - **Who did it:** Ahmed Bou-Rabee (@ahmedbourabee1), with GPT-6.3 Astra, which he says produced the full proof in a co",
-    "detail": "- **Primary source:** https://github.com/nitromannitol/Sandpile-Percolation-Ball (paper: paper/main.pdf, *The sandpile on the supercritical percolation cluster*, by Ahmed Bou-Rabee)\n- **Who did it:** Ahmed Bou-Rabee (@ahmedbourabee1), with GPT-6.3 Astra, which he says produced the full proof in a couple of hours from his old notes\n- **AI used:** GPT-6.3 Astra\n- **First shown:** 2026-12-15 02:35 UTC (Dec 14, 6:35 PM PT) on X\n- **Status:** Checked by Lean 4 formalization, as the repo states: Theorem 1.1 is proved with no `sorry` and only the standard axioms, and the results it uses from other papers are proved in the repo too. The repo has CI build and comparator-audit workflows, and GitHub code search finds no `sorry` or `axiom`. Theorem 1.2 (Z^d limit is not a ball, d ≥ 2) is proved only in the paper, not in Lean. No outside expert has confirmed it yet.\n\nThis proves the conjecture Bou-Rabee, Cooperman and Dario stated in arXiv:2303.04736: for every d ≥ 2 and p_c(d) < p < 1, the abelian sandpile started from n grains on the infinite percolation cluster fills a Euclidean ball with a deterministic density as n → ∞. On the plain lattice Z^d, the Pegden–Smart limit has flat facets instead. Bou-Rabee says he had tried to prove it since his advisor Charles Smart gave him the problem in 2018. X post: https://x.com/ahmedbourabee1/status/2132665759876726930",
-    "urgent": false,
-    "source": "X via Grok Bot",
-    "foundAt": "2026-12-15T04:18:07.476Z"
-  }
-]
+[]
