@@ -438,9 +438,46 @@
   white-space: nowrap;
 }
 
+.explainBtn {
+  font-style: italic;
+  font-size: inherit;
+  color: #7a7973;
+  padding: 0;
+  text-decoration: underline;
+  text-decoration-style: dotted;
+  text-decoration-color: #c9c7be;
+  text-underline-offset: 2.5px;
+  text-decoration-thickness: 1px;
+  white-space: nowrap;
+}
+
+.explainBtn:hover,
+.explainBtn[aria-expanded="true"] {
+  color: #161614;
+  text-decoration-style: solid;
+  text-decoration-color: #161614;
+}
+
+.explainBox {
+  margin: 8px 0 4px;
+  padding: 2px 0 2px 12px;
+  border-left: 2px solid #d4d3cc;
+}
+
+.explainText {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.56;
+  color: #52514c;
+}
+
 .entryFigure {
   margin: 10px 0 2px;
   max-width: 440px;
+}
+
+.explainBox .entryFigure:first-child {
+  margin-top: 2px;
 }
 
 .entryFigure img {

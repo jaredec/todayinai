@@ -39,6 +39,8 @@ for (const track of TRACKS) {
     if (e.icon && !existsSync(`public/logos/bt-${e.icon}.svg`)) problems.push(`${where}: no public/logos/bt-${e.icon}.svg`);
     if (e.icon && icons.has(e.icon)) problems.push(`${where}: icon "${e.icon}" is already used`);
     if (e.icon) icons.add(e.icon);
+    if (e.image && !existsSync(`public${e.image}`) && !e.imageFrom) problems.push(`${where}: no image at public${e.image}`);
+    if (e.image && !e.imageCaption) problems.push(`${where}: image needs an imageCaption for context`);
     if (!logosFor(e).length) problems.push(`${where}: no logo for "${e.org}"; add one to src/lib/logos.ts`);
     const key = `${e.date}|${e.title}`;
     if (seen.has(key)) problems.push(`${where}: duplicate`);
@@ -56,7 +58,7 @@ for (const e of daily) {
   if (day > today) problems.push(`${where}: after the last update, ${meta.updated}`);
   if (tracks.breakthroughs.some((b) => b.date === e.date && b.title === e.title))
     problems.push(`${where}: already a breakthrough that day, which the page adds on its own`);
-  if (e.image && !existsSync(`public${e.image}`)) problems.push(`${where}: no image at public${e.image}`);
+  if (e.image && !existsSync(`public${e.image}`) && !e.imageFrom) problems.push(`${where}: no image at public${e.image}`);
   if (e.image && !e.imageCaption) problems.push(`${where}: image needs an imageCaption for context`);
   const key = `${e.date}|${e.title}`;
   if (seen.has(key)) problems.push(`${where}: duplicate`);

@@ -112,7 +112,7 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           PUBLISH_MODE: ${{ vars.PUBLISH_MODE || 'pr' }}
         run: |
-          if git diff --quiet -- data posts && [ -z "$(git ls-files --others --exclude-standard public/logos)" ]; then echo "No changes."; exit 0; fi
+          if git diff --quiet -- data posts && [ -z "$(git ls-files --others --exclude-standard public/logos public/images/entries)" ]; then echo "No changes."; exit 0; fi
           npx tsx scripts/automation/images.ts
           npx tsx scripts/automation/stamp.ts
           npm run validate-data
@@ -120,7 +120,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           head -n1 .finder/summary.md > "$RUNNER_TEMP/msg" 2>/dev/null || echo "Update the log" > "$RUNNER_TEMP/msg"
-          git add data posts public/logos public/news
+          git add data posts public/logos public/news public/images/entries
           git commit -qF "$RUNNER_TEMP/msg"
           if [ "$PUBLISH_MODE" = push ]; then
             for try in 1 2 3; do

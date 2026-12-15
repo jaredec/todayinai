@@ -26,6 +26,12 @@ export const eventsSchema = z.array(
     field: z.enum(FIELDS).optional(),
     icon: z.string().regex(/^[a-z0-9-]+$/).optional(),
     url: z.url().optional(),
+    image: z.string().regex(/^\/images\//).optional(),
+    imageCaption: z.string().min(1).optional(),
+    /** Source URL for `scripts/automation/images.ts` to download and optimize into `public/images/entries/`. */
+    imageFrom: z.url().optional(),
+    /** Optional plain-English intuition + stakes shown when the reader clicks "Explain". */
+    explain: z.string().min(1).optional(),
     added: z.iso.datetime({ offset: true }).optional(),
   }),
 );
@@ -50,6 +56,10 @@ export const dailySchema = z.array(
     /** Optional local primary-source visual (clean, non-technical, with clear context). */
     image: z.string().regex(/^\/images\//).optional(),
     imageCaption: z.string().min(1).optional(),
+    /** Source URL for `scripts/automation/images.ts` to download and optimize into `public/images/entries/`. */
+    imageFrom: z.url().optional(),
+    /** Optional plain-English intuition + stakes shown when the reader clicks "Explain". */
+    explain: z.string().min(1).optional(),
     /** When it went on the page, set by `npm run stamp`; each day shows its newest first. */
     added: z.iso.datetime({ offset: true }).optional(),
   }),

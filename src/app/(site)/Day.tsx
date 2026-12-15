@@ -1,8 +1,7 @@
 import Link from "next/link";
-import { Star } from "@/components/Star";
-import { MathText } from "@/components/MathText";
-import { creditsFor, fieldColor, top, type Entry } from "@/lib/log";
+import { top, type Entry } from "@/lib/log";
 import { formatDay, toDay } from "@/lib/metrics";
+import { EntryRow } from "./EntryRow";
 import { Picker } from "./Picker";
 import s from "./day.module.css";
 
@@ -37,60 +36,12 @@ export function Day({ date, days, entries }: { date: string; days: string[]; ent
       </div>
       <section id="today" className={s.list}>
         <ol>
-          {top(entries, date).map((e, idx) => {
-            const credits = creditsFor(e);
-            return (
-              <li key={e.title} data-title={e.title} data-status={e.status}>
-                <span className={s.num}>{idx + 1}.</span>
-                <div className={s.entryBody}>
-                  <p>
-                    {e.breakthrough && <Star />}
-                    <b>
-                      <MathText text={e.title} />.
-                    </b>{" "}
-                    <MathText text={e.why} />
-                  </p>
-                  <div className={s.meta}>
-                    {e.field && (
-                      <span className={s.field} style={{ color: fieldColor(e.field) }}>
-                        {e.field[0].toUpperCase() + e.field.slice(1)}
-                      </span>
-                    )}
-                    {credits.map((c, j) => (
-                      <span key={j}>
-                        {(e.field || j > 0) && (
-                          <span className={s.sep} aria-hidden="true">
-                            ·
-                          </span>
-                        )}
-                        {c.link && e.url ? (
-                          <a href={e.url} target="_blank" rel="noopener noreferrer">
-                            {c.text}
-                          </a>
-                        ) : (
-                          c.text
-                        )}
-                      </span>
-                    ))}
-                    {e.status === "claimed" && (
-                      <span>
-                        <span className={s.sep} aria-hidden="true">
-                          ·
-                        </span>
-                        <span className={s.claimed}>Claimed</span>
-                      </span>
-                    )}
-                  </div>
-                  {e.image && (
-                    <figure className={s.entryFigure}>
-                      <img src={e.image} alt={e.imageCaption ?? e.title} loading="lazy" />
-                      {e.imageCaption && <figcaption>{e.imageCaption}</figcaption>}
-                    </figure>
-                  )}
-                </div>
-              </li>
-            );
-          })}
+          {top(entries, date).map((e, idx) => (
+            <li key={e.title} data-title={e.title} data-status={e.status}>
+              <span className={s.num}>{idx + 1}.</span>
+              <EntryRow e={e} />
+            </li>
+          ))}
         </ol>
       </section>
     </main>

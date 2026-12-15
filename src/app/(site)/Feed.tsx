@@ -2,9 +2,8 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { Star } from "@/components/Star";
-import { MathText } from "@/components/MathText";
-import { creditsFor, fieldColor, type Entry } from "@/lib/log";
+import type { Entry } from "@/lib/log";
+import { EntryRow } from "./EntryRow";
 import { Picker } from "./Picker";
 import s from "./day.module.css";
 
@@ -18,58 +17,6 @@ export type DayGroup = {
 };
 
 const PAGE_DAYS = 7;
-
-function EntryText({ e }: { e: Entry }) {
-  const credits = creditsFor(e);
-  return (
-    <div className={s.entryBody}>
-      <p>
-        {e.breakthrough && <Star />}
-        <b>
-          <MathText text={e.title} />.
-        </b>{" "}
-        <MathText text={e.why} />
-      </p>
-      <div className={s.meta}>
-        {e.field && (
-          <span className={s.field} style={{ color: fieldColor(e.field) }}>
-            {e.field[0].toUpperCase() + e.field.slice(1)}
-          </span>
-        )}
-        {credits.map((c, j) => (
-          <span key={j}>
-            {(e.field || j > 0) && (
-              <span className={s.sep} aria-hidden="true">
-                ·
-              </span>
-            )}
-            {c.link && e.url ? (
-              <a href={e.url} target="_blank" rel="noopener noreferrer">
-                {c.text}
-              </a>
-            ) : (
-              c.text
-            )}
-          </span>
-        ))}
-        {e.status === "claimed" && (
-          <span>
-            <span className={s.sep} aria-hidden="true">
-              ·
-            </span>
-            <span className={s.claimed}>Claimed</span>
-          </span>
-        )}
-      </div>
-      {e.image && (
-        <figure className={s.entryFigure}>
-          <img src={e.image} alt={e.imageCaption ?? e.title} loading="lazy" />
-          {e.imageCaption && <figcaption>{e.imageCaption}</figcaption>}
-        </figure>
-      )}
-    </div>
-  );
-}
 
 export function Feed({ days, groups }: { days: string[]; groups: DayGroup[] }) {
   const [shown, setShown] = useState(PAGE_DAYS);
@@ -104,7 +51,7 @@ export function Feed({ days, groups }: { days: string[]; groups: DayGroup[] }) {
               <ul className={s.feedList}>
                 {g.highlights.map((e) => (
                   <li key={e.title} data-title={e.title} data-status={e.status}>
-                    <EntryText e={e} />
+                    <EntryRow e={e} />
                   </li>
                 ))}
               </ul>
@@ -115,7 +62,7 @@ export function Feed({ days, groups }: { days: string[]; groups: DayGroup[] }) {
                     <ul className={s.wireList}>
                       {g.rest.map((e) => (
                         <li key={e.title} data-title={e.title} data-status={e.status}>
-                          <EntryText e={e} />
+                          <EntryRow e={e} />
                         </li>
                       ))}
                     </ul>

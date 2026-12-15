@@ -1,9 +1,10 @@
 /**
- * Saves each top story's image that isn't in public/news yet, from the `from` link curate.md has Claude record: a
- * wide image 1200 pixels across, a square or tall one set on a blurred copy of itself, and a mark (`tile`) centered
- * on a plain #f2f2ef tile. An image that can't be fetched is dropped from its story so publishing still goes ahead.
+ * Fetches and optimizes any images referenced by `from` (in data/discussions.json) or `imageFrom` (in
+ * data/daily.json and data/breakthroughs.json) that aren't saved locally yet. An image that can't be fetched is
+ * dropped cleanly from its entry so publishing never fails.
  */
-import { existsSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { dirname } from "node:path";
 import sharp from "sharp";
 import { discussionsSchema, type Discussion } from "../../src/lib/data";
 
@@ -11,6 +12,7 @@ const FILE = "data/discussions.json";
 const W = 1200;
 const H = 675;
 const MARK = 260;
+const ENTRY_MAX_W = 920;
 
 async function render(input: Buffer, tile?: boolean) {
   if (tile) {
@@ -30,6 +32,44 @@ async function render(input: Buffer, tile?: boolean) {
   return sharp(back)
     .composite([{ input: front }])
     .jpeg({ quality: 85 });
+}
+
+type EntryWithImage = { image?: string; imageCaption?: string; imageFrom?: string };
+
+async function fetchEntryImages(file: string) {
+  const rows: EntryWithImage[] = JSON.parse(readFileSync(file, "utf8"));
+  let dirty = false;
+  for (const row of rows) {
+    if (!row.image || !row.imageFrom) continue;
+    const dest = `public${row.image}`;
+    if (existsSync(dest)) {
+      delete row.imageFrom;
+      dirty = true;
+      continue;
+    }
+    try {
+      const res = await fetch(row.imageFrom, { headers: { "User-Agent": "TodayInAI/1.0 (https://todayinai.org)" } });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      mkdirSync(dirname(dest), { recursive: true });
+      await sharp(Buffer.from(await res.arrayBuffer()))
+        .flatten({ background: "#ffffff" })
+        .resize({ width: ENTRY_MAX_W, withoutEnlargement: true })
+        .jpeg({ quality: 86, mozjpeg: true })
+        .toFile(dest);
+      console.log(`Saved ${row.image}`);
+      delete row.imageFrom;
+      dirty = true;
+    } catch (e) {
+      console.error(`Dropped ${row.image}, from ${row.imageFrom}: ${e}`);
+      delete row.image;
+      delete row.imageCaption;
+      delete row.imageFrom;
+      dirty = true;
+    }
+  }
+  if (dirty) {
+    writeFileSync(file, `[\n${rows.map((r) => `  ${JSON.stringify(r)}`).join(",\n")}\n]\n`);
+  }
 }
 
 async function main() {
@@ -53,6 +93,9 @@ async function main() {
       }
     }
   if (dropped) writeFileSync(FILE, `${JSON.stringify(stories, null, 2)}\n`);
+
+  await fetchEntryImages("data/daily.json");
+  await fetchEntryImages("data/breakthroughs.json");
 }
 
 main();
