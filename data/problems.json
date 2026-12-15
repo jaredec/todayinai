@@ -115,7 +115,7 @@
   {"field": "math", "title": "Strong thin tree conjecture", "status": "Solved", "by": [{"name": "OpenAI", "url": "https://github.com/openai/math/blob/main/preprints/The-strong-thin-tree-conjecture-September-23-2026/paper.pdf"}]},
   {"field": "math", "title": "Černý conjecture"},
   {"field": "math", "title": "Rota's basis conjecture"},
-  {"field": "math", "title": "1/3–2/3 conjecture"},
+  {"field": "math", "title": "1/3–2/3 conjecture", "status": "Claimed", "by": [{"name": "Steven Heilman", "with": "GPT","url": "https://hexagonmath.org/2612.02085v1"}]},
   {"field": "math", "title": "Hypercube Ramsey conjecture", "status": "Solved", "by": [{"name": "OpenAI", "url": "https://github.com/openai/math/blob/main/preprints/The-hypercube-Ramsey-number-has-linear-order-September-23-2026/paper.pdf"}]},
   {"field": "math", "title": "Erdős–Sós conjecture"},
   {"field": "math", "title": "Erdős–Gyárfás conjecture"},
