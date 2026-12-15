@@ -12,7 +12,7 @@
       {
         "slug": "anthropic-announces-it-has-achieved-agi-before-2028",
         "label": "Anthropic AGI <2028",
-        "prob": 0.34
+        "prob": 0.335
       }
     ],
     "history": [
@@ -698,8 +698,8 @@
       },
       {
         "date": "2026-12-15",
-        "agiBefore2028": 0.5743,
-        "polyScore": 57.4
+        "agiBefore2028": 0.5711,
+        "polyScore": 57.1
       }
     ]
   },
