@@ -1,1 +1,38 @@
-[]
+[
+  {
+    "url": "https://github.com/Javilop/erdos-1020-six-sets",
+    "title": "Erdős #1020 (four pairwise disjoint sets) settled for six- and seven-sets at every n, Lean (Javi Lopez)",
+    "note": "- Primary source: https://github.com/Javilop/erdos-1020-six-sets (manuscript plus Lean proofs) - Who did it: Javi Lopez (@javilopen) - AI used: not stated by model; he credits AI agents - First shown: December 15, 2026 - Status: Checked (Lean), per the author. He says the \"Erdős Problem a Day\" group",
+    "detail": "- Primary source: https://github.com/Javilop/erdos-1020-six-sets (manuscript plus Lean proofs)\n- Who did it: Javi Lopez (@javilopen)\n- AI used: not stated by model; he credits AI agents\n- First shown: December 15, 2026\n- Status: Checked (Lean), per the author. He says the \"Erdős Problem a Day\" group re-checked the six-set proof themselves, and the seven-set check is to be redone in public. I spot-checked 60 of the repo's 1,502 Lean files and found no sorry, custom axioms or native_decide. Not peer reviewed (the README says external peer review is pending).\n\nThe paper proves two all-n cases of Erdős Problem 1020 with four forbidden disjoint sets, for six- and seven-element sets, with equality cases and stability. Example: from 25 points, the maximum number of six-sets with no four pairwise disjoint is 102,487, and for n ≥ 27 the maximum is C(n,6) − C(n−3,6). He says someone else beat him to a result by a few hours; it is unclear what that refers to. Found via https://x.com/javilopen/status/2132881815484379511",
+    "urgent": false,
+    "source": "X via Grok Bot",
+    "foundAt": "2026-12-15T20:03:17.119Z"
+  },
+  {
+    "url": "https://arxiv.org/abs/2612.21116",
+    "title": "Gaia-BHOI-059 argued to be a probable 8.5-solar-mass dormant black hole with a young B-star companion (Varun Mathur, agent swarm)",
+    "note": "- Primary source: https://arxiv.org/abs/2612.21116 (\"Gaia-BHOI-059: A Hot Young Star Orbiting a Probable 8.5-Solar-Mass Black Hole\") - Who did it: Varun Mathur (independent researcher, @varun_mathur) - AI used: his own Hyperspace agent-swarm software with frontier models (specific models not named i",
+    "detail": "- Primary source: https://arxiv.org/abs/2612.21116 (\"Gaia-BHOI-059: A Hot Young Star Orbiting a Probable 8.5-Solar-Mass Black Hole\")\n- Who did it: Varun Mathur (independent researcher, @varun_mathur)\n- AI used: his own Hyperspace agent-swarm software with frontier models (specific models not named in the post)\n- First shown: arXiv v1 dated December 13, 2026; announced on X December 15, 2026\n- Status: Only claimed so far (arXiv preprint, not peer reviewed; the author says one astronomer has asked him to withdraw it). The paper gives P(BH) = 0.88 (0.27 under all sceptical assumptions).\n\nUsing Gaia DR4 astrometry plus public HERMES spectra, the paper argues that the B6 V star Gaia-BHOI-059 (1,857 pc) orbits an unseen companion of 8.5 (+0.7/−0.6 stat) solar masses every 141.57 days. If confirmed, it would be the first Gaia black hole with a B-type main-sequence companion. Related to earlier lead #211 by the same author. Found via https://x.com/varun_mathur/status/2132860943138775200",
+    "urgent": false,
+    "source": "X via Grok Bot",
+    "foundAt": "2026-12-15T20:03:17.119Z"
+  },
+  {
+    "url": "https://arxiv.org/abs/2612.15100",
+    "title": "Constant-time dynamic dictionaries need randomness, solving Thorup–Pătraşcu open Problem 1 (35 years), Lean (Zuzic & Yingchareonthawornchai, Gemini 4 Neon)",
+    "note": "- Primary source: https://arxiv.org/abs/2612.15100 (\"Constant-Time Dynamic Dictionaries Need Randomness\"); Google Research's post: https://x.com/GoogleResearch/status/2132923152879759738 - Who did it: Goran Zuzic (Google Research) and Sorrachai Yingchareonthawornchai (Institute for Theoretical Studi",
+    "detail": "- Primary source: https://arxiv.org/abs/2612.15100 (\"Constant-Time Dynamic Dictionaries Need Randomness\"); Google Research's post: https://x.com/GoogleResearch/status/2132923152879759738\n- Who did it: Goran Zuzic (Google Research) and Sorrachai Yingchareonthawornchai (Institute for Theoretical Studies, ETH Zurich)\n- AI used: a harness built on Gemini 4 Neon (per Zuzic's post)\n- First shown: arXiv v1 dated December 9, 2026; announced on X December 15, 2026\n- Status: Checked (Lean: the paper says all main results are formally verified in Lean). No independent review or peer review yet.\n\nThey prove that no deterministic data structure can store N keys from a universe of size N² in O(N) words with constant time per insertion and lookup, not even amortized: some sequence of O(N) operations takes Ω(N log log log N) time, and constant-time lookups force polynomial-time inserts. This is the first problem on Thorup's open-problems list in memory of Pătraşcu. Found via https://x.com/zuza777/status/2132811005860209034",
+    "urgent": false,
+    "source": "X via Grok Bot",
+    "foundAt": "2026-12-15T20:03:17.119Z"
+  },
+  {
+    "url": "https://github.com/openai/math/blob/main/lean/docs/385.md",
+    "title": "Beal's conjecture (1993) proved, with Fermat's Last Theorem as a corollary, Lean-checked (OpenAI, openai/math)",
+    "note": "- Primary source: https://github.com/openai/math/blob/main/lean/docs/385.md (Lean theorem: https://github.com/openai/math/blob/main/lean/OAI/NumberTheory/Beal/Main.lean; merged in PR https://github.com/openai/math/pull/9) - Who did it: OpenAI (openai/math repository; accompanying manuscript \"Beal's ",
+    "detail": "- Primary source: https://github.com/openai/math/blob/main/lean/docs/385.md (Lean theorem: https://github.com/openai/math/blob/main/lean/OAI/NumberTheory/Beal/Main.lean; merged in PR https://github.com/openai/math/pull/9)\n- Who did it: OpenAI (openai/math repository; accompanying manuscript \"Beal's conjecture and primes of order three\")\n- AI used: not stated in the scope document (OpenAI's own model; the update was merged from a codex/update-12-14 branch)\n- First shown: December 14, 2026 manuscripts, merged into openai/math on December 15, 2026\n- Status: Checked (Lean computer proof). Andrew Sutherland (MIT) ran independent checks at commit d8a83e95f278 (Lean v4.34.1): all 925 modules / 176,218 lines build with 0 errors, and the Beal and Fermat's Last Theorem challenges \"pass every check\", with the Beal statement matching Formal Conjectures: https://math.mit.edu/~drew/beal/. The 45-page paper is not peer reviewed yet, and OpenAI says the Lean proof differs from the paper's proof.\n\nLean proves that if x^i + y^j = z^k in positive integers with i, j, k ≥ 3, then x, y, z share a prime factor; Fermat's Last Theorem follows for equal exponents in one short module. The same update also posts a paper on the Erdős–Mollin–Walsh conjecture (gaps in powerful progressions), which the Lean formalization does not cover. Found via https://x.com/dummerspast39/status/2132747463476023413",
+    "urgent": true,
+    "source": "X via Grok Bot",
+    "foundAt": "2026-12-15T20:03:17.119Z"
+  }
+]
