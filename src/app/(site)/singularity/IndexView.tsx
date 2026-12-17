@@ -31,14 +31,13 @@ export type IndicatorItem = {
 const CX = 280;
 const CY = 264;
 const R_OUT = 252;
-const R_IN = 176;
+const R_IN = 174;
 const R_MID = (R_OUT + R_IN) / 2;
-const R_NUM = R_IN - 16;
+const R_NUM = R_IN - 17;
 const HUB = 68;
 const BOUNDARIES = [0, 20, 45, 55, 80, 100] as const;
 
-/** Smoothly tapered pointer with a rounded semicircular tip (CNN Fear & Greed style). */
-function roundedNeedlePath(cx: number, cy: number, length: number, frac: number, baseHalf = 6, tipRadius = 3) {
+function roundedNeedlePath(cx: number, cy: number, length: number, frac: number, baseHalf = 5.6, tipRadius = 2.8) {
   const a = Math.PI * (1 - frac);
   const ux = Math.cos(a);
   const uy = -Math.sin(a);
@@ -57,8 +56,7 @@ function roundedNeedlePath(cx: number, cy: number, length: number, frac: number,
   return `M${blx.toFixed(1)} ${bly.toFixed(1)} L${tlx.toFixed(1)} ${tly.toFixed(1)} A${tipRadius} ${tipRadius} 0 0 0 ${trx.toFixed(1)} ${try_.toFixed(1)} L${brx.toFixed(1)} ${bry.toFixed(1)} Z`;
 }
 
-/** Closed hollowed-out annular wedge matching each reading's true 0–100 proportion. */
-function wedgePath(from: number, to: number, gap = 0.015) {
+function wedgePath(from: number, to: number, gap = 0.012) {
   const a1 = Math.PI * (1 - from / 100) - (from === 0 ? 0 : gap / 2);
   const a2 = Math.PI * (1 - to / 100) + (to === 100 ? 0 : gap / 2);
   const [ox1, oy1] = polar(CX, CY, R_OUT, a1);
@@ -93,29 +91,27 @@ function Dial({ score, readingName }: { score: number; readingName: string }) {
             <path
               d={wedgePath(z.from, z.to)}
               fill={active ? z.fill : "#fcfcfa"}
-              stroke={active ? z.stroke : "#d6d4cc"}
-              strokeWidth={active ? 2 : 1.35}
+              stroke={active ? z.stroke : "#cfcdc4"}
+              strokeWidth={active ? 1.8 : 1.2}
               strokeLinejoin="round"
             />
             {twoLine ? (
               <>
                 <path id={`si-band-${i}-a`} d={arcPath(CX, CY, R_MID + 12, a1 - 0.012, a2 + 0.012)} fill="none" />
-                <path id={`si-band-${i}-b`} d={arcPath(CX, CY, R_MID - 5, a1 - 0.012, a2 + 0.012)} fill="none" />
+                <path id={`si-band-${i}-b`} d={arcPath(CX, CY, R_MID - 6, a1 - 0.012, a2 + 0.012)} fill="none" />
                 <text
-                  fontSize="10.5"
-                  fontWeight={active ? 700 : 500}
-                  fill={active ? z.stroke : "#7a7973"}
-                  letterSpacing="0.05em"
+                  fontSize="12.5"
+                  fontWeight={active ? 600 : 500}
+                  fill={active ? z.stroke : "#686762"}
                 >
                   <textPath href={`#si-band-${i}-a`} startOffset="50%" textAnchor="middle">
                     {z.lines[0]}
                   </textPath>
                 </text>
                 <text
-                  fontSize="10.5"
-                  fontWeight={active ? 700 : 500}
-                  fill={active ? z.stroke : "#7a7973"}
-                  letterSpacing="0.05em"
+                  fontSize="12.5"
+                  fontWeight={active ? 600 : 500}
+                  fill={active ? z.stroke : "#686762"}
                 >
                   <textPath href={`#si-band-${i}-b`} startOffset="50%" textAnchor="middle">
                     {z.lines[1]}
@@ -126,10 +122,9 @@ function Dial({ score, readingName }: { score: number; readingName: string }) {
               <>
                 <path id={`si-band-${i}`} d={arcPath(CX, CY, R_MID + 4, a1 - 0.01, a2 + 0.01)} fill="none" />
                 <text
-                  fontSize={narrow ? "10.5" : "12"}
-                  fontWeight={active ? 700 : 500}
-                  fill={active ? z.stroke : "#7a7973"}
-                  letterSpacing={narrow ? "0.04em" : "0.07em"}
+                  fontSize={narrow ? "12" : "13.5"}
+                  fontWeight={active ? 600 : 500}
+                  fill={active ? z.stroke : "#686762"}
                 >
                   <textPath href={`#si-band-${i}`} startOffset="50%" textAnchor="middle">
                     {z.lines[0]}
@@ -151,19 +146,19 @@ function Dial({ score, readingName }: { score: number; readingName: string }) {
             y={v === 0 || v === 100 ? CY - 5 : y}
             textAnchor="middle"
             dominantBaseline="central"
-            fontSize="10.5"
-            fill="#9a9890"
+            fontSize="11.5"
+            fill="#7a7973"
           >
             {v}
           </text>
         );
       })}
 
-      <path d={roundedNeedlePath(CX, CY, R_IN + 13, frac, 6.2, 3.1)} fill="#161614" clipPath="url(#si-above-base)" />
+      <path d={roundedNeedlePath(CX, CY, R_IN + 14, frac)} fill="#161614" clipPath="url(#si-above-base)" />
 
       <path d={halfHubFill} fill="#fcfcfa" />
-      <path d={halfHubArc} fill="none" stroke="#d6d4cc" strokeWidth={1.5} />
-      <text x={CX} y={CY - 20} textAnchor="middle" dominantBaseline="central" fontSize="40" fontWeight="700" fill="#161614">
+      <path d={halfHubArc} fill="none" stroke="#cfcdc4" strokeWidth={1.35} />
+      <text x={CX} y={CY - 20} textAnchor="middle" dominantBaseline="central" fontSize="42" fontWeight="700" fill="#161614">
         {Math.round(score)}
       </text>
     </svg>
@@ -171,8 +166,8 @@ function Dial({ score, readingName }: { score: number; readingName: string }) {
 }
 
 const W = 600;
-const H = 228;
-const PAD = { top: 14, right: 16, bottom: 28, left: 32 };
+const H = 220;
+const PAD = { top: 14, right: 14, bottom: 26, left: 30 };
 
 function TimelineChart({ points }: { points: TimelinePoint[] }) {
   const [hover, setHover] = useState<number | null>(null);
@@ -226,8 +221,11 @@ function TimelineChart({ points }: { points: TimelinePoint[] }) {
   return (
     <div className={s.timelineWrap}>
       <div className={s.timelineHead}>
-        <span className={s.timelineVal} style={{ color: shownReading.stroke }}>
-          <b>{shown.score}</b> {shownReading.name}
+        <span className={s.timelineVal}>
+          <b>{shown.score}</b>
+          <span className={s.timelineReading} style={{ color: shownReading.stroke }}>
+            {shownReading.name}
+          </span>
         </span>
         <span className={s.timelineDate}>{shown.label}</span>
       </div>
@@ -239,7 +237,7 @@ function TimelineChart({ points }: { points: TimelinePoint[] }) {
         onPointerMove={onMove}
         onPointerLeave={() => setHover(null)}
       >
-        <rect x={PAD.left} y={yAt(100)} width={iw} height={yAt(80) - yAt(100)} fill="#2b7a4b" fillOpacity="0.05" />
+        <rect x={PAD.left} y={yAt(100)} width={iw} height={yAt(80) - yAt(100)} fill="#2f6b47" fillOpacity="0.045" />
         {[0, 20, 50, 80, 100].map((v) => (
           <g key={v}>
             <line
@@ -247,7 +245,7 @@ function TimelineChart({ points }: { points: TimelinePoint[] }) {
               x2={W - PAD.right}
               y1={yAt(v)}
               y2={yAt(v)}
-              stroke={v === 50 || v === 80 ? "#d8d6ce" : "#eeede7"}
+              stroke={v === 50 || v === 80 ? "#d8d6ce" : "#f0efe9"}
               strokeDasharray={v === 50 || v === 80 ? "3 3" : undefined}
               strokeWidth={1}
             />
@@ -256,20 +254,20 @@ function TimelineChart({ points }: { points: TimelinePoint[] }) {
             </text>
           </g>
         ))}
-        <text x={PAD.left + 6} y={yAt(90) + 3} textAnchor="start" fontSize="9.5" fill="#7a7973">
+        <text x={PAD.left + 6} y={yAt(90) + 3} textAnchor="start" fontSize="9.5" fontStyle="italic" fill="#7a7973">
           Extreme acceleration
         </text>
-        <text x={PAD.left + 6} y={yAt(50) - 5} textAnchor="start" fontSize="9.5" fill="#8a8982">
+        <text x={PAD.left + 6} y={yAt(50) - 5} textAnchor="start" fontSize="9.5" fontStyle="italic" fill="#8a8982">
           Steady
         </text>
-        <path d={line} fill="none" stroke="#2b7a4b" strokeWidth={2} strokeLinejoin="round" strokeLinecap="round" />
-        <line x1={xAt(shownIndex)} x2={xAt(shownIndex)} y1={PAD.top} y2={PAD.top + ih} stroke="#c2c0b8" strokeWidth={1} />
-        <circle cx={xAt(shownIndex)} cy={yAt(shown.score)} r={4} fill={shownReading.stroke} stroke="#fcfcfa" strokeWidth={2} />
+        <path d={line} fill="none" stroke="#2f6b47" strokeWidth={1.85} strokeLinejoin="round" strokeLinecap="round" />
+        <line x1={xAt(shownIndex)} x2={xAt(shownIndex)} y1={PAD.top} y2={PAD.top + ih} stroke="#c8c6be" strokeWidth={1} />
+        <circle cx={xAt(shownIndex)} cy={yAt(shown.score)} r={3.8} fill={shownReading.stroke} stroke="#fcfcfa" strokeWidth={1.8} />
         {tickIdxs.map((idx, k) => (
           <text
             key={k}
             x={xAt(idx)}
-            y={H - 6}
+            y={H - 5}
             textAnchor={k === 0 ? "start" : k === tickIdxs.length - 1 ? "end" : "middle"}
             fontSize="10.5"
             fill="#8a8982"
@@ -278,15 +276,11 @@ function TimelineChart({ points }: { points: TimelinePoint[] }) {
           </text>
         ))}
       </svg>
-      <p className={s.timelineNote}>
-        Daily 4-signal readings recorded from Dec 13, 2026; earlier history combines Polymarket AGI odds, empirical
-        capability trends, and key 2026 sentiment milestones.
-      </p>
     </div>
   );
 }
 
-export function IndicatorCard({ ind }: { ind: IndicatorItem }) {
+export function IndicatorCard({ ind, index }: { ind: IndicatorItem; index: number }) {
   const [hover, setHover] = useState<number | null>(null);
   const active = ind.score !== null;
   const points = ind.series;
@@ -299,8 +293,8 @@ export function IndicatorCard({ ind }: { ind: IndicatorItem }) {
   const baseReading = active ? readingFor(ind.score!) : null;
 
   const CW = 600;
-  const CH = 176;
-  const CPAD = { top: 14, right: 10, bottom: 28, left: 34 };
+  const CH = 152;
+  const CPAD = { top: 12, right: 8, bottom: 24, left: 32 };
   const iw = CW - CPAD.left - CPAD.right;
   const ih = CH - CPAD.top - CPAD.bottom;
 
@@ -352,29 +346,32 @@ export function IndicatorCard({ ind }: { ind: IndicatorItem }) {
 
   return (
     <li className={s.indicator} data-pending={!active || undefined}>
-      <div className={s.indMain}>
-        <div className={s.indTop}>
+      <div className={s.indTop}>
+        <span className={s.indTitle}>
+          <span className={s.indNum}>{index}.</span>
           <span className={s.indName}>{ind.name}</span>
-          <span className={s.indRight}>
-            {displayReading && displayScore !== null ? (
-              <>
-                <span
-                  className={s.indReading}
-                  style={{ color: hover !== null ? "#7a7973" : displayReading.stroke }}
-                >
-                  {hover !== null && shownPt ? shownPt.label.replace(/, \d{4}$/, "") : displayReading.name}
-                </span>
-                <span className={s.indScore}>{displayScore}</span>
-              </>
-            ) : (
-              <>
-                <span className={s.indPending}>Pending</span>
-                <span className={s.indScore}>—</span>
-              </>
-            )}
-          </span>
-        </div>
+        </span>
+        <span className={s.indRight}>
+          {displayReading && displayScore !== null ? (
+            <>
+              <span
+                className={s.indReading}
+                style={{ color: hover !== null ? "#7a7973" : displayReading.stroke }}
+              >
+                {hover !== null && shownPt ? shownPt.label.replace(/, \d{4}$/, "") : displayReading.name}
+              </span>
+              <span className={s.indScore}>{displayScore}</span>
+            </>
+          ) : (
+            <>
+              <span className={s.indPending}>Pending</span>
+              <span className={s.indScore}>—</span>
+            </>
+          )}
+        </span>
+      </div>
 
+      <div className={s.indBody}>
         {hasChart && baseReading && (
           <svg
             className={s.indChartSvg}
@@ -395,12 +392,12 @@ export function IndicatorCard({ ind }: { ind: IndicatorItem }) {
                   strokeDasharray={v === 50 ? "3 3" : undefined}
                   strokeWidth={1}
                 />
-                <text x={CPAD.left - 8} y={yAt(v) + 4.5} textAnchor="end" fontSize="14" fill="#8a8982">
+                <text x={CPAD.left - 8} y={yAt(v) + 4} textAnchor="end" fontSize="13.5" fill="#9c9a92">
                   {v}
                 </text>
               </g>
             ))}
-            <path d={line} fill="none" stroke={baseReading.stroke} strokeWidth={2.5} strokeLinejoin="round" strokeLinecap="round" />
+            <path d={line} fill="none" stroke={baseReading.stroke} strokeWidth={2.2} strokeLinejoin="round" strokeLinecap="round" />
             {hover !== null && (
               <line
                 x1={xAt(shownIdx)}
@@ -408,13 +405,13 @@ export function IndicatorCard({ ind }: { ind: IndicatorItem }) {
                 y1={CPAD.top}
                 y2={CPAD.top + ih}
                 stroke="#c8c6be"
-                strokeWidth={1.2}
+                strokeWidth={1.1}
               />
             )}
             <circle
               cx={xAt(shownIdx)}
               cy={yAt(points[shownIdx].score)}
-              r={4.5}
+              r={4.2}
               fill={(displayReading ?? baseReading).stroke}
               stroke="#fcfcfa"
               strokeWidth={2}
@@ -423,39 +420,37 @@ export function IndicatorCard({ ind }: { ind: IndicatorItem }) {
               <text
                 key={k}
                 x={xAt(idx)}
-                y={CH - 6}
+                y={CH - 5}
                 textAnchor={k === 0 ? "start" : k === tickIdxs.length - 1 ? "end" : "middle"}
-                fontSize="14"
-                fill="#8a8982"
+                fontSize="13.5"
+                fill="#9c9a92"
               >
                 {shortTick(points[idx].label)}
               </text>
             ))}
           </svg>
         )}
-      </div>
 
-      <p className={s.indDesc}>
-        {ind.description}{" "}
-        <span className={s.indSources}>
-          (
-          {ind.sources.map((src, idx) => (
-            <Fragment key={src.label}>
-              {idx > 0 && " · "}
-              {src.url?.startsWith("http") ? (
-                <a href={src.url} target="_blank" rel="noopener noreferrer">
-                  {src.label}
-                </a>
-              ) : src.url ? (
-                <Link href={src.url}>{src.label}</Link>
-              ) : (
-                <span>{src.label}</span>
-              )}
-            </Fragment>
-          ))}
-          )
-        </span>
-      </p>
+        <div className={s.indNote}>
+          <p className={s.indDesc}>{ind.description}</p>
+          <div className={s.indSources}>
+            {ind.sources.map((src, idx) => (
+              <Fragment key={src.label}>
+                {idx > 0 && <span className={s.sep} aria-hidden="true">·</span>}
+                {src.url?.startsWith("http") ? (
+                  <a href={src.url} target="_blank" rel="noopener noreferrer">
+                    {src.label}
+                  </a>
+                ) : src.url ? (
+                  <Link href={src.url}>{src.label}</Link>
+                ) : (
+                  <span>{src.label}</span>
+                )}
+              </Fragment>
+            ))}
+          </div>
+        </div>
+      </div>
     </li>
   );
 }
@@ -474,7 +469,7 @@ export function IndexView({
 
   return (
     <section className={s.indexHero}>
-      <div className={s.viewToggle} role="tablist" aria-label="Index view">
+      <div className={s.subtabs} role="tablist" aria-label="Index view">
         <button
           type="button"
           role="tab"
@@ -496,7 +491,7 @@ export function IndexView({
       </div>
 
       {view === "overview" ? (
-        <div className={s.heroGrid}>
+        <div className={s.heroOverview}>
           <div className={s.heroDial}>
             <Dial score={score} readingName={reading.name} />
             <p className={s.indexReading}>
@@ -505,6 +500,7 @@ export function IndexView({
               {reading.headline.after}
             </p>
           </div>
+
           <ul className={s.comparisons} aria-label="Historical Singularity Index comparisons">
             {comparisons.map((c) => {
               const r = readingFor(c.score);

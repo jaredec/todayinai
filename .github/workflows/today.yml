@@ -3,10 +3,13 @@ name: Today in AI
 # Started hourly by heartbeat.yml: the finder screens new leads; when enough is waiting, Claude checks them and
 # publishes; each morning the previous day goes out to X as one post. Twice a day a sweep has Claude check whatever
 # leads are waiting, past the daily limits. An "Urgent lead:" issue from the owner (filed by his Grok Bot) starts a run
-# at once; a "Sentiment:" issue refreshes the Singularity Index directly without invoking Claude.
+# at once; a "Sentiment:" issue refreshes the Singularity Index directly; an "Images:" issue ingests entry visuals
+# directly without invoking Claude. When new imageless entries land on main, a "Needs images:" issue wakes the Image bot.
 on:
   issues:
     types: [opened, edited]
+  pull_request:
+    types: [closed]
   workflow_dispatch:
     inputs:
       mode:
@@ -16,7 +19,7 @@ on:
         default: find
 
 concurrency:
-  group: ${{ (github.event_name != 'issues' || (github.event.issue.user.login == github.repository_owner && ((github.event.action == 'opened' && startsWith(github.event.issue.title, 'Urgent lead:')) || startsWith(github.event.issue.title, 'Sentiment:')))) && 'today-in-ai' || format('skip-{0}', github.run_id) }}
+  group: ${{ ((github.event_name != 'issues' && github.event_name != 'pull_request') || (github.event_name == 'pull_request' && github.event.pull_request.merged == true) || (github.event_name == 'issues' && github.event.issue.user.login == github.repository_owner && ((github.event.action == 'opened' && startsWith(github.event.issue.title, 'Urgent lead:')) || startsWith(github.event.issue.title, 'Sentiment:') || startsWith(github.event.issue.title, 'Images:')))) && 'today-in-ai' || format('skip-{0}', github.run_id) }}
   cancel-in-progress: false
 
 permissions:
@@ -30,7 +33,7 @@ env:
 
 jobs:
   find:
-    if: ${{ inputs.mode != 'sweep' && (github.event_name != 'issues' || (github.event.action == 'opened' && github.event.issue.user.login == github.repository_owner && startsWith(github.event.issue.title, 'Urgent lead:'))) }}
+    if: ${{ inputs.mode != 'sweep' && github.event_name != 'pull_request' && (github.event_name != 'issues' || (github.event.action == 'opened' && github.event.issue.user.login == github.repository_owner && startsWith(github.event.issue.title, 'Urgent lead:'))) }}
     runs-on: ubuntu-latest
     timeout-minutes: 15
     outputs:
@@ -110,6 +113,8 @@ jobs:
       - name: Publish
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          IMAGE_WEBHOOK_URL: ${{ secrets.IMAGE_WEBHOOK_URL }}
+          IMAGE_WEBHOOK_KEY: ${{ secrets.IMAGE_WEBHOOK_KEY }}
           PUBLISH_MODE: ${{ vars.PUBLISH_MODE || 'pr' }}
         run: |
           if git diff --quiet -- data posts && [ -z "$(git ls-files --others --exclude-standard public/logos public/images/entries)" ]; then echo "No changes."; exit 0; fi
@@ -129,6 +134,7 @@ jobs:
               [ "$try" = 3 ] && exit 1
               sleep 5
             done
+            GITHUB_TOKEN="$GH_TOKEN" npx tsx scripts/automation/needs-images.ts HEAD~1 HEAD || true
           else
             branch="curate/${{ github.run_id }}"
             git push -q origin "HEAD:$branch"
@@ -164,9 +170,67 @@ jobs:
         env:
           STATE_DIR: .
 
+  needs_images_on_merge:
+    if: ${{ github.event_name == 'pull_request' && github.event.pull_request.merged == true }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+          fetch-depth: 0
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Notify Image bot for newly merged entries
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          IMAGE_WEBHOOK_URL: ${{ secrets.IMAGE_WEBHOOK_URL }}
+          IMAGE_WEBHOOK_KEY: ${{ secrets.IMAGE_WEBHOOK_KEY }}
+        run: npx tsx scripts/automation/needs-images.ts "${{ github.event.pull_request.base.sha }}" HEAD
+
+  images:
+    if: ${{ github.event_name == 'issues' && github.event.issue.user.login == github.repository_owner && startsWith(github.event.issue.title, 'Images:') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Ingest Images issue
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+        run: |
+          npx tsx scripts/automation/ingest-images.ts
+          npx tsx scripts/automation/images.ts
+      - name: Publish image update
+        run: |
+          if git diff --quiet -- data && [ -z "$(git ls-files --others --exclude-standard public/images/entries)" ]; then echo "No image changes."; exit 0; fi
+          npx tsx scripts/automation/stamp.ts
+          npm run validate-data
+          npm run build
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data public/images/entries
+          git commit -qm "Add entry images"
+          for try in 1 2 3; do
+            if git pull -q --rebase origin main && git push -q origin HEAD:main; then break; fi
+            git rebase --abort 2>/dev/null || true
+            [ "$try" = 3 ] && exit 1
+            sleep 5
+          done
+
   index:
     needs: [find, curate]
-    if: ${{ always() && (github.event_name != 'issues' || (github.event.issue.user.login == github.repository_owner && startsWith(github.event.issue.title, 'Sentiment:'))) }}
+    if: ${{ always() && github.event_name != 'pull_request' && (github.event_name != 'issues' || (github.event.issue.user.login == github.repository_owner && startsWith(github.event.issue.title, 'Sentiment:'))) }}
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -198,7 +262,7 @@ jobs:
 
   post:
     needs: [find, curate]
-    if: ${{ always() && github.event_name != 'issues' && vars.POST_TO_X == 'on' }}
+    if: ${{ always() && github.event_name != 'issues' && github.event_name != 'pull_request' && vars.POST_TO_X == 'on' }}
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:

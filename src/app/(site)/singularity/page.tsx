@@ -11,29 +11,33 @@ export default function Page() {
 
   return (
     <main className={s.page}>
+      <div className={s.head}>
+        <h1>Singularity Index</h1>
+      </div>
+
       <IndexView score={score} points={timeline} comparisons={comparisons} />
 
       <section className={s.indexSection} aria-labelledby="si-indicators-heading">
         <h2 id="si-indicators-heading" className={s.indexHeading}>
-          {activeCount} Singularity Index indicators
+          {activeCount} indicators
         </h2>
 
-        <ul className={s.indicators}>
-          {ordered.map((ind) => (
-            <IndicatorCard key={ind.id} ind={ind} />
+        <ol className={s.indicators}>
+          {ordered.map((ind, idx) => (
+            <IndicatorCard key={ind.id} ind={ind} index={idx + 1} />
           ))}
-        </ul>
+        </ol>
       </section>
 
       <section className={s.indexSection} aria-labelledby="si-method-heading">
         <h2 id="si-method-heading" className={s.indexHeading}>
-          How the Singularity Index is calculated
+          How it is calculated
         </h2>
         <p className={s.indexProse}>
-          An equal-weighted daily average of the four signals above on a 0 to 100 scale, where <b>50</b> is steady
-          progress and <b>80+</b> is extreme acceleration. Daily readings are archived from Dec 13, 2026 onward;
-          earlier 1-year history blends historical Polymarket AGI odds, breakthrough and release pace, and key 2026
-          sentiment milestones.
+          An equal-weighted daily average of the four signals above on a 0 to 100 scale, where <b>50</b> is steady and{" "}
+          <b>80+</b> is extreme acceleration. Daily readings are archived from Dec 13, 2026 onward; earlier 1-year
+          history blends historical Polymarket AGI odds, breakthrough and release pace, and key 2026 sentiment
+          milestones.
         </p>
       </section>
     </main>

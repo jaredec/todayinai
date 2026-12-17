@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import s from "./day.module.css";
 
@@ -13,8 +13,17 @@ const TABS = [
 
 export function Header() {
   const pathname = usePathname() || "/";
+  const router = useRouter();
   const [open, setOpen] = useState(false);
   const headerRef = useRef<HTMLElement>(null);
+
+  // Warm all top-level tabs up front — on mobile `.tabs` is display:none and `.mobileNav`
+  // isn't mounted until tapped, so Link's viewport IntersectionObserver never prefetches them.
+  useEffect(() => {
+    for (const t of TABS) {
+      if (!t.match(pathname)) router.prefetch(t.href);
+    }
+  }, [pathname, router]);
 
   useEffect(() => {
     setOpen(false);
@@ -38,12 +47,19 @@ export function Header() {
   return (
     <header className={s.header} ref={headerRef}>
       <div className={s.top}>
-        <Link href="/" className={s.name} onClick={() => setOpen(false)}>
+        <Link
+          href="/"
+          prefetch={true}
+          className={s.name}
+          onClick={() => {
+            if (pathname === "/") setOpen(false);
+          }}
+        >
           Today in AI
         </Link>
         <nav className={s.tabs} aria-label="Primary">
           {TABS.map((t) => (
-            <Link key={t.href} href={t.href} aria-current={t.match(pathname) ? "page" : undefined}>
+            <Link key={t.href} href={t.href} prefetch={true} aria-current={t.match(pathname) ? "page" : undefined}>
               {t.label}
             </Link>
           ))}
@@ -77,8 +93,11 @@ export function Header() {
             <Link
               key={t.href}
               href={t.href}
+              prefetch={true}
               aria-current={t.match(pathname) ? "page" : undefined}
-              onClick={() => setOpen(false)}
+              onClick={() => {
+                if (t.match(pathname)) setOpen(false);
+              }}
             >
               {t.label}
             </Link>
