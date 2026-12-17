@@ -141,7 +141,8 @@
     "Erdős problem 1020, six- and seven-sets",
     "Unfriendly partition conjecture for countable graphs",
     "Yau's four minimal spheres conjecture",
-    "Sullivan's conjecture on foam partitions in four dimensions"
+    "Sullivan's conjecture on foam partitions in four dimensions",
+    "FlashAttention-4 GPU kernel correctness"
   ],
   "2026-12-16": [
     "Soltan's conjecture on covering by homothets"
