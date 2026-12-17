@@ -93,7 +93,10 @@ export type IndexTimelinePoint = {
 const YEAR = 365.25;
 const month = (iso: string) => formatDay(toDay(iso), { month: "short", year: "numeric" });
 
-/** Weighted daily rate from data/daily.json (proven = 1, claimed = 0.5). */
+/** Cap each day's weighted contribution (matching the site's 10-entry/day cap) so single-day floods don't distort the baseline. */
+const DAILY_PACE_CAP = 10;
+
+/** Weighted daily rate from data/daily.json (proven = 1, claimed = 0.5, capped per day). */
 function dailyWeightsByDay(daily: Daily[]) {
   const byDay = new Map<number, number>();
   let minDay = Infinity;
@@ -101,7 +104,7 @@ function dailyWeightsByDay(daily: Daily[]) {
   for (const e of daily) {
     const d = toDay(e.date);
     const w = e.status === "proven" ? 1 : 0.5;
-    byDay.set(d, (byDay.get(d) ?? 0) + w);
+    byDay.set(d, Math.min(DAILY_PACE_CAP, (byDay.get(d) ?? 0) + w));
     if (d < minDay) minDay = d;
     if (d > maxDay) maxDay = d;
   }
@@ -166,6 +169,8 @@ export function buildSingularityIndex(liveOverride?: IndexLive) {
   const latestCandidates = [toDay(meta.asOf), toDay(live.updated)];
   if (Number.isFinite(dailyMaxDay)) latestCandidates.push(dailyMaxDay);
   const asOfDay = Math.max(...latestCandidates);
+  // End the daily pace window on the last completed day so an in-progress day never counts as zero.
+  const lastFullDailyDay = asOfDay - 1;
 
   const metrScore = scoreFor(takeoff.metr.baselineDays / takeoff.metr.doublingDays);
   const epochScore = scoreFor(takeoff.epoch.perYear / takeoff.epoch.baselinePerYear);
@@ -199,7 +204,7 @@ export function buildSingularityIndex(liveOverride?: IndexLive) {
 
   function evaluateLiveAt(day: number) {
     const { structuralScore, bg, rg } = structuralAt(day);
-    const dailyPace = dailyPaceAt(dailyMap, dailyMinDay, day);
+    const dailyPace = dailyPaceAt(dailyMap, dailyMinDay, Math.min(day, lastFullDailyDay));
     const forecasterPt = latestOnOrBefore(live.forecasters.history, day) ?? earliestForecaster;
     const forecastersScore = forecasterPt ? (forecasterPt.polyScore + metaculusScore) / 2 : metaculusScore;
     const sentimentPt = latestOnOrBefore(live.sentiment, day, 7);
@@ -308,7 +313,7 @@ export function buildSingularityIndex(liveOverride?: IndexLive) {
   if (Number.isFinite(dailyMinDay) && today.dailyPace) {
     const fallbackBase = today.dailyPace.baselineRate;
     const dailyStart = Math.max(startDay, dailyMinDay + 6);
-    for (let d = dailyStart; d <= asOfDay; d++) {
+    for (let d = dailyStart; d <= lastFullDailyDay; d++) {
       const pace = dailyPaceAt(dailyMap, dailyMinDay, d);
       if (pace) {
         dailySeries.push({
@@ -382,7 +387,7 @@ export function buildSingularityIndex(liveOverride?: IndexLive) {
       id: "daily",
       name: "Daily research pace",
       description:
-        "Compares the past week's verified discoveries, proofs, and records in Today in AI against the prior 30 days. Proven results count twice as much as unverified claims, though multi-paper lab drops can briefly spike a single week.",
+        "Compares the past seven completed days of discoveries, proofs, and records in Today in AI against the prior 30 days. Proven results count twice as much as unverified claims, with each day capped at 10 so single-day floods don't skew the baseline.",
       score: today.dailyPace ? today.dailyPace.score : null,
       stat: today.dailyPace
         ? `${today.dailyPace.recentRate.toFixed(1)} weighted results/day this week · baseline ${today.dailyPace.baselineRate.toFixed(1)}/day`
