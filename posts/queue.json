@@ -145,8 +145,12 @@
     "FlashAttention-4 GPU kernel correctness"
   ],
   "2026-12-16": [
+    "Erdős–Ulam problem",
     "Erdős problem 592",
     "Chromium vulnerabilities",
     "Soltan's conjecture on covering by homothets"
+  ],
+  "2026-12-17": [
+    "Claude Conjectures"
   ]
 }
