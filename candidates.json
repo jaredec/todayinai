@@ -1,11 +1,1 @@
-[
-  {
-    "url": "https://github.com/builtin-pb/lachesis",
-    "title": "FlashAttention-4 formally proved race-free with a numeric error bound in Lean by AI agents; 26 kernel/library bugs reported (Lachesis, Bo Peng et al.)",
-    "note": "- **Primary source:** https://github.com/builtin-pb/lachesis (blog: https://p-b-p-b.github.io/blog/2026/lachesis-part-1/) - **Who did it:** Bo Peng (@Builtin_Pb, Princeton) with Wenhao Chai (@wenhaocha1), Zhifei Li (@andylizf), Jiashi Yin, @LijieyYang and @WentaoGuo7 - **AI used:** AI agents. Per co",
-    "detail": "- **Primary source:** https://github.com/builtin-pb/lachesis (blog: https://p-b-p-b.github.io/blog/2026/lachesis-part-1/)\n- **Who did it:** Bo Peng (@Builtin_Pb, Princeton) with Wenhao Chai (@wenhaocha1), Zhifei Li (@andylizf), Jiashi Yin, @LijieyYang and @WentaoGuo7\n- **AI used:** AI agents. Per co-author Wenhao Chai's post, the swarm was Gemini 4 Carbon, Gemini 4 Neon, GPT-6.2/6.3 Astra, Claude Opus 5.5 and Claude Fable 5.2 (https://x.com/wenhaocha1/status/2133052475750191226)\n- **First shown:** Dec 15, 2026 (Pacific; X thread at 00:52 UTC Dec 16)\n- **Status:** Only claimed so far. The Lean formalization and kernel proofs are public in the repo, but no independent audit was found, and this sweep did not check them for `sorry` or custom axioms. The trusted base is a ~1,900-line formal PTX model plus a PTX-to-Lean front end, backed by 1,000+ hardware litmus tests on three GPU generations.\n\nLachesis is a formal Lean model of NVIDIA PTX. The team says AI agents used it to prove FlashAttention-4 race-free, fault-free, deadlock-free and correct within an explicit numeric error bound (which they call the first ever for such a kernel) end to end in under 6 hours. Along the way the team reported 26 bugs in kernels and libraries such as FBGEMM and CUTLASS, and filed 13 reports with NVIDIA. Found via https://x.com/Builtin_Pb/status/2133002259948769389",
-    "urgent": false,
-    "source": "X via Grok Bot",
-    "foundAt": "2026-12-17T00:17:41.793Z"
-  }
-]
+[]
