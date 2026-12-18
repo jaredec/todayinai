@@ -1,1 +1,11 @@
-[]
+[
+  {
+    "url": "https://arxiv.org/abs/2612.26424",
+    "title": "Google DeepMind's AlphaProof Code formally verifies Signal's compiled libsignal machine code in Lean (~4M lines)",
+    "note": "- Primary source: https://arxiv.org/abs/2612.26424 (earlier blog announcement: https://deepmind.google/blog/introducing-alphaproof-code/) - Who did it: Swarat Chaudhuri, Andrew Ferraiuolo, Anton Kovsharov, Tej Chajed, Sam Schlesinger, Karn Seth, Jonathan Katz, Charles Sutton, and Pushmeet Kohli (Goo",
+    "detail": "- Primary source: https://arxiv.org/abs/2612.26424 (earlier blog announcement: https://deepmind.google/blog/introducing-alphaproof-code/)\n- Who did it: Swarat Chaudhuri, Andrew Ferraiuolo, Anton Kovsharov, Tej Chajed, Sam Schlesinger, Karn Seth, Jonathan Katz, Charles Sutton, and Pushmeet Kohli (Google DeepMind and Google)\n- AI used: AlphaProof Code (Gemini 4 Carbon and Neon plus Claude Opus 5.5 for writing/reviewing specifications; autonomous Gemini 4 agents for generating Lean proofs)\n- First shown: 2026-11-10 (blog announcement); full technical paper posted 2026-12-16 (arXiv:2612.26424v1)\n- Status: Checked — machine-checked in Lean (~4.0 million lines of Lean proofs over ~15,000 lines of human-vetted Signal-specific specifications and a reusable ~15,000-line formalization of Arm machine-code semantics; validated against 4 reintroduced historical `libsignal` vulnerabilities plus 17 synthetic and 46 independently written realistic injected bugs, with 21 of 23 CLI-reachable non-side-channel bugs kernel-refuted) (https://arxiv.org/abs/2612.26424)\n\nGoogle DeepMind published the full technical paper for AlphaProof Code, which produced the first formal security proofs for the unmodified, compiler-generated Arm machine code of `libsignal`, the reference implementation of the Signal messaging protocol (~4.0M lines of Lean). Found via https://x.com/rohanpaul_ai/status/2133782186000310464.",
+    "urgent": false,
+    "source": "X via Grok Bot",
+    "foundAt": "2026-12-18T20:17:51.074Z"
+  }
+]
