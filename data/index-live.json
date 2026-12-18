@@ -737,6 +737,12 @@
       "score": 88,
       "summary": "Consensus stays extreme: ARC-AGI-3 saturation and Astra's set-theory proofs nudged it higher today",
       "url": "https://x.com/arcprize/status/2133274987876216842"
+    },
+    {
+      "date": "2026-12-17",
+      "score": 90,
+      "summary": "Consensus sits at extreme acceleration, nudged higher today by Anthropic's biology conjectures and Mistral 5",
+      "url": "https://x.com/AnthropicAI/status/2133613460378243115"
     }
   ],
   "historicalSentiment": [
@@ -825,7 +831,7 @@
     },
     {
       "date": "2026-12-17",
-      "score": 79
+      "score": 80
     }
   ]
 }
