@@ -55,7 +55,8 @@ export function Header() {
             if (pathname === "/") setOpen(false);
           }}
         >
-          Today in AI
+          <img src="/logo.png" alt="" width={24} height={24} className={s.brandMark} />
+          <span>Today in AI</span>
         </Link>
         <nav className={s.tabs} aria-label="Primary">
           {TABS.map((t) => (
