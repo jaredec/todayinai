@@ -111,14 +111,23 @@ function dailyWeightsByDay(daily: Daily[]) {
   return { byDay, minDay, maxDay };
 }
 
-/** Rolling 7-day exponentially weighted daily research pace vs prior 30-day baseline (requires ≥14 prior days). */
+/** Pre-surge baseline end date used until 60+ days of daily log history exist. */
+const BASELINE_ANCHOR_END = toDay("2026-12-06");
+const ROLLING_BASELINE_DAYS = 60;
+
+/**
+ * Rolling 7-day flat average of daily research pace vs baseline (requires ≥14 prior days).
+ * Uses the pre-surge Nov 17–Dec 6 baseline until 60+ days of history exist so Dec 12's pre-tightening
+ * burst doesn't artificially drag steady output into "Slowing", then transitions to a 60-day rolling baseline.
+ */
 function dailyPaceAt(
   byDay: Map<number, number>,
   minDay: number,
   day: number,
 ): { score: number; recentRate: number; baselineRate: number } | null {
-  const priorEnd = day - 7;
-  const priorStart = Math.max(minDay, priorEnd - 29);
+  const useRolling = day - 7 - minDay + 1 >= ROLLING_BASELINE_DAYS;
+  const priorEnd = useRolling ? day - 7 : Math.min(day - 7, BASELINE_ANCHOR_END);
+  const priorStart = useRolling ? Math.max(minDay, priorEnd - (ROLLING_BASELINE_DAYS - 1)) : minDay;
   const priorSpan = priorEnd - priorStart + 1;
   if (priorSpan < 14) return null;
 
@@ -127,14 +136,11 @@ function dailyPaceAt(
   const baselineRate = priorSum / priorSpan;
   if (baselineRate <= 0) return null;
 
-  let recentW = 0;
   let recentSum = 0;
   for (let k = 0; k < 7; k++) {
-    const w = 0.5 ** (k / 3.5);
-    recentW += w;
-    recentSum += (byDay.get(day - k) ?? 0) * w;
+    recentSum += byDay.get(day - k) ?? 0;
   }
-  const recentRate = recentSum / recentW;
+  const recentRate = recentSum / 7;
   return { score: scoreFor(recentRate / baselineRate), recentRate, baselineRate };
 }
 
@@ -169,8 +175,8 @@ export function buildSingularityIndex(liveOverride?: IndexLive) {
   const latestCandidates = [toDay(meta.asOf), toDay(live.updated)];
   if (Number.isFinite(dailyMaxDay)) latestCandidates.push(dailyMaxDay);
   const asOfDay = Math.max(...latestCandidates);
-  // End the daily pace window on the last completed day so an in-progress day never counts as zero.
-  const lastFullDailyDay = asOfDay - 1;
+  // Wait 2 days before treating a day as complete, since entries can be added up to 2 days after their date.
+  const lastFullDailyDay = asOfDay - 2;
 
   const metrScore = scoreFor(takeoff.metr.baselineDays / takeoff.metr.doublingDays);
   const epochScore = scoreFor(takeoff.epoch.perYear / takeoff.epoch.baselinePerYear);
@@ -323,14 +329,11 @@ export function buildSingularityIndex(liveOverride?: IndexLive) {
           detail: `${pace.recentRate.toFixed(1)} results/day`,
         });
       } else {
-        let wSum = 0;
         let valSum = 0;
         for (let k = 0; k < 7; k++) {
-          const w = 0.5 ** (k / 3.5);
-          wSum += w;
-          valSum += (dailyMap.get(d - k) ?? 0) * w;
+          valSum += dailyMap.get(d - k) ?? 0;
         }
-        const rate = valSum / wSum;
+        const rate = valSum / 7;
         dailySeries.push({
           date: isoDay(d),
           label: formatDay(d, { month: "short", day: "numeric", year: "numeric" }),
@@ -387,7 +390,7 @@ export function buildSingularityIndex(liveOverride?: IndexLive) {
       id: "daily",
       name: "Daily research pace",
       description:
-        "Compares the past seven completed days of discoveries, proofs, and records in Today in AI against the prior 30 days. Proven results count twice as much as unverified claims, with each day capped at 10 so single-day floods don't skew the baseline.",
+        "Compares a flat 7-day average of discoveries, proofs, and records in Today in AI (ending two days back so late entries settle) against the pre-surge baseline. Proven results count twice as much as unverified claims, capped at 10 per day.",
       score: today.dailyPace ? today.dailyPace.score : null,
       stat: today.dailyPace
         ? `${today.dailyPace.recentRate.toFixed(1)} weighted results/day this week · baseline ${today.dailyPace.baselineRate.toFixed(1)}/day`
