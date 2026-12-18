@@ -1,1 +1,20 @@
-[]
+[
+  {
+    "url": "https://www.nature.com/articles/s41563-026-02819-9",
+    "title": "Cornell's GP-Tc ML model predicts new superconductor PtPb₃Bi at 2.93 K; Princeton lab synthesizes it and measures 2.98 K (Nature Materials)",
+    "note": "- Primary source: https://www.nature.com/articles/s41563-026-02819-9 (code: https://github.com/ai-materials-institute/GP-Tc; Cornell announcement: https://physics.cornell.edu/news/chemical-clue-leads-custom-ai-model-new-family-superconductors) - Who did it: Omri Lesser, Yanjun Liu, Natalie Maus, Aad",
+    "detail": "- Primary source: https://www.nature.com/articles/s41563-026-02819-9 (code: https://github.com/ai-materials-institute/GP-Tc; Cornell announcement: https://physics.cornell.edu/news/chemical-clue-leads-custom-ai-model-new-family-superconductors)\n- Who did it: Omri Lesser, Yanjun Liu, Natalie Maus, Aaditya Panigrahi, Leslie M. Schoop, Jacob R. Gardner, Eun-Ah Kim et al. (NSF AI Materials Institute at Cornell University, Princeton University, MIT, and University of Pennsylvania)\n- AI used: GP-Tc (custom interpretable Gaussian process machine-learning model trained on experimental superconductivity data using graphlet histograms of electron-affinity difference distributions)\n- First shown: 2026-12-16 in Nature Materials (earlier arXiv preprint arXiv:2510.07373 in October 2025; announced by Cornell on X on 2026-12-17)\n- Status: Checked — peer-reviewed in Nature Materials (https://www.nature.com/articles/s41563-026-02819-9) and experimentally synthesized and measured in the lab by Princeton chemists\n\nResearchers led by Cornell's NSF AI Materials Institute built GP-Tc, a Gaussian process ML model trained on a century of experimental superconductivity data, which predicted that a previously unknown compound, PtPb₃Bi, would become superconducting at 2.93 K. Chemists at Princeton University synthesized the crystal and measured a superconducting transition temperature of 2.98 K, achieving the first quantitative agreement between an ML-predicted and experimentally measured superconductivity temperature in a newly discovered material; found via https://x.com/Cornell/status/2133555331833692556.",
+    "urgent": false,
+    "source": "X via Grok Bot",
+    "foundAt": "2026-12-18T04:18:05.322Z"
+  },
+  {
+    "url": "https://nodejs.org/en/blog/vulnerability/december-2026-json-parse-vulnerability",
+    "title": "Critical Node.js 26 JSON.parse() RCE vulnerability (CVE-2026-143945) discovered with Claude and Anthropic Research",
+    "note": "- Primary source: https://nodejs.org/en/blog/vulnerability/december-2026-json-parse-vulnerability (CVE record: https://www.cve.org/CVERecord?id=CVE-2026-143945) - Who did it: Tyler Nighswander in collaboration with Anthropic Research - AI used: Claude - First shown: 2026-12-17 (Node.js security advi",
+    "detail": "- Primary source: https://nodejs.org/en/blog/vulnerability/december-2026-json-parse-vulnerability (CVE record: https://www.cve.org/CVERecord?id=CVE-2026-143945)\n- Who did it: Tyler Nighswander in collaboration with Anthropic Research\n- AI used: Claude\n- First shown: 2026-12-17 (Node.js security advisory published Dec 17, 2026; upstream V8 fix landed in Node.js 26.15.1 on Dec 12, 2026 before full security impact was confirmed)\n- Status: Checked — vendor-confirmed critical CVE (CVE-2026-143945) patched in Node.js 26.15.1 and 27.0.0-alpha.0.4.0, with a working remote code execution exploit reproduced by the Node.js security team (https://nodejs.org/en/blog/vulnerability/december-2026-json-parse-vulnerability)\n\nTyler Nighswander, working with Claude and Anthropic Research, reported a critical memory-corruption vulnerability in V8 14.6's `JSON.parse()` affecting all Node.js 26 releases prior to 26.15.1 (and Node.js 27 alpha releases up to 27.0.0-alpha.0.3.0), where deeply nested malformed JSON leaves process memory corrupted even inside `try/catch`. The Node.js security team reproduced a working unauthenticated remote code execution exploit against an official Node.js 26.15.0 binary; found via https://x.com/thatstraw/status/2133689452614525026.",
+    "urgent": false,
+    "source": "X via Grok Bot",
+    "foundAt": "2026-12-18T04:18:05.322Z"
+  }
+]
