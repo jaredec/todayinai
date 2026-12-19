@@ -345,7 +345,7 @@ export function IndicatorCard({ ind, index }: { ind: IndicatorItem; index: numbe
   };
 
   return (
-    <li id={`si-ind-${ind.id}`} className={s.indicator} data-pending={!active || undefined}>
+    <li className={s.indicator} data-pending={!active || undefined}>
       <div className={s.indTop}>
         <span className={s.indTitle}>
           <span className={s.indNum}>{index}.</span>

@@ -1,117 +1,8 @@
 .header,
 .page,
 .footer {
-  width: min(1160px, calc(100% - 72px));
+  width: min(640px, calc(100% - 48px));
   margin: 0 auto;
-}
-
-/* Two-column shell: left rail, main column out to the right edge. */
-.shell {
-  display: grid;
-  grid-template-columns: 184px minmax(0, 1fr);
-  column-gap: 40px;
-  align-items: start;
-  padding-top: 28px;
-}
-
-.shellMain {
-  min-width: 0;
-}
-
-.railLeft {
-  position: sticky;
-  top: 28px;
-  min-width: 0;
-}
-
-.railBlock + .railBlock {
-  margin-top: 30px;
-}
-
-.railLabelRow {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 8px;
-  margin-bottom: 10px;
-}
-
-.railLabel {
-  margin: 0 0 10px;
-  font-size: 11px;
-  font-weight: 500;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: #8a8982;
-}
-
-.railLabelRow .railLabel {
-  margin-bottom: 0;
-}
-
-.railClear {
-  font-size: 11.5px;
-  color: #7a7973;
-  text-decoration: underline;
-  text-decoration-color: #d2d0c7;
-  text-underline-offset: 2px;
-}
-
-.railClear:hover {
-  color: #161614;
-  text-decoration-color: #161614;
-}
-
-.railList {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.railRow {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 10px;
-  width: 100%;
-  padding: 4px 0;
-  font-size: 13px;
-  line-height: 1.45;
-  color: #6f6e69;
-  text-decoration: none;
-  text-align: left;
-  font-variant-numeric: tabular-nums;
-}
-
-.railRow:hover {
-  color: #161614;
-}
-
-.railRow[aria-current="true"],
-.railRow[aria-current="page"],
-.railRow[aria-selected="true"],
-.railRow[aria-pressed="true"] {
-  color: #161614;
-  font-weight: 600;
-}
-
-.railRow[aria-current="true"] .railNum,
-.railRow[aria-current="page"] .railNum,
-.railRow[aria-selected="true"] .railNum,
-.railRow[aria-pressed="true"] .railNum {
-  color: #161614;
-  font-weight: 600;
-}
-
-.railNum {
-  flex-shrink: 0;
-  font-size: 12.5px;
-  color: #8a8982;
-  font-variant-numeric: tabular-nums;
-}
-
-.subtabs.mobileOnlySubtabs {
-  display: none;
 }
 
 .header {
@@ -179,7 +70,7 @@
   height: 30px;
   margin-right: -4px;
   color: #161614;
-  border-radius: 0;
+  border-radius: 2px;
 }
 
 .menuBtn:hover {
@@ -204,7 +95,7 @@
   align-items: baseline;
   justify-content: space-between;
   gap: 12px;
-  margin: 0 0 22px;
+  margin: 28px 0 22px;
 }
 
 .date {
@@ -243,7 +134,7 @@
   place-items: center;
   width: 28px;
   height: 28px;
-  border-radius: 0;
+  border-radius: 2px;
   font-size: 20px;
   line-height: 1;
   color: #5c5b56;
@@ -285,7 +176,7 @@
   width: 256px;
   padding: 12px;
   border: 1px solid #d4d3cc;
-  border-radius: 0;
+  border-radius: 2px;
   background: #fcfcfa;
   box-shadow: 0 6px 20px rgb(0 0 0 / 6%);
   font-size: 13px;
@@ -326,7 +217,7 @@
 .grid button {
   height: 28px;
   line-height: 28px;
-  border-radius: 0;
+  border-radius: 2px;
 }
 
 .grid span {
@@ -351,12 +242,12 @@
 
 .list li {
   display: flex;
-  align-items: start;
+  align-items: baseline;
   gap: 8px;
 }
 
 .list li + li {
-  margin-top: 22px;
+  margin-top: 15px;
 }
 
 .num {
@@ -398,11 +289,7 @@
 
 /* Rolling Today feed */
 .feed {
-  margin-top: 0;
-}
-
-.feedDay {
-  scroll-margin-top: 24px;
+  margin-top: 26px;
 }
 
 .feedDay + .feedDay {
@@ -451,7 +338,7 @@
 }
 
 .feedList li + li {
-  margin-top: 22px;
+  margin-top: 13px;
 }
 
 .feedList p {
@@ -468,7 +355,7 @@
 }
 
 .wireList li + li {
-  margin-top: 22px;
+  margin-top: 12px;
 }
 
 .wireList p {
@@ -517,28 +404,8 @@
   text-decoration-color: #161614;
 }
 
-.entryLine {
-  display: grid;
-  grid-template-columns: 148px minmax(0, 1fr);
-  gap: 18px;
-  align-items: start;
-  flex: 1;
-  min-width: 0;
-}
-
-.entryShot {
-  grid-column: 1;
-  width: 148px;
-  height: 112px;
-  object-fit: contain;
-  object-position: left center;
-  display: block;
-  background: transparent;
-  border: none;
-}
-
 .entryBody {
-  grid-column: 2;
+  flex: 1;
   min-width: 0;
 }
 
@@ -617,15 +484,29 @@
   color: #52514c;
 }
 
-.explainCaption {
-  margin: 8px 0 0;
+.entryFigure {
+  margin: 10px 0 2px;
+  max-width: 440px;
+}
+
+.explainBox .entryFigure:first-child {
+  margin-top: 2px;
+}
+
+.entryFigure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 3px;
+  border: 1px solid #e5e3db;
+  background: #f5f4ee;
+}
+
+.entryFigure figcaption {
+  margin-top: 5px;
   font-size: 12px;
   line-height: 1.44;
   color: #8a8982;
-}
-
-.explainCaption:first-child {
-  margin-top: 0;
 }
 
 /* Open problems */
@@ -635,6 +516,7 @@
   flex-wrap: wrap;
   padding-bottom: 10px;
   margin-bottom: 14px;
+  border-bottom: 1px solid #e6e5de;
 }
 
 .subtabs button {
@@ -941,6 +823,7 @@
   margin: 2px 0 0;
   padding: 0;
   list-style: none;
+  border-top: 1px solid #f0efe9;
 }
 
 .compRow {
@@ -949,6 +832,7 @@
   justify-content: space-between;
   gap: 12px;
   padding: 7px 0;
+  border-bottom: 1px solid #f0efe9;
   font-size: 13.5px;
   font-variant-numeric: tabular-nums;
 }
@@ -1074,6 +958,7 @@
 
 .indicator {
   padding: 16px 0;
+  border-bottom: 1px solid #f0efe9;
 }
 
 .indicator:first-child {
@@ -1081,6 +966,7 @@
 }
 
 .indicator:last-child {
+  border-bottom: 0;
   padding-bottom: 0;
 }
 
@@ -1199,6 +1085,7 @@
   margin-top: 48px;
   padding-top: 16px;
   padding-bottom: 40px;
+  border-top: 1px solid #e6e5de;
   font-size: 12.5px;
   color: #8a8982;
   font-variant-numeric: tabular-nums;
@@ -1221,31 +1108,6 @@
   text-underline-offset: 3px;
 }
 
-@media (max-width: 820px) {
-  .header,
-  .page,
-  .footer {
-    width: min(640px, calc(100% - 48px));
-  }
-
-  .shell {
-    grid-template-columns: minmax(0, 1fr);
-    padding-top: 24px;
-  }
-
-  .shellMain {
-    max-width: none;
-  }
-
-  .railLeft {
-    display: none;
-  }
-
-  .subtabs.mobileOnlySubtabs {
-    display: flex;
-  }
-}
-
 @media (max-width: 640px) {
   .indBody {
     grid-template-columns: 1fr;
@@ -1259,10 +1121,6 @@
   .page,
   .footer {
     width: calc(100% - 36px);
-  }
-
-  .shell {
-    padding-top: 22px;
   }
 
   .header {
@@ -1295,6 +1153,10 @@
     box-shadow: 0 10px 24px rgb(0 0 0 / 7%);
   }
 
+  .feed {
+    margin-top: 22px;
+  }
+
   .mobileNav a {
     padding: 10px 0;
     font-size: 14.5px;
@@ -1321,7 +1183,7 @@
     flex-direction: column;
     align-items: flex-start;
     gap: 4px;
-    margin: 0 0 16px;
+    margin: 22px 0 16px;
   }
 
   .subtabs {
@@ -1361,15 +1223,5 @@
 
   .probLegend {
     gap: 12px;
-  }
-
-  .entryLine {
-    grid-template-columns: 84px minmax(0, 1fr);
-    gap: 12px;
-  }
-
-  .entryShot {
-    width: 84px;
-    height: 64px;
   }
 }
