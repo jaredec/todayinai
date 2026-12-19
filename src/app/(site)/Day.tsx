@@ -71,8 +71,6 @@ export function Day({ date, days, entries }: { date: string; days: string[]; ent
             </ol>
           </section>
         </div>
-
-        <aside className={s.railRight} aria-hidden="true" />
       </div>
     </main>
   );

@@ -18,7 +18,6 @@ type StatusKey = "Open" | "Solved" | "Disproved" | "Claimed";
 type FilterKey = StatusKey | "Settled";
 type VisualTone = "Settled" | "Claimed" | "Open";
 
-const STATUSES: StatusKey[] = ["Open", "Solved", "Disproved", "Claimed"];
 const LEGEND: VisualTone[] = ["Settled", "Claimed", "Open"];
 const COLS = 10;
 
@@ -279,37 +278,6 @@ export function Problems({ problems }: { problems: Problem[] }) {
             })}
           </ol>
         </div>
-
-        <aside className={s.railRight} aria-label="Status summary">
-          <div className={s.railBlock}>
-            <div className={s.railLabelRow}>
-              <span className={s.railLabel}>Status</span>
-              {statusFilter && (
-                <button type="button" className={s.railClear} onClick={() => setStatusFilter(null)}>
-                  Clear
-                </button>
-              )}
-            </div>
-            <ul className={s.railList}>
-              {STATUSES.map((st) => {
-                const selectedSt = statusFilter === st;
-                return (
-                  <li key={st}>
-                    <button
-                      type="button"
-                      className={s.railRow}
-                      aria-pressed={selectedSt}
-                      onClick={() => toggleFilter(st)}
-                    >
-                      <span>{st}</span>
-                      <span className={`${s.railNum} ${s.railNumStrong}`}>{statusCounts[st]}</span>
-                    </button>
-                  </li>
-                );
-              })}
-            </ul>
-          </div>
-        </aside>
       </div>
     </main>
   );

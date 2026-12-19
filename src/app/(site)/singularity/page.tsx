@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { buildSingularityIndex } from "@/lib/index-live";
 import { IndexView, IndicatorCard } from "./IndexView";
-import { READINGS, readingFor } from "./readings";
 import s from "../day.module.css";
 
 export const metadata: Metadata = { title: "Singularity Index · Today in AI" };
@@ -9,7 +8,6 @@ export const metadata: Metadata = { title: "Singularity Index · Today in AI" };
 export default function Page() {
   const { score, activeCount, comparisons, indicators, timeline } = buildSingularityIndex();
   const ordered = [...indicators].sort((a, b) => Number(a.score === null) - Number(b.score === null));
-  const activeBand = readingFor(score);
 
   return (
     <main className={s.page}>
@@ -72,28 +70,6 @@ export default function Page() {
             </p>
           </section>
         </div>
-
-        <aside className={s.railRight} aria-label="Scale">
-          <div className={s.railBlock}>
-            <div className={s.railLabel}>Scale</div>
-            <ul className={s.railList}>
-              {[...READINGS].reverse().map((band) => {
-                const isActive = band.name === activeBand.name;
-                const range = band.to === 100 ? `${band.from}–100` : `${band.from}–${band.to - 1}`;
-                return (
-                  <li key={band.name} className={s.scaleRow}>
-                    <span
-                      style={isActive ? { color: band.stroke, fontWeight: 600 } : undefined}
-                    >
-                      {band.name}
-                    </span>
-                    <span className={s.railNum}>{range}</span>
-                  </li>
-                );
-              })}
-            </ul>
-          </div>
-        </aside>
       </div>
     </main>
   );
