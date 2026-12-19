@@ -1,11 +1,1 @@
-[
-  {
-    "url": "https://hexagonmath.org/2612.04270v1",
-    "title": "Langton's ant highway conjecture disproved with 741-black-square counterexample, Lean 4 verified (Benjamin Gundersen, GPT-6.3 Astra & Claude)",
-    "note": "- Primary source: https://hexagonmath.org/2612.04270v1 (Lean 4 proof & Python checker: https://github.com/404RubberDuck/langton-ant/tree/v1.0.1) - Who did it: Benjamin Gundersen (University of Zurich) - AI used: OpenAI Codex (GPT-6.3 Astra found the first counterexample; also GPT-6.2 Astra and GPT-6",
-    "detail": "- Primary source: https://hexagonmath.org/2612.04270v1 (Lean 4 proof & Python checker: https://github.com/404RubberDuck/langton-ant/tree/v1.0.1)\n- Who did it: Benjamin Gundersen (University of Zurich)\n- AI used: OpenAI Codex (GPT-6.3 Astra found the first counterexample; also GPT-6.2 Astra and GPT-6 Astra), Anthropic Claude Opus 5.5, and Claude Fable 5.2 / 5.1\n- First shown: 2026-12-19\n- Status: Checked — formalized in Lean 4.19.0 / Mathlib v4.19.0 (`Ant.not_highwayConjecture` and `Ant.theorem1` against the exact standard definition in `lean/Challenge.lean`, with zero `sorry`, custom axioms, or `native_decide` across all 26 Lean files in `lean/Corner/`, plus an independent Python checker `check.py`): https://github.com/404RubberDuck/langton-ant/tree/v1.0.1/lean\n\nUniversity of Zurich researcher Benjamin Gundersen used OpenAI Codex (GPT-6.3 Astra) and Claude to discover an explicit 741-black-square starting board from which Langton's ant traces an infinitely expanding square spiral (first lap 2,488 steps, with each subsequent lap k taking 2,488 + 128k steps) and never enters the 104-step periodic highway, disproving the long-standing Langton's ant highway conjecture. Found via X: https://x.com/choblin29/status/2134366895226736954",
-    "urgent": false,
-    "source": "X via Grok Bot",
-    "foundAt": "2026-12-19T20:18:04.300Z"
-  }
-]
+[]
