@@ -1,1 +1,29 @@
-[]
+[
+  {
+    "url": "https://github.com/johnaziz23/project-c",
+    "title": "Rainio's annulus conjecture (Conjecture 4.3) and OEIS A381585 & A389141 proved in Lean 4 (John Aziz, GPT-6.3 Astra)",
+    "note": "- Primary source: https://github.com/johnaziz23/project-c - Who did it: John Aziz (@aziz0nomics) - AI used: GPT-6.3 Astra (with Project C harness) - First shown: 2026-12-18 - Status: Checked — Lean 4 proofs in https://github.com/johnaziz23/project-c (`CheckRainio.lean`, `CheckDigits.lean`, `ProjectC",
+    "detail": "- Primary source: https://github.com/johnaziz23/project-c\n- Who did it: John Aziz (@aziz0nomics)\n- AI used: GPT-6.3 Astra (with Project C harness)\n- First shown: 2026-12-18\n- Status: Checked — Lean 4 proofs in https://github.com/johnaziz23/project-c (`CheckRainio.lean`, `CheckDigits.lean`, `ProjectC/Rainio.lean`, `ProjectC/Chung.lean`, `ProjectC/Halving.lean`) with zero `sorry`, `admit`, `axiom`, `native_decide`, or `unsafe` in the proof files and only standard axioms (`propext`, `Classical.choice`, `Quot.sound`) listed in `axioms.txt`; independent mathematician review of statement correspondence to the original papers/OEIS entries is pending.\n\nUsing GPT-6.3 Astra and his Project C harness, John Aziz published Lean 4 proofs resolving Oona Rainio's Conjecture 4.3 on ordered cross-ratios in an annulus (*Comput. Methods Funct. Theory*, 2022, https://doi.org/10.1007/s40627-022-00092-5, proving strict decrease through a full half-turn), OEIS A381585 (proving 5 is the sharp maximum number of consecutive integers divisible by their Chung–Graham digit sum), and OEIS A389141 (proving every positive integer coprime to 5 has a multiple reaching 1 by halving even digit blocks). Found via https://x.com/aziz0nomics/status/2134042861662617698.",
+    "urgent": false,
+    "source": "X via Grok Bot",
+    "foundAt": "2026-12-19T16:18:00.097Z"
+  },
+  {
+    "url": "https://www.lila.ai/news/how-lilas-ai-learns-to-design-quantum-dots",
+    "title": "Lila Sciences' AI NanoScientist (Lila-QD) runs 29,000 autonomous physical experiments to design colloidal quantum dots",
+    "note": "- Primary source: https://www.lila.ai/news/how-lilas-ai-learns-to-design-quantum-dots (companion report: https://www.lila.ai/news/building-the-ai-nanoscientist) - Who did it: Gregory W. Kyro, Arushi Jain, Ben Steimle, Andrew L. Beam et al. (Lila Sciences, supported by ARIA) - AI used: Lila-QD / AI N",
+    "detail": "- Primary source: https://www.lila.ai/news/how-lilas-ai-learns-to-design-quantum-dots (companion report: https://www.lila.ai/news/building-the-ai-nanoscientist)\n- Who did it: Gregory W. Kyro, Arushi Jain, Ben Steimle, Andrew L. Beam et al. (Lila Sciences, supported by ARIA)\n- AI used: Lila-QD / AI NanoScientist (scientific reasoning agent + continuously trained digital lab coupled to robotic synthesis)\n- First shown: 2026-12-18\n- Status: Checked (company-reported physical lab experiments; not yet peer-reviewed) — closed-loop robotic synthesis and optical/aging measurements across 29,000 physical quantum-dot experiments (https://www.lila.ai/news/building-the-ai-nanoscientist).\n\nLila Sciences coupled its AI NanoScientist to an automated robotic laboratory to run 29,000 physical colloidal quantum-dot experiments (~$2 each in reagents and consumables), uncovering UV/humidity degradation pathways alongside spectral optimization. On Lila's quantum-dot design benchmark, Lila-QD met target specs for color, brightness, and spectral purity on 48% of targets versus 28% for Claude Fable 5.1, and scored 71.6% versus 66.0% for Claude Opus 5.5 at ~27% of the per-token cost. Found via https://x.com/LilaSciences/status/2133967234238119964 (quoting https://x.com/AndrewLBeam/status/2133955398923067607).",
+    "urgent": false,
+    "source": "X via Grok Bot",
+    "foundAt": "2026-12-19T16:18:00.097Z"
+  },
+  {
+    "url": "https://www.nature.com/articles/s41589-026-02400-0",
+    "title": "Deep learning workflow ApexDuo designs dual-function peptide antibiotic Turingcin-46 that clears intracellular bacteria in mice (Nature Chemical Biology)",
+    "note": "- Primary source: https://www.nature.com/articles/s41589-026-02400-0 - Who did it: Angela Cesaro, Fangping Wan, Marcelo D. T. Torres, Cesar de la Fuente-Nunez et al. (Machine Biology Group, University of Pennsylvania) - AI used: ApexDuo (deep learning generative model + antimicrobial and cell-penetr",
+    "detail": "- Primary source: https://www.nature.com/articles/s41589-026-02400-0\n- Who did it: Angela Cesaro, Fangping Wan, Marcelo D. T. Torres, Cesar de la Fuente-Nunez et al. (Machine Biology Group, University of Pennsylvania)\n- AI used: ApexDuo (deep learning generative model + antimicrobial and cell-penetrating prioritization workflow)\n- First shown: 2026-12-18\n- Status: Checked — peer-reviewed in *Nature Chemical Biology* (Dec 18, 2026) with wet-lab synthesis, mammalian cell assays, and *in vivo* mouse models (https://www.nature.com/articles/s41589-026-02400-0).\n\nFrom 50 million AI-generated peptide sequences, ApexDuo prioritized 60 candidates for synthesis (52 soluble for testing), yielding 9 active against *Staphylococcus aureus* and 43 against *Listeria monocytogenes*. The lead peptide, Turingcin-46, penetrated mammalian cells to reduce intracellular *S. aureus* and *L. monocytogenes* and cut bacterial loads by up to two orders of magnitude (100-fold) in mouse models of skin abscess and peritonitis. Found via https://x.com/BioAIFrontier/status/2134257815648674245 (lab announcement: https://x.com/delafuentelab/status/2133886159663026530).",
+    "urgent": false,
+    "source": "X via Grok Bot",
+    "foundAt": "2026-12-19T16:18:00.097Z"
+  }
+]
