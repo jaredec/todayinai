@@ -107,12 +107,6 @@ export function Problems({ problems }: { problems: Problem[] }) {
     setPinnedRank(null);
   };
 
-  const fieldCounts = useMemo(() => {
-    const map: Record<string, number> = {};
-    for (const p of problems) map[p.field] = (map[p.field] ?? 0) + 1;
-    return map;
-  }, [problems]);
-
   const statusCounts = useMemo(() => {
     const counts: Record<StatusKey, number> = { Open: 0, Solved: 0, Disproved: 0, Claimed: 0 };
     for (const p of ranked) counts[p.statusKey] += 1;
@@ -142,143 +136,117 @@ export function Problems({ problems }: { problems: Problem[] }) {
 
   return (
     <main className={s.page}>
-      <div className={s.shell}>
-        <aside className={s.railLeft} aria-label="Fields">
-          <div className={s.railBlock}>
-            <div className={s.railLabel}>Fields</div>
-            <ul className={s.railList} role="tablist" aria-label="Field">
-              {FIELDS.map((f) => (
-                <li key={f.id}>
-                  <button
-                    type="button"
-                    role="tab"
-                    className={s.railRow}
-                    aria-selected={f.id === field}
-                    onClick={() => pick(f.id)}
-                  >
-                    <span>{f.label}</span>
-                    <span className={s.railNum}>{fieldCounts[f.id] ?? 0}</span>
-                  </button>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </aside>
-
-        <div className={s.shellMain}>
-          <div className={`${s.head} ${s.probHead}`}>
-            <h1>Open problems</h1>
-            <span className={s.count}>
-              {claimed > 0
-                ? `${settled} settled · ${claimed} claimed of ${ranked.length}`
-                : `${settled} of ${ranked.length} settled`}
-            </span>
-          </div>
-
-          <div className={s.probLegend} aria-label="Legend">
-            {LEGEND.map((tone) => {
-              const active = statusFilter === tone;
-              return (
-                <button
-                  key={tone}
-                  type="button"
-                  className={s.probLegendItem}
-                  aria-pressed={active}
-                  onClick={() => toggleFilter(tone)}
-                >
-                  <span className={s.probSwatch} data-tone={tone} aria-hidden="true" />
-                  <span>{tone}</span>
-                </button>
-              );
-            })}
-          </div>
-
-          <div className={`${s.subtabs} ${s.mobileOnlySubtabs}`} role="tablist" aria-label="Field">
-            {FIELDS.map((f) => (
-              <button
-                key={f.id}
-                type="button"
-                role="tab"
-                aria-selected={f.id === field}
-                data-label={f.label}
-                onClick={() => pick(f.id)}
-              >
-                {f.label}
-              </button>
-            ))}
-          </div>
-
-          <ol ref={gridRef} className={s.probGrid} aria-label={`${fieldLabel} open problems`}>
-            {ranked.map((p) => {
-              const isPinned = pinnedRank === p.rank;
-              const isTooltipOpen = activeRank === p.rank;
-              const isDimmed = !matchesFilter(p, statusFilter);
-              const col = (p.rank - 1) % COLS;
-              const row = Math.floor((p.rank - 1) / COLS);
-              const align = col <= 2 ? "left" : col >= 7 ? "right" : "center";
-              const place = row === 0 ? "below" : "above";
-
-              return (
-                <li
-                  key={p.title}
-                  className={s.probCell}
-                  data-open={isTooltipOpen ? "true" : undefined}
-                  onMouseEnter={() => setHoveredRank(p.rank)}
-                  onMouseLeave={() => setHoveredRank((cur) => (cur === p.rank ? null : cur))}
-                >
-                  <button
-                    ref={(el) => {
-                      tileRefs.current[p.rank - 1] = el;
-                    }}
-                    type="button"
-                    className={s.probTile}
-                    data-tone={p.tone}
-                    data-selected={isPinned ? "true" : undefined}
-                    data-dimmed={isDimmed ? "true" : undefined}
-                    aria-pressed={isPinned}
-                    aria-expanded={isTooltipOpen}
-                    aria-label={`#${p.rank}: ${p.title} (${p.statusKey})`}
-                    onClick={() => setPinnedRank((cur) => (cur === p.rank ? null : p.rank))}
-                    onKeyDown={(e) => handleTileKeyDown(e, p.rank)}
-                  >
-                    {p.rank}
-                  </button>
-
-                  {isTooltipOpen && (
-                    <div
-                      className={s.probTooltip}
-                      data-align={align}
-                      data-place={place}
-                      role="tooltip"
-                    >
-                      <div className={s.probTooltipTitle}>
-                        <span className={s.probTooltipRank}>#{p.rank}</span>{" "}
-                        <MathText text={p.title} />
-                      </div>
-                      <div className={s.probTooltipMeta} data-tone={p.tone}>
-                        <span>{statusLabel(p.statusKey)}</span>
-                        {p.by && p.by.length > 0 && (
-                          <>
-                            <span> · </span>
-                            {p.by.map((b, idx) => (
-                              <Fragment key={`${b.name}-${b.url}`}>
-                                {idx > 0 && ", "}
-                                <a href={b.url} target="_blank" rel="noopener noreferrer">
-                                  {b.with ? `${b.name} with ${b.with}` : b.name}
-                                </a>
-                              </Fragment>
-                            ))}
-                          </>
-                        )}
-                      </div>
-                    </div>
-                  )}
-                </li>
-              );
-            })}
-          </ol>
-        </div>
+      <div className={`${s.head} ${s.probHead}`}>
+        <h1>Open problems</h1>
+        <span className={s.count}>
+          {claimed > 0
+            ? `${settled} settled · ${claimed} claimed of ${ranked.length}`
+            : `${settled} of ${ranked.length} settled`}
+        </span>
       </div>
+
+      <div className={s.subtabs} role="tablist" aria-label="Field">
+        {FIELDS.map((f) => (
+          <button
+            key={f.id}
+            type="button"
+            role="tab"
+            aria-selected={f.id === field}
+            data-label={f.label}
+            onClick={() => pick(f.id)}
+          >
+            {f.label}
+          </button>
+        ))}
+      </div>
+
+      <div className={s.probLegend} aria-label="Legend">
+        {LEGEND.map((tone) => {
+          const active = statusFilter === tone;
+          return (
+            <button
+              key={tone}
+              type="button"
+              className={s.probLegendItem}
+              aria-pressed={active}
+              onClick={() => toggleFilter(tone)}
+            >
+              <span className={s.probSwatch} data-tone={tone} aria-hidden="true" />
+              <span>{tone}</span>
+            </button>
+          );
+        })}
+      </div>
+
+      <ol ref={gridRef} className={s.probGrid} aria-label={`${fieldLabel} open problems`}>
+        {ranked.map((p) => {
+          const isPinned = pinnedRank === p.rank;
+          const isTooltipOpen = activeRank === p.rank;
+          const isDimmed = !matchesFilter(p, statusFilter);
+          const col = (p.rank - 1) % COLS;
+          const row = Math.floor((p.rank - 1) / COLS);
+          const align = col <= 2 ? "left" : col >= 7 ? "right" : "center";
+          const place = row === 0 ? "below" : "above";
+
+          return (
+            <li
+              key={p.title}
+              className={s.probCell}
+              data-open={isTooltipOpen ? "true" : undefined}
+              onMouseEnter={() => setHoveredRank(p.rank)}
+              onMouseLeave={() => setHoveredRank((cur) => (cur === p.rank ? null : cur))}
+            >
+              <button
+                ref={(el) => {
+                  tileRefs.current[p.rank - 1] = el;
+                }}
+                type="button"
+                className={s.probTile}
+                data-tone={p.tone}
+                data-selected={isPinned ? "true" : undefined}
+                data-dimmed={isDimmed ? "true" : undefined}
+                aria-pressed={isPinned}
+                aria-expanded={isTooltipOpen}
+                aria-label={`#${p.rank}: ${p.title} (${p.statusKey})`}
+                onClick={() => setPinnedRank((cur) => (cur === p.rank ? null : p.rank))}
+                onKeyDown={(e) => handleTileKeyDown(e, p.rank)}
+              >
+                {p.rank}
+              </button>
+
+              {isTooltipOpen && (
+                <div
+                  className={s.probTooltip}
+                  data-align={align}
+                  data-place={place}
+                  role="tooltip"
+                >
+                  <div className={s.probTooltipTitle}>
+                    <span className={s.probTooltipRank}>#{p.rank}</span>{" "}
+                    <MathText text={p.title} />
+                  </div>
+                  <div className={s.probTooltipMeta} data-tone={p.tone}>
+                    <span>{statusLabel(p.statusKey)}</span>
+                    {p.by && p.by.length > 0 && (
+                      <>
+                        <span> · </span>
+                        {p.by.map((b, idx) => (
+                          <Fragment key={`${b.name}-${b.url}`}>
+                            {idx > 0 && ", "}
+                            <a href={b.url} target="_blank" rel="noopener noreferrer">
+                              {b.with ? `${b.name} with ${b.with}` : b.name}
+                            </a>
+                          </Fragment>
+                        ))}
+                      </>
+                    )}
+                  </div>
+                </div>
+              )}
+            </li>
+          );
+        })}
+      </ol>
     </main>
   );
 }
