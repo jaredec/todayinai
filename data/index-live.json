@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-18",
+  "updated": "2026-12-19",
   "forecasters": {
     "source": "Polymarket · Metaculus",
     "url": "https://polymarket.com/event/openai-announces-it-has-achieved-agi-before-2028",
@@ -12,7 +12,7 @@
       {
         "slug": "anthropic-announces-it-has-achieved-agi-before-2028",
         "label": "Anthropic AGI <2028",
-        "prob": 0.335
+        "prob": 0.355
       }
     ],
     "history": [
@@ -715,6 +715,11 @@
         "date": "2026-12-18",
         "agiBefore2028": 0.591,
         "polyScore": 59.1
+      },
+      {
+        "date": "2026-12-19",
+        "agiBefore2028": 0.6033,
+        "polyScore": 60.3
       }
     ]
   },
@@ -846,6 +851,10 @@
     },
     {
       "date": "2026-12-18",
+      "score": 82
+    },
+    {
+      "date": "2026-12-19",
       "score": 82
     }
   ]
