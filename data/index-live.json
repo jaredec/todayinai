@@ -748,6 +748,12 @@
       "score": 90,
       "summary": "Consensus sits at extreme acceleration, nudged higher today by Anthropic's biology conjectures and Mistral 5",
       "url": "https://x.com/AnthropicAI/status/2133613460378243115"
+    },
+    {
+      "date": "2026-12-18",
+      "score": 86,
+      "summary": "Consensus rose into extreme acceleration today after AI-written kernels, Gemini Helium, and a DeepMind resignation",
+      "url": "https://x.com/NeelNanda5/status/2134011578966216936"
     }
   ],
   "historicalSentiment": [
@@ -840,7 +846,7 @@
     },
     {
       "date": "2026-12-18",
-      "score": 83
+      "score": 82
     }
   ]
 }
