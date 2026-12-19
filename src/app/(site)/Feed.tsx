@@ -19,7 +19,6 @@ export type DayGroup = {
 
 const PAGE_DAYS = 7;
 const RAIL_DAYS = 8;
-const ALSO_LIMIT = 8;
 
 const FIELD_ORDER = [
   "math",
@@ -74,18 +73,6 @@ export function Feed({ days, groups }: { days: string[]; groups: DayGroup[] }) {
 
   const railDays = filteredGroups.slice(0, RAIL_DAYS);
 
-  // Right-rail "Also that day" pulls secondary entries from the top visible days
-  const alsoItems = useMemo(() => {
-    const items: { date: string; monthDay: string; entry: Entry }[] = [];
-    for (const g of visible) {
-      for (const entry of g.rest) {
-        items.push({ date: g.date, monthDay: g.monthDay, entry });
-        if (items.length >= ALSO_LIMIT) return items;
-      }
-    }
-    return items;
-  }, [visible]);
-
   const toggleDay = (date: string) =>
     setExpanded((prev) => ({ ...prev, [date]: !prev[date] }));
 
@@ -96,15 +83,6 @@ export function Feed({ days, groups }: { days: string[]; groups: DayGroup[] }) {
     requestAnimationFrame(() => {
       const el = document.getElementById(`day-${date}`);
       el?.scrollIntoView({ behavior: "smooth", block: "start" });
-    });
-  };
-
-  const revealAlsoEntry = (date: string, title: string) => {
-    setActiveDay(date);
-    setExpanded((prev) => ({ ...prev, [date]: true }));
-    requestAnimationFrame(() => {
-      const el = document.querySelector<HTMLElement>(`#day-${date} [data-title="${CSS.escape(title)}"]`);
-      (el ?? document.getElementById(`day-${date}`))?.scrollIntoView({ behavior: "smooth", block: "center" });
     });
   };
 
@@ -230,31 +208,6 @@ export function Feed({ days, groups }: { days: string[]; groups: DayGroup[] }) {
             </div>
           )}
         </div>
-
-        <aside className={s.railRight} aria-label="Also that day">
-          {alsoItems.length > 0 && (
-            <div className={s.railBlock}>
-              <div className={s.railLabel}>Also that day</div>
-              <ul className={s.alsoList}>
-                {alsoItems.map(({ date, monthDay, entry }) => (
-                  <li key={`${date}-${entry.title}`}>
-                    <button
-                      type="button"
-                      className={s.alsoItem}
-                      onClick={() => revealAlsoEntry(date, entry.title)}
-                    >
-                      <span className={s.alsoTitle}>{entry.title}</span>
-                      <span className={s.alsoMeta}>
-                        {monthDay}
-                        {entry.status === "claimed" ? " · Claimed" : ""}
-                      </span>
-                    </button>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          )}
-        </aside>
       </div>
     </main>
   );
