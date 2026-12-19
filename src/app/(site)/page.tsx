@@ -14,6 +14,7 @@ export default function Page() {
       date,
       label: formatDay(d, { weekday: "long", month: "long", day: "numeric" }),
       shortLabel: formatDay(d, { month: "short", day: "numeric" }),
+      monthDay: formatDay(d, { month: "long", day: "numeric" }),
       highlights: topItems,
       rest,
       total: all.length,
