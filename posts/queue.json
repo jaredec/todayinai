@@ -158,9 +158,14 @@
     "Claude Conjectures",
     "Online metric TSP",
     "Erdős problem 361",
-    "Additive basis conjecture"
+    "Additive basis conjecture",
+    "Cheng–Yau conjecture",
+    "Hartvigsen's conjecture",
+    "Deterministic dynamic dictionaries",
+    "Semidefinite programming feasibility"
   ],
   "2026-12-18": [
+    "Fully homomorphic encryption from short-exponent DDH",
     "Erdős–Nešetřil conjecture"
   ]
 }
