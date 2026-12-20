@@ -4,7 +4,7 @@
   {"field": "math", "title": "Navier–Stokes problem", "status": "Solved", "by": [{"name": "OpenAI", "url": "https://openai.com/index/navier-stokes-solution/"}, {"name": "Levent Alpöge and Tristan Buckmaster", "with": "Claude", "url": "https://github.com/tristanbuckmaster/navier-stokes"}]},
   {"field": "math", "title": "Yang–Mills mass gap"},
   {"field": "math", "title": "Hodge conjecture"},
-  {"field": "math", "title": "Birch and Swinnerton-Dyer conjecture"},
+  {"field": "math", "title": "Birch and Swinnerton-Dyer conjecture", "status": "Claimed", "by": [{"name": "OpenAI", "url": "https://github.com/openai/math/pull/10"}]},
   {"field": "math", "title": "Langlands functoriality"},
   {"field": "math", "title": "abc conjecture", "status": "Solved", "by": [{"name": "OpenAI", "url": "https://github.com/openai/math/blob/main/preprints/The-abc-conjecture-December-11-2026/paper.pdf"}, {"name": "Levent Alpöge", "with": "Claude", "url": "https://x.com/__alpoge__/status/2130080183470411888"}]},
   {"field": "math", "title": "Extended Riemann hypothesis", "status": "Solved", "by": [{"name": "OpenAI", "url": "https://github.com/openai/math/blob/main/preprints/The-extended-Riemann-hypothesis-for-Dedekind-zeta-functions-December-11-2026/paper.pdf"}, {"name": "Levent Alpöge", "with": "Claude", "url": "https://math.mit.edu/~drew/alpoge-anon-claude/"}]},
