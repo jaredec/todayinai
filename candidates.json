@@ -1,1 +1,11 @@
-[]
+[
+  {
+    "url": "https://hexagonmath.org/2612.03328v1",
+    "title": "Global Markov property of quantum Gibbs states at all temperatures proved in arbitrary dimensions (Isaac H. Kim; Nishikawa & Kuwahara, GPT-6.3 Astra & Claude)",
+    "note": "- Primary source: https://hexagonmath.org/2612.03328v1 (Isaac H. Kim) and https://arxiv.org/abs/2612.29166 (Hideaki Nishikawa & Tomotaka Kuwahara) - Who did it: Isaac H. Kim (UC Davis) and, independently, Hideaki Nishikawa & Tomotaka Kuwahara (RIKEN) - AI used: OpenAI GPT-6.3 Astra (credited in both",
+    "detail": "- Primary source: https://hexagonmath.org/2612.03328v1 (Isaac H. Kim) and https://arxiv.org/abs/2612.29166 (Hideaki Nishikawa & Tomotaka Kuwahara)\n- Who did it: Isaac H. Kim (UC Davis) and, independently, Hideaki Nishikawa & Tomotaka Kuwahara (RIKEN)\n- AI used: OpenAI GPT-6.3 Astra (credited in both papers; Nishikawa & Kuwahara also used GPT-6.2 Astra, Claude Opus 5.5, and Claude Fable 5.2, noting GPT-6.3 Astra proposed the key strong-HHKL decomposition idea)\n- First shown: 2026-12-17\n- Status: Only claimed so far — two independent unrefereed preprints by recognized quantum many-body physicists (Kim marks \"Human understanding: all parts\" on Hexagon; neither proof is yet peer-reviewed or Lean-formalized).\n\nTwo independent preprints posted on December 17 proved the strongest form of the quantum Markov conjecture — that quantum Gibbs states of arbitrary short-range interacting spin systems are globally approximate Markov networks at every positive temperature in all dimensions, with conditional mutual information bounded by $\\mathcal{O}(\\beta \\min(|\\partial A|, |\\partial C|)) e^{-R/\\xi_\\beta}$ and Markov length $\\xi_\\beta = \\mathcal{O}(\\beta)$, without assuming a spectral gap, mixing, or decay of correlations. Both teams credit GPT-6.3 Astra for core proof ideas (including the strong Haah–Hastings–Kothari–Low decomposition of real-time evolution in Nishikawa & Kuwahara). Found via X: https://x.com/fanofaliens/status/2134389731060564004",
+    "urgent": false,
+    "source": "X via Grok Bot",
+    "foundAt": "2026-12-20T00:17:55.896Z"
+  }
+]
