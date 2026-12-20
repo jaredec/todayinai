@@ -7,5 +7,14 @@
     "urgent": false,
     "source": "Web search via Grok Bot",
     "foundAt": "2026-12-20T03:18:08.612Z"
+  },
+  {
+    "url": "https://hexagonmath.org/2612.04304v1",
+    "title": "Erdős–Fishburn conjecture (1996) resolved for all large k (conditionally) and sharp number-field distance constants proved (Alon Amit, Claude Fable 5.2)",
+    "note": "- Primary source: https://hexagonmath.org/2612.04304v1 (code & data: https://github.com/alonamit1729/planar-distance-sets/tree/main/arithmetic-rigidity) - Who did it: Alon Amit (@alonamit) - AI used: Anthropic Claude Fable 5.2 (OpenAI ChatGPT / GPT-6.3 Astra also used for a supporting research note ",
+    "detail": "- Primary source: https://hexagonmath.org/2612.04304v1 (code & data: https://github.com/alonamit1729/planar-distance-sets/tree/main/arithmetic-rigidity)\n- Who did it: Alon Amit (@alonamit)\n- AI used: Anthropic Claude Fable 5.2 (OpenAI ChatGPT / GPT-6.3 Astra also used for a supporting research note and AI referee report)\n- First shown: December 19, 2026\n- Status: Only claimed so far (unrefereed 181-page Hexagon preprint; proofs produced by Claude Fable 5.2 and checked only by AI models; the Erdős–Fishburn resolution for all large $k$ is conditional on unrefereed Hexagon manuscripts by Liam Price, `2612.03581v1`, and Dave Goel, `2612.04101v1`; Lean formalization is reported as under way)\n\nUnconditionally, the paper determines sharp distinct-distance density constants $\\kappa_K$ for positive-density subsets of bounded boxes of algebraic integers in every non-real conjugation-stable number field $K \\subset \\mathbb{C}$, obtaining $\\kappa_{\\mathbb{Q}(\\sqrt{-3})} = c_\\triangle = 0.70449\\ldots$, $\\kappa_{\\mathbb{Q}(i)} = c_\\square = 0.97303\\ldots$, and $\\kappa_K \\ge 1.066$ for every other such field. Conditionally on Goel's structure theorem (built on Price's planar distinct-distances manuscript), it proves that every sufficiently large planar set with at most $c\\,n/\\sqrt{\\log n}$ distinct distances ($c < c_\\square$) is similar to a subset of the triangular lattice, resolving the 1996 Erdős–Fishburn conjecture for all sufficiently large $k$. Found via Alon Amit's X post: https://x.com/alonamit/status/2134258464541274397",
+    "urgent": false,
+    "source": "X via Grok Bot",
+    "foundAt": "2026-12-20T04:18:04.256Z"
   }
 ]
