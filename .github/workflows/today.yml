@@ -3,8 +3,8 @@ name: Today in AI
 # Started hourly by heartbeat.yml: the finder screens new leads; when enough is waiting, Claude checks them and
 # publishes; each morning the previous day goes out to X as one post. Twice a day a sweep has Claude check whatever
 # leads are waiting, past the daily limits. An "Urgent lead:" issue from the owner (filed by his Grok Bot) starts a run
-# at once; a "Sentiment:" issue refreshes the Singularity Index directly; an "Images:" issue ingests entry visuals
-# directly without invoking Claude. When new imageless entries land on main, a "Needs images:" issue wakes the Image bot.
+# at once; an "Images:" issue ingests entry visuals directly without invoking Claude. When new imageless entries land
+# on main, a "Needs images:" issue wakes the Image bot.
 on:
   issues:
     types: [opened, edited]
@@ -19,7 +19,7 @@ on:
         default: find
 
 concurrency:
-  group: ${{ ((github.event_name != 'issues' && github.event_name != 'pull_request') || (github.event_name == 'pull_request' && github.event.pull_request.merged == true) || (github.event_name == 'issues' && github.event.issue.user.login == github.repository_owner && ((github.event.action == 'opened' && startsWith(github.event.issue.title, 'Urgent lead:')) || startsWith(github.event.issue.title, 'Sentiment:') || startsWith(github.event.issue.title, 'Images:')))) && 'today-in-ai' || format('skip-{0}', github.run_id) }}
+  group: ${{ ((github.event_name != 'issues' && github.event_name != 'pull_request') || (github.event_name == 'pull_request' && github.event.pull_request.merged == true) || (github.event_name == 'issues' && github.event.issue.user.login == github.repository_owner && ((github.event.action == 'opened' && startsWith(github.event.issue.title, 'Urgent lead:')) || startsWith(github.event.issue.title, 'Images:')))) && 'today-in-ai' || format('skip-{0}', github.run_id) }}
   cancel-in-progress: false
 
 permissions:
@@ -221,38 +221,6 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data public/images/entries
           git commit -qm "Add entry images"
-          for try in 1 2 3; do
-            if git pull -q --rebase origin main && git push -q origin HEAD:main; then break; fi
-            git rebase --abort 2>/dev/null || true
-            [ "$try" = 3 ] && exit 1
-            sleep 5
-          done
-
-  index:
-    needs: [find, curate]
-    if: ${{ always() && github.event_name != 'pull_request' && (github.event_name != 'issues' || (github.event.issue.user.login == github.repository_owner && startsWith(github.event.issue.title, 'Sentiment:'))) }}
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-    steps:
-      - uses: actions/checkout@v7
-        with:
-          ref: main
-      - uses: actions/setup-node@v7
-        with:
-          node-version: 22
-          cache: npm
-      - run: npm ci
-      - run: npm run index
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-      - name: Publish index update
-        run: |
-          if git diff --quiet -- data/index-live.json; then echo "No index changes."; exit 0; fi
-          npm run validate-data
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/index-live.json
-          git commit -qm "Refresh Singularity Index signals"
           for try in 1 2 3; do
             if git pull -q --rebase origin main && git push -q origin HEAD:main; then break; fi
             git rebase --abort 2>/dev/null || true

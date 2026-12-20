@@ -9,7 +9,6 @@ import models from "../../data/models.json";
 import rankings from "../../data/rankings.json";
 import { DAILY_FIELDS, FIELDS, SCIENCES } from "./logos";
 import { makeSeries, type AiEvent, type Meta, type Series, type Track } from "./metrics";
-import { loadTakeoff, type Takeoff } from "./takeoff";
 
 const isoDate = z.string().regex(/^\d{4}-\d{2}-\d{2}$/);
 
@@ -165,7 +164,6 @@ export type Dataset = {
   tracks: Record<Track, AiEvent[]>;
   daily: Daily[];
   problems: Problem[];
-  takeoff: Takeoff;
 };
 
 export function loadDataset(): Dataset {
@@ -177,7 +175,6 @@ export function loadDataset(): Dataset {
     },
     daily: dailySchema.parse(daily),
     problems: problemsSchema.parse(problems),
-    takeoff: loadTakeoff(),
   };
 }
 

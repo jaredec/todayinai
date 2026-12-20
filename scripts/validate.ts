@@ -1,30 +1,15 @@
 import { existsSync } from "node:fs";
 import { loadDataset, loadDiscussions } from "../src/lib/data";
-import { loadIndexLive } from "../src/lib/index-live";
 import { creditMarks, logosFor, SCIENCES } from "../src/lib/logos";
 import { TRACKS, toDay } from "../src/lib/metrics";
 
-const { meta, tracks, daily, problems: openProblems, takeoff } = loadDataset();
-loadIndexLive();
+const { meta, tracks, daily, problems: openProblems } = loadDataset();
 const asOf = toDay(meta.asOf);
 const untracked = meta.untracked.map(([a, b]) => [toDay(a), toDay(b)] as const);
 const problems: string[] = [];
 const icons = new Set<string>();
 
 for (const [a, b] of untracked) if (a > b) problems.push(`meta: untracked range ${a} is backwards`);
-const { metr, epoch, metaculus } = takeoff;
-if (!(metr.lowMonths <= metr.doublingDays / 30.44 && metr.doublingDays / 30.44 <= metr.highMonths))
-  problems.push("takeoff: metr.doublingDays must sit between lowMonths and highMonths");
-if (!(epoch.low <= epoch.perYear && epoch.perYear <= epoch.high))
-  problems.push("takeoff: epoch.perYear must sit between low and high");
-if (toDay(metaculus.before.read) >= toDay(metaculus.now.read))
-  problems.push("takeoff: metaculus.before must be read before metaculus.now");
-for (const c of takeoff.claims) {
-  if (toDay(c.date) > asOf) problems.push(`takeoff: claim ${c.title} is after asOf ${meta.asOf}`);
-  if (c.status === "claimed" && tracks.breakthroughs.some((b) => b.title === c.title))
-    problems.push(`takeoff: claim ${c.title} is already a breakthrough; mark it verified`);
-}
-
 for (const track of TRACKS) {
   const seen = new Set<string>();
   for (const e of tracks[track]) {

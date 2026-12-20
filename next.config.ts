@@ -5,16 +5,11 @@ const nextConfig: NextConfig = {
   partialPrefetching: true,
   async redirects() {
     return [
-      ...["/archive", "/days", "/leaderboard", "/models", "/breakthroughs"].map((source) => ({
+      ...["/archive", "/days", "/leaderboard", "/models", "/breakthroughs", "/singularity", "/index"].map((source) => ({
         source,
         destination: "/",
         permanent: false,
       })),
-      {
-        source: "/index",
-        destination: "/singularity",
-        permanent: true,
-      },
       {
         source: "/:path*",
         has: [{ type: "host", value: "(www\\.)?whataididtoday\\.com" }],
