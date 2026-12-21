@@ -1,1 +1,11 @@
-[]
+[
+  {
+    "url": "https://www.biorxiv.org/content/10.64898/2026.12.12.769985v1",
+    "title": "IterFold-v0.8 designs de novo GPCR nanobodies with 56% first-round wet-lab hit rate and reconstructs 183,600-residue clathrin cage (IterMIX Labs)",
+    "note": "- Primary source: https://www.biorxiv.org/content/10.64898/2026.12.12.769985v1 - Who did it: IterMIX Labs Team (S. Xu, Xindong Chen, et al.) - AI used: IterFold-v0.8 (and IterFold-v1 / IterDDE) - First shown: December 18, 2026 (bioRxiv preprint; surfaced on X December 20, 2026) - Status: Checked (we",
+    "detail": "- Primary source: https://www.biorxiv.org/content/10.64898/2026.12.12.769985v1\n- Who did it: IterMIX Labs Team (S. Xu, Xindong Chen, et al.)\n- AI used: IterFold-v0.8 (and IterFold-v1 / IterDDE)\n- First shown: December 18, 2026 (bioRxiv preprint; surfaced on X December 20, 2026)\n- Status: Checked (wet-lab experimental binding assays reported by authors in bioRxiv preprint; not yet peer-reviewed or independently replicated, and model weights/code are not public)\n\nIterMIX Labs used its biomolecular interaction predictor IterFold-v0.8 (77.4% top-ranked success at DockQ ≥ 0.23 and 43.1% at DockQ ≥ 0.80 on FoldBench-AB) to guide de novo design of single-domain antibodies (VHH nanobodies) against four human GPCR targets, achieving a 56.0% first-round experimental hit rate (65 of 116 designs, including ~6× the published Chai-2 hit rate on CXCR4 and ~20× on CXCR6, which lacked an experimental structure at design time). Extending the model to large cellular assemblies, they reconstructed a 216-chain, 183,600-residue clathrin cage (TM-score 0.852), p97 double hexamer (TM-score 0.982), and PA28-capped proteasome (TM-score 0.995).\n\nFound via X: https://x.com/BioAIFrontier/status/2134453853357523448",
+    "urgent": false,
+    "source": "X via Grok Bot",
+    "foundAt": "2026-12-21T00:18:21.030Z"
+  }
+]
