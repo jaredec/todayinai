@@ -1,11 +1,1 @@
-[
-  {
-    "url": "https://beneath-the-trees.vercel.app/writeup",
-    "title": "116 unrecorded earthworks beneath French forests identified via AI sweep of public LiDAR scans (Hassam Gani)",
-    "note": "- Primary source: https://beneath-the-trees.vercel.app/writeup - Who did it: Hassam Gani (@HassamAbdulGani) - AI used: Codex (GPT-6.3 Astra), Gemini 4 Neon, and Claude Opus 5.5 - First shown: 2026-12-19 (writeup and SHA-256 coordinate receipts dated Dec 19, 2026; publicly posted on X on 2026-12-21) ",
-    "detail": "- Primary source: https://beneath-the-trees.vercel.app/writeup\n- Who did it: Hassam Gani (@HassamAbdulGani)\n- AI used: Codex (GPT-6.3 Astra), Gemini 4 Neon, and Claude Opus 5.5\n- First shown: 2026-12-19 (writeup and SHA-256 coordinate receipts dated Dec 19, 2026; publicly posted on X on 2026-12-21)\n- Status: Only claimed so far (cross-checked against 270 years of historical maps and public heritage registries including POP/Mérimée, CeCaB, CAG, and municipal PLU/PLUi plans; coordinate files have been submitted to France's 8 regional archaeology offices [DRAC/SRA] for checking against the nonpublic Patriarche database and field verification)\n\nUsing three autonomous AI agents running from a single Mac, Hassam Gani screened 5,813 km² of bare-earth terrain (drawn from 22,070 km² across 119 forest zones in France's public 0.5 m IGN LiDAR HD archive) in 47 hours and identified 116 earthworks across 19 départements with no matching entry in the public heritage records checked, including a 283 m, 4.36-hectare double-rampart enclosure under 95.9% canopy in Indre and a 126 × 82 m enclosure under 98.4% canopy in Nièvre. Found via X: https://x.com/HassamAbdulGani/status/2135050162708123857",
-    "urgent": false,
-    "source": "X via Grok Bot",
-    "foundAt": "2026-12-21T20:18:15.872Z"
-  }
-]
+[]
