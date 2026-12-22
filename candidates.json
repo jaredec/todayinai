@@ -1,1 +1,11 @@
-[]
+[
+  {
+    "url": "https://openai.com/index/introducing-gpt-6-2-cyber/",
+    "title": "GPT-6.2 Cyber finds zero-day exploit chains in routers, firewalls, wireless APs, and mobile OS, and patches router firmware on-device (OpenAI)",
+    "note": "- Primary source: https://openai.com/index/introducing-gpt-6-2-cyber/ (system card: https://deploymentsafety.openai.com/gpt-6-2-cyber) - Who did it: OpenAI (including Greg Brockman) and testing partner Irregular - AI used: GPT-6.2 Cyber (and an early precursor to GPT-6.2 Cyber) - First shown: Decemb",
+    "detail": "- Primary source: https://openai.com/index/introducing-gpt-6-2-cyber/ (system card: https://deploymentsafety.openai.com/gpt-6-2-cyber)\n- Who did it: OpenAI (including Greg Brockman) and testing partner Irregular\n- AI used: GPT-6.2 Cyber (and an early precursor to GPT-6.2 Cyber)\n- First shown: December 21, 2026\n- Status: Only claimed so far (OpenAI and Irregular report they are coordinating vulnerability disclosure with vendors and maintainers; no public CVEs or vendor-confirmed advisories have been published yet)\n\nDuring internal testing, GPT-6.2 Cyber discovered multiple previously unknown real-world vulnerabilities, including exploitable chains in a popular OS and a hardware security device, guest Wi-Fi-to-root bugs on an enterprise wireless access point, unauthenticated remote root command execution on enterprise firewalls, privilege-escalation vulnerabilities in a major mobile OS (with an early precursor), and remotely exploitable vulnerabilities in an up-to-date mobile phone and router. On the router, GPT-6.2 Cyber directly wrote, tested, installed, and verified a firmware patch on-device before drafting a vendor disclosure report (found via https://x.com/OpenAI/status/2135114759423078503 and https://x.com/OpenAI/status/2135114765362180551).",
+    "urgent": false,
+    "source": "X via Grok Bot",
+    "foundAt": "2026-12-22T00:17:59.337Z"
+  }
+]
