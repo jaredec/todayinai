@@ -7,5 +7,23 @@
     "urgent": false,
     "source": "Web search via Grok Bot",
     "foundAt": "2026-12-22T03:18:13.522Z"
+  },
+  {
+    "url": "https://github.com/ademeure/b200-llama1b-megakernel",
+    "title": "Pure-SASS Blackwell B200/B300 decode megakernels hit >3,000 tok/s on Llama-3.2-1B BF16 (3,838 tok/s lossless compressed) and >11,000 tok/s on GPT-2 124M (Arun Demeure, Gemini 4 Neon & Claude Opus 5.5)",
+    "note": "- Primary source: https://github.com/ademeure/b200-llama1b-megakernel - Who did it: Arun Demeure (@ArunDemeure) - AI used: Gemini 4 Neon (\"Neon 4 Gemini\") under human supervision, reusing components previously designed by Claude Opus 5.5 (using CUDA Explorer) - First shown: December 21, 2026 - Statu",
+    "detail": "- Primary source: https://github.com/ademeure/b200-llama1b-megakernel\n- Who did it: Arun Demeure (@ArunDemeure)\n- AI used: Gemini 4 Neon (\"Neon 4 Gemini\") under human supervision, reusing components previously designed by Claude Opus 5.5 (using CUDA Explorer)\n- First shown: December 21, 2026\n- Status: Only claimed so far (open-source pure-SASS kernel code, pre-compiled cubins, Nsight Compute bandwidth figures, and an FP64 numerical fidelity & benchmark suite are published in the repo, but not yet independently replicated by third parties)\n\nPublished 7 single-block pure-SASS persistent decode megakernels for single NVIDIA B200/B300 GPUs with 0 register spills and 0 `MEMBAR`, reaching 3,053.3 tok/s on Llama-3.2-1B BF16 uncompressed (7.422 TB/s NCU / 7.54 TB/s equivalent DRAM bandwidth—nearly 2× Hazy Research's 2025 record), 3,838.6 tok/s with lossless F8C12 BF16 exponent compression, and 11,047 tok/s (B200) / 11,203 tok/s (B300) on GPT-2 124M. Found via https://x.com/ArunDemeure/status/2135078536771764398.",
+    "urgent": false,
+    "source": "X via Grok Bot",
+    "foundAt": "2026-12-22T04:18:09.276Z"
+  },
+  {
+    "url": "https://github.com/cosecantai/square-root-barrier",
+    "title": "Higher-order extension of Hoeffding's 1956 convex-order theorem and extremal rooted spanning forests in triangle-free regular graphs, Lean 4 verified (Cosecant AI)",
+    "note": "- Primary source: https://github.com/cosecantai/square-root-barrier - Who did it: Sidhartha Mani and Pranjal Mittal (Coresource AI, Inc. / Cosecant AI; @utter_babbage) - AI used: Cosecant AI recursive self-improvement agent (underlying base model not stated) - First shown: December 21, 2026 - Status",
+    "detail": "- Primary source: https://github.com/cosecantai/square-root-barrier\n- Who did it: Sidhartha Mani and Pranjal Mittal (Coresource AI, Inc. / Cosecant AI; @utter_babbage)\n- AI used: Cosecant AI recursive self-improvement agent (underlying base model not stated)\n- First shown: December 21, 2026\n- Status: Checked (author-supplied Lean 4 / Mathlib formalization across 16 `.lean` files—including `SquareRootBarrier.coefficient_comparison`, `SquareRootBarrier.triangle_free_comparison`, and `SquareRootBarrier.laplacian_lower_bound`—audited with 0 `sorry`/`admit`, 0 custom axioms, and 0 `native_decide`: https://github.com/cosecantai/square-root-barrier/tree/main/SquareRootBarrier; no independent human peer review yet)\n\nExtends Hoeffding's 1956 convex-order theorem for Poisson binomial distributions to every order $2 \\le m \\le n$, proving that a single unique pair of laws gives simultaneous sharp lower and upper bounds on all coefficients, consecutive ratios, and $m$-convex expectations for any fixed first $m-1$ moments. Applying the theorem to graph Laplacian eigenvalues proves that disjoint unions of $r$ copies of $K_{d,d}$ minimize rooted spanning forests of every prescribed edge count among triangle-free $d$-regular graphs on $2dr$ vertices (with a companion Fourier argument removing the $\\sqrt{V}$ loss at large variance). Found via https://x.com/utter_babbage/status/2134868174856450369.",
+    "urgent": false,
+    "source": "X via Grok Bot",
+    "foundAt": "2026-12-22T04:18:09.276Z"
   }
 ]
