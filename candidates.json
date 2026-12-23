@@ -1,1 +1,38 @@
-[]
+[
+  {
+    "url": "https://github.com/Foundation-0/math0/pull/309",
+    "title": "k = 3 case of Erdős's 1986 odd-girth bipartization conjecture (Erdős #23: odd girth ≥ 7 gives D₂(G) ≤ N²/49, sharp) proved in zero-import Lean 4 (ahrazzle, Claude Opus 5.6 & Gemini Neon)",
+    "note": "- Primary source: https://github.com/Foundation-0/math0/pull/309 - Who did it: ahrazzle (GitHub; @averr035 on X) - AI used: Claude Opus 5.6 and Gemini Neon (per @averr035) - First shown: 2026-12-22 - Status: Checked (spot-checked `Erdos23EndToEnd.lean` directly: 307 KB self-contained zero-import Lea",
+    "detail": "- Primary source: https://github.com/Foundation-0/math0/pull/309\n- Who did it: ahrazzle (GitHub; @averr035 on X)\n- AI used: Claude Opus 5.6 and Gemini Neon (per @averr035)\n- First shown: 2026-12-22\n- Status: Checked (spot-checked `Erdos23EndToEnd.lean` directly: 307 KB self-contained zero-import Lean 4 file with 0 `sorry`, 0 custom `axiom`, and 0 `native_decide`; author reports `leanchecker --fresh` passes on Lean 4.36.0 and 4.37.1 using only `propext`, `Classical.choice`, and `Quot.sound`, plus exact-rational Python certificate verification; PR is still open and not yet peer-reviewed)\n\nResolves the k = 3 case of Erdős's 1986 odd-girth bipartization conjecture (Conjecture 14.12 in Füredi–Simonovits / Erdős Problem #23), proving in zero-import Lean 4 that every N-vertex simple graph with odd girth ≥ 7 (no K₃ and no C₅) can be made bipartite by deleting at most N²/49 edges, that balanced C₇ blow-ups attain this bound sharply, and that triangle-free graphs with at most N⁵/60000 five-cycles satisfy D₂(G) ≤ N²/25. Found via: https://x.com/averr035/status/2135303827775762500",
+    "urgent": false,
+    "source": "X via Grok Bot",
+    "foundAt": "2026-12-23T00:04:07.691Z"
+  },
+  {
+    "url": "https://github.com/dawncx0825/jsp-000141-erdos-137",
+    "title": "Erdős Problem #137 (no product of k ≥ 3 consecutive positive integers is powerful) disproved and formalized in Lean 4 (Xiru An / @Dawn_cxxx, Claude & ChatGPT)",
+    "note": "- Primary source: https://github.com/dawncx0825/jsp-000141-erdos-137 - Who did it: Xiru An (@Dawn_cxxx) - AI used: Claude (Claude Ultra) and ChatGPT (ChatGPT Pro), building on two Dec 14, 2026 OpenAI `openai/math` preprints - First shown: 2026-12-15 (preprint); 2026-12-17 (Lean companion); announced",
+    "detail": "- Primary source: https://github.com/dawncx0825/jsp-000141-erdos-137\n- Who did it: Xiru An (@Dawn_cxxx)\n- AI used: Claude (Claude Ultra) and ChatGPT (ChatGPT Pro), building on two Dec 14, 2026 OpenAI `openai/math` preprints\n- First shown: 2026-12-15 (preprint); 2026-12-17 (Lean companion); announced on X 2026-12-22\n- Status: Only claimed so far (author's `Lean/AUDIT.md` reports Lean 4.34.1 verification across 3,564 bundled modules with only standard axioms `propext`, `Classical.choice`, `Quot.sound` for `Erdos137.erdos_137` and `erdos137_explicit`, and it is listed as \"Claimed, Disproved\" at https://erdosproblems.ai/problems/137; however, the argument depends on unrefereed Dec 14, 2026 OpenAI spectral height preprints and has not yet been independently accepted or replayed)\n\nXiru An proved and formalized in Lean 4 a negative answer to Erdős Problem #137 (the Erdős–Selfridge conjecture on powerful consecutive products): for every positive integer a and every k ≥ 3, some prime divides a(a+1)⋯(a+k−1) exactly once, so the product is never powerful. Found via: https://x.com/Dawn_cxxx/status/2135215906116559020",
+    "urgent": false,
+    "source": "X via Grok Bot",
+    "foundAt": "2026-12-23T00:04:07.691Z"
+  },
+  {
+    "url": "https://x.com/nitarshan/status/2135440252584055211",
+    "title": "Apollo 8 photo (AS08-16-2650) likely capturing a 1968 Chinese thermonuclear test found after 58 years (Nitarshan Rajkumar, Claude Opus 5.6)",
+    "note": "- Primary source: https://x.com/nitarshan/status/2135440252584055211 - Who did it: Nitarshan Rajkumar (@nitarshan), reviewed by Jeffrey Lewis (@ArmsControlWonk), with corroborating materials from Kevin Mackey and Paul Richards - AI used: Claude Opus 5.6 - First shown: 2026-12-22 - Status: Only claim",
+    "detail": "- Primary source: https://x.com/nitarshan/status/2135440252584055211\n- Who did it: Nitarshan Rajkumar (@nitarshan), reviewed by Jeffrey Lewis (@ArmsControlWonk), with corroborating materials from Kevin Mackey and Paul Richards\n- AI used: Claude Opus 5.6\n- First shown: 2026-12-22\n- Status: Only claimed so far (reviewed and publicly endorsed by arms-control researcher Jeffrey Lewis at https://x.com/ArmsControlWonk/status/2135460866585952316, with corroborating materials from Kevin Mackey and Paul Richards; NASA archive frames AS08-16-2650 and AS08-16-2651 independently show the bright flash over the Lop Nur area disappearing between frames, though no formal published paper yet)\n\nAsked for space photos of nuclear tests, Claude Opus 5.6 surfaced an Apollo 8 photograph taken three days after Earthrise (NASA frame AS08-16-2650) that likely captures a December 1968 Chinese thermonuclear weapons test over Lop Nur—potentially the only public photograph of a nuclear fireball from space, which had gone publicly unnoticed for 58 years. Found via: https://x.com/nitarshan/status/2135440252584055211",
+    "urgent": false,
+    "source": "X via Grok Bot",
+    "foundAt": "2026-12-23T00:04:07.691Z"
+  },
+  {
+    "url": "https://github.com/anthropics/crypto-notes",
+    "title": "Anthropic releases 222 Claude-authored cryptography and theoretical CS/math notes, including Lean 4 proofs of Aaronson–Ambainis, superlinear circuit lower bounds for P, and the additive basis conjecture (Anthropic, Claude)",
+    "note": "- Primary source: https://github.com/anthropics/crypto-notes - Who did it: Anthropic (notes authored \"By Claude\") - AI used: Claude - First shown: 2026-12-22 - Status: Only claimed so far (Anthropic's README explicitly presents the 222 notes as \"rough notes and working ideas... 'as is'\"; several fla",
+    "detail": "- Primary source: https://github.com/anthropics/crypto-notes\n- Who did it: Anthropic (notes authored \"By Claude\")\n- AI used: Claude\n- First shown: 2026-12-22\n- Status: Only claimed so far (Anthropic's README explicitly presents the 222 notes as \"rough notes and working ideas... 'as is'\"; several flagship notes include Lean 4.34.1 + Mathlib formalizations reporting only standard axioms `propext`, `Classical.choice`, and `Quot.sound`, but they have not yet been independently replayed or peer-reviewed)\n\nAnthropic quietly published `anthropics/crypto-notes`, a 222-note repository (~81% Lean) spanning post-quantum cryptography engineering and major theoretical CS/math proofs. Standout notes include Lean-formalized proofs of the 2009 Aaronson–Ambainis conjecture (`000140`, showing any T-query quantum decision algorithm is simulated on 99% of inputs by an O(T^5)-query classical algorithm), superlinear circuit lower bounds for P (`000139`, > n(log n)^c gates for Boolean and quantum circuits), the 1992 Jaeger–Linial–Payan–Tarsi additive basis conjecture (`000213`, 2(p−1) bases suffice in Z_p^n), and AVX2/AVX-512/Neon ML-KEM, ML-DSA, and SHA-3 implementations (`000003`, ~1.5× median speedup over 25 libraries with Lean soundness proofs). Found via: https://x.com/dummerspast39/status/2135478550597689625",
+    "urgent": true,
+    "source": "X via Grok Bot",
+    "foundAt": "2026-12-23T00:04:07.691Z"
+  }
+]
