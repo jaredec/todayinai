@@ -1,11 +1,1 @@
-[
-  {
-    "url": "https://www.anthropic.com/research/oss-scanner-dec-2026",
-    "title": "Anthropic's AI OSS Scanner leads to 21,337 patched open-source security issues across 594 projects (4,378 high/critical)",
-    "note": "- Primary source: https://www.anthropic.com/research/oss-scanner-dec-2026 - Who did it: Anthropic Frontier Red Team (Milad Nasr, Sam Barani, Punit Shah, Nicholas Carlini) - AI used: Claude (Anthropic's frontier models via OSS Scanner, building on Claude Mythos Preview) - First shown: 2026-12-22 - St",
-    "detail": "- Primary source: https://www.anthropic.com/research/oss-scanner-dec-2026\n- Who did it: Anthropic Frontier Red Team (Milad Nasr, Sam Barani, Punit Shah, Nicholas Carlini)\n- AI used: Claude (Anthropic's frontier models via OSS Scanner, building on Claude Mythos Preview)\n- First shown: 2026-12-22\n- Status: Checked (21,337 issues patched by open-source maintainers across 594 enrolled projects; external vulnerability-research reviewers validated 99 of 100 sampled high/critical findings, 46 of 49 medium, and 39 of 51 low; independent maintainer confirmations from Ulises Gascón [Express/Lodash], Jordan Harband [nvm], Stéphane Graber [Incus], and Andreas Dilger [Lustre] in https://www.anthropic.com/research/oss-scanner-dec-2026)\n\nBetween October 15 and December 15, 2026, Anthropic's AI-powered OSS Scanner sent 85,077 vulnerability and bug reports to 594 enrolled open-source projects, and maintainers patched 21,337 issues (25% overall), including 4,378 of 12,253 high- and critical-severity findings (36%, median 4.7 days to fix), with 84% of reports accompanied by a Claude-vetted patch (0.2% 14-day revert rate on unedited Claude patches vs. 2.3% for maintainer-written patches). The report also details Claude Mythos Preview turning an OpenBSD `fork` race condition previously viewed as unexploitable into a working root privilege-escalation exploit (1-in-5 success rate on a default install) after 48 hours of work. Found via X: https://x.com/The_Cyber_News/status/2135598042116128833",
-    "urgent": false,
-    "source": "X via Grok Bot",
-    "foundAt": "2026-12-23T20:18:19.882Z"
-  }
-]
+[]
