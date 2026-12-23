@@ -1,11 +1,1 @@
-[
-  {
-    "url": "https://github.com/agerko1729/smale13",
-    "title": "Smale's 13th problem solved (negative answer) and Koiran's real τ-conjecture disproved, Lean 4 verified (Alex Gerko, OpenAI Codex & Claude)",
-    "note": "- Primary source: https://github.com/agerko1729/smale13 - Who did it: Alex Gerko (`@gerkobot`) - AI used: OpenAI Codex (developed the mathematical arguments, wrote and checked the Lean 4 formal proof, reviewed the literature, and prepared the manuscript), incorporating two ideas from an earlier 3-SA",
-    "detail": "- Primary source: https://github.com/agerko1729/smale13\n- Who did it: Alex Gerko (`@gerkobot`)\n- AI used: OpenAI Codex (developed the mathematical arguments, wrote and checked the Lean 4 formal proof, reviewed the literature, and prepared the manuscript), incorporating two ideas from an earlier 3-SAT paper by Anthropic's Claude\n- First shown: 2026-12-22\n- Status: Checked (locally computer-verified in Lean 4.35.0 over Mathlib with zero `sorry`s and only standard axioms `propext`, `Classical.choice`, and `Quot.sound`; the stand-alone export of `Smale13.Article.main` passed four independent checkers—`leanchecker`, `lean4lean`, `leanchecker-paranoid`, and `con-ron`—per [verification/article/report.txt](https://github.com/agerko1729/smale13/blob/main/verification/article/report.txt). Not yet independently replayed or peer-reviewed; the repository notes that all checks recorded are local.)\n\nConstructs planar polynomial vector fields and classical Liénard systems of every sufficiently large exact degree d with more than d^(c√(log log d)) nested hyperbolic limit cycles (c > 0, formalized with c = 2⁻⁵³), ruling out any polynomial upper bound and giving a negative answer to Stephen Smale's 13th problem (#78 on ProofAtlas's Top 500 Open Problems in Mathematics). Shallow arithmetic formulas for the same polynomial family also give counterexamples to Koiran's real τ-conjecture (#231 on ProofAtlas). Found via: https://x.com/gerkobot/status/2135465654211735672 (and overview by https://x.com/LechMazur/status/2135565242637648030).",
-    "urgent": true,
-    "source": "X via Grok Bot",
-    "foundAt": "2026-12-23T16:00:44.827Z"
-  }
-]
+[]
