@@ -7,5 +7,23 @@
     "urgent": false,
     "source": "Web search via Grok Bot",
     "foundAt": "2026-12-24T03:17:51.056Z"
+  },
+  {
+    "url": "https://www.nature.com/articles/s44286-026-00470-4",
+    "title": "Deep learning accelerates synthetic bacterial patterning design 10M× over PDEs, with wet-lab-validated multi-ring colonies (Jia Lu, Lingchong You et al., Nature Chemical Engineering)",
+    "note": "- **Primary source:** https://www.nature.com/articles/s44286-026-00470-4 (code: https://github.com/youlab/PatternFormationRules_JiaLu) - **Who did it:** Jia Lu, Nan Luo, Sizhe Liu, Kinshuk Sahu, Rohan Maddamsetti, Yasa Baig, Lingchong You, and co-authors - **AI used:** Neural network trained on mech",
+    "detail": "- **Primary source:** https://www.nature.com/articles/s44286-026-00470-4 (code: https://github.com/youlab/PatternFormationRules_JiaLu)\n- **Who did it:** Jia Lu, Nan Luo, Sizhe Liu, Kinshuk Sahu, Rohan Maddamsetti, Yasa Baig, Lingchong You, and co-authors\n- **AI used:** Neural network trained on mechanistic PDE simulations (specific model name not stated)\n- **First shown:** 2026-12-23\n- **Status:** Checked (peer-reviewed in *Nature Chemical Engineering*, published 2026-12-23, with wet-lab experimental validation in living *Pseudomonas aeruginosa* PA14 and 15,000 ML predictions validated against mechanistic PDE simulations: https://www.nature.com/articles/s44286-026-00470-4)\n\nIntegrated mechanistic PDE modeling with a neural network that predicts self-organized synthetic gene-circuit patterning outcomes in *Pseudomonas aeruginosa* 10 million times faster than PDE simulations, enabling parameter-space screening to derive human-interpretable design rules for multi-ring bacterial colonies that were experimentally validated in living cells. Found via X: https://x.com/lingchongyou/status/2135807823342969175",
+    "urgent": false,
+    "source": "X via Grok Bot",
+    "foundAt": "2026-12-24T04:17:53.068Z"
+  },
+  {
+    "url": "https://zenodo.org/records/25568852",
+    "title": "Optimal packing of nine unit squares in a circle (radius √1105/16, 1997 Friedman conjecture) proved in Lean 4 (Roy Sadaka / Toluna, Astra / Codex)",
+    "note": "- **Primary source:** https://zenodo.org/records/25568852 - **Who did it:** Roy Sadaka and engineers at Toluna (using their T-Mind distributed agent system) - **AI used:** Astra / OpenAI Codex (distributed fleet of Astra agents via T-Mind) - **First shown:** 2026-12-23 - **Status:** Only claimed so ",
+    "detail": "- **Primary source:** https://zenodo.org/records/25568852\n- **Who did it:** Roy Sadaka and engineers at Toluna (using their T-Mind distributed agent system)\n- **AI used:** Astra / OpenAI Codex (distributed fleet of Astra agents via T-Mind)\n- **First shown:** 2026-12-23\n- **Status:** Only claimed so far (author-supplied Lean 4.37.1 proof archive over Mathlib with 1,907 supporting lemmas and 1,908 kernel-expression replay certificates at https://zenodo.org/records/25568852; `Proof.lean` has 0 `sorry`s, unweakened statement `IsLeast feasible (Real.sqrt 1105/16)`, and `manifest.json` reports only standard axioms `propext`, `Classical.choice`, and `Quot.sound`; not yet independently replayed)\n\nProved that Erich Friedman's 1997 arrangement of nine unit squares in a circle of radius √1105/16 is optimal, resolving a 29-year-old packing problem by grouping all configurations into five families and ruling out any smaller circle across 1,907 Lean 4 lemmas. Found via X: https://x.com/RoySadaka/status/2135773084703408248",
+    "urgent": false,
+    "source": "X via Grok Bot",
+    "foundAt": "2026-12-24T04:17:53.068Z"
   }
 ]
