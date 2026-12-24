@@ -1,1 +1,11 @@
-[]
+[
+  {
+    "url": "https://www.vcbeathealth.com/article/66866",
+    "title": "Virtual stem-cell AI model Qiyuan helps develop Parkinson's cell therapy ALC01, cleared by U.S. FDA for human trials (Alibaba DAMO Academy, Westlake University & iCamuno)",
+    "note": "- Primary source: https://www.vcbeathealth.com/article/66866 (iCamuno Biotherapeutics Dec 23, 2026 release; also covered by Yicai Global https://www.yicaiglobal.com/news/alibabas-ai-developed-parkinsons-therapy-wins-fda-clearance-paving-way-for-new-neurological-treatments and SCMP https://www.scmp.c",
+    "detail": "- Primary source: https://www.vcbeathealth.com/article/66866 (iCamuno Biotherapeutics Dec 23, 2026 release; also covered by Yicai Global https://www.yicaiglobal.com/news/alibabas-ai-developed-parkinsons-therapy-wins-fda-clearance-paving-way-for-new-neurological-treatments and SCMP https://www.scmp.com/tech/tech-trends/article/3379154/experimental-parkinsons-therapy-built-alibaba-ai-model-cleared-us-clinical-trials)\n- Who did it: Alibaba DAMO Academy (Gu Fei's gene intelligence team), Westlake University (Liu Xiaodong's lab), and iCamuno Biotherapeutics (founded by Liu Xiaodong)\n- AI used: Qiyuan (启元), a virtual stem-cell AI model trained on 1,444 full experimental protocols and >19 million cells (including 6.5 million wet-lab single-cell data points)\n- First shown: Dec 23, 2026\n- Status: Checked (regulatory + preclinical wet-lab confirmation) — U.S. FDA granted IND clearance for first-in-human clinical trials of ALC01 in Parkinson's disease. Claims of 3–5× improvements on core manufacturing metrics over publicly reported comparables and a ~25 percentage point edge over UniPert and CellFlow on the team's iPSC benchmark are self-reported, and human safety and efficacy remain to be tested in trials.\n- Qiyuan modeled >40 billion possible 20-day stem-cell differentiation pathways to narrow candidates down to dozens of wet-lab protocols and optimize GMP manufacturing for ALC01, an off-the-shelf low-immunogenicity iPSC-derived dopaminergic neural precursor cell therapy for Parkinson's disease now cleared by the U.S. FDA for human trials. Found via X posts https://x.com/TechBuzzChina/status/2135920934783439304 and https://x.com/hanoverr56/status/2135987972524614059.",
+    "urgent": false,
+    "source": "X via Grok Bot",
+    "foundAt": "2026-12-24T16:17:51.913Z"
+  }
+]
