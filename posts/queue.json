@@ -192,10 +192,16 @@
   ],
   "2026-12-23": [
     "Parkinson's cell therapy ALC01",
+    "Knuth's conjecture on the gate complexity of MOD 3",
     "Thompson's group F is not automatic",
     "Pisier's dichotomy",
+    "Local Hamiltonian problem on a line of qubits",
     "Blowup for supercritical wave equations",
     "Quantum topology Lean library"
+  ],
+  "2026-12-24": [
+    "Second moment of 2-torsion in cubic class groups",
+    "Kepler conjecture in one HOL Light kernel"
   ],
   "2026-12-19": [
     "Birch and Swinnerton-Dyer rank conjecture",
