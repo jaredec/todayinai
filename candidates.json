@@ -1,11 +1,1 @@
-[
-  {
-    "url": "https://github.com/marikgoldstein/qed3-mass-gap",
-    "title": "Mass gap of 3D abelian Higgs model (scalar QED3) proved in the continuum and verified in Lean 4 (M. Goldstein & A. Guevara, Claude/Gemini/Astra/Sol)",
-    "note": "- **Primary source:** https://github.com/marikgoldstein/qed3-mass-gap (paper `paper/mass_gap_abelian_higgs_3d.pdf` and Lean 4 formalization) - **Who did it:** M. Goldstein (@marikgoldstein, Flatiron Institute) and A. Guevara (@AlfredooGG), with acknowledgements to Ed Witten for physics comments - **",
-    "detail": "- **Primary source:** https://github.com/marikgoldstein/qed3-mass-gap (paper `paper/mass_gap_abelian_higgs_3d.pdf` and Lean 4 formalization)\n- **Who did it:** M. Goldstein (@marikgoldstein, Flatiron Institute) and A. Guevara (@AlfredooGG), with acknowledgements to Ed Witten for physics comments\n- **AI used:** Claude Opus 5.5 and Fable 5.2 agents (main arguments); Claude (Opus 5.5/5.6), Gemini (Neon, Carbon), GPT-6.2/6.3 Astra, and Sol (formalization and coding)\n- **First shown:** December 22, 2026 (GitHub repo; announced on X on December 23, 2026 UTC; resurfaced on X on December 25, 2026)\n- **Status:** Checked — formally verified in Lean 4 (v4.35.0-rc2 with Mathlib and 28 files from Scott Armstrong's `balaban-lean`) across 396 files (~194,300 lines) with zero `sorry` and zero custom axioms (`propext`, `Classical.choice`, `Quot.sound` only), including formalized proofs of the two Bałaban / Bałaban–Imbrie–Jaffe linear-operator estimates; no independent peer review yet (https://github.com/marikgoldstein/qed3-mass-gap/blob/main/lean/README.md)\n\nUnconditionally proves and formalizes in Lean 4 that for a family of Villain lattice models of 3D scalar QED (the abelian Higgs model) deep in the Higgs phase (small $e^4 / (-m^2)$ for any fixed ratio $\\lambda / e^2$), infinite-volume and subsequential continuum limits exist and every continuum limit is reflection positive, non-trivial, non-Gaussian (positive truncated four-point function / fourth cumulant), and has a positive mass gap $\\mu > 0$. Found via X post (Dec 25, 2026): https://x.com/fanofaliens/status/2136429962500669901 (authors' original X posts: https://x.com/AlfredooGG/status/2135538239725306054 and https://x.com/marikgoldstein/status/2135538716420764103).",
-    "urgent": false,
-    "source": "X via Grok Bot",
-    "foundAt": "2026-12-25T20:18:16.628Z"
-  }
-]
+[]
