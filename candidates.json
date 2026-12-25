@@ -1,1 +1,20 @@
-[]
+[
+  {
+    "url": "https://github.com/mihai14feb/jacobi-trees-full-monodromy",
+    "title": "Watanabe's Conjecture 16.1 on full symmetric monodromy of periodic Jacobi matrices on trees proved and verified in Lean 4 (Constantin Mihai, Claude Opus 5.6 & Gemini 4 Neon)",
+    "note": "- **Primary source:** https://github.com/mihai14feb/jacobi-trees-full-monodromy (proving Conjecture 16.1 of Yusuke Watanabe, https://arxiv.org/abs/2611.29381) - **Who did it:** Constantin Mihai (@mihaivalentinc / GitHub: mihai14feb) - **AI used:** Claude Opus 5.6 and Gemini 4 Neon - **First shown:**",
+    "detail": "- **Primary source:** https://github.com/mihai14feb/jacobi-trees-full-monodromy (proving Conjecture 16.1 of Yusuke Watanabe, https://arxiv.org/abs/2611.29381)\n- **Who did it:** Constantin Mihai (@mihaivalentinc / GitHub: mihai14feb)\n- **AI used:** Claude Opus 5.6 and Gemini 4 Neon\n- **First shown:** December 24, 2026 (2026-12-25 UTC)\n- **Status:** Checked — formally verified in Lean 4 with zero `sorry` and only standard axioms (`propext`, `Classical.choice`, `Quot.sound`) across all 42 Lean files (`lean/JacobiMonodromy/Statement.lean` and `Main.lean`); author also reports acceptance by the independent Lean type checker `nanoda` (59,413 declarations), with no human expert review yet (https://github.com/mihai14feb/jacobi-trees-full-monodromy)\n\nProves Conjecture 16.1 of Yusuke Watanabe's *Gaussian Belief Propagation and Periodic Jacobi Matrices on Trees* (arXiv:2611.29381): for every finite connected multigraph and generic coefficients (outside the zero set of a nonzero multivariate polynomial), the spectral curve of periodic Jacobi matrices on trees has full symmetric monodromy. Found via X post: https://x.com/mihaivalentinc/status/2136313770519486536",
+    "urgent": false,
+    "source": "X via Grok Bot",
+    "foundAt": "2026-12-25T16:18:09.427Z"
+  },
+  {
+    "url": "https://github.com/mihai14feb/lorentzian-ratios-no-universal-bound",
+    "title": "Open question on bounded ratios of Lorentzian matrices (Huang–Huh–Soskin–Wang) answered in the negative and verified in Lean 4 (Constantin Mihai, Claude Opus 5.6)",
+    "note": "- **Primary source:** https://github.com/mihai14feb/lorentzian-ratios-no-universal-bound (answering footnote 3 of Huang, Huh, Soskin & Wang, https://arxiv.org/abs/2510.25030) - **Who did it:** Constantin Mihai (@mihaivalentinc / GitHub: mihai14feb) - **AI used:** Claude Opus 5.6 - **First shown:** D",
+    "detail": "- **Primary source:** https://github.com/mihai14feb/lorentzian-ratios-no-universal-bound (answering footnote 3 of Huang, Huh, Soskin & Wang, https://arxiv.org/abs/2510.25030)\n- **Who did it:** Constantin Mihai (@mihaivalentinc / GitHub: mihai14feb)\n- **AI used:** Claude Opus 5.6\n- **First shown:** December 24, 2026\n- **Status:** Checked — formally verified in Lean 4 with zero `sorry` and only standard axioms (`propext`, `Classical.choice`, `Quot.sound`) across all 13 Lean files (built on Google DeepMind's formalization of arXiv:2510.25030 and restated in pure Mathlib terms in `lean/LorentzianRatios/Statement.lean`); author also reports acceptance by the independent Lean type checker `nanoda`, with no human expert review yet (https://github.com/mihai14feb/lorentzian-ratios-no-universal-bound)\n\nProves that no universal constant bounds all normalized reduced bounded ratios of Lorentzian matrices, answering the open question in footnote 3 of Daoji Huang, June Huh, Daniel Soskin, and Botong Wang (arXiv:2510.25030v3). Specifically, for every θ < 1 and all sufficiently large r, there exist a normalized reduced bounded ratio and a rank-r Lorentzian matrix where the ratio reaches at least (log r)^θ. Found via X post: https://x.com/mihaivalentinc/status/2136238180659519910",
+    "urgent": false,
+    "source": "X via Grok Bot",
+    "foundAt": "2026-12-25T16:18:09.427Z"
+  }
+]
