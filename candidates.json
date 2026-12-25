@@ -7,5 +7,14 @@
     "urgent": false,
     "source": "Web search via Grok Bot",
     "foundAt": "2026-12-25T03:18:03.214Z"
+  },
+  {
+    "url": "https://github.com/johnaziz23/ternary-shattering",
+    "title": "Tight Θ(log log n) bound on ternary shattering in diameter-2 graphs proved and verified in Lean 4 (John Aziz, Astra 6.3)",
+    "note": "- Primary source: https://github.com/johnaziz23/ternary-shattering (recursive proof & Lean 4 formalization: https://github.com/johnaziz23/ternary-shattering/blob/main/mc39/lean/Theorem.lean) - Who did it: John Aziz (@aziz0nomics) - AI used: Astra 6.3 (GPT-6.3 Astra) - First shown: 2026-12-24 - Statu",
+    "detail": "- Primary source: https://github.com/johnaziz23/ternary-shattering (recursive proof & Lean 4 formalization: https://github.com/johnaziz23/ternary-shattering/blob/main/mc39/lean/Theorem.lean)\n- Who did it: John Aziz (@aziz0nomics)\n- AI used: Astra 6.3 (GPT-6.3 Astra)\n- First shown: 2026-12-24\n- Status: Checked (Lean 4.28.0 — self-contained zero-Mathlib proof across `mc39/lean/` with no `sorry`, no custom axioms, and no `unsafe`/`native_decide`; `mc39/lean.log` records fresh kernel replay passing with only standard axioms `[propext, Classical.choice, Quot.sound]`; no independent peer review claimed yet).\n\nResolves the open question in Section 5 of Albert, Brause, Krone & Scheder (https://arxiv.org/abs/2612.30951) on the maximum size of a ternary-shattered vertex set in an n-vertex graph of diameter at most two, improving their log₂(n + 1) upper bound to the tight asymptotic order Θ(log log n) (`k < 46 + 22 log₂ log₂ n` for `n ≥ 2`, paired with a Lean formalization of their `3^(3^k)` lower-bound construction). Found via X post: https://x.com/aziz0nomics/status/2136170348429312318",
+    "urgent": false,
+    "source": "X via Grok Bot",
+    "foundAt": "2026-12-25T04:18:17.702Z"
   }
 ]
