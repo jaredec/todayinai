@@ -1,1 +1,38 @@
-[]
+[
+  {
+    "url": "https://github.com/mihai14feb/jacobi-pencils-reversal-counterexample",
+    "title": "Boris Shapiro's Conjecture 7.3 on reversal invariance of finite Jacobi pencil factors resolved and verified in Lean 4 + nanoda (Constantin Mihai, Claude Opus 5.6)",
+    "note": "- Primary source: https://github.com/mihai14feb/jacobi-pencils-reversal-counterexample (resolving Conjecture 7.3 of https://arxiv.org/abs/2605.14817v2) - Who did it: Constantin Mihai (@mihaivalentinc / mihai14feb) - AI used: Claude Opus 5.6 - First shown: 2026-12-26 - Status: Checked (main theorems ",
+    "detail": "- Primary source: https://github.com/mihai14feb/jacobi-pencils-reversal-counterexample (resolving Conjecture 7.3 of https://arxiv.org/abs/2605.14817v2)\n- Who did it: Constantin Mihai (@mihaivalentinc / mihai14feb)\n- AI used: Claude Opus 5.6\n- First shown: 2026-12-26\n- Status: Checked (main theorems covering n <= 6 and counterexamples at n = 7, 8 formally verified in Lean 4 with zero `sorry` and only standard axioms `propext`, `Classical.choice`, `Quot.sound`, and independently accepted by `nanoda` across all 493 project declarations; n = 9 to 25 ruled out by rigorous ball arithmetic outside Lean; no human expert review yet)\n\nResolves Conjecture 7.3 of Boris Shapiro (arXiv:2605.14817v2), proving reversal invariance holds for all finite Jacobi pencil chains of length n <= 6 (and factors of degree <= 2 or >= n - 2) but fails for every n from 7 to 25 with an explicit real counterexample at n = 7, and establishes a general centering theorem and conservation law for all lengths n. Found via X: https://x.com/mihaivalentinc/status/2136639663255224767",
+    "urgent": false,
+    "source": "X via Grok Bot",
+    "foundAt": "2026-12-26T16:18:06.661Z"
+  },
+  {
+    "url": "https://github.com/dawncx0825/JSP-000300-Lean",
+    "title": "Erdős Problem #364 (Erdős–Mollin–Walsh conjecture: no three consecutive powerful numbers) formally verified in Lean 4 (Xiru An / @Dawn_cxxx, Claude Ultra & OpenAI Codex)",
+    "note": "- Primary source: https://github.com/dawncx0825/JSP-000300-Lean (Formal Conjectures PR: https://github.com/google-deepmind/formal-conjectures/pull/11188; Justin Sun Prize PR: https://github.com/TheJustinSunPrize/awards/pull/5883) - Who did it: Xiru An (@Dawn_cxxx / dawncx0825), formalizing OpenAI's ",
+    "detail": "- Primary source: https://github.com/dawncx0825/JSP-000300-Lean (Formal Conjectures PR: https://github.com/google-deepmind/formal-conjectures/pull/11188; Justin Sun Prize PR: https://github.com/TheJustinSunPrize/awards/pull/5883)\n- Who did it: Xiru An (@Dawn_cxxx / dawncx0825), formalizing OpenAI's December 14, 2026 mathematical proof (openai/math Theorem 1.1)\n- AI used: Claude Ultra and ChatGPT Pro 500 / OpenAI Codex (formalizing OpenAI's proof)\n- First shown: 2026-12-26 (follows OpenAI's 2026-12-14 preprint; separate from #198)\n- Status: Checked (unconditional Lean 4 proof of `Erdos364.erdos_364` across 1,553 Lean modules using only standard axioms `propext`, `Classical.choice`, `Quot.sound`, verified via `leanchecker` replay and isolated full rebuild; no third-party human review claimed yet; open PRs at google-deepmind/formal-conjectures#11188 and TheJustinSunPrize/awards#5883)\n\nCompletes an unconditional Lean 4 formalization of Erdős Problem #364 (JSP-000300), proving there are no three consecutive powerful positive integers, following OpenAI's December 14 mathematical proof with an alternative certified finite search (distinct from the earlier claim in #198). Found via X: https://x.com/Dawn_cxxx/status/2136808361764978758",
+    "urgent": false,
+    "source": "X via Grok Bot",
+    "foundAt": "2026-12-26T16:18:06.661Z"
+  },
+  {
+    "url": "https://github.com/anotb/equal-products",
+    "title": "Erdős Problem #388 (finiteness of disjoint consecutive integer blocks with equal products) proved and verified in Lean 4 (Rahil Banthia / @Anot, GPT-6.3 Astra)",
+    "note": "- Primary source: https://github.com/anotb/equal-products - Who did it: Rahil Banthia (@Anot) - AI used: GPT-6.3 Astra (building on OpenAI's December 12 arithmetic tensor geometry) - First shown: 2026-12-26 - Status: Checked (Lean 4 proof with zero `sorry` in `Solution.lean` and only standard axioms",
+    "detail": "- Primary source: https://github.com/anotb/equal-products\n- Who did it: Rahil Banthia (@Anot)\n- AI used: GPT-6.3 Astra (building on OpenAI's December 12 arithmetic tensor geometry)\n- First shown: 2026-12-26\n- Status: Checked (Lean 4 proof with zero `sorry` in `Solution.lean` and only standard axioms `propext`, `Classical.choice`, `Quot.sound`, independently accepted by `con-ron` and `NanoDa`; verification details at https://github.com/anotb/equal-products/blob/main/verification/README.md)\n\nProves both finiteness statements of Erdős Problem #388 (1976): there are only finitely many pairs of disjoint blocks of at least 4 consecutive positive integers with equal products, and only finitely many for any fixed positive rational ratio with blocks of length at least 3, even with both block lengths free to vary. Found via X: https://x.com/Anot/status/2136816008950133045",
+    "urgent": false,
+    "source": "X via Grok Bot",
+    "foundAt": "2026-12-26T16:18:06.661Z"
+  },
+  {
+    "url": "https://arxiv.org/abs/2612.41435",
+    "title": "Multi-agent system Ramulus determines exact worst-case stretch factor of planar Delaunay triangulations (1.5934986...) in two independent proofs",
+    "note": "- Primary source: https://arxiv.org/abs/2612.41435 (code, proofs, and verification scripts: https://github.com/MoGuanlin/Ramulus) - Who did it: Guanlin Mo, Kangke Cheng, and Hu Ding (University of Science and Technology of China) - AI used: Ramulus multi-agent research system powered by GPT-6.3 Astr",
+    "detail": "- Primary source: https://arxiv.org/abs/2612.41435 (code, proofs, and verification scripts: https://github.com/MoGuanlin/Ramulus)\n- Who did it: Guanlin Mo, Kangke Cheng, and Hu Ding (University of Science and Technology of China)\n- AI used: Ramulus multi-agent research system powered by GPT-6.3 Astra (OpenAI Codex CLI)\n- First shown: 2026-12-24 (arXiv preprint; widely discussed on X on 2026-12-26)\n- Status: Only claimed so far (arXiv preprint; not yet peer-reviewed or formalized in Lean, though 14 Python/python-flint/SymPy verification scripts are provided for the numerical and symbolic steps at https://github.com/MoGuanlin/Ramulus/tree/main/delaunay-stretch-factor)\n\nRamulus closed a nearly 40-year-old open problem in computational geometry by producing two independent proofs (101 pages via chains of disks and 115 pages directly on triangulations) that the exact worst-case stretch factor of planar Delaunay triangulations is U* = 1.5934986..., tightening prior bounds of 1.5932 and 1.5949 and showing no finite point set attains it. Found via X: https://x.com/SciTechera/status/2136749128453677283 and https://x.com/AniketPotabatti/status/2136832276944367663",
+    "urgent": false,
+    "source": "X via Grok Bot",
+    "foundAt": "2026-12-26T16:18:06.661Z"
+  }
+]
