@@ -204,7 +204,11 @@
     "Diffeomorphisms of K3 # K3",
     "Non-uniform coarse Hadwiger conjecture",
     "Kepler conjecture in one HOL Light kernel",
-    "Second moment of 2-torsion in cubic class groups"
+    "Second moment of 2-torsion in cubic class groups",
+    "Stretch factor of Delaunay triangulations"
+  ],
+  "2026-12-26": [
+    "Erdős problem 388"
   ],
   "2026-12-25": [
     "Weighted MAX SAT without unit clauses",
