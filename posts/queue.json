@@ -200,9 +200,15 @@
     "Quantum topology Lean library"
   ],
   "2026-12-24": [
-    "Second moment of 2-torsion in cubic class groups",
+    "Periodic automorphism towers of finite groups",
+    "Diffeomorphisms of K3 # K3",
+    "Non-uniform coarse Hadwiger conjecture",
     "Kepler conjecture in one HOL Light kernel",
-    "Periodic automorphism towers of finite groups"
+    "Second moment of 2-torsion in cubic class groups"
+  ],
+  "2026-12-25": [
+    "Weighted MAX SAT without unit clauses",
+    "Hofbauer–Sigmund conjecture on replicator dynamics"
   ],
   "2026-12-19": [
     "Birch and Swinnerton-Dyer rank conjecture",
