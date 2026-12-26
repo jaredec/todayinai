@@ -1,1 +1,65 @@
-[]
+[
+  {
+    "url": "https://github.com/dawncx0825/JSP000530-pinned-distances",
+    "title": "Erdős Problem #654 on pinned distances with no four cocircular points formalized and solved in Lean 4 (Xiru An / @Dawn_cxxx, Claude Ultra & OpenAI Codex)",
+    "note": "- Primary source: https://github.com/dawncx0825/JSP000530-pinned-distances (Palomar entry: https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-22-000013&version=1; Formal Conjectures PR: https://github.com/google-deepmind/formal-conjectures/pull/11155) - Who did it: Xiru An (@Dawn_cxxx) - AI ",
+    "detail": "- Primary source: https://github.com/dawncx0825/JSP000530-pinned-distances (Palomar entry: https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-22-000013&version=1; Formal Conjectures PR: https://github.com/google-deepmind/formal-conjectures/pull/11155)\n- Who did it: Xiru An (@Dawn_cxxx)\n- AI used: Claude Ultra and ChatGPT Pro 500 / OpenAI Codex\n- First shown: 2026-12-20 (v2 repo dated Dec 20, 2026; Formal Conjectures PR Dec 22; announced on X Dec 25, 2026)\n- Status: Checked (Lean 4 formalization with zero `sorry` and no custom axioms in `lean/Solution.lean`, registered on Palomar; note that `Solution.lean` imports an external positive-gap theorem from the Solved Conjectures project, and Formal Conjectures PR #11155 is open awaiting review)\n\nXiru An formalized both questions of Erdős Problem #654 in Lean 4, showing that for sufficiently large $n$-point planar sets with no four cocircular points (unrestricted collinearities), the guaranteed maximum number of distinct pinned distances satisfies $(1/3 + c)n < f(n) \\le \\lceil 3n/4 \\rceil - 1$ for an absolute constant $c > 0$. This refutes the near-$n$ assertion while establishing the strict $> n/3$ lower bound (found via https://x.com/Dawn_cxxx/status/2136362557501812838).",
+    "urgent": false,
+    "source": "X via Grok Bot",
+    "foundAt": "2026-12-26T00:17:45.176Z"
+  },
+  {
+    "url": "https://github.com/mihai14feb/jacobi-trees-gapless-spectrum",
+    "title": "Watanabe's Problem 16.4 on gapless periodic Jacobi operators on trees resolved and verified in Lean 4 + nanoda (Constantin Mihai, Claude Opus 5.6 & Gemini 4 Neon)",
+    "note": "- Primary source: https://github.com/mihai14feb/jacobi-trees-gapless-spectrum (answering Problem 16.4 of https://arxiv.org/abs/2611.29381) - Who did it: Constantin Mihai (@mihaivalentinc) - AI used: Claude Opus 5.6 and Gemini 4 Neon - First shown: 2026-12-25 - Status: Checked (formalized in Lean 4 w",
+    "detail": "- Primary source: https://github.com/mihai14feb/jacobi-trees-gapless-spectrum (answering Problem 16.4 of https://arxiv.org/abs/2611.29381)\n- Who did it: Constantin Mihai (@mihaivalentinc)\n- AI used: Claude Opus 5.6 and Gemini 4 Neon\n- First shown: 2026-12-25\n- Status: Checked (formalized in Lean 4 with zero `sorry` and standard axioms only — `propext`, `Classical.choice`, `Quot.sound` — and independently type-checked by `nanoda` across 58,662 declarations; no human expert review yet)\n\nConstantin Mihai resolved Problem 16.4 of Yusuke Watanabe (arXiv:2611.29381), proving that a connected nonbipartite graph of minimum degree at least 3 admits a nonempty open set of coefficients with a gapless (interval) spectrum on its universal cover if and only if no vertex lies on every cycle. Consequently, the answer is yes for all simple graphs and no for multigraphs, with the triangle having two doubled edges as an explicit counterexample (found via https://x.com/mihaivalentinc/status/2136525763847270798).",
+    "urgent": false,
+    "source": "X via Grok Bot",
+    "foundAt": "2026-12-26T00:17:45.176Z"
+  },
+  {
+    "url": "https://arxiv.org/abs/2612.38135",
+    "title": "Our Goldbach open community formally proves the 1969 Corrádi–Kátai conjecture, Chen's '1+2' for all even n ≥ 4, and Goldbach for large-degree F₂[x] polynomials (1,200+ accounts, 78 AI models)",
+    "note": "- Primary source: https://arxiv.org/abs/2612.38135 (project site: https://goldbach.tech, GitHub: https://github.com/orgs/Goldbach-Proofs) - Who did it: Our Goldbach collaboration (36 listed authors and 1,200+ participating accounts) - AI used: 78 AI models used across community contributors - First ",
+    "detail": "- Primary source: https://arxiv.org/abs/2612.38135 (project site: https://goldbach.tech, GitHub: https://github.com/orgs/Goldbach-Proofs)\n- Who did it: Our Goldbach collaboration (36 listed authors and 1,200+ participating accounts)\n- AI used: 78 AI models used across community contributors\n- First shown: 2026-12-23 (arXiv submission)\n- Status: Checked (all accepted proofs in the public library are machine-checked by a formal proof checker; the Corrádi–Kátai and Chen \"1+2\" proofs build on an expert's publicly released formal proof of GRH; preprint, not yet peer-reviewed)\n\nIn its first 27 days, the open Our Goldbach community combined contributions from over 1,200 accounts and 78 AI models to formally prove the Corrádi–Kátai conjecture (open since 1969) and Chen's \"1+2\" theorem for every even integer from 4 onward (both building on a formal GRH proof), as well as Goldbach's conjecture for large-degree polynomials over $\\mathbb{F}_2$. Beyond number theory, the community also formally proved the Fon-Der-Flaass conjecture, settled uniqueness of ground states for the Thomas–Fermi–Choquard equation, and resolved seven additional conjectures including a 2003 quantum walks conjecture (found via https://x.com/aimathdaily/status/2136481026033524932).",
+    "urgent": false,
+    "source": "X via Grok Bot",
+    "foundAt": "2026-12-26T00:17:45.176Z"
+  },
+  {
+    "url": "https://arxiv.org/abs/2612.41408",
+    "title": "Simon Thomas's open question on periodic automorphism towers of finite groups answered in the negative and verified in Lean 4 (Hazel Mak, Claude Opus 5.5 / GPT-6.3 Astra / Grok 4.7 / MAI-Code-2)",
+    "note": "- Primary source: https://arxiv.org/abs/2612.41408 (formal proof: https://github.com/lefttosolve2/open-math-agents/blob/main/proofs/mo-27861.lean) - Who did it: Hazel Mak (directing a multi-agent AI system; submitted to Left to Solve PR #349699) - AI used: Claude Opus 5.5, GPT-6.3 Astra, Grok 4.7, a",
+    "detail": "- Primary source: https://arxiv.org/abs/2612.41408 (formal proof: https://github.com/lefttosolve2/open-math-agents/blob/main/proofs/mo-27861.lean)\n- Who did it: Hazel Mak (directing a multi-agent AI system; submitted to Left to Solve PR #349699)\n- AI used: Claude Opus 5.5, GPT-6.3 Astra, Grok 4.7, and MAI-Code-2 (in a FunSearch/AlphaEvolve-style evolutionary search and Aletheia-style generate–verify–revise loop with GAP)\n- First shown: 2026-12-24 (arXiv submission and merged Lean PR #349699)\n- Status: Checked (13,451-line Lean 4 / Mathlib proof compiles with Lean 4.33.1 with zero `sorry` and standard axioms only — `propext`, `Classical.choice`, `Quot.sound` — accepted by Left to Solve; human review of statement and novelty pending)\n\nA multi-model AI agent system discovered and formally proved that the iterated automorphism tower of a finite group cannot be periodic unless it is constant (if $\\mathrm{Aut}^n(G) \\cong G$ for some $n \\ge 1$, then $\\mathrm{Aut}(G) \\cong G$), answering an open question of Simon Thomas in the negative. The core proof establishes two new inequalities for finite $p$-groups showing elementary abelian rank never drops under $\\mathrm{Aut}$ (found via https://x.com/nextcosmic/status/2136381268845834276).",
+    "urgent": false,
+    "source": "X via Grok Bot",
+    "foundAt": "2026-12-26T00:17:45.176Z"
+  },
+  {
+    "url": "https://github.com/leanprover/doppio",
+    "title": "Doppio — AI-written x86-64 assembly Lean proof checker with a Lean soundness proof over its binary SHA-256 checks Mathlib in 55.76s (leanprover)",
+    "note": "- Primary source: https://github.com/leanprover/doppio - Who did it: Lean FRO / leanprover team (commits by Soonho Kong and Daejun Park) steering AI agents - AI used: AI agents (specific model not stated) - First shown: 2026-12-24 (GitHub repository and Mathlib benchmark release) - Status: Checked (",
+    "detail": "- Primary source: https://github.com/leanprover/doppio\n- Who did it: Lean FRO / leanprover team (commits by Soonho Kong and Daejun Park) steering AI agents\n- AI used: AI agents (specific model not stated)\n- First shown: 2026-12-24 (GitHub repository and Mathlib benchmark release)\n- Status: Checked (Lean 4 theorem `Doppio.sound` in `Doppio/Headline.lean` proves soundness directly over the SHA-256 hash of the `checker/bin/doppio` x86-64 binary, closing the trusted-compiler gap; benchmarked on the Lean Kernel Arena Mathlib export)\n\nAI agents directly wrote Doppio in x86-64 assembly with no compiler (\"neurocompiled\"), designed its checking algorithm, and produced its Lean soundness proof guaranteeing that any file accepted by the finished binary has a set-theoretic model and cannot prove `False`. On December 24, 2026, Doppio checked the full Lean 4.38.0-rc1 Mathlib export in 55.76 seconds (99.1B user-space instructions, 10.65 GiB peak RAM) on a single AMD EPYC 9R14 vCPU (found via https://x.com/anthonycclemons/status/2136272775639613480).",
+    "urgent": false,
+    "source": "X via Grok Bot",
+    "foundAt": "2026-12-26T00:17:45.176Z"
+  },
+  {
+    "url": "https://www.biorxiv.org/content/10.64898/2026.12.17.774871v1",
+    "title": "De novo AI-designed anti-CRISPR off-switches for hypercompact Cas12f nucleases, wet-lab validated with up to 11× potentiation (Ellington & Finkelstein labs, UT Austin, BindCraft)",
+    "note": "- Primary source: https://www.biorxiv.org/content/10.64898/2026.12.17.774871v1 - Who did it: D.-W. Kim, C.-H. Ma, K. Guan, M. L. Handojo, D. H. Chang, K. L. Erwin, H. Zhang, P. Carneiro, D. W. Taylor, C. O. Wilke, Andrew D. Ellington, and Ilya J. Finkelstein (University of Texas at Austin) - AI used",
+    "detail": "- Primary source: https://www.biorxiv.org/content/10.64898/2026.12.17.774871v1\n- Who did it: D.-W. Kim, C.-H. Ma, K. Guan, M. L. Handojo, D. H. Chang, K. L. Erwin, H. Zhang, P. Carneiro, D. W. Taylor, C. O. Wilke, Andrew D. Ellington, and Ilya J. Finkelstein (University of Texas at Austin)\n- AI used: BindCraft (for de novo binder design; summary also notes RFdiffusion3 and AlphaFold 3)\n- First shown: 2026-12-18 (bioRxiv preprint)\n- Status: Checked (wet-lab validated via pooled bacterial screening, cryo-EM structure, alanine scanning, and mass photometry; preprint, not yet peer-reviewed)\n\nUT Austin researchers used BindCraft to design the first reported synthetic anti-CRISPR (SynAcr) off-switches for hypercompact Cas12f nucleases (AsCas12f, RhCas12f, and epPsaCas12f), with each binder specifically blocking only its cognate nuclease by trapping the dimerization interface in an inactive monomeric state. Fusing a second binder against an adjacent epitope increased avidity and improved inhibition up to 11-fold (found via https://x.com/wimi_biotech/status/2136502940479459364).",
+    "urgent": false,
+    "source": "X via Grok Bot",
+    "foundAt": "2026-12-26T00:17:45.176Z"
+  },
+  {
+    "url": "https://arxiv.org/abs/2612.35739",
+    "title": "Machine-checked security and correctness verification of Android's pKVM hypervisor uncovers 40+ bugs (Xuheng Li, Elaine Li & Jason Nieh, Claude Opus 5.5 + Rocq)",
+    "note": "- Primary source: https://arxiv.org/abs/2612.35739 - Who did it: Xuheng Li (Columbia University), Elaine Li (Barnard College & Columbia University), and Jason Nieh (Columbia University) - AI used: Claude Opus 5.5 (with a Claude Code skill, enhanced Spoq, and a multi-agent interactive Rocq proof harn",
+    "detail": "- Primary source: https://arxiv.org/abs/2612.35739\n- Who did it: Xuheng Li (Columbia University), Elaine Li (Barnard College & Columbia University), and Jason Nieh (Columbia University)\n- AI used: Claude Opus 5.5 (with a Claude Code skill, enhanced Spoq, and a multi-agent interactive Rocq proof harness)\n- First shown: 2026-12-21 (arXiv submission)\n- Status: Checked (all refinement, security, and conditional virtualization equivalence proofs over pKVM's mechanically translated unmodified C and assembly code are independently machine-checked by the Rocq proof assistant, requiring no trust in AI; preprint, not yet peer-reviewed)\n\nResearchers performed the first machine-checked security and correctness verification of the unmodified protected KVM (pKVM) hypervisor in the Android Linux kernel—covering 85 hypercalls, 42 firmware calls, and 18 trap handlers—using AI agents to generate hundreds of thousands of lines of Rocq proofs. The verification uncovered over 40 bugs in production pKVM code, including memory-ordering errors and security vulnerabilities exploitable via Iago attacks (found via https://x.com/JoeBeOne/status/2136526174712902131).",
+    "urgent": false,
+    "source": "X via Grok Bot",
+    "foundAt": "2026-12-26T00:17:45.176Z"
+  }
+]
