@@ -1,1 +1,20 @@
-[]
+[
+  {
+    "url": "https://hexagonmath.org/2612.08270v1",
+    "title": "Claimed counterexample to the Cecotti–Vafa graviphoton reality (swampland theta) conjecture via a rigid Calabi–Yau threefold (Christopher D. Long, ChatGPT)",
+    "note": "- Primary source: https://hexagonmath.org/2612.08270v1 (verifier programs in the paper's anc/ directory, run with python3 verify_g21.py) - Who did it: Christopher D. Long (@octonion) - AI used: ChatGPT (developed the argument, wrote the manuscript and verification programs, ran adversarial checks) -",
+    "detail": "- Primary source: https://hexagonmath.org/2612.08270v1 (verifier programs in the paper's anc/ directory, run with python3 verify_g21.py)\n- Who did it: Christopher D. Long (@octonion)\n- AI used: ChatGPT (developed the argument, wrote the manuscript and verification programs, ran adversarial checks)\n- First shown: Dec 26, 2026 (Hexagon v1; X post at 1:28 AM PT)\n- Status: Only claimed so far. The proof rests on a computer-assisted enclosure in exact Python integer arithmetic, with extra SymPy and mpmath checks. The contributor says he did not personally check or understand any part of it, and no expert confirmation has been found.\n\nThe paper claims a counterexample to Cecotti and Vafa's 2018 swampland \"reality conjecture\" for the graviphoton coupling of rigid Calabi–Yau compactifications (arXiv 1808.03483). It builds a simply connected, smooth, projective, rigid Calabi–Yau threefold with Hodge numbers (30, 0) whose intermediate Jacobian has a nonreal j-invariant. The paper is 11 pages. X post: https://x.com/octonion/status/2136756120219984140",
+    "urgent": false,
+    "source": "X via Grok Bot",
+    "foundAt": "2026-12-27T00:18:08.811Z"
+  },
+  {
+    "url": "https://hexagonmath.org/2612.08619v1",
+    "title": "Justin T. Moore's Problem 14.4 answered: two individually continuum-neutral PFA consequences together force 2^ℵ0 = ℵ2, Lean 4 verified (Serafim Batzoglou, GPT-6.3 Astra in Codex)",
+    "note": "- Primary source: https://hexagonmath.org/2612.08619v1 (Lean proofs and kernel replay record: https://github.com/SerafimBatzoglou/continuum-neutrality/tree/3484af06037d24fc8c985d366beb6a3044d786fb) - Who did it: Serafim Batzoglou (@s_batzoglou), who directed the work - AI used: GPT-6.3 Astra in Open",
+    "detail": "- Primary source: https://hexagonmath.org/2612.08619v1 (Lean proofs and kernel replay record: https://github.com/SerafimBatzoglou/continuum-neutrality/tree/3484af06037d24fc8c985d366beb6a3044d786fb)\n- Who did it: Serafim Batzoglou (@s_batzoglou), who directed the work\n- AI used: GPT-6.3 Astra in OpenAI Codex (developed the arguments, wrote the Lean proofs, drafted the manuscript); Lean 4.36.0\n- First shown: Dec 26, 2026 (Hexagon v1 and X post, 12:15 PM PT)\n- Status: Partly computer-verified, otherwise only claimed so far. Lean 4 checks the implications and builds the Boolean-valued models for Theorems A–C. The audit of 38,896 declarations found only the standard axioms (propext, Classical.choice, Quot.sound), and the main module passed a fresh kernel replay. But the step to generic extensions uses the forcing theorem outside Lean, and the author says there is no independent human verification. Set theorist Toby Meadows (@TobyMeadows) replied on X that the question is interesting because Justin Moore posed it, but he doubts it is a big or publishable result: https://x.com/search?q=conversation_id%3A2136918953968427315%20from%3ATobyMeadows\n\nThe paper says it answers Justin T. Moore's Problem 14.4. The proper forcing axiom implies there are exactly ℵ2 reals, and the paper gets that same conclusion in ZFC from two fixed Π2 consequences P and Q of PFA over (H(ω2), ∈, ω1). Each one alone is consistent with the continuum at every possible position in the aleph sequence, CH included. Starting from an inaccessible limit of measurables, it forces each principle separately at every position. The paper is 31 pages. X post: https://x.com/s_batzoglou/status/2136918953968427315",
+    "urgent": false,
+    "source": "X via Grok Bot",
+    "foundAt": "2026-12-27T00:18:08.811Z"
+  }
+]
