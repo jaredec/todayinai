@@ -7,5 +7,68 @@
     "urgent": false,
     "source": "Web search via Grok Bot",
     "foundAt": "2026-12-27T03:17:58.966Z"
+  },
+  {
+    "url": "https://github.com/nocompiler-dev/NoCompiler/tree/main/benchmarks/optimization/quantlib",
+    "title": "NoCompiler achieves up to 1.89× speedup on QuantLib AArch64 binaries with Lean 4 equivalence proofs (Koukyosyumei, Gemini Neon)",
+    "note": "- Primary source: https://github.com/nocompiler-dev/NoCompiler/tree/main/benchmarks/optimization/quantlib - Who did it: @Koukyosyumei (CS PhD, Columbia University) - AI used: Gemini Neon - First shown: 2026-12-26 - Status: Checked (Lean 4 formal functional-equivalence proofs with zero `sorry` for al",
+    "detail": "- Primary source: https://github.com/nocompiler-dev/NoCompiler/tree/main/benchmarks/optimization/quantlib\n- Who did it: @Koukyosyumei (CS PhD, Columbia University)\n- AI used: Gemini Neon\n- First shown: 2026-12-26\n- Status: Checked (Lean 4 formal functional-equivalence proofs with zero `sorry` for all seven machine-code rewrites, bit-for-bit floating-point agreement, passing all 51 selected QuantLib Boost.Test cases on Qualcomm Oryon AArch64 hardware)\n\nGemini Neon directly edited and optimized seven AArch64 machine-code regions in Clang 15 `-O3` compiled QuantLib shared libraries—interleaving Thomas-algorithm tridiagonal sweeps and vectorizing finite-difference operators with ARM NEON—cutting Heston Express option pricing time from 107.14 ms to 56.73 ms per call (1.89× speedup, with 1.63× on Heston American and 1.72× on Heston Barrier). Found via X: https://x.com/Koukyosyumei/status/2136794808236790178",
+    "urgent": false,
+    "source": "X via Grok Bot",
+    "foundAt": "2026-12-27T04:00:27.150Z"
+  },
+  {
+    "url": "https://github.com/mihai14feb/generalized-fermat-beal-atg",
+    "title": "MathOverflow #481127 (2x⁵ + 3y⁵ = 5z⁵) and generalized Fermat–Beal height bounds proved in Lean 4 via Arithmetic Tensor Geometry (Constantin Mihai, Gemini 4 Neon / GPT-6.3 Astra / Claude Opus 5.5)",
+    "note": "- Primary source: https://github.com/mihai14feb/generalized-fermat-beal-atg - Who did it: Constantin Mihai (@mihaivalentinc) - AI used: Gemini 4 Neon, GPT-6.3 Astra, and Claude Opus 5.5 - First shown: 2026-12-27 (UTC; 2026-12-26 Pacific) - Status: Checked (Lean 4 machine-checked with zero `sorry` an",
+    "detail": "- Primary source: https://github.com/mihai14feb/generalized-fermat-beal-atg\n- Who did it: Constantin Mihai (@mihaivalentinc)\n- AI used: Gemini 4 Neon, GPT-6.3 Astra, and Claude Opus 5.5\n- First shown: 2026-12-27 (UTC; 2026-12-26 Pacific)\n- Status: Checked (Lean 4 machine-checked with zero `sorry` and zero custom axioms for Theorem 6 settling MathOverflow #481127 and Theorem 0 explicit height bound; Theorems 1–5 and 7 are paper/computer-search proofs not yet formalized)\n\nExtends OpenAI's Arithmetic Tensor Geometry formalization to prove in Lean 4 that ±(1, 1, 1) are the only primitive nonzero integer solutions to 2x⁵ + 3y⁵ = 5z⁵ (settling MathOverflow #481127) along with an explicit polynomial height bound max |Tᵢ| ≤ 2^51 · (∏_{p∈S} p)^33.6 for almost 5-full primitive sums. Found via X: https://x.com/mihaivalentinc/status/2137017939136057373",
+    "urgent": false,
+    "source": "X via Grok Bot",
+    "foundAt": "2026-12-27T04:00:27.150Z"
+  },
+  {
+    "url": "https://github.com/mihai14feb/jacobi-trees-isodos-sets",
+    "title": "Avni–Breuer–Simon Problem 10.8 on IsoDOS sets of periodic Jacobi matrices on trees answered for generic parameters, Lean 4 + nanoda verified (Constantin Mihai, Claude Opus 5.6)",
+    "note": "- Primary source: https://github.com/mihai14feb/jacobi-trees-isodos-sets - Who did it: Constantin Mihai (@mihaivalentinc) - AI used: Claude Opus 5.6 - First shown: 2026-12-26 - Status: Checked (Lean 4 + Mathlib with zero `sorry` and standard axioms `propext`, `Classical.choice`, `Quot.sound` only; a",
+    "detail": "- Primary source: https://github.com/mihai14feb/jacobi-trees-isodos-sets\n- Who did it: Constantin Mihai (@mihaivalentinc)\n- AI used: Claude Opus 5.6\n- First shown: 2026-12-26\n- Status: Checked (Lean 4 + Mathlib with zero `sorry` and standard axioms `propext`, `Classical.choice`, `Quot.sound` only; accepted by independent type checker `nanoda` across 68,059 declarations; not yet human-refereed)\n\nResolves Problem 10.8 of Avni, Breuer, and Simon (arXiv:1911.02612) for generic parameters, proving that the IsoDOS set of a periodic Jacobi matrix on a tree is generically finite when the base graph has at least two independent cycles (and locally a manifold of dimension ℓ − 1 for a single cycle of length ℓ), while also showing non-generic special parameters on K_{2,k} (k ≥ 3) contain a (k − 2)-sphere. Found via X: https://x.com/mihaivalentinc/status/2136968610446754298",
+    "urgent": false,
+    "source": "X via Grok Bot",
+    "foundAt": "2026-12-27T04:00:27.150Z"
+  },
+  {
+    "url": "https://hexagonmath.org/2612.02510v1",
+    "title": "Bilayer theorem for simple cubic bipole packings (Lauria–Istrail 1997 biplane conjecture) proved and verified in Lean 4 (Serafim Batzoglou, Codex + GPT-6.3 Astra)",
+    "note": "- Primary source: https://hexagonmath.org/2612.02510v1 - Who did it: Serafim Batzoglou (@s_batzoglou) - AI used: OpenAI Codex + GPT-6.3 Astra - First shown: 2026-12-15 (Hexagon v1; announced on X 2026-12-26) - Status: Checked (Lean 4 formalization accepted by three independent checkers: `con-ron` in",
+    "detail": "- Primary source: https://hexagonmath.org/2612.02510v1\n- Who did it: Serafim Batzoglou (@s_batzoglou)\n- AI used: OpenAI Codex + GPT-6.3 Astra\n- First shown: 2026-12-15 (Hexagon v1; announced on X 2026-12-26)\n- Status: Checked (Lean 4 formalization accepted by three independent checkers: `con-ron` in verified mode, `Lean4Lean`, and `Nanoda`)\n\nProves the contact form of the 1997 biplane conjecture of Lauria and Istrail (and its odd-population analogue) for packing N oriented H–P bipoles in the simple cubic lattice, showing that a bilayer arrangement maximizes adjacent H–H contacts for every N. Found via X: https://x.com/s_batzoglou/status/2136840155700900223",
+    "urgent": false,
+    "source": "X via Grok Bot",
+    "foundAt": "2026-12-27T04:00:27.150Z"
+  },
+  {
+    "url": "https://hexagonmath.org/2612.08613v1",
+    "title": "17-year-old Target Pebbling Conjecture disproved with a 92-vertex counterexample, verified in Lean 4 (William Lundberg)",
+    "note": "- Primary source: https://hexagonmath.org/2612.08613v1 (Lean 4 repo: https://github.com/wlundberg/target-pebbling-lean4) - Who did it: William Lundberg (@williamlundbrg) - AI used: not stated (Hexagon lists a mix of human-written and AI-generated text) - First shown: 2026-12-26 - Status: Checked (Le",
+    "detail": "- Primary source: https://hexagonmath.org/2612.08613v1 (Lean 4 repo: https://github.com/wlundberg/target-pebbling-lean4)\n- Who did it: William Lundberg (@williamlundbrg)\n- AI used: not stated (Hexagon lists a mix of human-written and AI-generated text)\n- First shown: 2026-12-26\n- Status: Checked (Lean 4.36.0 formalization of 266 theorems across 50 modules with zero `sorry` and standard axioms `propext`, `Classical.choice`, `Quot.sound` only; replayed by `leanchecker`, `Lean4Lean`, and `nanoda_bin`)\n\nDisproves both the original and strong forms of the 2009 Herscovici–Hester–Hurlbert Target Pebbling Conjecture using a 92-vertex, 493-edge, diameter-10 graph where 2,159 pebbles suffice for any single-vertex target of size 2 yet 2,160 pebbles can fail for a two-vertex split target, along with three infinite families giving an asymptotic ratio lower bound of at least 18/17. Found via X: https://x.com/williamlundbrg/status/2136913023767810274",
+    "urgent": false,
+    "source": "X via Grok Bot",
+    "foundAt": "2026-12-27T04:00:27.150Z"
+  },
+  {
+    "url": "https://arxiv.org/abs/2612.39535",
+    "title": "1977 Borodin–Kostochka graph coloring conjecture proved and verified in Lean 4 (Brian Rabern & Chris Vlessis, Codex & Claude)",
+    "note": "- Primary source: https://arxiv.org/abs/2612.39535 (Lean 4 repo: https://github.com/brianrabern/bkdb) - Who did it: Brian Rabern and Chris Vlessis - AI used: OpenAI Codex and Claude - First shown: 2026-12-23 (arXiv submission; surfaced on X 2026-12-26) - Status: Checked (Lean 4 kernel-checked as a w",
+    "detail": "- Primary source: https://arxiv.org/abs/2612.39535 (Lean 4 repo: https://github.com/brianrabern/bkdb)\n- Who did it: Brian Rabern and Chris Vlessis\n- AI used: OpenAI Codex and Claude\n- First shown: 2026-12-23 (arXiv submission; surfaced on X 2026-12-26)\n- Status: Checked (Lean 4 kernel-checked as a whole in `brianrabern/bkdb` with zero `sorry` and zero custom axioms across both `BK9.borodin_kostochka` and `ThreeEdges.book`; all 648 agent session logs audited to confirm independence from Wang's preprint)\n\nBrian Rabern and Chris Vlessis directed Codex and Claude to a complete Lean 4 proof of the 1977 Borodin–Kostochka conjecture that every finite simple graph with maximum degree Δ ≥ 9 satisfies χ ≤ max{ω, Δ − 1}. Found via X: https://x.com/anthonycclemons/status/2136921116580987388",
+    "urgent": false,
+    "source": "X via Grok Bot",
+    "foundAt": "2026-12-27T04:00:27.150Z"
+  },
+  {
+    "url": "https://github.com/KaarelKurik/mandelbrot-mlc",
+    "title": "Mandelbrot set local connectivity (MLC conjecture, 1982) formally proved in Lean 4 (Kaarel Kurik, Claude Opus 5.6)",
+    "note": "- Primary source: https://github.com/KaarelKurik/mandelbrot-mlc - Who did it: Kaarel Kurik (`KaarelKurik`), formalizing Manvir Jaswal's preprints with an AI-written replacement for Dudko–Lyubich Theorem B - AI used: Claude Opus 5.6 (AI agents) - First shown: 2026-12-25 (GitHub public commit; surface",
+    "detail": "- Primary source: https://github.com/KaarelKurik/mandelbrot-mlc\n- Who did it: Kaarel Kurik (`KaarelKurik`), formalizing Manvir Jaswal's preprints with an AI-written replacement for Dudko–Lyubich Theorem B\n- AI used: Claude Opus 5.6 (AI agents)\n- First shown: 2026-12-25 (GitHub public commit; surfaced on X 2026-12-26)\n- Status: Checked (Lean 4 kernel via `lake comparator` against Mathlib-only `lean/Challenge.lean`, plus independent checkers `nanoda` and `con-ron`; zero `sorry` and standard axioms `propext`, `Classical.choice`, `Quot.sound` only; no human expert review yet)\n\nClaude Opus 5.6 agents produced a complete Lean 4 formalization of the 1982 Douady–Hubbard MLC conjecture (`mandelbrot_locallyConnected` and its metric formulation), filling unproved steps in Manvir Jaswal's preprints and supplying an independent AI-written proof in place of Dudko–Lyubich Theorem B. Found via X: https://x.com/anthonycclemons/status/2136921103360499843",
+    "urgent": true,
+    "source": "X via Grok Bot",
+    "foundAt": "2026-12-27T04:00:27.150Z"
   }
 ]
