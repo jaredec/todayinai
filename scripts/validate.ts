@@ -74,6 +74,8 @@ for (const p of openProblems) {
   if (!p.soFar) problems.push(`${where}: needs a "soFar", or "solved"`);
   else if (p.soFar !== "Nowhere." && !p.soFarSources) problems.push(`${where}: "soFar" needs "soFarSources"`);
   const claimed = daily.find((e) => e.status === "claimed" && p.soFarSources?.some((x) => x.url === e.url));
+  const checked = p.soFarSources?.every((x) => daily.some((e) => e.status === "proven" && e.url === x.url));
+  if (p.unconfirmed && checked) problems.push(`${where}: delete "unconfirmed"; its log entry is proven now`);
   if (claimed && !p.unconfirmed) problems.push(`${where}: needs "unconfirmed": true, like "${claimed.title}" in the log`);
 }
 for (const story of loadDiscussions())

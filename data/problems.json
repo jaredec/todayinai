@@ -14,7 +14,7 @@
     "updated": "2026-12-28",
     "task": "Read the Indus script",
     "why": "About 4,000 years ago, people in the cities of the Indus Valley carved short lines of signs into small stone seals. Nobody has been able to read them.",
-    "soFar": "Siva Raj and Claude read 61 percent of the complete texts as an early relative of Tamil. In the same test, though, Japanese family names fit 60 percent as well.",
+    "soFar": "Siva Raj and Claude read 61 percent of the complete texts as an early relative of Tamil. But in the test he used to pick Tamil, Japanese family names get 60 percent of its score.",
     "soFarSources": [{ "name": "Siva Raj", "url": "https://doi.org/10.5281/zenodo.23717285" }, { "name": "Harsha Garlapati", "url": "https://doi.org/10.5281/zenodo.24579268" }],
     "unconfirmed": true,
     "picture": { "name": "seal", "width": 1280, "height": 1174, "alt": "A square, cream-colored seal impression of an elephant with four signs above its back", "caption": "An elephant with four signs above it, from an Indus seal. State Museum, Bhopal. Ismoon, CC0." }
@@ -23,10 +23,9 @@
     "id": "sperm-whales",
     "updated": "2026-12-28",
     "task": "Find out what sperm whales are saying",
-    "why": "Sperm whales trade bursts of clicks, back and forth, whenever they get together. Nobody knows what they’re saying.",
-    "whySources": [{ "name": "Proceedings of the National Academy of Sciences", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13798092/" }],
-    "soFar": "It has found that they vary the rhythm of their clicks and match each other’s timing. What any of it means is still unknown.",
-    "soFarSources": [{ "name": "Project CETI", "url": "https://www.nature.com/articles/s41467-024-47221-8" }],
+    "why": "Sperm whales trade bursts of clicks, back and forth. Nobody knows what they’re saying.",
+    "soFar": "It led researchers to two patterns in the clicks that they compare to our vowels. Other whale scientists say the comparison doesn’t hold up.",
+    "soFarSources": [{ "name": "Project CETI", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12594577/" }, { "name": "Luke Rendell et al.", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13798092/" }],
     "picture": { "name": "whales", "width": 1280, "height": 853, "alt": "Sperm whales swimming in a line just under the surface of deep blue water", "caption": "Sperm whales near the surface. Vitaly Sokol, CC BY 4.0." }
   },
   {

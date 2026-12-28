@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from "next";
 import Link from "next/link";
 import type { CSSProperties } from "react";
 import { loadDataset, type Problem } from "@/lib/data";
-import { FEATS, longDay, monthDay } from "@/lib/feats";
+import { FEATS, longDay } from "@/lib/feats";
 import s from "./problems.module.css";
 
 export const metadata: Metadata = {
@@ -75,7 +75,6 @@ function Row({ p }: { p: Problem }) {
               </a>
             ))}
             {story && <Link href={`/#${p.solved?.date}`}>Told in the log</Link>}
-            {!p.solved && <span>Updated {monthDay(p.updated)}</span>}
           </p>
         </div>
       </div>

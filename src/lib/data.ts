@@ -119,7 +119,7 @@ export const problemsSchema = z.array(
   z.strictObject({
     /** Its anchor on the page. */
     id: z.string().regex(/^[a-z0-9-]+$/),
-    /** The day anything here last changed, set by `npm run stamp`. */
+    /** The day anything here last changed, set by `npm run stamp`. Not shown. */
     updated: isoDate,
     /** Written as something to do, so that crossing it out reads as done. */
     task: z.string().min(1),
