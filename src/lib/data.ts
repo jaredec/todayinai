@@ -16,7 +16,7 @@ export const eventsSchema = z.array(
   z.object({
     date: isoDate,
     title: z.string().min(1),
-    /** What happened, in a few plain words, for the Today page. */
+    /** The result in plain words: what the page shows. */
     headline: z.string().min(1).optional(),
     org: z.string().min(1),
     model: z.string().min(1).optional(),
@@ -29,7 +29,7 @@ export const eventsSchema = z.array(
     imageCaption: z.string().min(1).optional(),
     /** Source URL for `scripts/automation/images.ts` to download and optimize into `public/images/entries/`. */
     imageFrom: z.url().optional(),
-    /** Optional plain-English intuition + stakes shown when the reader clicks "Explain". */
+    /** The exact result under its technical name, shown under "In detail". */
     explain: z.string().min(1).optional(),
     added: z.iso.datetime({ offset: true }).optional(),
   }),
@@ -52,12 +52,12 @@ export const dailySchema = z.array(
      * independent confirming it, or a certificate anyone can check. Otherwise `claimed`.
      */
     status: z.enum(["proven", "claimed"]),
-    /** Optional local primary-source visual (clean, non-technical, with clear context). */
+    /** A picture of the thing itself, shown when the entry leads its day and on its own page. */
     image: z.string().regex(/^\/images\//).optional(),
     imageCaption: z.string().min(1).optional(),
     /** Source URL for `scripts/automation/images.ts` to download and optimize into `public/images/entries/`. */
     imageFrom: z.url().optional(),
-    /** Optional plain-English intuition + stakes shown when the reader clicks "Explain". */
+    /** The exact result under its technical name, shown under "In detail". */
     explain: z.string().min(1).optional(),
     /** When it went on the page, set by `npm run stamp`; each day shows its newest first. */
     added: z.iso.datetime({ offset: true }).optional(),

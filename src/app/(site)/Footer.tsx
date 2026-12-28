@@ -12,6 +12,10 @@ export function Footer() {
   });
   return (
     <footer className={s.footer}>
+      <p>
+        Confirmed means something beyond the authors&rsquo; own word has checked the result, such as a computer-checked
+        proof, peer review or an independent test. Unconfirmed means nothing has yet.
+      </p>
       <span>Updated {updated} ET</span>
       <span className={s.footerLinks}>
         <a href="https://x.com/solvedbyai" target="_blank" rel="noreferrer">

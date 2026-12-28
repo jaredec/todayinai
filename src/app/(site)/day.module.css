@@ -63,32 +63,6 @@
   font-weight: 600;
 }
 
-.menuBtn {
-  display: none;
-  place-items: center;
-  width: 30px;
-  height: 30px;
-  margin-right: -4px;
-  color: #161614;
-  border-radius: 2px;
-}
-
-.menuBtn:hover {
-  background: #f0efe9;
-}
-
-.menuBtn svg {
-  width: 18px;
-  height: 18px;
-  stroke: currentColor;
-  stroke-width: 1.6;
-  stroke-linecap: round;
-}
-
-.mobileNav {
-  display: none;
-}
-
 .date,
 .head {
   display: flex;
@@ -234,52 +208,135 @@
   font-weight: 600;
 }
 
-.list ol {
+.page ul {
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
-.list li {
+.intro {
+  margin: 16px 0 0;
+  font-size: 14.5px;
+  line-height: 1.5;
+  color: #5c5b56;
+}
+
+.feed {
+  margin-top: 30px;
+}
+
+.feedDay + .feedDay {
+  margin-top: 46px;
+}
+
+.dayBar {
   display: flex;
-  align-items: baseline;
-  gap: 8px;
+  align-items: center;
+  gap: 12px;
+  min-height: 28px;
+  margin-bottom: 10px;
 }
 
-.list li + li {
-  margin-top: 15px;
-}
-
-.num {
-  width: 18px;
-  flex-shrink: 0;
-  text-align: left;
-  font-size: 13px;
-  color: #9c9a92;
+.dayBar h2 {
+  flex: 1;
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: -0.005em;
   font-variant-numeric: tabular-nums;
 }
 
-.list p {
-  flex: 1;
-  min-width: 0;
+.dayBar h2 a,
+.lead h3 a,
+.story h4 a,
+.line h4 a,
+.before a {
+  text-decoration: none;
+}
+
+.dayBar h2 a:hover,
+.lead h3 a:hover,
+.story h4 a:hover,
+.line h4 a:hover,
+.before a:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+}
+
+/* An entry: the day's lead, one told in full under it, or a headline alone */
+.feedDay li + li,
+.rest li + li,
+.more li + li {
+  margin-top: 15px;
+}
+
+.feedDay li:first-child:not(:only-child) .lead {
+  margin-bottom: 22px;
+}
+
+.day li + li {
+  margin-top: 26px;
+}
+
+.day .rest li + li {
+  margin-top: 15px;
+}
+
+.lead::after {
+  content: "";
+  display: block;
+  clear: both;
+}
+
+.lead h3,
+.entry h1 {
   margin: 0;
-  font-size: 14.25px;
-  line-height: 1.54;
-  color: #383834;
-}
-
-.list b {
+  font-size: 22px;
   font-weight: 600;
-  color: #161614;
+  line-height: 1.26;
+  letter-spacing: -0.018em;
+  text-wrap: balance;
 }
 
-.list svg,
-.feedList svg,
-.wireList svg {
-  width: 13px;
-  height: 13px;
-  margin-right: 5px;
-  vertical-align: -1px;
+.entry h1 {
+  font-size: 27px;
+  line-height: 1.2;
+}
+
+.story h4,
+.line h4 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.38;
+  letter-spacing: -0.008em;
+  text-wrap: pretty;
+}
+
+.lead > p,
+.story > p,
+.entry .why {
+  margin: 7px 0 0;
+  font-size: 16px;
+  line-height: 1.55;
+  color: #383834;
+  text-wrap: pretty;
+}
+
+.story > p {
+  margin-top: 4px;
+  font-size: 15px;
+}
+
+.lead h3 svg,
+.story h4 svg,
+.line h4 svg,
+.entry h1 svg {
+  width: 0.82em;
+  height: 0.82em;
+  margin-right: 0.35em;
+  vertical-align: -0.06em;
   fill: none;
   stroke: #161614;
   stroke-width: 2;
@@ -287,112 +344,167 @@
   stroke-linejoin: round;
 }
 
-/* Rolling Today feed */
-.feed {
-  margin-top: 26px;
+.figure {
+  margin: 0 0 14px;
 }
 
-.feedDay + .feedDay {
-  margin-top: 38px;
+.figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 3px;
+  background: #f5f4ee;
 }
 
-.dayBar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  margin-bottom: 14px;
+.figure[data-shape="wide"] img {
+  max-height: 380px;
+  object-fit: cover;
 }
 
-.dayBarRight {
-  display: flex;
-  align-items: center;
-  gap: 8px;
+.figure[data-shape="tall"] {
+  float: right;
+  width: 208px;
+  margin: 4px 0 10px 24px;
 }
 
-.dayBar h2 {
-  margin: 0;
-  font-size: 14px;
-  font-weight: 600;
-  letter-spacing: -0.005em;
-  color: #161614;
-  font-variant-numeric: tabular-nums;
+.figure figcaption {
+  margin-top: 5px;
+  font-size: 12px;
+  line-height: 1.44;
+  color: #8a8982;
 }
 
-.dayBar h2 a {
-  color: inherit;
-  text-decoration: none;
+.meta {
+  margin-top: 6px;
+  font-size: 13px;
+  line-height: 1.45;
+  color: #6f6e69;
 }
 
-.dayBar h2 a:hover {
+.line .meta {
+  margin-top: 3px;
+}
+
+.meta i {
+  margin: 0 6px;
+  font-style: normal;
+  color: #c2c0b8;
+}
+
+.meta a,
+.also a,
+.source a,
+.when a {
   text-decoration: underline;
-  text-underline-offset: 3px;
+  text-decoration-color: #d2d0c7;
+  text-underline-offset: 2.5px;
   text-decoration-thickness: 1px;
 }
 
-.feedList,
-.wireList {
-  margin: 0;
-  padding: 0;
+.meta a:hover,
+.also a:hover,
+.source a:hover,
+.when a:hover {
+  color: #161614;
+  text-decoration-color: #161614;
+}
+
+.field {
+  font-weight: 500;
+}
+
+.status[data-status="claimed"] {
+  color: #8a4300;
+}
+
+.detail {
+  margin-top: 6px;
+}
+
+.detail summary {
+  width: max-content;
+  font-size: 13px;
+  color: #6f6e69;
+  cursor: pointer;
   list-style: none;
+  text-decoration: underline dotted #b9b7ad;
+  text-underline-offset: 2.5px;
+  text-decoration-thickness: 1px;
 }
 
-.feedList li + li {
-  margin-top: 13px;
+.detail summary::-webkit-details-marker {
+  display: none;
 }
 
-.feedList p {
-  margin: 0;
-  font-size: 14.25px;
-  line-height: 1.54;
-  color: #383834;
+.detail summary:hover,
+.detail[open] summary {
+  color: #161614;
 }
 
-.feedList b,
-.wireList b {
+/* The daily X post is a picture of these entries, where nothing can be opened */
+:global(#card) .detail {
+  display: none;
+}
+
+.detailText {
+  margin: 8px 0 0;
+  padding-left: 12px;
+  border-left: 2px solid #d4d3cc;
+  font-size: 14px;
+  line-height: 1.56;
+  color: #52514c;
+}
+
+.detailText b {
   font-weight: 600;
   color: #161614;
 }
 
-.wireList li + li {
-  margin-top: 12px;
-}
-
-.wireList p {
-  margin: 0;
-  font-size: 14.25px;
-  line-height: 1.54;
-  color: #383834;
-}
-
-.moreWrap {
-  margin-top: 14px;
-}
-
-.moreWrap .wireList {
-  margin-bottom: 12px;
-  padding-top: 4px;
-}
-
-.moreBtn {
-  font-size: 13px;
+.also {
+  margin: 18px 0 0;
+  font-size: 13.5px;
+  line-height: 1.62;
   color: #7a7973;
-  padding: 2px 0;
+}
+
+.dayBar + .also {
+  margin-top: 0;
+}
+
+.also b {
+  font-weight: 500;
+  color: #5c5b56;
+}
+
+.alsoHead {
+  margin: 38px 0 14px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.before li {
+  display: grid;
+  grid-template-columns: 74px 1fr;
+  font-size: 15px;
+  line-height: 1.45;
+}
+
+.before li + li {
+  margin-top: 9px;
+}
+
+.before time {
+  font-size: 13px;
+  line-height: 1.68;
+  color: #7a7973;
   font-variant-numeric: tabular-nums;
 }
 
-.moreBtn:hover {
-  color: #161614;
-}
-
-.loadMoreWrap {
-  margin-top: 38px;
-}
-
 .loadMore {
+  display: inline-block;
+  margin-top: 40px;
   font-size: 13.5px;
   color: #5c5b56;
-  padding: 2px 0;
   text-decoration: underline;
   text-decoration-color: #d2d0c7;
   text-underline-offset: 3px;
@@ -404,109 +516,46 @@
   text-decoration-color: #161614;
 }
 
-.entryBody {
-  flex: 1;
-  min-width: 0;
+.more .loadMore {
+  margin-top: 18px;
 }
 
-.meta {
-  margin-top: 3px;
-  font-size: 12.5px;
-  font-style: italic;
-  line-height: 1.45;
-  color: #7a7973;
+.entry {
+  margin-top: 28px;
 }
 
-.meta a,
-.probCredit a,
-.forceLead a {
-  color: #5c5b56;
-  text-decoration: underline;
-  text-decoration-color: #d2d0c7;
-  text-underline-offset: 2.5px;
-  text-decoration-thickness: 1px;
+.entry .when {
+  margin: 0 0 8px;
+  font-size: 13px;
+  color: #6f6e69;
 }
 
-.meta a:hover,
-.probCredit a:hover,
-.forceLead a:hover {
-  color: #161614;
-  text-decoration-color: #161614;
+.entry .why {
+  margin-top: 12px;
+  font-size: 17px;
 }
 
-.field {
-  font-weight: 500;
-  white-space: nowrap;
+.entry .meta {
+  margin-top: 10px;
 }
 
-.sep {
-  margin: 0 5px;
-  color: #c2c0b8;
+.entry .figure {
+  float: none;
+  margin: 22px 0 0;
 }
 
-.claimed {
-  font-style: italic;
-  font-weight: 500;
-  color: #8a4300;
-  white-space: nowrap;
+.entry .figure[data-shape="tall"] {
+  width: min(320px, 100%);
 }
 
-.explainBtn {
-  font-style: italic;
-  font-size: inherit;
-  color: #7a7973;
-  padding: 0;
-  text-decoration: underline;
-  text-decoration-style: dotted;
-  text-decoration-color: #c9c7be;
-  text-underline-offset: 2.5px;
-  text-decoration-thickness: 1px;
-  white-space: nowrap;
+.entry .detailText {
+  margin-top: 22px;
+  font-size: 14.5px;
 }
 
-.explainBtn:hover,
-.explainBtn[aria-expanded="true"] {
-  color: #161614;
-  text-decoration-style: solid;
-  text-decoration-color: #161614;
-}
-
-.explainBox {
-  margin: 8px 0 4px;
-  padding: 2px 0 2px 12px;
-  border-left: 2px solid #d4d3cc;
-}
-
-.explainText {
-  margin: 0;
-  font-size: 13.5px;
-  line-height: 1.56;
-  color: #52514c;
-}
-
-.entryFigure {
-  margin: 10px 0 2px;
-  max-width: 440px;
-}
-
-.explainBox .entryFigure:first-child {
-  margin-top: 2px;
-}
-
-.entryFigure img {
-  display: block;
-  width: 100%;
-  height: auto;
-  border-radius: 3px;
-  border: 1px solid #e5e3db;
-  background: #f5f4ee;
-}
-
-.entryFigure figcaption {
-  margin-top: 5px;
-  font-size: 12px;
-  line-height: 1.44;
-  color: #8a8982;
+.source {
+  margin: 20px 0 0;
+  font-size: 14px;
 }
 
 /* Open problems */
@@ -783,6 +832,7 @@
 
 .footer {
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
   gap: 12px;
   margin-top: 48px;
@@ -792,6 +842,12 @@
   font-size: 12.5px;
   color: #8a8982;
   font-variant-numeric: tabular-nums;
+}
+
+.footer p {
+  flex-basis: 100%;
+  margin: 0;
+  line-height: 1.5;
 }
 
 .footerLinks {
@@ -828,45 +884,40 @@
   }
 
   .tabs {
-    display: none;
-  }
-
-  .menuBtn {
-    display: grid;
-  }
-
-  .mobileNav {
-    display: flex;
-    flex-direction: column;
-    position: absolute;
-    top: 100%;
-    left: -18px;
-    right: -18px;
-    padding: 4px 18px 8px;
-    background: #fcfcfa;
-    border-bottom: 1px solid #d4d3cc;
-    box-shadow: 0 10px 24px rgb(0 0 0 / 7%);
+    gap: 14px;
+    flex-wrap: nowrap;
   }
 
   .feed {
     margin-top: 22px;
   }
 
-  .mobileNav a {
-    padding: 10px 0;
-    font-size: 14.5px;
-    color: #5c5b56;
-    text-decoration: none;
-    border-top: 1px solid #f0efe9;
+  .feedDay + .feedDay {
+    margin-top: 40px;
   }
 
-  .mobileNav a:first-child {
-    border-top: 0;
+  .lead h3 {
+    font-size: 20px;
   }
 
-  .mobileNav a[aria-current="page"] {
-    color: #161614;
-    font-weight: 600;
+  .entry h1 {
+    font-size: 23px;
+  }
+
+  .entry .why {
+    font-size: 16px;
+  }
+
+  .lead .figure[data-shape="tall"] {
+    float: none;
+    width: auto;
+    margin: 0 0 14px;
+  }
+
+  .lead .figure[data-shape="tall"] img {
+    width: auto;
+    max-width: 100%;
+    max-height: 260px;
   }
 
   .date h1,

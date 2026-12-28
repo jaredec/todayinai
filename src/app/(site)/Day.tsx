@@ -1,15 +1,16 @@
 import Link from "next/link";
-import { top, type Entry } from "@/lib/log";
+import { planDay, type Entry } from "@/lib/log";
 import { formatDay, toDay } from "@/lib/metrics";
-import { EntryRow } from "./EntryRow";
+import { Line, Story } from "./Entry";
 import { Picker } from "./Picker";
 import s from "./day.module.css";
 
 const href = (date: string) => `/day/${date}`;
 
-/** One day of the log: plain single-paragraph entries with inline field, model, linked person/lab, and claim status. */
+/** Every entry of one day: the ranked ones told in full, then the rest as headlines. */
 export function Day({ date, days, entries }: { date: string; days: string[]; entries: Entry[] }) {
   const i = days.indexOf(date);
+  const { ranked, rest } = planDay(entries, date);
   const [before, after] = [days[i + 1], days[i - 1]];
 
   return (
@@ -34,15 +35,26 @@ export function Day({ date, days, entries }: { date: string; days: string[]; ent
           <Picker days={days} date={date} />
         </nav>
       </div>
-      <section id="today" className={s.list}>
-        <ol>
-          {top(entries, date).map((e, idx) => (
+      <section id="today" className={s.day}>
+        <ul>
+          {ranked.map((e, i) => (
             <li key={e.title} data-title={e.title} data-status={e.status}>
-              <span className={s.num}>{idx + 1}.</span>
-              <EntryRow e={e} />
+              <Story e={e} lead={i === 0} />
             </li>
           ))}
-        </ol>
+        </ul>
+        {rest.length > 0 && (
+          <>
+            {ranked.length > 0 && <h2 className={s.alsoHead}>Also logged</h2>}
+            <ul className={s.rest}>
+              {rest.map((e) => (
+                <li key={e.title} data-title={e.title} data-status={e.status}>
+                  <Line e={e} />
+                </li>
+              ))}
+            </ul>
+          </>
+        )}
       </section>
     </main>
   );

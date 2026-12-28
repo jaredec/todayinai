@@ -1,100 +1,103 @@
-"use client";
-
 import Link from "next/link";
-import { useState } from "react";
-import type { Entry } from "@/lib/log";
-import { EntryRow } from "./EntryRow";
+import { MathText } from "@/components/MathText";
+import { FRONT_LINES, entryHref, headlineOf, planDay, type Entry } from "@/lib/log";
+import { formatDay, toDay } from "@/lib/metrics";
+import { Line, Story } from "./Entry";
+import { Paged } from "./Paged";
 import { Picker } from "./Picker";
 import s from "./day.module.css";
 
-export type DayGroup = {
-  date: string;
-  label: string;
-  shortLabel: string;
-  highlights: Entry[];
-  rest: Entry[];
-  total: number;
-};
+/** How many of a day's other entries the front page names before pointing to the day's own page. */
+const NAMED = 8;
 
-const PAGE_DAYS = 7;
-
-export function Feed({ days, groups }: { days: string[]; groups: DayGroup[] }) {
-  const [shown, setShown] = useState(PAGE_DAYS);
-  const [expanded, setExpanded] = useState<Record<string, boolean>>({});
-
-  const visible = groups.slice(0, shown);
-  const remaining = groups.length - visible.length;
-
-  const toggleDay = (date: string) =>
-    setExpanded((prev) => ({ ...prev, [date]: !prev[date] }));
+function FeedDay({ date, days, entries }: { date: string; days: string[]; entries: Entry[] }) {
+  const { ranked, rest } = planDay(entries, date);
+  const [lead, ...others] = ranked;
+  const lines = others.filter((e, i) => i < FRONT_LINES || e.breakthrough);
+  const also = [...others.filter((e) => !lines.includes(e)), ...rest];
+  const named = also.length > NAMED + 1 ? also.slice(0, NAMED) : also;
+  const total = ranked.length + rest.length;
 
   return (
-    <main className={s.page}>
-      <div id="today" className={s.feed}>
-        {visible.map((g, idx) => {
-          const isOpen = !!expanded[g.date];
-
-          return (
-            <section key={g.date} className={s.feedDay}>
-              <div className={s.dayBar}>
-                <h2>
-                  <Link href={`/day/${g.date}`}>{g.label}</Link>
-                </h2>
-                <div className={s.dayBarRight}>
-                  <span className={s.count}>
-                    {g.total} {g.total === 1 ? "entry" : "entries"}
-                  </span>
-                  {idx === 0 && <Picker days={days} date={days[0]} />}
-                </div>
-              </div>
-
-              <ul className={s.feedList}>
-                {g.highlights.map((e) => (
-                  <li key={e.title} data-title={e.title} data-status={e.status}>
-                    <EntryRow e={e} />
-                  </li>
-                ))}
-              </ul>
-
-              {g.rest.length > 0 && (
-                <div className={s.moreWrap}>
-                  {isOpen && (
-                    <ul className={s.wireList}>
-                      {g.rest.map((e) => (
-                        <li key={e.title} data-title={e.title} data-status={e.status}>
-                          <EntryRow e={e} />
-                        </li>
-                      ))}
-                    </ul>
-                  )}
-                  <button
-                    type="button"
-                    className={s.moreBtn}
-                    aria-expanded={isOpen}
-                    onClick={() => toggleDay(g.date)}
-                  >
-                    {isOpen
-                      ? `Hide ${g.rest.length} more`
-                      : `+ ${g.rest.length} more from ${g.shortLabel}`}
-                  </button>
-                </div>
-              )}
-            </section>
-          );
-        })}
+    <section className={s.feedDay}>
+      <div className={s.dayBar}>
+        <h2>
+          <Link href={`/day/${date}`}>{formatDay(toDay(date), { weekday: "long", month: "long", day: "numeric" })}</Link>
+        </h2>
+        <span className={s.count}>
+          {total} {total === 1 ? "entry" : "entries"}
+        </span>
+        {date === days[0] && <Picker days={days} date={date} />}
       </div>
-
-      {remaining > 0 && (
-        <div className={s.loadMoreWrap}>
-          <button
-            type="button"
-            className={s.loadMore}
-            onClick={() => setShown((n) => n + PAGE_DAYS)}
-          >
-            Earlier days ({remaining} more)
-          </button>
-        </div>
+      {lead && (
+        <ul>
+          <li data-title={lead.title} data-status={lead.status}>
+            <Story e={lead} lead />
+          </li>
+          {lines.map((e) => (
+            <li key={e.title} data-title={e.title} data-status={e.status}>
+              <Line e={e} />
+            </li>
+          ))}
+        </ul>
       )}
+      {named.length > 0 && (
+        <p className={s.also}>
+          <b>{lead ? "Also logged:" : "Logged:"}</b>{" "}
+          {named.map((e, i) => (
+            <span key={e.title}>
+              {i > 0 && ", "}
+              <Link href={entryHref(e)} prefetch={false}>
+                <MathText text={e.title} />
+              </Link>
+            </span>
+          ))}
+          {named.length < also.length && (
+            <>
+              {" "}
+              and <Link href={`/day/${date}`}>{also.length - named.length} more</Link>
+            </>
+          )}
+          .
+        </p>
+      )}
+    </section>
+  );
+}
+
+function BeforeTheLog({ entries }: { entries: Entry[] }) {
+  return (
+    <section className={s.feedDay}>
+      <div className={s.dayBar}>
+        <h2>Before the daily log</h2>
+        <span className={s.count}>Breakthroughs since {entries.at(-1)?.date.slice(0, 4)}</span>
+      </div>
+      <ul className={s.before}>
+        {entries.map((e) => (
+          <li key={e.title}>
+            <time dateTime={e.date}>{formatDay(toDay(e.date), { month: "short", year: "numeric" })}</time>
+            <Link href={entryHref(e)} prefetch={false}>
+              {headlineOf(e)}
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
+
+export function Feed({ days, entries, earlier }: { days: string[]; entries: Entry[]; earlier: Entry[] }) {
+  return (
+    <main className={s.page}>
+      <p className={s.intro}>
+        What AI achieved in science, medicine, math and security, day by day, each linked to its source.
+      </p>
+      <Paged
+        days={[
+          ...days.map((date) => <FeedDay key={date} date={date} days={days} entries={entries} />),
+          <BeforeTheLog key="before" entries={earlier} />,
+        ]}
+      />
     </main>
   );
 }

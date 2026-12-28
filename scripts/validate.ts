@@ -1,5 +1,7 @@
 import { existsSync } from "node:fs";
+import queue from "../posts/queue.json";
 import { loadDataset, loadDiscussions } from "../src/lib/data";
+import { allEntries, entrySlug } from "../src/lib/log";
 import { creditMarks, logosFor, SCIENCES } from "../src/lib/logos";
 import { TRACKS, toDay } from "../src/lib/metrics";
 
@@ -49,6 +51,17 @@ for (const e of daily) {
   if (seen.has(key)) problems.push(`${where}: duplicate`);
   seen.add(key);
 }
+
+const slugs = new Set<string>();
+for (const e of allEntries()) {
+  if (!e.headline) problems.push(`${e.date} ${e.title}: needs a "headline"`);
+  if (slugs.has(entrySlug(e))) problems.push(`${e.date} ${e.title}: another entry has the same address, ${entrySlug(e)}`);
+  slugs.add(entrySlug(e));
+}
+for (const [date, titles] of Object.entries(queue))
+  for (const title of titles)
+    if (!allEntries().some((e) => e.date === date && e.title === title))
+      problems.push(`queue: ${date} has no entry called "${title}"`);
 
 for (const field of SCIENCES) {
   const list = openProblems.filter((p) => p.field === field);
