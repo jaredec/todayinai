@@ -2,36 +2,60 @@
   background: #fff;
 }
 
-.day {
+.day,
+.bar {
   --ink: #fff;
   --soft: rgb(255 255 255 / 72%);
   --line: rgb(255 255 255 / 40%);
-  position: relative;
   color: var(--ink);
   background: var(--bg);
 }
 
-.day[data-ink="dark"] {
+.day {
+  scroll-margin-top: 44px;
+  outline: none;
+}
+
+.day[data-ink="dark"],
+.bar[data-ink="dark"] {
   --ink: #17130c;
   --soft: rgb(23 19 12 / 70%);
   --line: rgb(23 19 12 / 35%);
 }
 
 .bar {
+  position: sticky;
+  top: 0;
+  z-index: 1;
   display: flex;
   align-items: center;
   justify-content: space-between;
   height: 44px;
   padding: 0 20px;
   font-size: 15px;
+  transition:
+    background-color 0.25s,
+    color 0.25s;
 }
 
-.bar a {
-  color: var(--ink);
+.bar a,
+.bar button {
+  padding: 0;
+  font: inherit;
+  line-height: 44px;
+  color: inherit;
   text-decoration: none;
+  background: none;
+  border: 0;
+  cursor: pointer;
 }
 
-.name {
+.bar button:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.bar .name {
   font-weight: 700;
   letter-spacing: -0.01em;
 }
@@ -63,26 +87,11 @@
   padding: 56px 20px 60px;
 }
 
-.day[data-picture="none"] .bar + .words {
-  padding-top: 24px;
-}
-
 .date {
   margin: 0 0 8px;
   font-size: 14px;
-  line-height: 1.4;
-  color: var(--soft);
-}
-
-.date a {
-  color: var(--ink);
   font-weight: 600;
-  text-decoration: none;
-}
-
-.date a:hover {
-  text-decoration: underline;
-  text-underline-offset: 3px;
+  line-height: 1.4;
 }
 
 .words h1,
@@ -185,17 +194,28 @@
 
 @media (min-width: 860px) {
   .bar {
-    position: absolute;
-    inset: 0 0 auto 52%;
-    height: 72px;
-    padding: 0 clamp(32px, 5vw, 88px);
+    height: 56px;
+    padding: 0 32px;
     font-size: 16px;
   }
 
   .day {
     display: grid;
     grid-template-columns: 52% 48%;
-    min-height: min(88vh, 820px);
+    min-height: min(86vh, 820px);
+    scroll-margin-top: 56px;
+  }
+
+  .day:nth-of-type(even) {
+    grid-template-columns: 48% 52%;
+  }
+
+  .day:nth-of-type(even) .picture {
+    order: 1;
+  }
+
+  .day:nth-of-type(even) .words {
+    justify-self: end;
   }
 
   .picture {
@@ -212,7 +232,7 @@
   }
 
   .day[data-picture="contain"] .picture img {
-    max-height: min(88vh, 820px);
+    max-height: min(86vh, 820px);
     object-fit: contain;
   }
 
@@ -241,12 +261,7 @@
     min-height: 0;
   }
 
-  .day[data-picture="none"] .bar {
-    left: 0;
-  }
-
-  .day[data-picture="none"] .words,
-  .day[data-picture="none"] .bar + .words {
+  .day[data-picture="none"] .words {
     max-width: 760px;
     margin: 0 auto;
     padding: 112px 32px;
