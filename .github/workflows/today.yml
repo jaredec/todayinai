@@ -103,6 +103,9 @@ jobs:
         run: npm install --no-audit --no-fund --prefix "$RUNNER_TEMP/claude-code" @anthropic-ai/claude-code@2.1.358
       - if: steps.prep.outputs.pending != '0'
         uses: anthropics/claude-code-action@v1
+        env:
+          # Runs last a minute or two, so the default 1-hour cache costs more to write and is never reused.
+          CLAUDE_CODE_PROMPT_CACHE_TTL: 5m
         with:
           path_to_claude_code_executable: ${{ runner.temp }}/claude-code/node_modules/.bin/claude
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
