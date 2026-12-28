@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import { MathText } from "@/components/MathText";
 import { creditsFor, fieldColor, type Entry } from "@/lib/log";
 import { pictureFor } from "@/lib/pictures";
@@ -18,6 +19,7 @@ export function EntryRow({ e, eager }: { e: Entry; eager: boolean }) {
           alt={picture.caption}
           loading={eager ? "eager" : "lazy"}
           data-tall={picture.height >= picture.width}
+          style={{ "--ratio": picture.width / picture.height } as CSSProperties}
         />
       )}
       <div>

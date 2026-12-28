@@ -14,16 +14,17 @@
 
 /* Capped so a picture and its words share a screen: a tall one narrows, a wide one loses a sliver top and bottom. */
 .above img {
+  --cap: min(480px, 54svh);
   width: 100%;
-  max-height: min(480px, 54svh);
+  max-height: var(--cap);
   margin-bottom: 12px;
   object-fit: cover;
   object-position: 50% 30%;
 }
 
 .above img[data-tall="true"] {
-  width: auto;
-  height: min(480px, 54svh);
+  width: min(100%, calc(var(--cap) * var(--ratio)));
+  max-height: none;
 }
 
 .beside li {
@@ -51,12 +52,8 @@
 
 @media (max-width: 560px) {
   .above img {
-    max-height: 42svh;
+    --cap: 42svh;
     margin-bottom: 10px;
-  }
-
-  .above img[data-tall="true"] {
-    height: 42svh;
   }
 
   .beside li {
