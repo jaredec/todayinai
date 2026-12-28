@@ -43,8 +43,9 @@ function buildRanked(problems: Problem[], field: FieldId): RankedProblem[] {
     });
 }
 
-function statusLabel(statusKey: StatusKey): string {
-  return statusKey === "Solved" ? "Settled" : statusKey;
+function statusLabel(status: StatusKey | VisualTone): string {
+  if (status === "Claimed") return "Unconfirmed";
+  return status === "Solved" ? "Settled" : status;
 }
 
 /** Ranked open problems by science as a 10-column numbered grid with hover/click tooltips. */
@@ -140,7 +141,7 @@ export function Problems({ problems }: { problems: Problem[] }) {
         <h1>Open problems</h1>
         <span className={s.count}>
           {claimed > 0
-            ? `${settled} settled · ${claimed} claimed of ${ranked.length}`
+            ? `${settled} settled · ${claimed} unconfirmed of ${ranked.length}`
             : `${settled} of ${ranked.length} settled`}
         </span>
       </div>
@@ -172,7 +173,7 @@ export function Problems({ problems }: { problems: Problem[] }) {
               onClick={() => toggleFilter(tone)}
             >
               <span className={s.probSwatch} data-tone={tone} aria-hidden="true" />
-              <span>{tone}</span>
+              <span>{statusLabel(tone)}</span>
             </button>
           );
         })}
@@ -207,7 +208,7 @@ export function Problems({ problems }: { problems: Problem[] }) {
                 data-dimmed={isDimmed ? "true" : undefined}
                 aria-pressed={isPinned}
                 aria-expanded={isTooltipOpen}
-                aria-label={`#${p.rank}: ${p.title} (${p.statusKey})`}
+                aria-label={`#${p.rank}: ${p.title} (${statusLabel(p.statusKey)})`}
                 onClick={() => setPinnedRank((cur) => (cur === p.rank ? null : p.rank))}
                 onKeyDown={(e) => handleTileKeyDown(e, p.rank)}
               >

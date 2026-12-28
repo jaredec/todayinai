@@ -1,100 +1,69 @@
 {
   "2026-11-18": [
-    "nginx",
-    "AMD's top graphics chip",
-    "A processor called Frostbite"
+    "Five server-takeover flaws in nginx"
   ],
   "2026-11-20": [
     "The Riemann hypothesis",
-    "A proof written by hand",
-    "Crystals that pull water from air",
-    "A break-in at a university"
+    "A university hack run by AI agents",
+    "Problems in a human proof of the generalized Riemann hypothesis",
+    "Crystals designed to pull water from air"
   ],
   "2026-11-24": [
-    "Multiplying big tables of numbers",
-    "An 1808 sketchbook"
+    "The mystery artist of an 1808 sketchbook"
   ],
   "2026-11-25": [
-    "A weight-loss drug",
-    "17 million lines of proof, shortened",
-    "The software behind Claude"
+    "An AI-designed weight-loss drug"
   ],
   "2026-11-30": [
-    "A robot chemistry lab"
-  ],
-  "2026-12-01": [
-    "Twisted graphene",
-    "The quantum computing textbook",
-    "An enzyme that survives heat"
+    "A new chemical reaction found by a robot lab"
   ],
   "2026-12-04": [
-    "Spheres that aren’t quite spheres",
-    "Old math papers"
-  ],
-  "2026-12-05": [
-    "Lottery tickets"
+    "The four-dimensional Poincaré conjecture"
   ],
   "2026-12-07": [
-    "Sausages"
+    "The sausage conjecture"
   ],
   "2026-12-08": [
-    "A dwarf planet"
+    "A new dwarf planet beyond Neptune"
   ],
   "2026-12-10": [
-    "Movies read from the brain",
-    "The shape of a protein"
+    "Movies reconstructed from brain scans"
   ],
   "2026-12-11": [
-    "Firefox"
+    "146 security bugs in Firefox"
   ],
   "2026-12-13": [
-    "Cancer fighters already in the body"
+    "Two natural peptides that shrink tumors"
   ],
   "2026-12-14": [
-    "A banker's $1 million question",
-    "A pile of sand"
+    "Beal's conjecture",
+    "Sandpiles that spread into perfect circles"
   ],
   "2026-12-15": [
-    "A drug for baldness"
+    "An AI-designed drug for hair loss"
   ],
   "2026-12-16": [
-    "A superconductor",
-    "Chrome"
+    "A superconductor predicted by AI"
   ],
   "2026-12-17": [
-    "Hippos",
-    "A 40-million-line proof"
+    "Unusual antibodies in hippos"
   ],
   "2026-12-18": [
-    "Antibiotics named after Alan Turing"
+    "Turingcin-46, an AI-designed antibiotic"
   ],
   "2026-12-19": [
-    "Langton's ant"
-  ],
-  "2026-12-20": [
-    "The body's guard against cancer"
-  ],
-  "2026-12-21": [
-    "The shortest road network"
+    "Langton's ant in an endless spiral"
   ],
   "2026-12-22": [
-    "A photo from Apollo 8",
-    "A dark matter detector",
-    "21,337 repairs"
+    "A nuclear test in an Apollo 8 photo",
+    "A half-price dark matter detector",
+    "21,337 open-source security fixes"
   ],
   "2026-12-23": [
-    "A Parkinson's treatment made of cells",
-    "77 million lines of proof"
-  ],
-  "2026-12-24": [
-    "Stacking oranges"
+    "A cell therapy for Parkinson's"
   ],
   "2026-12-26": [
-    "A million-dollar math problem",
-    "8 × 9 × 10 × 11 × 12 × 13 × 14",
-    "The Mandelbrot set"
-  ],
-  "2026-12-28": [
-    "A 2,596-page proof"
+    "The Birch and Swinnerton-Dyer conjecture",
+    "A 40-year-old conjecture about the Mandelbrot set"
   ]
 }

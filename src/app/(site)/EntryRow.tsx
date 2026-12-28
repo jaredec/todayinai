@@ -41,7 +41,7 @@ export function EntryRow({ e }: { e: Entry }) {
             <span className={s.sep} aria-hidden="true">
               ·
             </span>
-            <span className={s.claimed}>Claimed</span>
+            <span className={s.claimed}>Unconfirmed</span>
           </span>
         )}
       </div>
