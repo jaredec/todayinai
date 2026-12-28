@@ -1,7 +1,7 @@
 import { existsSync } from "node:fs";
 import queue from "../posts/queue.json";
 import { loadDataset, loadDiscussions } from "../src/lib/data";
-import { creditMarks, logosFor, SCIENCES } from "../src/lib/logos";
+import { logosFor } from "../src/lib/logos";
 import { TRACKS, toDay } from "../src/lib/metrics";
 
 const { meta, tracks, daily, problems: openProblems } = loadDataset();
@@ -56,18 +56,26 @@ for (const [date, titles] of Object.entries(queue))
   for (const title of titles)
     if (!shown.has(`${date}|${title}`)) problems.push(`queue: ${date} has no entry on the site called "${title}"`);
 
-for (const field of SCIENCES) {
-  const list = openProblems.filter((p) => p.field === field);
-  if (list.length < 100) problems.push(`problems: ${field} has only ${list.length}`);
-  if (new Set(list.map((p) => p.title)).size !== list.length) problems.push(`problems: ${field} has a duplicate`);
-}
+const ids = new Set<string>();
 for (const p of openProblems) {
-  if (!p.status !== !p.by) problems.push(`problems: ${p.title} needs both a status and who solved it, or neither`);
-  for (const c of p.by ?? [])
-    if (c.with && !creditMarks(c).some((m) => m.label === c.with))
-      problems.push(`problems: ${p.title}: no mark for "${c.with}"; add one to src/lib/logos.ts`);
+  const where = `problems: ${p.id}`;
+  if (ids.has(p.id)) problems.push(`${where}: duplicate`);
+  ids.add(p.id);
+  if (Number.isNaN(toDay(p.updated)) || toDay(p.updated) > today) problems.push(`${where}: "updated" isn't a day up to today`);
+  if (p.picture && !existsSync(`public/images/problems/${p.picture.name}.jpg`))
+    problems.push(`${where}: no picture at public/images/problems/${p.picture.name}.jpg`);
+  if (p.solved) {
+    const { date, url } = p.solved;
+    const told = [...tracks.breakthroughs, ...daily].find((e) => e.date === date && e.url === url && !e.hidden);
+    if (!told) problems.push(`${where}: solved, but the log has no entry on ${date} from ${url}; add it, or delete "solved"`);
+    else if ("status" in told && told.status !== "proven") problems.push(`${where}: solved, but its entry in the log isn't proven`);
+    continue;
+  }
+  if (!p.soFar) problems.push(`${where}: needs a "soFar", or "solved"`);
+  else if (p.soFar !== "Nowhere." && !p.soFarSources) problems.push(`${where}: "soFar" needs "soFarSources"`);
+  const claimed = daily.find((e) => e.status === "claimed" && p.soFarSources?.some((x) => x.url === e.url));
+  if (claimed && !p.unconfirmed) problems.push(`${where}: needs "unconfirmed": true, like "${claimed.title}" in the log`);
 }
-
 for (const story of loadDiscussions())
   for (const u of story.updates)
     if (u.image && !existsSync(`public${u.image.src}`))
@@ -76,4 +84,4 @@ if (problems.length) {
   console.error(problems.join("\n"));
   process.exit(1);
 }
-console.log(`ok: ${TRACKS.map((t) => `${tracks[t].length} ${t}`).join(", ")}, ${daily.length} daily, as of ${meta.asOf}`);
+console.log(`ok: ${TRACKS.map((t) => `${tracks[t].length} ${t}`).join(", ")}, ${daily.length} daily, ${openProblems.length} open problems, as of ${meta.asOf}`);

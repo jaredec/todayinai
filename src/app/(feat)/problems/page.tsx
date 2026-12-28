@@ -1,13 +1,13 @@
 import type { Metadata, Viewport } from "next";
 import Link from "next/link";
 import type { CSSProperties } from "react";
-import { FEATS, longDay } from "@/lib/feats";
-import { OPEN_PROBLEMS, type OpenProblem } from "@/lib/open-problems";
+import { loadDataset, type Problem } from "@/lib/data";
+import { FEATS, longDay, monthDay } from "@/lib/feats";
 import s from "./problems.module.css";
 
 export const metadata: Metadata = {
   title: "Open problems · Today in AI",
-  description: "What AI hasn’t done yet.",
+  description: "Big problems AI hasn’t solved, with how far it has got on each.",
 };
 export const viewport: Viewport = { themeColor: "#ffffff" };
 
@@ -18,12 +18,9 @@ export default function Page() {
         <Link href="/">Today in AI</Link>
       </header>
       <main>
-        <div className={s.intro}>
-          <h1>Open problems</h1>
-          <p>What AI hasn’t done yet. When it solves one, we cross it out and tell the story in the log.</p>
-        </div>
-        {OPEN_PROBLEMS.map((p) => (
-          <Problem key={p.id} p={p} />
+        <h1 className={s.title}>Open problems</h1>
+        {loadDataset().problems.map((p) => (
+          <Row key={p.id} p={p} />
         ))}
       </main>
       <footer className={s.end}>
@@ -34,9 +31,10 @@ export default function Page() {
 }
 
 /** Open problems are plain white. A solved one gets the color of its story in the log. */
-function Problem({ p }: { p: OpenProblem }) {
-  const story = p.solved ? FEATS.find((f) => (f.original ?? f.day) === p.solved) : undefined;
+function Row({ p }: { p: Problem }) {
+  const story = p.solved ? FEATS.find((f) => (f.original ?? f.day) === p.solved?.date) : undefined;
   const pic = p.picture;
+  const sources = [...(p.whySources ?? []), ...(p.solved ? [p.solved] : (p.soFarSources ?? []))];
   return (
     <article
       id={p.id}
@@ -56,23 +54,28 @@ function Problem({ p }: { p: OpenProblem }) {
         <div className={s.words}>
           {p.solved && (
             <p className={s.date}>
-              Solved <time dateTime={p.solved}>{longDay(p.solved, true)}</time>
+              Solved <time dateTime={p.solved.date}>{longDay(p.solved.date, true)}</time>
             </p>
           )}
           <p>{p.why}</p>
-          {p.soFar && (
-            <p>
-              <b>AI so far:</b> {p.soFar}
-            </p>
-          )}
+          <p>
+            {p.solved ? (
+              p.solved.how
+            ) : (
+              <>
+                <b>AI so far:</b> {p.soFar}
+              </>
+            )}
+          </p>
           <p className={s.small}>
-            {p.unconfirmed && <b>Unconfirmed</b>}
-            {p.sources.map((x) => (
+            {p.unconfirmed && !p.solved && <b>Unconfirmed</b>}
+            {sources.map((x) => (
               <a key={x.url} href={x.url} target="_blank" rel="noopener noreferrer">
                 {x.name}
               </a>
             ))}
-            {story && <Link href={`/#${p.solved}`}>Told in the log</Link>}
+            {story && <Link href={`/#${p.solved?.date}`}>Told in the log</Link>}
+            {!p.solved && <span>Updated {monthDay(p.updated)}</span>}
           </p>
         </div>
       </div>

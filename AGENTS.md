@@ -18,13 +18,14 @@ Today in AI is a log of the feats of AI that a curious person would repeat to a 
 
 - `/` (`Feed.tsx`) is one page with every day that has something to show, newest first. `/day/YYYY-MM-DD` (`Day.tsx`) is one day of it; a day with nothing to show goes to `/`.
 - An entry (`EntryRow.tsx`) is its `title` in bold, its `why` running straight on, and a small credit line: the field in its color, the model, the people linked to the source, and "Unconfirmed" when nothing has checked it (`status` is `claimed`). The source is its only link. `scripts/automation/post.ts` reads `#today`, `li[data-title]` and `data-status`, so keep them.
+- `/problems` (`src/app/(feat)/problems/page.tsx`) is what AI hasn't done yet: each problem's `task`, `why` it matters and `soFar`, how far AI has got. `solved` crosses it out. Only a `proven` log entry can solve one; `soFar` moves with the log too, marked "Unconfirmed" while its entry is `claimed`, and both are undone when the entry is withdrawn. `.github/curate.md` says how.
 - `"hidden": true` on an entry keeps it in the file and off the site; delete it to bring the entry back. `headline`, `explain` and `image` aren't shown.
 
 Older routes redirect to `/` (`next.config.ts`); `data/discussions.json` and `data/models.json` are unused.
 
 ## Curating
 
-The log lives in `data/daily.json`, with breakthroughs in `data/breakthroughs.json`. `data/meta.json` sets the last curated day (`asOf`), when the data last changed (`updated`, an ISO time with its offset, shown in the footer in ET) and the ranges not backfilled yet. After any change in `data/`, run `npm run stamp`, which sets `updated` to now and gives each new entry an `added` time (never write one by hand), then `npm run validate-data`.
+The log lives in `data/daily.json`, with breakthroughs in `data/breakthroughs.json`. `data/meta.json` sets the last curated day (`asOf`), when the data last changed (`updated`, an ISO time with its offset, shown in the footer in ET) and the ranges not backfilled yet. After any change in `data/`, run `npm run stamp`, which sets `updated` to now and gives each new entry an `added` time and each changed problem its `updated` day (never write either by hand), then `npm run validate-data`.
 
 What belongs:
 

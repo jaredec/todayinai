@@ -11,7 +11,6 @@ export function Feed({ days, entries }: { days: string[]; entries: Entry[] }) {
 
   return (
     <main className={s.page}>
-      <p className={s.intro}>Remarkable things AI has done, day by day.</p>
       {days.map((date) => (
         <section key={date} className={s.feedDay}>
           <div className={s.dayBar}>

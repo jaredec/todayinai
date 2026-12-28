@@ -16,24 +16,14 @@
   text-decoration: none;
 }
 
-.intro {
+.title {
+  margin: 0;
   padding: 28px 20px 20px;
   color: #17130c;
-}
-
-.intro h1 {
-  margin: 0 0 12px;
   font-size: 44px;
   font-weight: 750;
   line-height: 1;
   letter-spacing: -0.032em;
-}
-
-.intro p {
-  max-width: 30em;
-  margin: 0;
-  font-size: 17.5px;
-  line-height: 1.5;
 }
 
 .problem {
@@ -122,6 +112,11 @@
   margin-top: 16px;
   font-size: 14px;
   line-height: 1.45;
+  color: var(--soft);
+}
+
+.words .small b {
+  color: var(--ink);
 }
 
 .small a {
@@ -154,7 +149,7 @@
     line-height: 56px;
   }
 
-  .intro,
+  .title,
   .inner,
   .end {
     max-width: 1240px;
@@ -162,20 +157,11 @@
     padding-inline: 32px;
   }
 
-  .intro {
+  .title {
     padding-block: 64px 48px;
-  }
-
-  .intro h1 {
-    margin-bottom: 18px;
     font-size: clamp(64px, 7.4vw, 104px);
     line-height: 0.95;
     letter-spacing: -0.042em;
-  }
-
-  .intro p {
-    font-size: 22px;
-    line-height: 1.4;
   }
 
   .problem {
