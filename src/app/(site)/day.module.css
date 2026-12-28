@@ -208,15 +208,12 @@
   font-weight: 600;
 }
 
-.intro {
-  margin: 26px 0 0;
-  font-size: 14.25px;
-  line-height: 1.54;
-  color: #6f6e69;
-}
-
 .feedDay {
   margin-top: 34px;
+}
+
+.feedDay:first-child {
+  margin-top: 22px;
 }
 
 .dayBar {
@@ -630,8 +627,8 @@
     gap: 14px;
   }
 
-  .intro {
-    margin-top: 20px;
+  .feedDay:first-child {
+    margin-top: 16px;
   }
 
   .date h1,
