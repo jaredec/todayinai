@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Fragment, type CSSProperties } from "react";
 import { FEATS, QUIET, TOMORROW, longDay, monthDay, type Feat } from "@/lib/feats";
-import { Bar } from "./Bar";
+import { Bar, ToTop } from "./Bar";
 import s from "./one.module.css";
 
 /** Every day's one feat, told in full, newest first. */
@@ -23,7 +23,7 @@ export function Stream() {
         })}
       </main>
       <footer className={s.end}>
-        <Link href="/">Back to the latest</Link>
+        <ToTop>Back to the latest</ToTop>
         <Link href="/problems">Open problems</Link>
       </footer>
     </>
