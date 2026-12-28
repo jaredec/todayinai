@@ -1,4 +1,4 @@
-import { existsSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import queue from "../posts/queue.json";
 import { loadDataset, loadDiscussions } from "../src/lib/data";
 import { logosFor } from "../src/lib/logos";
@@ -32,6 +32,21 @@ for (const track of TRACKS) {
     if (seen.has(key)) problems.push(`${where}: duplicate`);
     seen.add(key);
   }
+}
+
+/** A shown picture needs its true size, or it's stretched. */
+function jpegSize(file: string) {
+  const b = readFileSync(file);
+  for (let i = 2; i + 8 < b.length; i += 2 + b.readUInt16BE(i + 2)) {
+    const marker = b[i + 1];
+    if (marker >= 0xc0 && marker <= 0xcf && ![0xc4, 0xc8, 0xcc].includes(marker))
+      return `${b.readUInt16BE(i + 7)},${b.readUInt16BE(i + 5)}`;
+  }
+}
+for (const e of [...tracks.breakthroughs, ...daily]) {
+  if (!e.image || !e.imageLicense || !existsSync(`public${e.image}`)) continue;
+  const size = jpegSize(`public${e.image}`);
+  if (String(e.imageSize) !== size) problems.push(`${e.date} ${e.title}: imageSize should be [${size}]`);
 }
 
 const etDate = new Intl.DateTimeFormat("en-CA", { timeZone: "America/New_York" }).format(new Date(meta.updated));

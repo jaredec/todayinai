@@ -1,0 +1,60 @@
+.wide {
+  --column: 1080px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 32px 20px;
+  margin-top: 24px;
+}
+
+.grid img {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-bottom: 9px;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  object-position: 50% 22%;
+}
+
+.line {
+  margin: 0;
+  font-size: 14.25px;
+  line-height: 1.45;
+  color: #161614;
+  text-wrap: pretty;
+}
+
+/* Without a picture, the words sit where it would be. */
+.grid [data-picture="false"] .line {
+  display: flex;
+  align-items: flex-end;
+  box-sizing: border-box;
+  aspect-ratio: 4 / 3;
+  padding: 12px;
+  background: #f2f1ec;
+}
+
+.small {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 10px;
+  margin-bottom: 0;
+}
+
+.credits {
+  grid-column: 1 / -1;
+  margin: 12px 0 0;
+  font-size: 12px;
+  line-height: 1.5;
+  color: #8a8982;
+}
+
+@media (max-width: 860px) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 26px 12px;
+  }
+}

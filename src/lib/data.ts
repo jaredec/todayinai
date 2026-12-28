@@ -12,12 +12,15 @@ import { makeSeries, type AiEvent, type Meta, type Series, type Track } from "./
 
 const isoDate = z.string().regex(/^\d{4}-\d{2}-\d{2}$/);
 
+/** Licenses that let the site show a picture with its credit. */
+const IMAGE_LICENSES = ["Public domain", "CC0", "CC BY 2.0", "CC BY 3.0", "CC BY 4.0", "CC BY-SA 2.0", "CC BY-SA 3.0", "CC BY-SA 4.0"] as const;
+
 export const eventsSchema = z.array(
   z.object({
     date: isoDate,
     /** The bold subject. */
     title: z.string().min(1),
-    /** Not shown. */
+    /** One plain line, shown only on the picture grid at /3; the title stands in when it's missing. */
     headline: z.string().min(1).optional(),
     org: z.string().min(1),
     model: z.string().min(1).optional(),
@@ -27,7 +30,12 @@ export const eventsSchema = z.array(
     icon: z.string().regex(/^[a-z0-9-]+$/).optional(),
     url: z.url().optional(),
     image: z.string().regex(/^\/images\//).optional(),
+    /** What it shows, then who made it, ending in a period. */
     imageCaption: z.string().min(1).optional(),
+    /** The picture is shown only with one of these. */
+    imageLicense: z.enum(IMAGE_LICENSES).optional(),
+    /** Its width and height, so the page doesn't jump as it loads. */
+    imageSize: z.tuple([z.int().positive(), z.int().positive()]).optional(),
     /** Source URL for `scripts/automation/images.ts` to download and optimize into `public/images/entries/`. */
     imageFrom: z.url().optional(),
     /** Not shown: the technical name and exact statement, so a later run can find the entry. */
@@ -55,9 +63,13 @@ export const dailySchema = z.array(
      * independent confirming it, or a certificate anyone can check. Otherwise `claimed`.
      */
     status: z.enum(["proven", "claimed"]),
-    /** Not shown. */
     image: z.string().regex(/^\/images\//).optional(),
+    /** What it shows, then who made it, ending in a period. */
     imageCaption: z.string().min(1).optional(),
+    /** The picture is shown only with one of these. */
+    imageLicense: z.enum(IMAGE_LICENSES).optional(),
+    /** Its width and height, so the page doesn't jump as it loads. */
+    imageSize: z.tuple([z.int().positive(), z.int().positive()]).optional(),
     /** Source URL for `scripts/automation/images.ts` to download and optimize into `public/images/entries/`. */
     imageFrom: z.url().optional(),
     /** Not shown: the technical name and exact statement, so a later run can find the entry. */

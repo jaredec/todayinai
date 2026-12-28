@@ -1,7 +1,7 @@
 .header,
 .page,
 .footer {
-  width: min(640px, calc(100% - 48px));
+  width: min(var(--column, 640px), calc(100% - 48px));
   margin: 0 auto;
 }
 

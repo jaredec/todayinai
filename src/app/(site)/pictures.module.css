@@ -1,0 +1,71 @@
+.above img,
+.beside img {
+  display: block;
+  height: auto;
+}
+
+.above li + li {
+  margin-top: 36px;
+}
+
+.above section + section {
+  margin-top: 48px;
+}
+
+/* Capped so a picture and its words share a screen: a tall one narrows, a wide one loses a sliver top and bottom. */
+.above img {
+  width: 100%;
+  max-height: min(480px, 54svh);
+  margin-bottom: 12px;
+  object-fit: cover;
+  object-position: 50% 30%;
+}
+
+.above img[data-tall="true"] {
+  width: auto;
+  height: min(480px, 54svh);
+}
+
+.beside li {
+  display: flex;
+  flex-direction: row-reverse;
+  align-items: flex-start;
+  gap: 24px;
+}
+
+.beside li > div {
+  flex: 1;
+}
+
+.beside li + li {
+  margin-top: 26px;
+}
+
+.beside img {
+  width: 208px;
+  max-height: 264px;
+  margin-top: 4px;
+  object-fit: cover;
+  object-position: 50% 20%;
+}
+
+@media (max-width: 560px) {
+  .above img {
+    max-height: 42svh;
+    margin-bottom: 10px;
+  }
+
+  .above img[data-tall="true"] {
+    height: 42svh;
+  }
+
+  .beside li {
+    display: flow-root;
+  }
+
+  .beside img {
+    float: right;
+    width: 132px;
+    margin: 4px 0 8px 14px;
+  }
+}

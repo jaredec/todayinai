@@ -5,6 +5,7 @@ import { FIELD_COLORS } from "./logos";
 export type Entry = {
   date: string;
   title: string;
+  headline?: string;
   org: string;
   model?: string;
   pilot?: string;
@@ -14,6 +15,10 @@ export type Entry = {
   status: "proven" | "claimed";
   breakthrough?: boolean;
   hidden?: boolean;
+  image?: string;
+  imageCaption?: string;
+  imageLicense?: string;
+  imageSize?: [number, number];
 };
 
 /** Every entry the page shows, breakthroughs among them as proven, and the days that have any, newest first. */
