@@ -208,6 +208,10 @@
   margin-left: 24px;
 }
 
+.plain :is(.follow, .quiet, .end) {
+  background: #fcfcfa;
+}
+
 @media (min-width: 860px) {
   .bar {
     height: 56px;
@@ -308,5 +312,28 @@
 
   .quiet {
     font-size: 16px;
+  }
+}
+
+@media (min-width: 860px) {
+  .plain .day {
+    margin-bottom: 72px;
+  }
+
+  .plain .day[data-picture="none"] .words {
+    padding-block: 48px;
+  }
+
+  .plain .day:first-of-type {
+    margin-bottom: 0;
+  }
+
+  .plain .follow {
+    padding-bottom: 72px;
+  }
+
+  .plain .quiet {
+    padding-top: 0;
+    padding-bottom: 72px;
   }
 }

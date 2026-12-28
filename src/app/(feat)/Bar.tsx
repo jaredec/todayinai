@@ -1,12 +1,12 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useRef, type CSSProperties } from "react";
+import { useEffect, useRef, type CSSProperties, type ReactNode } from "react";
 import type { Feat } from "@/lib/feats";
 import s from "./one.module.css";
 
 /** Stays at the top and takes the color of whichever story is under it. */
-export function Bar({ first }: { first: Feat["color"] }) {
+export function Bar({ first, home }: { first: Feat["color"]; home: string }) {
   const bar = useRef<HTMLElement>(null);
   const seen = useRef(new Set<Element>());
 
@@ -41,16 +41,13 @@ export function Bar({ first }: { first: Feat["color"] }) {
     if (!next) return;
     seen.current.add(next);
     next.querySelector("img")?.setAttribute("loading", "eager");
-    const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
-    next.scrollIntoView({ behavior: still ? "instant" : "smooth" });
+    next.scrollIntoView({ behavior: glide() });
     next.focus({ preventScroll: true });
   }
 
   return (
     <header ref={bar} className={s.bar} data-ink={first.ink} style={{ "--bg": first.bg } as CSSProperties}>
-      <Link href="/" className={s.name}>
-        Today in AI
-      </Link>
+      <ToTop home={home} className={s.name}>Today in AI</ToTop>
       <button type="button" onClick={surprise}>
         Surprise me
       </button>
@@ -58,5 +55,15 @@ export function Bar({ first }: { first: Feat["color"] }) {
   );
 }
 
+/** Everything is on one page, so its link has to scroll rather than navigate. */
+export function ToTop({ home, className, children }: { home: string; className?: string; children: ReactNode }) {
+  return (
+    <Link href={home} className={className} onClick={() => scrollTo({ top: 0, behavior: glide() })}>
+      {children}
+    </Link>
+  );
+}
+
+const glide = () => (matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth");
 const stories = () => [...document.querySelectorAll<HTMLElement>("article[data-ink]")];
 const current = () => stories().findLast((x) => x.getBoundingClientRect().top <= 60);
