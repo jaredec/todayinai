@@ -63,7 +63,6 @@
   font-weight: 600;
 }
 
-.date,
 .head {
   display: flex;
   align-items: baseline;
@@ -72,11 +71,6 @@
   margin: 28px 0 22px;
 }
 
-.date {
-  align-items: center;
-}
-
-.date h1,
 .head h1 {
   flex: 1;
   margin: 0;
@@ -94,14 +88,6 @@
   white-space: nowrap;
 }
 
-.step {
-  display: flex;
-  align-items: center;
-  gap: 2px;
-}
-
-.step > a,
-.step > span,
 .picker > button,
 .month button {
   display: grid;
@@ -115,13 +101,11 @@
   text-decoration: none;
 }
 
-.step > span,
 .month button:disabled {
   color: #cbc9c0;
   cursor: default;
 }
 
-.step > a:hover,
 .picker > button:hover,
 .picker > button[aria-expanded="true"] {
   color: #161614;
@@ -188,7 +172,7 @@
 }
 
 .grid span,
-.grid button {
+.grid a {
   height: 28px;
   line-height: 28px;
   border-radius: 2px;
@@ -198,18 +182,18 @@
   color: #cbc9c0;
 }
 
-.grid button:hover {
-  background: #eeede7;
+.grid a {
+  color: #161614;
+  text-decoration: none;
 }
 
-.grid button[aria-pressed="true"] {
-  background: #161614;
-  color: #fcfcfa;
-  font-weight: 600;
+.grid a:hover {
+  background: #eeede7;
 }
 
 .feedDay {
   margin-top: 34px;
+  scroll-margin-top: 20px;
 }
 
 .feedDay:first-child {
@@ -231,17 +215,6 @@
   letter-spacing: -0.005em;
   color: #161614;
   font-variant-numeric: tabular-nums;
-}
-
-.dayBar h2 a {
-  color: inherit;
-  text-decoration: none;
-}
-
-.dayBar h2 a:hover {
-  text-decoration: underline;
-  text-underline-offset: 3px;
-  text-decoration-thickness: 1px;
 }
 
 .list {
@@ -631,7 +604,6 @@
     margin-top: 16px;
   }
 
-  .date h1,
   .head h1 {
     font-size: 18.5px;
   }

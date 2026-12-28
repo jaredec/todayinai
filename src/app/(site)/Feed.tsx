@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { dayEntries, type Entry } from "@/lib/log";
 import { formatDay, toDay } from "@/lib/metrics";
 import { EntryRow } from "./EntryRow";
@@ -12,19 +11,17 @@ export function Feed({ days, entries }: { days: string[]; entries: Entry[] }) {
   return (
     <main className={s.page}>
       {days.map((date) => (
-        <section key={date} className={s.feedDay}>
+        <section key={date} id={date} className={s.feedDay}>
           <div className={s.dayBar}>
             <h2>
-              <Link href={`/day/${date}`} prefetch={false}>
-                {formatDay(
-                  toDay(date),
-                  date.startsWith(thisYear)
-                    ? { weekday: "long", month: "long", day: "numeric" }
-                    : { month: "long", day: "numeric", year: "numeric" },
-                )}
-              </Link>
+              {formatDay(
+                toDay(date),
+                date.startsWith(thisYear)
+                  ? { weekday: "long", month: "long", day: "numeric" }
+                  : { month: "long", day: "numeric", year: "numeric" },
+              )}
             </h2>
-            {date === days[0] && <Picker days={days} date={date} />}
+            {date === days[0] && <Picker days={days} />}
           </div>
           <ul className={s.list}>
             {dayEntries(entries, date).map((e) => (
