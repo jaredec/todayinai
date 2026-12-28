@@ -1,0 +1,143 @@
+.page {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 0 20px 80px;
+}
+
+.top {
+  padding: 20px 0 8px;
+}
+
+.top h1 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.feat {
+  display: grid;
+  gap: 6px 48px;
+  padding: 44px 0;
+}
+
+.feat p {
+  margin: 0;
+}
+
+.date {
+  font-size: 14px;
+  color: #6b675e;
+}
+
+.mark {
+  font-size: 15px;
+  line-height: 1.35;
+}
+
+.mark b {
+  display: block;
+  font-size: 52px;
+  font-weight: 750;
+  line-height: 1.05;
+  letter-spacing: -0.035em;
+}
+
+.words {
+  display: grid;
+  gap: 12px;
+  margin-top: 14px;
+}
+
+.before,
+.now {
+  font-size: 23px;
+  line-height: 1.26;
+  letter-spacing: -0.012em;
+  text-wrap: pretty;
+}
+
+.before {
+  color: #77736a;
+}
+
+.now {
+  font-weight: 650;
+}
+
+.strike {
+  text-decoration: none;
+  background: linear-gradient(#d3372a, #d3372a) 0 58% / 0 2px no-repeat;
+  transition: background-size 0.9s ease-out 0.25s;
+}
+
+.strike[data-struck] {
+  background-size: 100% 2px;
+}
+
+.small {
+  display: flex;
+  gap: 14px;
+  font-size: 14px;
+  color: #6b675e;
+}
+
+.small b {
+  color: #161614;
+}
+
+.small a {
+  text-underline-offset: 3px;
+}
+
+.picture {
+  width: 100%;
+  height: auto;
+  margin-top: 14px;
+}
+
+@media (min-width: 860px) {
+  .page {
+    padding: 0 40px 120px;
+  }
+
+  .top {
+    padding: 28px 0 16px;
+  }
+
+  .feat {
+    grid-template: "date words picture" auto "mark words picture" 1fr / 230px 1fr 270px;
+    padding: 60px 0;
+  }
+
+  .date {
+    grid-area: date;
+  }
+
+  .mark {
+    grid-area: mark;
+  }
+
+  .words {
+    grid-area: words;
+    align-content: start;
+    margin: 0;
+  }
+
+  .before,
+  .now {
+    font-size: 31px;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+  }
+
+  .picture {
+    grid-area: picture;
+    margin: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .strike {
+    transition: none;
+  }
+}

@@ -191,7 +191,7 @@ export const FEATS: Feat[] = [
     source: { name: "CGTN", url: "https://www.youtube.com/watch?v=L8I7U5S1piY" },
     model: "Yulong One",
     before: "The badminton world champion walks out to play a robot on four wheels.",
-    now: "He loses the first game 21–4. He won the match, but the robot won more points.",
+    now: "He loses the first game 21–4. He goes on to win the match, though the robot wins more points.",
     mark: { big: "21–4", small: "to the robot, in the first game" },
     quick: "A four-wheeled robot beat the badminton world champion 21–4. He came back to win the match.",
   },
@@ -394,9 +394,6 @@ export const FEATS: Feat[] = [
   },
 ];
 
-/** The day the prototype is set on. */
-export const TODAY = "2026-12-28";
-
 /** The next feat, already waiting for its day. */
 export const TOMORROW = "A two-legged robot runs 1,500 meters in 3 minutes 40 seconds";
 
@@ -412,4 +409,3 @@ export const longDay = (day: string) =>
 export const shortDay = (day: string) =>
   format(day, day.startsWith("2026") ? { month: "short", day: "numeric" } : { month: "short", day: "numeric", year: "numeric" });
 export const monthDay = (day: string) => format(day, { month: "long", day: "numeric" });
-export const weekday = (day: string) => format(day, { weekday: "long" });

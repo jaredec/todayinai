@@ -4,18 +4,20 @@ import { FEATS, QUIET, TOMORROW, longDay, monthDay, type Feat } from "@/lib/feat
 import { Bar, ToTop } from "./Bar";
 import s from "./one.module.css";
 
-/** Every day's one feat, told in full, newest first. */
-export function Stream() {
+/** Every day's one feat, told in full, newest first. `plain` drops the color for the site's own background. */
+export function Stream({ plain = false }: { plain?: boolean }) {
+  const home = plain ? "/1b" : "/";
+  const colorOf = (f: Feat): Feat["color"] => (plain ? { bg: "#fcfcfa", ink: "dark" } : f.color);
   return (
-    <>
-      <Bar first={FEATS[0].color} />
+    <div className={plain ? s.plain : undefined}>
+      <Bar first={colorOf(FEATS[0])} home={home} />
       <main>
         {FEATS.map((f, i) => {
           const next = FEATS[i + 1];
           const quiet = next ? quietBetween(next.day, f.day) : [];
           return (
             <Fragment key={f.day}>
-              <Day f={f} lead={i === 0} />
+              <Day f={f} color={colorOf(f)} lead={i === 0} />
               {i === 0 && <Follow />}
               {quiet.length > 0 && <p className={s.quiet}>{quietLine(quiet)}</p>}
             </Fragment>
@@ -23,24 +25,24 @@ export function Stream() {
         })}
       </main>
       <footer className={s.end}>
-        <ToTop>Back to the latest</ToTop>
+        <ToTop home={home}>Back to the latest</ToTop>
         <Link href="/problems">Open problems</Link>
       </footer>
-    </>
+    </div>
   );
 }
 
-function Day({ f, lead }: { f: Feat; lead: boolean }) {
+function Day({ f, color, lead }: { f: Feat; color: Feat["color"]; lead: boolean }) {
   const p = f.picture;
   const Heading = lead ? "h1" : "h2";
   return (
     <article
       className={s.day}
       tabIndex={-1}
-      data-ink={f.color.ink}
+      data-ink={color.ink}
       data-picture={p ? p.fit : "none"}
       data-print={p?.print}
-      style={{ "--bg": f.color.bg } as CSSProperties}
+      style={{ "--bg": color.bg } as CSSProperties}
     >
       {p && (
         <figure className={s.picture}>
@@ -87,7 +89,6 @@ function Follow() {
         <b>Tomorrow:</b> {TOMORROW}
       </p>
       <p>
-        One remarkable thing AI did, every day there is one.{" "}
         <a href="https://x.com/solvedbyai" target="_blank" rel="noopener noreferrer">
           Follow on X
         </a>

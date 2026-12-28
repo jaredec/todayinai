@@ -6,7 +6,7 @@ import type { Feat } from "@/lib/feats";
 import s from "./one.module.css";
 
 /** Stays at the top and takes the color of whichever story is under it. */
-export function Bar({ first }: { first: Feat["color"] }) {
+export function Bar({ first, home }: { first: Feat["color"]; home: string }) {
   const bar = useRef<HTMLElement>(null);
   const seen = useRef(new Set<Element>());
 
@@ -47,7 +47,7 @@ export function Bar({ first }: { first: Feat["color"] }) {
 
   return (
     <header ref={bar} className={s.bar} data-ink={first.ink} style={{ "--bg": first.bg } as CSSProperties}>
-      <ToTop className={s.name}>Today in AI</ToTop>
+      <ToTop home={home} className={s.name}>Today in AI</ToTop>
       <button type="button" onClick={surprise}>
         Surprise me
       </button>
@@ -55,10 +55,10 @@ export function Bar({ first }: { first: Feat["color"] }) {
   );
 }
 
-/** The front page is the only page, so its link has to scroll rather than navigate. */
-export function ToTop({ className, children }: { className?: string; children: ReactNode }) {
+/** Everything is on one page, so its link has to scroll rather than navigate. */
+export function ToTop({ home, className, children }: { home: string; className?: string; children: ReactNode }) {
   return (
-    <Link href="/" className={className} onClick={() => scrollTo({ top: 0, behavior: glide() })}>
+    <Link href={home} className={className} onClick={() => scrollTo({ top: 0, behavior: glide() })}>
       {children}
     </Link>
   );
