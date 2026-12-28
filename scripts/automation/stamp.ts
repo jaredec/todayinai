@@ -1,6 +1,7 @@
 /**
  * Sets data/meta.json `updated` to now (US Eastern time, with its offset) and `asOf` to today, as AGENTS.md asks, and
  * gives each entry new since the last commit an `added` time of now, which places breakthroughs among a day's entries.
+ * Each open problem changed since the last commit gets today as its `updated` day.
  */
 import { execSync } from "node:child_process";
 import { readFileSync, writeFileSync } from "node:fs";
@@ -46,4 +47,16 @@ for (const file of ["data/daily.json", "data/breakthroughs.json"]) {
     });
   writeFileSync(file, lines.join("\n"));
   if (added) console.log(`${file}: added ${time} to ${added}`);
+}
+
+{
+  const file = "data/problems.json";
+  type Problem = { id: string; updated: string };
+  const text = (p: Problem) => JSON.stringify({ ...p, updated: "" });
+  const committed = new Set((JSON.parse(execSync(`git show HEAD:${file}`, { encoding: "utf8" })) as Problem[]).map(text));
+  let source = readFileSync(file, "utf8");
+  const changed = (JSON.parse(source) as Problem[]).filter((p) => !committed.has(text(p)));
+  for (const p of changed) source = source.replace(new RegExp(`("id": "${p.id}",\\s*"updated": ")[^"]*`), `$1${day}`);
+  writeFileSync(file, source);
+  if (changed.length) console.log(`${file}: updated ${day} on ${changed.map((p) => p.id).join(", ")}`);
 }

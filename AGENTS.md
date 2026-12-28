@@ -18,13 +18,14 @@ Today in AI is a log of the feats of AI that a curious person would repeat to a 
 
 - `/` (`Feed.tsx`) is the whole log on one page: every day that has something to show, newest first, with every story in full. Days and entries have no pages of their own, so don't add any or link to them. The calendar jumps down the page to a day (`/#YYYY-MM-DD`), and old `/day/` addresses redirect there.
 - An entry (`EntryRow.tsx`) is its `title` in bold, its `why` running straight on, and a small credit line: the field in its color, the model, the people linked to the source, and "Unconfirmed" when nothing has checked it (`status` is `claimed`). The source is its only link. Keep `data-title` and `data-status` on its `li`, so scripts can find an entry.
+- `/problems` (`src/app/(site)/problems/page.tsx`) is what AI hasn't done yet, in the same look as the log: a picture if there is one, then one paragraph with the `task` in bold, `why` it matters and `soFar`, how far AI has got. `solved` crosses it out. Only a `proven` log entry can solve one; `soFar` moves with the log too, marked "Unconfirmed" while its entry is `claimed`, and both are undone when the entry is withdrawn. `.github/curate.md` says how.
 - `"hidden": true` on an entry keeps it in the file and off the site; delete it to bring the entry back. `headline`, `explain` and `image` aren't shown.
 
 Older routes redirect to `/` (`next.config.ts`); `data/discussions.json` and `data/models.json` are unused.
 
 ## Curating
 
-The log lives in `data/daily.json`, with breakthroughs in `data/breakthroughs.json`. `data/meta.json` sets the last curated day (`asOf`), when the data last changed (`updated`, an ISO time with its offset, shown in the footer in ET) and the ranges not backfilled yet. After any change in `data/`, run `npm run stamp`, which sets `updated` to now and gives each new entry an `added` time (never write one by hand), then `npm run validate-data`.
+The log lives in `data/daily.json`, with breakthroughs in `data/breakthroughs.json`. `data/meta.json` sets the last curated day (`asOf`), when the data last changed (`updated`, an ISO time with its offset, shown in the footer in ET) and the ranges not backfilled yet. After any change in `data/`, run `npm run stamp`, which sets `updated` to now and gives each new entry an `added` time and each changed problem its `updated` day (never write either by hand), then `npm run validate-data`.
 
 What belongs:
 
@@ -41,7 +42,7 @@ How to write it:
   - "A million-dollar math problem" → "The Birch and Swinnerton-Dyer conjecture"
   - "Hippos" → "Unusual antibodies in hippos"
   - "21,337 repairs" → "21,337 open-source security fixes"
-- `why` is the story. Open on the event or the surprising fact, not the background. Then give an outsider what they need to follow what happened, how the AI did it and why it matters. It takes as many lines as that needs and no more: cut anything a reader wouldn't miss, and don't squeeze it until it's hard to follow. Use people, places, quotes and concrete numbers, in everyday words. Explain a term where it comes up. It runs on from the title, so don't repeat it. No hype, morals or verdicts, and no two entries built the same way.
+- `why` is the story. Open on the event or the surprising fact, not the background. Then give an outsider what they need to follow what happened, how the AI did it and why it matters. It takes as many lines as that needs and no more: cut anything a reader wouldn't miss, and don't squeeze it until it's hard to follow. Use people, places, quotes and concrete numbers, in everyday words. Explain a term where it comes up. It runs on from the title, so don't repeat it. No hype, morals or verdicts, never a promise of what's coming next, and no two entries built the same way.
 - Don't lean on ", and" to tack one clause onto another ("The Times ran it, and readers wrote in"). It reads like AI writing when it keeps turning up. Split the sentence in two or tighten it. Keep it only where the sentence needs it, never as a habit within an entry or from one entry to the next. The same goes for whatever replaces it, such as a semicolon, ", with" or a string of very short sentences. This covers headlines too. Commas in real lists are fine. Read the new entry together with the ones around it to check that the rhythm varies.
 - Say what happened as plainly as the source does. "Unconfirmed" already tells the reader that nothing has checked it, so the story never says so. Keep "likely" or "may be" only where the source uses it about the finding itself (the Apollo 8 flash is "likely" a hydrogen bomb):
   - "They came back with 2,596 pages that claim to prove a version of it. No person has checked them yet." → "They came back with a 2,596-page proof."
