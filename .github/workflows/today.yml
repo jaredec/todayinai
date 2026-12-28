@@ -1,10 +1,9 @@
 name: Today in AI
 
-# Started hourly by heartbeat.yml: the finder screens new leads; when enough is waiting, Claude checks them and
-# publishes; each morning the previous day goes out to X as one post. Twice a day a sweep has Claude check whatever
-# leads are waiting, past the daily limits. An "Urgent lead:" issue from the owner (filed by his Grok Bot) starts a run
-# at once; an "Images:" issue ingests entry visuals directly without invoking Claude. When new imageless entries land
-# on main, a "Needs images:" issue wakes the Image bot.
+# Started hourly by heartbeat.yml: the finder queues new leads; twice a day a sweep has Claude check whatever is
+# waiting and publish; each morning the previous day goes out to X as one post. An "Urgent lead:" issue from the owner
+# (filed by his Grok Bot) starts a run at once; an "Images:" issue ingests entry visuals directly without invoking
+# Claude. When new imageless entries land on main, a "Needs images:" issue wakes the Image bot.
 on:
   issues:
     types: [opened, edited]
@@ -57,7 +56,7 @@ jobs:
           DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           MAX_RUNS_PER_DAY: ${{ vars.MAX_RUNS_PER_DAY || 5 }}
-          MIN_GAP_HOURS: ${{ vars.MIN_GAP_HOURS || 3 }}
+          MIN_GAP_HOURS: 24
       - name: Save finder state
         working-directory: .finder-state
         run: |
