@@ -94,6 +94,22 @@
   line-height: 1.4;
 }
 
+.original {
+  margin: 0 0 4px;
+  font-size: 28px;
+  font-weight: 750;
+  line-height: 1.12;
+  letter-spacing: -0.022em;
+  color: var(--soft);
+}
+
+.unsolved {
+  font-weight: 700;
+  color: var(--ink);
+  text-decoration-color: var(--line);
+  text-underline-offset: 3px;
+}
+
 .words h1,
 .words h2 {
   margin: 0 0 14px;
@@ -246,6 +262,12 @@
   .words h1,
   .words h2 {
     margin-bottom: 20px;
+    font-size: clamp(32px, 3.1vw, 46px);
+    line-height: 1.07;
+    letter-spacing: -0.028em;
+  }
+
+  .original {
     font-size: clamp(32px, 3.1vw, 46px);
     line-height: 1.07;
     letter-spacing: -0.028em;

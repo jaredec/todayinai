@@ -35,6 +35,7 @@ function Day({ f, lead }: { f: Feat; lead: boolean }) {
   const Heading = lead ? "h1" : "h2";
   return (
     <article
+      id={f.original ?? f.day}
       className={s.day}
       tabIndex={-1}
       data-ink={f.color.ink}
@@ -56,13 +57,25 @@ function Day({ f, lead }: { f: Feat; lead: boolean }) {
         </figure>
       )}
       <div className={s.words}>
-        <p className={s.date}>{longDay(f.day)}</p>
+        <p className={s.date}>
+          {longDay(f.day)}
+          {f.original && " was a quiet day, so here’s an older one"}
+        </p>
+        {f.original && <p className={s.original}>{longDay(f.original)}</p>}
         <Heading>{f.headline}</Heading>
         {f.story.map((para) => (
           <p key={para} className={s.story}>
             {para}
           </p>
         ))}
+        {f.unsolved && (
+          <p className={s.story}>
+            <Link href={`/problems#${f.unsolved.id}`} className={s.unsolved}>
+              Still unsolved:
+            </Link>{" "}
+            {f.unsolved.line}
+          </p>
+        )}
         <p className={s.small}>
           {f.unconfirmed && <b>Unconfirmed</b>}
           <span>

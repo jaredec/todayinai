@@ -4,6 +4,8 @@ export type Feat = {
   day: string;
   /** The day it was first shown, when it waited for an open day. */
   shown?: string;
+  /** The day an older feat really happened, when it fills a quiet day. */
+  original?: string;
   color: { bg: string; ink: "light" | "dark" };
   picture?: {
     name: string;
@@ -19,6 +21,8 @@ export type Feat = {
   };
   headline: string;
   story: string[];
+  /** For a story that touches an open problem: that problem's id on /problems and one line on what's still unsolved. */
+  unsolved?: { id: string; line: string };
   source: { name: string; url: string };
   model?: string;
   unconfirmed?: boolean;
@@ -124,6 +128,7 @@ export const FEATS: Feat[] = [
       "Most of the matter in the universe is dark matter. Nobody knows what it is. Ben Safdi, a physicist at Berkeley, thinks it’s made of axions, particles so faint that you’d have to listen for them, like a radio, with a frozen magnet several meters across. The old plan needed about $100 million.",
       "He and his colleagues spent the fall with Claude, building software that simulates the whole experiment. With it they found a design that could cost half as much. It wasn’t all smooth. Two weeks in, every test was passing and one number was still 12 percent off: three separate methods agreed only because they shared the same mistake. A half-meter version first runs in early 2027.",
     ],
+    unsolved: { id: "dark-matter", line: "Nobody has ever caught a single particle of dark matter." },
     source: { name: "Ben Safdi", url: "https://www.anthropic.com/research/will-claude-discover-dark-matter" },
     model: "Claude Opus 5.5 & Fable 5.1",
     unconfirmed: true,
@@ -170,6 +175,56 @@ export const FEATS: Feat[] = [
     now: "It was likely a hydrogen bomb. Claude found it.",
     mark: { big: "58 years", small: "unnoticed" },
     quick: "Claude found what is likely a hydrogen bomb going off in an Apollo 8 photo from 1968.",
+  },
+  {
+    day: "2026-12-21",
+    original: "1997-05-11",
+    color: { bg: "#0f3a9e", ink: "light" },
+    picture: {
+      name: "../problems/deep-blue",
+      width: 1275,
+      height: 1700,
+      alt: "A black cabinet about the size of a wardrobe, with IBM’s logo on it, on display in a museum",
+      caption: "Deep Blue at the Computer History Museum in California. Christina Xu, CC BY 2.0.",
+      fit: "cover",
+      focus: "50% 40%",
+    },
+    headline: "A computer beats the world chess champion in a match for the first time",
+    story: [
+      "Garry Kasparov beat IBM’s chess machine in 1996 and agreed to a rematch. In New York the next year he won the first game, lost the second and drew the next three. It came down to the sixth. Deep Blue won.",
+      "It could look at 200 million positions a second. “For the first time in the history of mankind,” Kasparov said, “I saw something similar to an artificial intellect.”",
+    ],
+    source: { name: "IBM", url: "https://www.ibm.com/history/deep-blue" },
+    model: "Deep Blue",
+    before: "No computer had ever won a match against the reigning world chess champion.",
+    now: "Deep Blue beat Garry Kasparov in six games.",
+    mark: { big: "200 million", small: "positions a second" },
+    quick: "IBM’s Deep Blue beat Garry Kasparov in a rematch. It could look at 200 million positions a second.",
+  },
+  {
+    day: "2026-12-20",
+    original: "2020-11-30",
+    color: { bg: "#bcd3ee", ink: "dark" },
+    picture: {
+      name: "../problems/protein",
+      width: 1280,
+      height: 971,
+      alt: "A hand-drawn protein: brown ribbons coiled around a barrel of green arrows",
+      caption: "An enzyme, drawn by hand by Jane Richardson in 1981. CC BY 3.0.",
+      fit: "contain",
+      print: true,
+    },
+    headline: "AI predicts the shapes of proteins, a problem that had stood for 50 years",
+    story: [
+      "Proteins do nearly everything in the body. What each one can do depends on the shape it folds into. Working out a single shape could take years in a lab.",
+      "Every two years scientists hold a contest: here are some proteins whose shapes have just been measured, now predict them without looking. AlphaFold 2 was typically off by about the width of an atom. One team had been stuck on a protein for nearly ten years. AlphaFold’s prediction got them through it.",
+    ],
+    source: { name: "Google DeepMind", url: "https://deepmind.google/discover/blog/alphafold-a-solution-to-a-50-year-old-grand-challenge-in-biology/" },
+    model: "AlphaFold 2",
+    before: "Working out the shape of one protein could take years in a lab.",
+    now: "AlphaFold 2 predicts it to about the width of an atom.",
+    mark: { big: "50 years", small: "as an open problem" },
+    quick: "AlphaFold 2 predicted the shapes of proteins to about the width of an atom, a problem that had stood for 50 years.",
   },
   {
     day: "2026-12-19",
@@ -371,6 +426,21 @@ export const FEATS: Feat[] = [
     quick: "Asked to find Planet 9, Claude came back in five hours with what is probably a new dwarf planet.",
   },
   {
+    day: "2026-11-20",
+    color: { bg: "#a3231f", ink: "light" },
+    headline: "The Riemann hypothesis, the most famous open problem in math, is proved",
+    story: [
+      "In 1859 Bernhard Riemann made a guess about how the prime numbers are spread out. Generations of mathematicians tried to prove it. Levent Alpöge had secretly planned to spend decades on it himself.",
+      "He pointed Claude the right way, then it “flew, and danced, and sparkled near that finish line.” The proof is incredibly long. A computer has checked it. They finished late on a Sunday night, when he messaged the head of Anthropic: “Hypothetically, if I were to have . . .”",
+    ],
+    source: { name: "Levent Alpöge", url: "https://alpo.ge/remark.pdf" },
+    model: "Claude",
+    before: "Riemann’s guess about the prime numbers had stood without a proof since 1859.",
+    now: "Levent Alpöge and Claude proved it. A computer has checked the proof.",
+    mark: { big: "167 years", small: "without a proof" },
+    quick: "The Riemann hypothesis had stood since 1859. Levent Alpöge and Claude proved it.",
+  },
+  {
     day: "2023-10-12",
     color: { bg: "#38205c", ink: "light" },
     picture: {
@@ -401,14 +471,14 @@ export const TODAY = "2026-12-28";
 export const TOMORROW = "A two-legged robot runs 1,500 meters in 3 minutes 40 seconds";
 
 /** Days when nothing was good enough. Other gaps are only days this prototype leaves out. */
-export const QUIET = ["2026-12-20", "2026-12-21"];
+export const QUIET: string[] = [];
 
 const utc = (day: string) => new Date(`${day}T12:00:00Z`);
 const format = (day: string, options: Intl.DateTimeFormatOptions) =>
   utc(day).toLocaleDateString("en-US", { timeZone: "UTC", ...options });
 
-export const longDay = (day: string) =>
-  format(day, day.startsWith("2026") ? { weekday: "long", month: "long", day: "numeric" } : { month: "long", day: "numeric", year: "numeric" });
+export const longDay = (day: string, year = false) =>
+  format(day, day.startsWith("2026") && !year ? { weekday: "long", month: "long", day: "numeric" } : { month: "long", day: "numeric", year: "numeric" });
 export const shortDay = (day: string) =>
   format(day, day.startsWith("2026") ? { month: "short", day: "numeric" } : { month: "short", day: "numeric", year: "numeric" });
 export const monthDay = (day: string) => format(day, { month: "long", day: "numeric" });

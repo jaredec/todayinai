@@ -1,0 +1,232 @@
+.bar {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  height: 44px;
+  padding: 0 20px;
+  font-size: 15px;
+  line-height: 44px;
+  background: #fff;
+}
+
+.bar a {
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: #17130c;
+  text-decoration: none;
+}
+
+.intro {
+  padding: 28px 20px 20px;
+  color: #17130c;
+}
+
+.intro h1 {
+  margin: 0 0 12px;
+  font-size: 44px;
+  font-weight: 750;
+  line-height: 1;
+  letter-spacing: -0.032em;
+}
+
+.intro p {
+  max-width: 30em;
+  margin: 0;
+  font-size: 17.5px;
+  line-height: 1.5;
+}
+
+.problem {
+  --ink: #17130c;
+  --soft: rgb(23 19 12 / 70%);
+  --line: rgb(23 19 12 / 35%);
+  scroll-margin-top: 44px;
+  color: var(--ink);
+  background: var(--bg, #fff);
+}
+
+.problem[data-ink="light"] {
+  --ink: #fff;
+  --soft: rgb(255 255 255 / 72%);
+  --line: rgb(255 255 255 / 40%);
+}
+
+.inner {
+  padding: 32px 20px;
+}
+
+.problem[data-solved] {
+  margin: 24px 0;
+}
+
+.problem[data-solved] .inner {
+  padding-block: 36px 40px;
+}
+
+.problem h2 {
+  margin: 0 0 14px;
+  font-size: 30px;
+  font-weight: 750;
+  line-height: 1.08;
+  letter-spacing: -0.026em;
+  text-wrap: balance;
+}
+
+.problem h2 s {
+  text-decoration-thickness: 0.085em;
+}
+
+.problem figure {
+  margin: 0 0 16px;
+}
+
+.problem img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.problem [data-print] img {
+  mix-blend-mode: multiply;
+}
+
+.problem figcaption {
+  margin-top: 8px;
+  font-size: 14px;
+  line-height: 1.4;
+  color: var(--soft);
+}
+
+.words p {
+  margin: 0;
+  font-size: 17.5px;
+  line-height: 1.5;
+}
+
+.words p + p {
+  margin-top: 0.8em;
+}
+
+.words .date {
+  font-weight: 700;
+}
+
+.words b {
+  font-weight: 700;
+}
+
+.words .small {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 14px;
+  margin-top: 16px;
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+.small a {
+  color: var(--ink);
+  text-decoration-color: var(--line);
+  text-underline-offset: 3px;
+}
+
+.small a:hover {
+  text-decoration-color: currentColor;
+}
+
+.end {
+  padding: 32px 20px 48px;
+  font-size: 16px;
+}
+
+.end a {
+  font-weight: 600;
+  color: #17130c;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+}
+
+@media (min-width: 860px) {
+  .bar {
+    height: 56px;
+    padding: 0 32px;
+    font-size: 16px;
+    line-height: 56px;
+  }
+
+  .intro,
+  .inner,
+  .end {
+    max-width: 1240px;
+    margin: 0 auto;
+    padding-inline: 32px;
+  }
+
+  .intro {
+    padding-block: 64px 48px;
+  }
+
+  .intro h1 {
+    margin-bottom: 18px;
+    font-size: clamp(64px, 7.4vw, 104px);
+    line-height: 0.95;
+    letter-spacing: -0.042em;
+  }
+
+  .intro p {
+    font-size: 22px;
+    line-height: 1.4;
+  }
+
+  .problem {
+    scroll-margin-top: 56px;
+  }
+
+  .inner {
+    display: grid;
+    grid-template-columns: 6fr 5fr;
+    column-gap: clamp(40px, 6vw, 88px);
+    padding-block: 52px;
+  }
+
+  .problem[data-solved] {
+    margin: 40px 0;
+  }
+
+  .problem[data-solved] .inner {
+    padding-block: 64px;
+  }
+
+  .problem h2 {
+    grid-column: 1;
+    margin-bottom: 24px;
+    font-size: clamp(34px, 3.7vw, 52px);
+    line-height: 1.03;
+    letter-spacing: -0.032em;
+  }
+
+  .problem figure {
+    grid-column: 1;
+    margin: 0;
+  }
+
+  .words {
+    grid-row: 1 / span 2;
+    grid-column: 2;
+    padding-top: 6px;
+  }
+
+  .words p {
+    font-size: 19px;
+    line-height: 1.5;
+  }
+
+  .problem:not(:has(figure)) h2 {
+    margin-bottom: 0;
+  }
+
+  .end {
+    padding-block: 48px 72px;
+    font-size: 18px;
+  }
+}
