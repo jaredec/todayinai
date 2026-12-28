@@ -412,6 +412,9 @@ export const TOMORROW = "A two-legged robot runs 1,500 meters in 3 minutes 40 se
 /** Days when nothing was good enough. Other gaps are only days this prototype leaves out. */
 export const QUIET = ["2026-12-20", "2026-12-21"];
 
+export const isDay = (date: string) =>
+  /^\d{4}-\d{2}-\d{2}$/.test(date) && (new Date(`${date}T12:00:00Z`).toJSON()?.startsWith(date) ?? false);
+
 const utc = (day: string) => new Date(`${day}T12:00:00Z`);
 const format = (day: string, options: Intl.DateTimeFormatOptions) =>
   utc(day).toLocaleDateString("en-US", { timeZone: "UTC", ...options });

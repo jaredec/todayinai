@@ -1,11 +1,11 @@
 import Link from "next/link";
 import { Fragment, type CSSProperties } from "react";
-import { FEATS, QUIET, TODAY, TOMORROW, longDay, monthDay, type Feat } from "@/lib/feats";
+import { FEATS, QUIET, TODAY, TOMORROW, isDay, longDay, monthDay, type Feat } from "@/lib/feats";
 import s from "./one.module.css";
 
-/** Each day's one feat, from `date` (or today) back through the log. */
-export function Stream({ date }: { date?: string }) {
-  const feats = FEATS.filter((f) => f.day <= (date ?? TODAY));
+/** Each day's one feat, from the one told on `from` back through the log. */
+export function Stream({ from = TODAY, note }: { from?: string; note?: string }) {
+  const feats = FEATS.filter((f) => f.day <= from);
   const latest = FEATS[0];
   const atLatest = feats[0] === latest;
 
@@ -16,7 +16,7 @@ export function Stream({ date }: { date?: string }) {
         const quiet = next ? quietBetween(next.day, f.day) : [];
         return (
           <Fragment key={f.day}>
-            <Day f={f} lead={i === 0} note={i === 0 && date !== f.day ? emptyLine(f.day, date) : undefined} atLatest={atLatest} />
+            <Day f={f} lead={i === 0} note={i === 0 ? note : undefined} atLatest={atLatest} />
             {i === 0 && <Follow latest={atLatest ? undefined : latest} />}
             {quiet.length > 0 && <p className={s.quiet}>{quietLine(quiet)}</p>}
           </Fragment>
@@ -119,11 +119,13 @@ function Follow({ latest }: { latest?: Feat }) {
 /** Quiet days after `older`, up to `newer`. */
 const quietBetween = (older: string, newer: string) => QUIET.filter((q) => q > older && q <= newer).sort();
 
-/** What an empty day's own address says above the feat before it. */
-function emptyLine(before: string, date?: string) {
-  if (!date) return undefined;
-  const quiet = quietBetween(before, date);
-  return `${quiet.includes(date) ? quietLine(quiet) : `No feat for ${monthDay(date)}.`} The one before:`;
+/** What an address with no feat of its own says above the one it shows. */
+export function emptyLine(date: string, shown: Feat) {
+  if (!isDay(date)) return "There’s no feat at this address. The latest:";
+  if (date > TODAY) return `No feat for ${longDay(date)} yet. The latest:`;
+  if (shown.day > date) return `No feat for ${longDay(date)}. The latest:`;
+  const quiet = quietBetween(shown.day, date);
+  return `${quiet.includes(date) ? quietLine(quiet) : `No feat for ${longDay(date)}.`} The one before:`;
 }
 
 function quietLine(days: string[]) {
