@@ -208,354 +208,103 @@
   font-weight: 600;
 }
 
-.page ul {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
 .intro {
-  margin: 16px 0 0;
-  font-size: 14.5px;
-  line-height: 1.5;
-  color: #5c5b56;
+  margin: 26px 0 0;
+  font-size: 14.25px;
+  line-height: 1.54;
+  color: #6f6e69;
 }
 
-.feed {
-  margin-top: 30px;
-}
-
-.feedDay + .feedDay {
-  margin-top: 46px;
+.feedDay {
+  margin-top: 34px;
 }
 
 .dayBar {
   display: flex;
   align-items: center;
-  gap: 12px;
+  justify-content: space-between;
   min-height: 28px;
   margin-bottom: 10px;
 }
 
 .dayBar h2 {
-  flex: 1;
   margin: 0;
   font-size: 14px;
   font-weight: 600;
   letter-spacing: -0.005em;
+  color: #161614;
   font-variant-numeric: tabular-nums;
 }
 
-.dayBar h2 a,
-.lead h3 a,
-.story h4 a,
-.line h4 a,
-.before a {
+.dayBar h2 a {
+  color: inherit;
   text-decoration: none;
 }
 
-.dayBar h2 a:hover,
-.lead h3 a:hover,
-.story h4 a:hover,
-.line h4 a:hover,
-.before a:hover {
+.dayBar h2 a:hover {
   text-decoration: underline;
   text-underline-offset: 3px;
   text-decoration-thickness: 1px;
 }
 
-/* An entry: the day's lead, one told in full under it, or a headline alone */
-.feedDay li + li,
-.rest li + li,
-.more li + li {
+.list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.list li + li {
   margin-top: 15px;
 }
 
-.feedDay li:first-child:not(:only-child) .lead {
-  margin-bottom: 22px;
-}
-
-.day li + li {
-  margin-top: 26px;
-}
-
-.day .rest li + li {
-  margin-top: 15px;
-}
-
-.lead::after {
-  content: "";
-  display: block;
-  clear: both;
-}
-
-.lead h3,
-.entry h1 {
+.list p {
   margin: 0;
-  font-size: 22px;
-  font-weight: 600;
-  line-height: 1.26;
-  letter-spacing: -0.018em;
-  text-wrap: balance;
-}
-
-.entry h1 {
-  font-size: 27px;
-  line-height: 1.2;
-}
-
-.story h4,
-.line h4 {
-  margin: 0;
-  font-size: 16px;
-  font-weight: 600;
-  line-height: 1.38;
-  letter-spacing: -0.008em;
-  text-wrap: pretty;
-}
-
-.lead > p,
-.story > p,
-.entry .why {
-  margin: 7px 0 0;
-  font-size: 16px;
-  line-height: 1.55;
+  font-size: 14.25px;
+  line-height: 1.54;
   color: #383834;
-  text-wrap: pretty;
 }
 
-.story > p {
-  margin-top: 4px;
-  font-size: 15px;
-}
-
-.lead h3 svg,
-.story h4 svg,
-.line h4 svg,
-.entry h1 svg {
-  width: 0.82em;
-  height: 0.82em;
-  margin-right: 0.35em;
-  vertical-align: -0.06em;
-  fill: none;
-  stroke: #161614;
-  stroke-width: 2;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
-.figure {
-  margin: 0 0 14px;
-}
-
-.figure img {
-  display: block;
-  width: 100%;
-  height: auto;
-  border-radius: 3px;
-  background: #f5f4ee;
-}
-
-.figure[data-shape="wide"] img {
-  max-height: 380px;
-  object-fit: cover;
-}
-
-.figure[data-shape="tall"] {
-  float: right;
-  width: 208px;
-  margin: 4px 0 10px 24px;
-}
-
-.figure figcaption {
-  margin-top: 5px;
-  font-size: 12px;
-  line-height: 1.44;
-  color: #8a8982;
+.list b {
+  font-weight: 600;
+  color: #161614;
 }
 
 .meta {
-  margin-top: 6px;
-  font-size: 13px;
-  line-height: 1.45;
-  color: #6f6e69;
-}
-
-.line .meta {
   margin-top: 3px;
+  font-size: 12.5px;
+  font-style: italic;
+  line-height: 1.45;
+  color: #7a7973;
 }
 
-.meta i {
-  margin: 0 6px;
-  font-style: normal;
-  color: #c2c0b8;
-}
-
-.meta a,
-.also a,
-.source a,
-.when a {
+.meta a {
+  color: #5c5b56;
   text-decoration: underline;
   text-decoration-color: #d2d0c7;
   text-underline-offset: 2.5px;
   text-decoration-thickness: 1px;
 }
 
-.meta a:hover,
-.also a:hover,
-.source a:hover,
-.when a:hover {
+.meta a:hover {
   color: #161614;
   text-decoration-color: #161614;
 }
 
 .field {
   font-weight: 500;
+  white-space: nowrap;
 }
 
-.status[data-status="claimed"] {
-  color: #8a4300;
+.sep {
+  margin: 0 5px;
+  color: #c2c0b8;
 }
 
-.detail {
-  margin-top: 6px;
-}
-
-.detail summary {
-  width: max-content;
-  font-size: 13px;
-  color: #6f6e69;
-  cursor: pointer;
-  list-style: none;
-  text-decoration: underline dotted #b9b7ad;
-  text-underline-offset: 2.5px;
-  text-decoration-thickness: 1px;
-}
-
-.detail summary::-webkit-details-marker {
-  display: none;
-}
-
-.detail summary:hover,
-.detail[open] summary {
-  color: #161614;
-}
-
-/* The daily X post is a picture of these entries, where nothing can be opened */
-:global(#card) .detail {
-  display: none;
-}
-
-.detailText {
-  margin: 8px 0 0;
-  padding-left: 12px;
-  border-left: 2px solid #d4d3cc;
-  font-size: 14px;
-  line-height: 1.56;
-  color: #52514c;
-}
-
-.detailText b {
-  font-weight: 600;
-  color: #161614;
-}
-
-.also {
-  margin: 18px 0 0;
-  font-size: 13.5px;
-  line-height: 1.62;
-  color: #7a7973;
-}
-
-.dayBar + .also {
-  margin-top: 0;
-}
-
-.also b {
+.claimed {
+  font-style: italic;
   font-weight: 500;
-  color: #5c5b56;
-}
-
-.alsoHead {
-  margin: 38px 0 14px;
-  font-size: 14px;
-  font-weight: 600;
-}
-
-.before li {
-  display: grid;
-  grid-template-columns: 74px 1fr;
-  font-size: 15px;
-  line-height: 1.45;
-}
-
-.before li + li {
-  margin-top: 9px;
-}
-
-.before time {
-  font-size: 13px;
-  line-height: 1.68;
-  color: #7a7973;
-  font-variant-numeric: tabular-nums;
-}
-
-.loadMore {
-  display: inline-block;
-  margin-top: 40px;
-  font-size: 13.5px;
-  color: #5c5b56;
-  text-decoration: underline;
-  text-decoration-color: #d2d0c7;
-  text-underline-offset: 3px;
-  text-decoration-thickness: 1px;
-}
-
-.loadMore:hover {
-  color: #161614;
-  text-decoration-color: #161614;
-}
-
-.more .loadMore {
-  margin-top: 18px;
-}
-
-.entry {
-  margin-top: 28px;
-}
-
-.entry .when {
-  margin: 0 0 8px;
-  font-size: 13px;
-  color: #6f6e69;
-}
-
-.entry .why {
-  margin-top: 12px;
-  font-size: 17px;
-}
-
-.entry .meta {
-  margin-top: 10px;
-}
-
-.entry .figure {
-  float: none;
-  margin: 22px 0 0;
-}
-
-.entry .figure[data-shape="tall"] {
-  width: min(320px, 100%);
-}
-
-.entry .detailText {
-  margin-top: 22px;
-  font-size: 14.5px;
-}
-
-.source {
-  margin: 20px 0 0;
-  font-size: 14px;
+  color: #8a4300;
+  white-space: nowrap;
 }
 
 /* Open problems */
@@ -832,7 +581,6 @@
 
 .footer {
   display: flex;
-  flex-wrap: wrap;
   justify-content: space-between;
   gap: 12px;
   margin-top: 48px;
@@ -842,12 +590,6 @@
   font-size: 12.5px;
   color: #8a8982;
   font-variant-numeric: tabular-nums;
-}
-
-.footer p {
-  flex-basis: 100%;
-  margin: 0;
-  line-height: 1.5;
 }
 
 .footerLinks {
@@ -884,40 +626,12 @@
   }
 
   .tabs {
-    gap: 14px;
     flex-wrap: nowrap;
+    gap: 14px;
   }
 
-  .feed {
-    margin-top: 22px;
-  }
-
-  .feedDay + .feedDay {
-    margin-top: 40px;
-  }
-
-  .lead h3 {
-    font-size: 20px;
-  }
-
-  .entry h1 {
-    font-size: 23px;
-  }
-
-  .entry .why {
-    font-size: 16px;
-  }
-
-  .lead .figure[data-shape="tall"] {
-    float: none;
-    width: auto;
-    margin: 0 0 14px;
-  }
-
-  .lead .figure[data-shape="tall"] img {
-    width: auto;
-    max-width: 100%;
-    max-height: 260px;
+  .intro {
+    margin-top: 20px;
   }
 
   .date h1,

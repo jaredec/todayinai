@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { notFound } from "next/navigation";
+import { redirect } from "next/navigation";
 import { loadLog } from "@/lib/log";
 import { formatDay, toDay } from "@/lib/metrics";
 import { Day } from "../../Day";
@@ -18,6 +18,6 @@ export async function generateMetadata({ params }: PageProps<"/day/[date]">): Pr
 export default async function Page({ params }: PageProps<"/day/[date]">) {
   const { date } = await params;
   const { days, entries } = loadLog();
-  if (!days.includes(date)) notFound();
+  if (!days.includes(date)) redirect("/");
   return <Day date={date} days={days} entries={entries} />;
 }

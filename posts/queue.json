@@ -1,227 +1,100 @@
 {
-  "2026-11-23": [
-    "Valiant's conjecture",
-    "Minimum spanning tree",
-    "Auction pricing limits",
-    "Quantum simulation circuits",
-    "Open MIPLIB instances"
+  "2026-11-18": [
+    "nginx",
+    "AMD's top graphics chip",
+    "A processor called Frostbite"
+  ],
+  "2026-11-20": [
+    "The Riemann hypothesis",
+    "A proof written by hand",
+    "Crystals that pull water from air",
+    "A break-in at a university"
   ],
   "2026-11-24": [
-    "Matrix multiplication exponent",
-    "Smale's ninth problem",
-    "Hadwiger's covering conjecture in 3D",
-    "Sunflower conjecture",
-    "Fourier transform complexity"
+    "Multiplying big tables of numbers",
+    "An 1808 sketchbook"
   ],
   "2026-11-25": [
-    "Integer factoring",
-    "Discrete logarithms",
-    "Hyperlinear and sofic groups",
-    "Log-rank conjecture",
-    "Dual-target peptides"
-  ],
-  "2026-11-27": [
-    "An–Tung–Zhang conjecture"
-  ],
-  "2026-11-29": [
-    "Extended Riemann hypothesis for totally real and CM fields",
-    "Manturov's connected-sum conjecture"
+    "A weight-loss drug",
+    "17 million lines of proof, shortened",
+    "The software behind Claude"
   ],
   "2026-11-30": [
-    "Ring-LWE and Module-LWE",
-    "One-pot nitrogen deletion",
-    "Minh's conjecture"
+    "A robot chemistry lab"
   ],
   "2026-12-01": [
-    "Thyroid cancer immunotherapy",
-    "Heat-stable enzyme design",
     "Twisted graphene",
-    "Tissue maps",
-    "Class group 3-rank"
-  ],
-  "2026-12-02": [
-    "Invariant subspace problem",
-    "Cohen–Lenstra 5-torsion",
-    "Acute sets",
-    "Primordial black hole inflation models"
-  ],
-  "2026-12-03": [
-    "Markel's S3 conjecture",
-    "Antibody design",
-    "Autonomous code optimization",
-    "Random polytopes in 3D",
-    "Bergman invariant subspaces"
+    "The quantum computing textbook",
+    "An enzyme that survives heat"
   ],
   "2026-12-04": [
-    "Smooth 4D Poincaré conjecture",
-    "Infinitely many exotic four-spheres",
-    "Smooth unknotting conjecture",
-    "Published papers in Lean",
-    "Fröberg's conjecture in four variables"
+    "Spheres that aren’t quite spheres",
+    "Old math papers"
   ],
   "2026-12-05": [
-    "Dowker P-space",
-    "Thomassé's directed path conjecture",
-    "Lotto covering number",
-    "Constant-weight code bound",
-    "641-word constant-weight code"
-  ],
-  "2026-12-06": [
-    "Rare distances",
-    "Subtraction games",
-    "Triangular chocolate bar games"
+    "Lottery tickets"
   ],
   "2026-12-07": [
-    "Smooth 4D Poincaré conjecture",
-    "The abc conjecture",
-    "SWE-Fuzz",
-    "Sausage conjecture",
-    "Spherical Bernstein problem"
+    "Sausages"
   ],
   "2026-12-08": [
-    "Dwarf planet candidate in TESS images",
-    "MEN2312",
-    "NemesIIS .NET vulnerability",
-    "Accelerator tuning agent",
-    "Metagenome-assembled genomes"
-  ],
-  "2026-12-09": [
-    "Noether's problem for alternating groups",
-    "Willmore conjecture for tori in higher-dimensional spheres",
-    "Global admissible solutions of the Euler equations",
-    "Entanglement-assisted Shannon capacity",
-    "Spanning tree polytope"
+    "A dwarf planet"
   ],
   "2026-12-10": [
-    "Brain Perception Decoder",
-    "AlphaFold Kinome",
-    "CryoAnalysisBench",
-    "Clifford+T T-count bounds",
-    "Quantum purity amplification",
-    "Strong Watanabe–Yoshida conjecture"
+    "Movies read from the brain",
+    "The shape of a protein"
   ],
   "2026-12-11": [
-    "Firefox security bugs",
-    "Qubit stabilizer codes",
-    "Busy Beaver independence records",
-    "Thermal Wilson coefficient",
-    "Nearest neutron star candidate"
-  ],
-  "2026-12-12": [
-    "Extended Riemann hypothesis for Dedekind zeta functions",
-    "The abc conjecture",
-    "Schanuel's conjecture",
-    "Bang's plank conjecture",
-    "Skolem problem for recurrences of any order",
-    "Strassen's direct sum conjecture over F₂"
+    "Firefox"
   ],
   "2026-12-13": [
-    "Human anticancer peptides",
-    "Krzyż coefficient conjecture",
-    "Erdős problem 967, finite case",
-    "Ruzsa's question on four-term progressions",
-    "Relativized weak pigeonhole principle",
-    "Collatz convergence density",
-    "Erdős problem 364, strong form",
-    "Weighted 2-edge-connected spanning subgraph"
+    "Cancer fighters already in the body"
   ],
   "2026-12-14": [
-    "Sandpile on the percolation cluster",
-    "Beal's conjecture",
-    "Virasoro conjecture",
-    "1/3–2/3 conjecture",
-    "Kusner's conjecture",
-    "Graphic traveling salesman problem",
-    "Vaught's conjecture",
-    "Lubotzky–Mann problem on pro-p groups"
+    "A banker's $1 million question",
+    "A pile of sand"
   ],
   "2026-12-15": [
-    "Deterministic hash tables",
-    "ABS-201 for pattern hair loss",
-    "Erdős problem 1020, six- and seven-sets",
-    "Unfriendly partition conjecture for countable graphs",
-    "Yau's four minimal spheres conjecture",
-    "Sullivan's conjecture on foam partitions in four dimensions",
-    "FlashAttention-4 GPU kernel correctness"
+    "A drug for baldness"
   ],
   "2026-12-16": [
-    "Erdős–Ulam problem",
-    "Erdős problem 592",
-    "PtPb₃Bi superconductor",
-    "Chromium vulnerabilities",
-    "Linear bound for Hadwiger's conjecture",
-    "Soltan's conjecture on covering by homothets"
+    "A superconductor",
+    "Chrome"
   ],
   "2026-12-17": [
-    "Node.js JSON.parse remote code execution",
-    "Onsager's conjecture at the critical exponent",
-    "Claude Conjectures",
-    "Online metric TSP",
-    "Erdős problem 361",
-    "Additive basis conjecture",
-    "Cheng–Yau conjecture",
-    "Hartvigsen's conjecture",
-    "Global Markov property of quantum Gibbs states",
-    "Deterministic dynamic dictionaries"
+    "Hippos",
+    "A 40-million-line proof"
   ],
   "2026-12-18": [
-    "Fully homomorphic encryption from short-exponent DDH",
-    "Erdős–Nešetřil conjecture",
-    "Turingcin-46 peptide antibiotic"
+    "Antibiotics named after Alan Turing"
+  ],
+  "2026-12-19": [
+    "Langton's ant"
   ],
   "2026-12-20": [
-    "Designed protein against p53 transactivation domain"
-  ],
-  "2026-12-22": [
-    "Apollo 8 photo of a Chinese nuclear test",
-    "OSS Scanner vulnerability reports",
-    "Axion dark-matter detector design",
-    "Aaronson–Ambainis conjecture",
-    "Smale's 13th problem"
+    "The body's guard against cancer"
   ],
   "2026-12-21": [
-    "Colmez period conjecture for CM fields",
-    "Steiner ratio conjecture",
-    "Stable accelerating universe in M-theory",
-    "Erdős problem 585 on edge-disjoint cycles",
-    "Gell-Mann–Brueckner correlation energy"
+    "The shortest road network"
+  ],
+  "2026-12-22": [
+    "A photo from Apollo 8",
+    "A dark matter detector",
+    "21,337 repairs"
   ],
   "2026-12-23": [
-    "Parkinson's cell therapy ALC01",
-    "Quantum topology Lean library",
-    "Knuth's conjecture on the gate complexity of MOD 3",
-    "Pisier's dichotomy",
-    "Thompson's group F is not automatic"
+    "A Parkinson's treatment made of cells",
+    "77 million lines of proof"
   ],
   "2026-12-24": [
-    "Stretch factor of Delaunay triangulations",
-    "Kepler conjecture in one HOL Light kernel",
-    "Periodic automorphism towers of finite groups",
-    "Diffeomorphisms of K3 # K3"
-  ],
-  "2026-12-28": [
-    "Langlands functoriality over function fields"
-  ],
-  "2026-12-27": [
-    "Erdős–Hajnal conjecture for cycles and trees"
+    "Stacking oranges"
   ],
   "2026-12-26": [
-    "Local connectivity of the Mandelbrot set",
-    "Birch and Swinnerton-Dyer conjecture for abelian varieties",
-    "Erdős problem 388",
-    "Borsuk's conjecture in dimension 44",
-    "Growth of Schur numbers"
+    "A million-dollar math problem",
+    "8 × 9 × 10 × 11 × 12 × 13 × 14",
+    "The Mandelbrot set"
   ],
-  "2026-12-25": [],
-  "2026-12-19": [
-    "Birch and Swinnerton-Dyer rank conjecture",
-    "Generalized Riemann hypothesis for Dirichlet L-functions",
-    "Langton's ant highway conjecture",
-    "Jacobson's conjecture",
-    "Van der Waerden's conjecture",
-    "Hyperbolic Stoker conjecture",
-    "Hidden normal subgroup problem",
-    "Macdonald–Kostka polynomials",
-    "Regularity of Diophantine quadruples"
+  "2026-12-28": [
+    "A 2,596-page proof"
   ]
 }

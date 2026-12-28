@@ -15,8 +15,9 @@ const isoDate = z.string().regex(/^\d{4}-\d{2}-\d{2}$/);
 export const eventsSchema = z.array(
   z.object({
     date: isoDate,
+    /** The bold subject. */
     title: z.string().min(1),
-    /** The result in plain words: what the page shows. */
+    /** Not shown. */
     headline: z.string().min(1).optional(),
     org: z.string().min(1),
     model: z.string().min(1).optional(),
@@ -29,8 +30,10 @@ export const eventsSchema = z.array(
     imageCaption: z.string().min(1).optional(),
     /** Source URL for `scripts/automation/images.ts` to download and optimize into `public/images/entries/`. */
     imageFrom: z.url().optional(),
-    /** The exact result under its technical name, shown under "In detail". */
+    /** Not shown: the technical name and exact statement, so a later run can find the entry. */
     explain: z.string().min(1).optional(),
+    /** Kept in the file but not on the site; remove this to bring it back. */
+    hidden: z.boolean().optional(),
     added: z.iso.datetime({ offset: true }).optional(),
   }),
 );
@@ -52,13 +55,15 @@ export const dailySchema = z.array(
      * independent confirming it, or a certificate anyone can check. Otherwise `claimed`.
      */
     status: z.enum(["proven", "claimed"]),
-    /** A picture of the thing itself, shown when the entry leads its day and on its own page. */
+    /** Not shown. */
     image: z.string().regex(/^\/images\//).optional(),
     imageCaption: z.string().min(1).optional(),
     /** Source URL for `scripts/automation/images.ts` to download and optimize into `public/images/entries/`. */
     imageFrom: z.url().optional(),
-    /** The exact result under its technical name, shown under "In detail". */
+    /** Not shown: the technical name and exact statement, so a later run can find the entry. */
     explain: z.string().min(1).optional(),
+    /** Kept in the file but not on the site; remove this to bring it back. */
+    hidden: z.boolean().optional(),
     /** When it went on the page, set by `npm run stamp`; each day shows its newest first. */
     added: z.iso.datetime({ offset: true }).optional(),
   }),
