@@ -1,0 +1,275 @@
+.root {
+  background: #fff;
+}
+
+.day {
+  --ink: #fff;
+  --soft: rgb(255 255 255 / 72%);
+  --line: rgb(255 255 255 / 40%);
+  position: relative;
+  color: var(--ink);
+  background: var(--bg);
+}
+
+.day[data-ink="dark"] {
+  --ink: #17130c;
+  --soft: rgb(23 19 12 / 70%);
+  --line: rgb(23 19 12 / 35%);
+}
+
+.bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 44px;
+  padding: 0 20px;
+  font-size: 15px;
+}
+
+.bar a {
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.name {
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.picture {
+  margin: 0;
+}
+
+.picture img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.day[data-picture="cover"] .picture img {
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+.day[data-print] .picture img {
+  mix-blend-mode: multiply;
+}
+
+.words {
+  padding: 18px 20px 40px;
+}
+
+.day[data-picture="none"] .words {
+  padding: 56px 20px 60px;
+}
+
+.day[data-picture="none"] .bar + .words {
+  padding-top: 24px;
+}
+
+.date {
+  margin: 0 0 8px;
+  font-size: 14px;
+  line-height: 1.4;
+  color: var(--soft);
+}
+
+.date a {
+  color: var(--ink);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.date a:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.words h1,
+.words h2 {
+  margin: 0 0 14px;
+  font-size: 28px;
+  font-weight: 750;
+  line-height: 1.12;
+  letter-spacing: -0.022em;
+  text-wrap: balance;
+}
+
+.day[data-picture="none"] :is(h1, h2) {
+  margin-bottom: 20px;
+  font-size: 36px;
+  line-height: 1.06;
+  letter-spacing: -0.028em;
+}
+
+.story {
+  margin: 0;
+  font-size: 17.5px;
+  line-height: 1.5;
+}
+
+.story + .story {
+  margin-top: 0.8em;
+}
+
+.small {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 14px;
+  margin: 20px 0 0;
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--soft);
+}
+
+.small b {
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.small a {
+  color: var(--ink);
+  text-decoration-color: var(--line);
+  text-underline-offset: 3px;
+}
+
+.small a:hover {
+  text-decoration-color: currentColor;
+}
+
+.caption {
+  margin: 4px 0 0;
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--soft);
+}
+
+.follow,
+.quiet,
+.end {
+  margin: 0;
+  padding: 24px 20px;
+  color: #17130c;
+  background: #fff;
+  font-size: 16px;
+  line-height: 1.45;
+}
+
+.follow p {
+  margin: 0;
+}
+
+.follow p + p {
+  margin-top: 8px;
+}
+
+.follow a,
+.end a {
+  font-weight: 600;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+}
+
+.quiet {
+  font-size: 15px;
+  color: #5f5b52;
+}
+
+.follow + .quiet {
+  padding-top: 0;
+}
+
+.end p {
+  margin: 0 0 4px;
+}
+
+@media (min-width: 860px) {
+  .bar {
+    position: absolute;
+    inset: 0 0 auto 52%;
+    height: 72px;
+    padding: 0 clamp(32px, 5vw, 88px);
+    font-size: 16px;
+  }
+
+  .day {
+    display: grid;
+    grid-template-columns: 52% 48%;
+    min-height: min(88vh, 820px);
+  }
+
+  .picture {
+    position: relative;
+    display: grid;
+    align-items: center;
+  }
+
+  .day[data-picture="cover"] .picture img {
+    position: absolute;
+    inset: 0;
+    height: 100%;
+    aspect-ratio: auto;
+  }
+
+  .day[data-picture="contain"] .picture img {
+    max-height: min(88vh, 820px);
+    object-fit: contain;
+  }
+
+  .words,
+  .day[data-picture="none"] .words {
+    align-self: center;
+    max-width: 560px;
+    padding: 80px clamp(32px, 5vw, 88px);
+  }
+
+  .words h1,
+  .words h2 {
+    margin-bottom: 20px;
+    font-size: clamp(32px, 3.1vw, 46px);
+    line-height: 1.07;
+    letter-spacing: -0.028em;
+  }
+
+  .story {
+    font-size: 18px;
+    line-height: 1.52;
+  }
+
+  .day[data-picture="none"] {
+    display: block;
+    min-height: 0;
+  }
+
+  .day[data-picture="none"] .bar {
+    left: 0;
+  }
+
+  .day[data-picture="none"] .words,
+  .day[data-picture="none"] .bar + .words {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 112px 32px;
+  }
+
+  .day[data-picture="none"] :is(h1, h2) {
+    font-size: clamp(40px, 4.6vw, 64px);
+    line-height: 1.02;
+  }
+
+  .day[data-picture="none"] .story {
+    font-size: 20px;
+  }
+
+  .follow,
+  .quiet,
+  .end {
+    padding: 32px;
+    text-align: center;
+    font-size: 18px;
+  }
+
+  .quiet {
+    font-size: 16px;
+  }
+}
