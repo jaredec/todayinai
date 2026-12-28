@@ -7,7 +7,7 @@ import discussions from "../../data/discussions.json";
 import problems from "../../data/problems.json";
 import models from "../../data/models.json";
 import rankings from "../../data/rankings.json";
-import { DAILY_FIELDS, FIELDS, SCIENCES } from "./logos";
+import { DAILY_FIELDS, FIELDS } from "./logos";
 import { makeSeries, type AiEvent, type Meta, type Series, type Track } from "./metrics";
 
 const isoDate = z.string().regex(/^\d{4}-\d{2}-\d{2}$/);
@@ -112,13 +112,36 @@ export const discussionsSchema = z.array(
 export type Discussion = z.infer<typeof discussionsSchema>[number];
 export const loadDiscussions = () => discussionsSchema.parse(discussions);
 
-/** Our ranking of reachable open problems in each science, most important first, marked when one is solved. */
+const source = z.strictObject({ name: z.string().min(1), url: z.url() });
+
+/** The Open problems page: what AI hasn't done yet, in page order. One field a line, so a curation run can edit just the line it needs. */
 export const problemsSchema = z.array(
-  z.object({
-    field: z.enum(SCIENCES),
-    title: z.string().min(1),
-    status: z.enum(["Solved", "Disproved", "Claimed"]).optional(),
-    by: z.array(z.object({ name: z.string().min(1), with: z.string().min(1).optional(), url: z.url() })).min(1).optional(),
+  z.strictObject({
+    /** Its anchor on the page. */
+    id: z.string().regex(/^[a-z0-9-]+$/),
+    /** The day anything here last changed, set by `npm run stamp`. Not shown. */
+    updated: isoDate,
+    /** Written as something to do, so that crossing it out reads as done. */
+    task: z.string().min(1),
+    /** Why it matters. Stays true whether or not AI solves it, so a mark can be undone. */
+    why: z.string().min(1),
+    whySources: z.array(source).min(1).optional(),
+    /** How far AI has got: "Nowhere." when it hasn't. Kept but not shown once the problem is solved. */
+    soFar: z.string().min(1).max(240).optional(),
+    soFarSources: z.array(source).min(1).optional(),
+    /** Nothing has checked `soFar` yet. */
+    unconfirmed: z.literal(true).optional(),
+    /** Crosses it out. `date` and `url` are those of its proven entry in the log. */
+    solved: source.extend({ date: isoDate, how: z.string().min(1).max(160) }).optional(),
+    picture: z
+      .strictObject({
+        name: z.string().regex(/^[a-z0-9-]+$/),
+        width: z.int().positive(),
+        height: z.int().positive(),
+        alt: z.string().min(1),
+        caption: z.string().min(1),
+      })
+      .optional(),
   }),
 );
 export type Problem = z.infer<typeof problemsSchema>[number];
