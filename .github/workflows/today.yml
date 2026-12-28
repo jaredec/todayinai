@@ -95,18 +95,23 @@ jobs:
           node -e '
             const c = JSON.parse(require("fs").readFileSync(".finder/candidates.json", "utf8"));
             console.log(`pending=${c.length}`);
-            console.log(`hard=${c.some((l) => l.urgent)}`);
           ' >> "$GITHUB_OUTPUT"
+      # Opus 5.6 needs Claude Code 2.1.354 or later, and the action's v1 release still installs 2.1.345. Drop this step
+      # and path_to_claude_code_executable once v1 installs a new enough version.
+      - name: Install Claude Code
+        if: steps.prep.outputs.pending != '0'
+        run: npm install --no-audit --no-fund --prefix "$RUNNER_TEMP/claude-code" @anthropic-ai/claude-code@2.1.358
       - if: steps.prep.outputs.pending != '0'
         uses: anthropics/claude-code-action@v1
         with:
+          path_to_claude_code_executable: ${{ runner.temp }}/claude-code/node_modules/.bin/claude
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           github_token: ${{ secrets.GITHUB_TOKEN }}
           allowed_bots: github-actions
           prompt: |
             Follow .github/curate.md. Today is ${{ steps.prep.outputs.day }} (US Eastern).
           claude_args: |
-            --model ${{ steps.prep.outputs.hard == 'true' && (vars.CURATE_MODEL || 'claude-opus-5-5') || (vars.LEAD_MODEL || 'claude-sonnet-5-5') }}
+            --model claude-opus-5-6
             --max-turns 150
             --allowedTools "Read,Edit,Write,Glob,Grep,WebSearch,WebFetch,Bash(npm run validate-data)"
             --disallowedTools "Task,CronCreate,CronDelete,CronList,DesignSync,EnterWorktree,ExitWorktree,ListAgents,Monitor,NotebookEdit,PushNotification,RemoteTrigger,ReportFindings,ScheduleWakeup,SendMessage,Skill,TaskStop,ToolSearch,Workflow"
