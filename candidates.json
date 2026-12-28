@@ -1,1 +1,20 @@
-[]
+[
+  {
+    "url": "https://jihaoliu.org/abs/2612.0205/",
+    "title": "Global Langlands functoriality over function fields claimed in 2,596-page AI-generated proof (Jihao Liu, Danus_v6.3 / GPT 6.3-Astra)",
+    "note": "- Primary source: https://jihaoliu.org/abs/2612.0205/ (liuxiv:2612.0205, \"Global Langlands functoriality over function fields\", 2,596-page PDF); announcement https://x.com/JihaoLiu1/status/2137474081494581634 - Who did it: Jihao Liu (Peking University math, liujihao@math.pku.edu.cn); page says autho",
+    "detail": "- Primary source: https://jihaoliu.org/abs/2612.0205/ (liuxiv:2612.0205, \"Global Langlands functoriality over function fields\", 2,596-page PDF); announcement https://x.com/JihaoLiu1/status/2137474081494581634\n- Who did it: Jihao Liu (Peking University math, liujihao@math.pku.edu.cn); page says authorship is temporary pending collaboration\n- AI used: Agent system Danus_v6.3 on GPT 6.3-Astra; writing with Danus_v6.3 and Claude Code (GPT 6.3-Astra, Opus 5.6)\n- First shown: 2026-12-28 (posted 08:49 UTC)\n- Status: Only claimed so far. Page lists \"Human-verified: no\". It also says \"Machine-verified: yes\", but Liu posted \"No Lean now\" and invited the community to formalize (https://x.com/JihaoLiu1/status/2137495594252042602), so there is no public formal proof. Daniel Litt (@littmath) said no human can yet meaningfully comment on the 2,600-page PDF (https://x.com/littmath/status/2137570156557619611).\n\nClaims a proof of Langlands' global functoriality conjecture (1970) over all global function fields: for connected reductive G, quasi-split H and an admissible L-homomorphism r, every irreducible automorphic representation of G transfers along r to H, with the prescribed Satake parameter at unramified places. Liu says the draft is raw, a 200-300 page simplified proof is in progress, and it was done with a public model. If it holds up this is historic; upgrade to urgent once verified.",
+    "urgent": false,
+    "source": "X via Grok Bot",
+    "foundAt": "2026-12-28T16:18:02.023Z"
+  },
+  {
+    "url": "https://arxiv.org/abs/2612.39749v1",
+    "title": "AI agents discover \"response compression\" DMRG method, set new variational energy record for nitrogenase FeMoCo (U Toronto/Vector & SJTU, Claude Fable 5.2 + Opus 5.5)",
+    "note": "- Primary source: https://arxiv.org/abs/2612.39749v1 (\"New Record Variational Energy Certificate for FeMoCo via an AI-Discovered Orbital Basis\") - Who did it: Shang Li, Muheng Li, Wenlong Mou (University of Toronto / Vector Institute), Mohan Jiang, Dequan Wang (Shanghai Jiao Tong University / Shangh",
+    "detail": "- Primary source: https://arxiv.org/abs/2612.39749v1 (\"New Record Variational Energy Certificate for FeMoCo via an AI-Discovered Orbital Basis\")\n- Who did it: Shang Li, Muheng Li, Wenlong Mou (University of Toronto / Vector Institute), Mohan Jiang, Dequan Wang (Shanghai Jiao Tong University / Shanghai Innovation Institute)\n- AI used: Winning \"response compression\" team was a Claude Fable 5.2 leader with three Claude Opus 5.5 workers (Anthropic); competing team was four Codex agents running gpt-6-astra (OpenAI); both consulted GPT-6 Pro\n- First shown: 2026-12-23 (arXiv v1)\n- Status: Only claimed so far (preprint, not peer reviewed). The result is a variational upper bound, so it is checkable from the saved wavefunction, but no independent confirmation found yet.\n\nAI agent teams (no web access, ~23.5 hours) invented \"response compression,\" a DMRG orbital-selection method for the 76-orbital FeMoCo (nitrogenase cofactor) model; scaled up, it set a new variational energy record 3.333 mHa (2.09 kcal/mol) below the previous best at half the bond dimension (D=9,000 vs 18,000), and beat published D=5,000 energies at D=2,800 for all 35 starting configurations. Found via https://x.com/SciTechera/status/2137441954346705043 (also https://x.com/nexbit_art/status/2137284991038226464).",
+    "urgent": false,
+    "source": "X via Grok Bot",
+    "foundAt": "2026-12-28T16:18:02.023Z"
+  }
+]
