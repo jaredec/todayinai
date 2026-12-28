@@ -33,6 +33,7 @@ Every turn costs the whole conversation again, so use as few turns as you can an
   - It settles the whole problem and is `proven`: add `"solved": { "date": …, "how": …, "name": …, "url": … }`, with the entry's own `date` and `url`, `how` in one short sentence and `name` for the source. Leave the other lines, so the mark can be undone. A single counterexample disproves a conjecture about every case, so it settles the problem; it isn't partial progress.
   - It takes AI clearly further than `soFar` says, or claims to settle the problem but is `claimed`: rewrite `soFar` in one or two plain sentences and replace `soFarSources`. Add `"unconfirmed": true` when the entry is `claimed`; delete that line once it's `proven`.
   - It was withdrawn or shown wrong: delete `solved`, or put `soFar` back to what still holds (`"Nowhere."` if nothing does), with its source.
+  - A lead that one of these problems has changed updates its mark or `soFar` even when the result is too old for the log or has no entry there. Without an entry, `solved` also needs `"check": { "name": …, "url": … }`, the outside check that makes it proven.
   - Leave `updated` alone; publishing sets it. Note the change in the summary.
 - No one reviews your calls, so make them yourself; never leave a decision for a human. Flag only an existing entry that looks wrong.
 - Run `npm run validate-data` and fix anything it reports.

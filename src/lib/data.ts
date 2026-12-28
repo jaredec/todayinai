@@ -131,8 +131,11 @@ export const problemsSchema = z.array(
     soFarSources: z.array(source).min(1).optional(),
     /** Nothing has checked `soFar` yet. */
     unconfirmed: z.literal(true).optional(),
-    /** Crosses it out. `date` and `url` are those of its proven entry in the log. */
-    solved: source.extend({ date: isoDate, how: z.string().min(1).max(160) }).optional(),
+    /**
+     * Crosses it out. `date` and `url` are those of its proven entry in the log. A result with no entry there needs a
+     * `check`: whoever confirmed it, outside the people who made it.
+     */
+    solved: source.extend({ date: isoDate, how: z.string().min(1).max(160), check: source.optional() }).optional(),
     picture: z
       .strictObject({
         name: z.string().regex(/^[a-z0-9-]+$/),

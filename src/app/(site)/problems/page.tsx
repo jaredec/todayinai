@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { loadDataset, type Problem } from "@/lib/data";
+import { loadLog } from "@/lib/log";
 import { formatDay, toDay } from "@/lib/metrics";
 import s from "../day.module.css";
 import o from "./problems.module.css";
@@ -11,20 +12,33 @@ export const metadata: Metadata = {
 };
 
 export default function Page() {
+  const { entries } = loadLog();
   return (
     <main className={s.page}>
       <h1 className={o.title}>Open problems</h1>
       <ul className={`${s.list} ${o.problems}`}>
         {loadDataset().problems.map((p) => (
-          <Row key={p.id} p={p} />
+          <Row
+            key={p.id}
+            p={p}
+            told={entries.some((e) => e.date === p.solved?.date && e.url === p.solved.url)}
+          />
         ))}
       </ul>
     </main>
   );
 }
 
-function Row({ p }: { p: Problem }) {
-  const sources = [...(p.whySources ?? []), ...(p.solved ? [p.solved] : (p.soFarSources ?? []))];
+function Row({ p, told }: { p: Problem; told: boolean }) {
+  const sources = [...(p.whySources ?? []), ...(p.solved ? [p.solved, ...(p.solved.check ? [p.solved.check] : [])] : (p.soFarSources ?? []))];
+  const solved = p.solved && (
+    <>
+      Solved{" "}
+      <time dateTime={p.solved.date}>
+        {formatDay(toDay(p.solved.date), { month: "long", day: "numeric", year: "numeric" })}
+      </time>
+    </>
+  );
   return (
     <li id={p.id}>
       {p.picture && (
@@ -42,13 +56,7 @@ function Row({ p }: { p: Problem }) {
         {p.solved ? (
           <>
             <b>
-              <Link href={`/#${p.solved.date}`}>
-                Solved{" "}
-                <time dateTime={p.solved.date}>
-                  {formatDay(toDay(p.solved.date), { month: "long", day: "numeric", year: "numeric" })}
-                </time>
-              </Link>
-              .
+              {told ? <Link href={`/#${p.solved.date}`}>{solved}</Link> : solved}.
             </b>{" "}
             {p.why} {p.solved.how}
           </>

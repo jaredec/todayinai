@@ -65,10 +65,13 @@ for (const p of openProblems) {
   if (p.picture && !existsSync(`public/images/problems/${p.picture.name}.jpg`))
     problems.push(`${where}: no picture at public/images/problems/${p.picture.name}.jpg`);
   if (p.solved) {
-    const { date, url } = p.solved;
+    const { date, url, check } = p.solved;
+    if (Number.isNaN(toDay(date)) || toDay(date) > today) problems.push(`${where}: "solved" isn't dated a day up to today`);
+    if (check?.url === url) problems.push(`${where}: "check" needs a source of its own, not the one that announced the result`);
     const told = [...tracks.breakthroughs, ...daily].find((e) => e.date === date && e.url === url && !e.hidden);
-    if (!told) problems.push(`${where}: solved, but the log has no entry on ${date} from ${url}; add it, or delete "solved"`);
-    else if ("status" in told && told.status !== "proven") problems.push(`${where}: solved, but its entry in the log isn't proven`);
+    if (!told && !check)
+      problems.push(`${where}: solved, but the log has no entry on ${date} from ${url}; give "solved" a "check", or delete it`);
+    if (told && "status" in told && told.status !== "proven") problems.push(`${where}: solved, but its entry in the log isn't proven`);
     continue;
   }
   if (!p.soFar) problems.push(`${where}: needs a "soFar", or "solved"`);
