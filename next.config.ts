@@ -5,6 +5,8 @@ const nextConfig: NextConfig = {
   partialPrefetching: true,
   async redirects() {
     return [
+      { source: "/1", destination: "/", permanent: false },
+      { source: "/1/day/:date", destination: "/day/:date", permanent: false },
       ...["/archive", "/days", "/leaderboard", "/models", "/breakthroughs", "/singularity", "/index"].map((source) => ({
         source,
         destination: "/",

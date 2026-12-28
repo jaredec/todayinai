@@ -3,6 +3,6 @@ import s from "./one.module.css";
 
 const face = Schibsted_Grotesk({ subsets: ["latin"], display: "swap" });
 
-export default function Layout({ children }: LayoutProps<"/1">) {
+export default function Layout({ children }: LayoutProps<"/">) {
   return <div className={`${face.className} ${s.root}`}>{children}</div>;
 }

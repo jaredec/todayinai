@@ -5,8 +5,7 @@ import s from "./one.module.css";
 
 /** Each day's one feat, from `date` (or today) back through the log. */
 export function Stream({ date }: { date?: string }) {
-  const from = date ?? TODAY;
-  const feats = FEATS.filter((f) => f.day <= from);
+  const feats = FEATS.filter((f) => f.day <= (date ?? TODAY));
   const latest = FEATS[0];
   const atLatest = feats[0] === latest;
 
@@ -17,20 +16,21 @@ export function Stream({ date }: { date?: string }) {
         const quiet = next ? quietBetween(next.day, f.day) : [];
         return (
           <Fragment key={f.day}>
-            <Day f={f} lead={i === 0} quiet={i === 0 ? quietBetween(f.day, from) : []} atLatest={atLatest} />
+            <Day f={f} lead={i === 0} note={i === 0 && date !== f.day ? emptyLine(f.day, date) : undefined} atLatest={atLatest} />
             {i === 0 && <Follow latest={atLatest ? undefined : latest} />}
             {quiet.length > 0 && <p className={s.quiet}>{quietLine(quiet)}</p>}
           </Fragment>
         );
       })}
       <footer className={s.end}>
-        <Link href="/1">Back to the latest</Link>
+        <Link href="/">Back to the latest</Link>
+        <Link href="/problems">Open problems</Link>
       </footer>
     </main>
   );
 }
 
-function Day({ f, lead, quiet, atLatest }: { f: Feat; lead: boolean; quiet: string[]; atLatest: boolean }) {
+function Day({ f, lead, note, atLatest }: { f: Feat; lead: boolean; note?: string; atLatest: boolean }) {
   const p = f.picture;
   const Heading = lead ? "h1" : "h2";
   return (
@@ -43,11 +43,11 @@ function Day({ f, lead, quiet, atLatest }: { f: Feat; lead: boolean; quiet: stri
     >
       {lead && (
         <header className={s.bar}>
-          <Link href="/1" className={s.name}>
+          <Link href="/" className={s.name}>
             Today in AI
           </Link>
           {!atLatest && (
-            <Link href="/1" className={s.latest}>
+            <Link href="/" className={s.latest}>
               Latest
             </Link>
           )}
@@ -67,9 +67,9 @@ function Day({ f, lead, quiet, atLatest }: { f: Feat; lead: boolean; quiet: stri
         </figure>
       )}
       <div className={s.words}>
-        {quiet.length > 0 && <p className={s.date}>{quietLine(quiet)} The one before:</p>}
+        {note && <p className={s.date}>{note}</p>}
         <p className={s.date}>
-          <Link href={`/1/day/${f.day}`}>{longDay(f.day)}</Link>
+          <Link href={`/day/${f.day}`}>{longDay(f.day)}</Link>
         </p>
         <Heading>{f.headline}</Heading>
         {f.story.map((para) => (
@@ -99,7 +99,7 @@ function Follow({ latest }: { latest?: Feat }) {
     <aside className={s.follow}>
       {latest ? (
         <p>
-          <b>Latest:</b> <Link href="/1">{latest.headline}</Link>
+          <b>Latest:</b> <Link href="/">{latest.headline}</Link>
         </p>
       ) : (
         <p>
@@ -118,6 +118,13 @@ function Follow({ latest }: { latest?: Feat }) {
 
 /** Quiet days after `older`, up to `newer`. */
 const quietBetween = (older: string, newer: string) => QUIET.filter((q) => q > older && q <= newer).sort();
+
+/** What an empty day's own address says above the feat before it. */
+function emptyLine(before: string, date?: string) {
+  if (!date) return undefined;
+  const quiet = quietBetween(before, date);
+  return `${quiet.includes(date) ? quietLine(quiet) : `No feat for ${monthDay(date)}.`} The one before:`;
+}
 
 function quietLine(days: string[]) {
   const last = days.at(-1)!;

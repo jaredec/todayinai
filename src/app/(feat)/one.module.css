@@ -179,8 +179,8 @@
   padding-top: 0;
 }
 
-.end p {
-  margin: 0 0 4px;
+.end a + a {
+  margin-left: 24px;
 }
 
 @media (min-width: 860px) {
