@@ -4,7 +4,7 @@
 "math|Navier–Stokes problem": {"what":"The equations for flowing water and air can break down: a smooth flow can reach infinite speed in a limited time.","picture":{"name":"navierstokes-problem","width":480,"height":391,"caption":"Air swirling off a plane's wingtip","artist":"NASA Langley Research Center (NASA-LaRC), Edited by Fir0002","license":"public domain","url":"https://commons.wikimedia.org/wiki/File:Airplane_vortex_edit.jpg"}},
 "math|Yang–Mills mass gap": {"what":"Prove that the strong nuclear force only makes particles with mass, even though its theory starts with weightless ones."},
 "math|Hodge conjecture": {"what":"A proof that the key features of a complicated shape can always be built from simpler shapes given by equations."},
-"math|Birch and Swinnerton-Dyer conjecture": {"what":"The claim that one formula reveals how many independent fraction solutions an elliptic curve has."},
+"math|Birch and Swinnerton-Dyer conjecture": {"what":"The claim that one formula tells whether certain curves have a finite or infinite number of fraction solutions."},
 "math|Langlands functoriality": {"what":"Prove Robert Langlands's prediction that patterns in number theory always match patterns in symmetry."},
 "math|abc conjecture": {"what":"When a + b = c with no shared factors, the three numbers can't all be built from small primes repeated many times, apart from rare exceptions."},
 "math|Extended Riemann hypothesis": {"what":"The Riemann hypothesis also holds for the matching functions that track primes in other number systems."},

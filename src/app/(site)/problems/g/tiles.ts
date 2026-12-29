@@ -1,0 +1,55 @@
+import type { FieldId } from "../_ideas/parts";
+
+/** Each panel's best-known problems, as [title in the data, name short enough for a tile]. Phones show the first four. */
+export const TILES: Record<FieldId, [string, string][]> = {
+  math: [
+    ["Riemann hypothesis", "Riemann hypothesis"],
+    ["P versus NP", "P versus NP"],
+    ["Navier–Stokes problem", "Navier–Stokes"],
+    ["Goldbach conjecture", "Goldbach conjecture"],
+    ["Twin prime conjecture", "Twin primes"],
+    ["Kakeya conjecture", "Kakeya conjecture"],
+    ["Collatz conjecture", "Collatz conjecture"],
+    ["abc conjecture", "abc conjecture"],
+  ],
+  physics: [
+    ["Net electricity from fusion", "Fusion electricity"],
+    ["Room-temperature superconductor", "Room-temp superconductor"],
+    ["Dark matter detection", "Dark matter"],
+    ["Yang–Mills existence in 4D", "Yang–Mills in 4D"],
+    ["Useful quantum advantage", "Quantum advantage"],
+    ["Planet Nine", "Planet Nine"],
+    ["Hubble constant to 1 percent", "Hubble constant"],
+    ["Haldane gap in the spin-1 Heisenberg chain", "Haldane gap"],
+  ],
+  chemistry: [
+    ["Solid-state lithium-metal battery", "Solid-state battery"],
+    ["Cement without CO₂ emissions", "Cement without CO₂"],
+    ["Spider silk at industrial scale", "Spider silk"],
+    ["Excess charge bound for molecules", "Excess charge bound"],
+    ["Stable perovskite solar cells", "Perovskite solar cells"],
+    ["Direct air capture under $100 a ton", "Direct air capture"],
+    ["Room-temperature ammonia synthesis", "Ammonia synthesis"],
+    ["Recycling mixed plastic into virgin-quality plastic", "Mixed plastic recycling"],
+  ],
+  biology: [
+    ["Protein folding", "Protein folding"],
+    ["Elephant calf with mammoth traits", "Mammoth-like elephant"],
+    ["Fruit fly brain connectome", "Fruit fly brain map"],
+    ["Mouse brain connectome", "Mouse brain map"],
+    ["Working virus genome designed from scratch", "Virus genome design"],
+    ["Northern white rhino calf", "White rhino calf"],
+    ["Cultivated meat at price parity", "Cultivated meat"],
+    ["Blight-resistant American chestnut", "American chestnut"],
+  ],
+  medicine: [
+    ["HIV cure", "HIV cure"],
+    ["Alzheimer's drug that halts decline", "Alzheimer's drug"],
+    ["ALS drug that halts progression", "ALS drug"],
+    ["Universal flu vaccine", "Universal flu vaccine"],
+    ["Malaria vaccine with 90% protection", "Malaria vaccine"],
+    ["Regrowing teeth", "Regrowing teeth"],
+    ["Universal antivenom", "Universal antivenom"],
+    ["Artificial womb", "Artificial womb"],
+  ],
+};
