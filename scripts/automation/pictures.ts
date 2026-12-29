@@ -31,11 +31,20 @@ const MAX_HEIGHT = 1400;
 const MIN_SIDE = 300;
 const MAX_BYTES = 40_000_000;
 
-async function get(url: string) {
-  const res = await fetch(url, {
-    headers: { "user-agent": "TodayInAI/1.0 (https://todayinai.org)" },
-    signal: AbortSignal.timeout(60_000),
-  });
+async function get(url: string): Promise<Response> {
+  const load = (from: string) =>
+    fetch(from, {
+      headers: { "user-agent": "TodayInAI/1.0 (https://todayinai.org)" },
+      signal: AbortSignal.timeout(60_000),
+    });
+  let res = await load(url);
+  const wait = Number(res.headers.get("retry-after"));
+  if (res.status === 429 && wait > 0 && wait <= 90) {
+    await new Promise((r) => setTimeout(r, (wait + 1) * 1000));
+    res = await load(url);
+  }
+  // Springer Nature often refuses its full-size figures but not the next size down.
+  if (!res.ok && url.startsWith("https://media.springernature.com/full/")) res = await load(url.replace("/full/", "/lw1200/"));
   if (!res.ok) throw new Error(`HTTP ${res.status} from ${url}`);
   return res;
 }
@@ -52,7 +61,7 @@ const plain = (html = "") =>
 export function commonsPage(url?: string) {
   if (!url) return;
   const { hostname, pathname } = new URL(url);
-  if (hostname === "commons.wikimedia.org") return pathname.match(/^\/wiki\/(File:.+)$/)?.[1];
+  if (/^commons\.(m\.)?wikimedia\.org$/.test(hostname)) return pathname.match(/^\/wiki\/(File:.+)$/)?.[1];
   const name = hostname === "upload.wikimedia.org" && pathname.match(/^\/wikipedia\/commons\/(?:thumb\/)?\w\/\w\w\/([^/]+)/)?.[1];
   return name ? `File:${name}` : undefined;
 }
@@ -113,13 +122,21 @@ async function fromINaturalist(id: string, file?: string): Promise<Cleared> {
   };
 }
 
+/** "CC-BY 4.0 International" and "public domain", as `IMAGE_LICENSES` writes them. */
+function standardLicense(s: string) {
+  if (/^(public domain|pd)\b/i.test(s)) return "Public domain";
+  if (/^cc[- ]?(0|zero)\b/i.test(s)) return "CC0";
+  const [, kind, version] = s.match(/^(?:cc|creative commons)[- ](by(?:[- ](?:nc|nd|sa))*)[- ](\d\.\d)\b/i) ?? [];
+  return kind ? `CC ${kind.toUpperCase().replace(/ /g, "-")} ${version}` : s;
+}
+
 const AGENCIES: Record<string, RegExp> = {
-  nasa: /^NASA\b/,
-  noaa: /^NOAA\b/,
-  nih: /^(NIH|NIAID|National Institutes? of)\b/,
-  cdc: /^CDC\b/,
-  usgs: /^USGS\b/,
-  loc: /^Library of Congress\b/,
+  nasa: /^(NASA|National Aeronautics)\b/i,
+  noaa: /^(NOAA|National Oceanic)\b/i,
+  nih: /^(NIH|NIAID|National Institutes? of)\b/i,
+  cdc: /^(CDC|Centers for Disease Control)\b/i,
+  usgs: /^(USGS|U\.?S\.? Geological Survey)\b/i,
+  loc: /^(The )?Library of Congress\b/i,
 };
 
 /** The license links a paper was published with, for journals that don't let scripts read their pages. */
@@ -140,7 +157,8 @@ async function paperLicenses(source: string) {
 
 /** Any other page has to say the license itself. One that also mentions a stricter license is unclear, so it fails. */
 async function fromPage(s: Suggestion): Promise<Cleared> {
-  const { source, file, license, credit } = s;
+  const { source, file, credit } = s;
+  const license = s.license && standardLicense(s.license);
   if (!source || !file || !license) throw new Error("it needs a source, a file and a license");
   if (!(IMAGE_LICENSES as readonly string[]).includes(license)) throw new Error(`its license is ${license}`);
   const agency = AGENCIES[new URL(source).hostname.match(/(?:^|\.)(\w+)\.gov$/)?.[1] ?? ""];
@@ -165,7 +183,7 @@ async function fromPage(s: Suggestion): Promise<Cleared> {
 
 export async function clear(s: Suggestion): Promise<Cleared> {
   const page = commonsPage(s.source) ?? commonsPage(s.file);
-  const observation = s.source?.match(/^https:\/\/(?:www\.)?inaturalist\.org\/observations\/(\d+)/)?.[1];
+  const observation = s.source?.match(/^https:\/\/(?:www\.)?inaturalist\.[a-z.]+\/observations\/(\d+)/)?.[1];
   const cleared = page ? await fromCommons(page) : observation ? await fromINaturalist(observation, s.file) : await fromPage(s);
   if (!(IMAGE_LICENSES as readonly string[]).includes(cleared.license)) throw new Error(`its license is ${cleared.license}`);
   if (cleared.license.startsWith("CC BY") && !cleared.credit && !(cleared.credit = s.credit)) throw new Error(`${cleared.license} needs a credit`);

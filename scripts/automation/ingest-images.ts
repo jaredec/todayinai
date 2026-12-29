@@ -14,7 +14,7 @@ type Issue = { number: number; title: string; body: string | null; labels: { nam
 
 const FILES = ["data/daily.json", "data/breakthroughs.json"] as const;
 /** The most `imageCaption` allows. The bot used to describe the whole picture in `caption`, so without `shows` it counts as that. */
-const CAPTION_MAX = 28;
+const CAPTION_MAX = 60;
 
 function unwrap(value: string) {
   const s = value.trim().replace(/^(["'`])(.*)\1$/, "$2");
@@ -47,7 +47,7 @@ export function parseImagesIssue(body: string): Suggestion[] {
       source: b.source,
       file,
       shows: b.shows ?? b.caption,
-      caption: b.shows && b.caption && b.caption.length <= CAPTION_MAX ? b.caption : undefined,
+      caption: b.shows ? b.caption : undefined,
       credit: b.credit,
       license: b.license,
       focus: focus ? ([Number(focus[1]), Number(focus[2])] as [number, number]) : undefined,
@@ -90,6 +90,7 @@ async function add(s: Suggestion) {
       if (row.date !== s.date || normalize(row.title) !== normalize(s.title)) continue;
       if (row.hidden) return "that entry is hidden";
       if (row.image && row.imageLicense) return "it already has a picture";
+      if (s.caption && s.caption.length > CAPTION_MAX) throw new Error(`its caption is over ${CAPTION_MAX} characters`);
       const old = row.image;
       const saved = await savePicture(s, freePath(row.date, row.title));
       const { added, ...rest } = Object.fromEntries(Object.entries(row).filter(([k]) => !k.startsWith("image")));

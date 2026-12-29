@@ -37,7 +37,7 @@ export const eventsSchema = z.array(
     /** What it shows, for the credits page and people who can't see it. */
     imageAlt: z.string().min(1).optional(),
     /** A few words under it, only when a reader wouldn't know what it shows. */
-    imageCaption: z.string().min(1).max(28).optional(),
+    imageCaption: z.string().min(1).max(60).optional(),
     imageCredit: z.string().min(1).optional(),
     /** The picture is shown only with a license and the page that states it. */
     imageLicense: z.enum(IMAGE_LICENSES).optional(),
@@ -76,7 +76,7 @@ export const dailySchema = z.array(
     /** What it shows, for the credits page and people who can't see it. */
     imageAlt: z.string().min(1).optional(),
     /** A few words under it, only when a reader wouldn't know what it shows. */
-    imageCaption: z.string().min(1).max(28).optional(),
+    imageCaption: z.string().min(1).max(60).optional(),
     imageCredit: z.string().min(1).optional(),
     /** The picture is shown only with a license and the page that states it. */
     imageLicense: z.enum(IMAGE_LICENSES).optional(),
