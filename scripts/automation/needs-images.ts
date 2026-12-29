@@ -39,8 +39,9 @@ function etToday(): string {
 
 function findNewImageless(baseRef: string, headRef: string): Entry[] {
   const added: Entry[] = [];
+  // Both files together, since an entry that moves to breakthroughs isn't new.
+  const before = new Set(FILES.flatMap((file) => readEntriesAt(baseRef, file)).map(keyOf));
   for (const file of FILES) {
-    const before = new Set(readEntriesAt(baseRef, file).map(keyOf));
     const after = readEntriesAt(headRef, file);
     for (const e of after) {
       if (before.has(keyOf(e))) continue;
