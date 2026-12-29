@@ -125,7 +125,6 @@ jobs:
           PUBLISH_MODE: ${{ vars.PUBLISH_MODE || 'pr' }}
         run: |
           if git diff --quiet -- data posts && [ -z "$(git ls-files --others --exclude-standard public/logos public/images/entries)" ]; then echo "No changes."; exit 0; fi
-          npx tsx scripts/automation/images.ts
           npx tsx scripts/automation/stamp.ts
           npm run validate-data
           npm run build
@@ -215,9 +214,7 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           ISSUE_NUMBER: ${{ github.event.issue.number }}
-        run: |
-          npx tsx scripts/automation/ingest-images.ts
-          npx tsx scripts/automation/images.ts
+        run: npx tsx scripts/automation/ingest-images.ts
       - name: Publish image update
         run: |
           if git diff --quiet -- data && [ -z "$(git ls-files --others --exclude-standard public/images/entries)" ]; then echo "No image changes."; exit 0; fi

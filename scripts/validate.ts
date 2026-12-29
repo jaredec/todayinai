@@ -52,7 +52,7 @@ for (const e of [...tracks.breakthroughs, ...daily]) {
   if (!e.image) continue;
   const where = `${e.date} ${e.title}`;
   const saved = existsSync(`public${e.image}`);
-  if (!saved && !e.imageFrom) problems.push(`${where}: no image at public${e.image}`);
+  if (!saved) problems.push(`${where}: no image at public${e.image}`);
   if (!e.imageAlt) problems.push(`${where}: "imageAlt" should say what the picture shows`);
   if (e.imageCaption?.endsWith(".")) problems.push(`${where}: "imageCaption" is a few words with no period`);
   if (!e.imageLicense) continue;

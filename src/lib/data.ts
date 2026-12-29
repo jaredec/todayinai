@@ -46,8 +46,6 @@ export const eventsSchema = z.array(
     imageFocus: focus.optional(),
     /** Its outline matters, as a circle's does, so phones show all of it instead of a wide crop. */
     imageWhole: z.literal(true).optional(),
-    /** Source URL for `scripts/automation/images.ts` to download and optimize into `public/images/entries/`. */
-    imageFrom: z.url().optional(),
     /** Not shown: the technical name and exact statement, so a later run can find the entry. */
     explain: z.string().min(1).optional(),
     /** Kept in the file but not on the site; remove this to bring it back. */
@@ -87,8 +85,6 @@ export const dailySchema = z.array(
     imageFocus: focus.optional(),
     /** Its outline matters, as a circle's does, so phones show all of it instead of a wide crop. */
     imageWhole: z.literal(true).optional(),
-    /** Source URL for `scripts/automation/images.ts` to download and optimize into `public/images/entries/`. */
-    imageFrom: z.url().optional(),
     /** Not shown: the technical name and exact statement, so a later run can find the entry. */
     explain: z.string().min(1).optional(),
     /** Kept in the file but not on the site; remove this to bring it back. */
@@ -122,8 +118,8 @@ export const discussionsSchema = z.array(
           /** Its place among the day's AI topics most discussed on X, 1 first. */
           rank: z.int().positive().optional(),
           /**
-           * The story's image, saved in `public/news`, picked as `.github/curate.md` says; `from` is where it came
-           * from, for `scripts/automation/images.ts` to fetch, and `tile` sets a mark on a plain tile.
+           * The story's image, saved in `public/news`, with `from` where it came from, and `tile` a
+           * mark on a plain tile.
            */
           image: z
             .object({
