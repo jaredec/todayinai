@@ -14,7 +14,7 @@ type Issue = { number: number; title: string; body: string | null; labels: { nam
 
 const FILES = ["data/daily.json", "data/breakthroughs.json"] as const;
 /** The most `imageCaption` allows. The bot used to describe the whole picture in `caption`, so without `shows` it counts as that. */
-const CAPTION_MAX = 60;
+const CAPTION_MAX = 28;
 
 function unwrap(value: string) {
   const s = value.trim().replace(/^(["'`])(.*)\1$/, "$2");

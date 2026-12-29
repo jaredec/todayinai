@@ -76,7 +76,7 @@ function formatBody(entries: Entry[], today: string): string {
     "  title: Exact entry title from above",
     "  source: https://commons.wikimedia.org/wiki/File:Example.jpg",
     "  shows: What the picture shows, in one plain phrase",
-    "  caption: A few words, only if a reader wouldn't know what it shows",
+    "  caption: At most 28 characters, only if a reader wouldn't know what it shows",
     "  focus: 50, 20",
     "```",
     "",

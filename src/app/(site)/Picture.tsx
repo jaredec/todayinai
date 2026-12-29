@@ -1,7 +1,7 @@
 import type { Shown } from "@/lib/pictures";
 import s from "./story.module.css";
 
-/** Every picture has the same shape, square beside the words and wide above them on phones, cropped around `focus`. */
+/** Every picture is a square beside the words, a little taller when they run longer, and wide above them on phones, cropped around `focus`. */
 export function Picture({ src, alt, caption, focus, whole, eager }: Shown & { eager?: boolean }) {
   return (
     <figure className={s.picture} data-whole={whole}>
