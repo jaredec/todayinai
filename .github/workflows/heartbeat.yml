@@ -2,8 +2,7 @@ name: Heartbeat
 run-name: Heartbeat (stays running ~6 hours, starting a check every hour)
 
 # GitHub drops most hourly cron runs, so this job keeps time itself: it starts Today in AI at :17 every hour,
-# a sweep at 18:17 and 03:17 UTC, and hands off to a fresh copy of itself before the 6-hour job limit. Sweeps don't
-# collect new leads, so the second one follows the 02:17 check that queues the evening's web list.
+# a sweep at 18:17 and 02:17 UTC, and hands off to a fresh copy of itself before the 6-hour job limit.
 # The schedule only restarts the chain if a handoff ever fails; concurrency keeps it to one at a time.
 on:
   schedule:
@@ -36,7 +35,7 @@ jobs:
             [ "$next" -ge "$deadline" ] && break
             sleep $(( next - now ))
             case "$(date -u +%H)" in
-              18|03) mode=sweep ;;
+              18|02) mode=sweep ;;
               *) mode=find ;;
             esac
             gh workflow run today.yml -f mode=$mode && echo "$(date -u +%H:%M) started $mode"
