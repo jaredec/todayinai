@@ -6,7 +6,7 @@ Every turn costs the whole conversation again, so use as few turns as you can an
 
 ## What you're given
 
-- Today's date (US Eastern) is in the prompt.
+- Today's date (US Eastern) is in the prompt. Grep `data/meta.json` for `launched` in your first turn: from that day on, every new entry is dated today.
 - `.finder/candidates.json` lists leads: a URL, a short title, a note, where it was found and sometimes a `detail`. Most come from the owner's Grok Bots: "X via Grok Bot" is one lead from X, and "Web search via Grok Bot" is a list from the web, each item its own lead. Some come from a cheap screener that keeps anything borderline. Notes can be wrong. A lead marked `urgent` may be historic: give it your full attention.
 - `.finder/log/` holds the summaries of the last week's runs.
 - The searching is done for you: the leads are all you check. Search only to find a lead's primary source or whether it has been checked.
@@ -17,13 +17,14 @@ Every turn costs the whole conversation again, so use as few turns as you can an
 2. Check what was shown, by whom (names as the source gives them), with which model, the previous best if that makes it legible, and the day it was first shown, in US time.
 3. Decide its status, as `AGENTS.md` defines it: `proven` when the source shows a check beyond the authors' word (a computer-checked proof, peer review, an independent check or confirmation, or a certificate anyone can check), otherwise `claimed`.
 4. Make sure it isn't already in `data/daily.json` or `data/breakthroughs.json` under another title. If it is there as `claimed` and the lead shows it has since been checked, change that entry's `status` to `proven` and note the check in the summary; that is the one edit allowed to an existing entry. If the lead shows a listed claim was withdrawn or shown wrong, remove that entry and say so in the summary.
-5. Reject it if it was first shown more than two days before today, however good it is. One exception: a lab, medical or field result counts as new, and is dated, on the day a peer-reviewed journal publishes it, even if a preprint came earlier.
+5. Reject it if it was first shown more than two days before today, however good it is. One exception: a lab, medical or field result counts as new on the day a peer-reviewed journal publishes it, even if a preprint came earlier.
 6. Hold it to the bar in `AGENTS.md`, whoever filed it and however well it is proved. Try to say the feat in one plain sentence, with no specialist terms, that a friend outside the field would repeat. If you can't, reject it. For math and computer science, expect to reject nearly all: Lean-checked specialist theorems, named conjectures only specialists know, small cases, better bounds and "solved N conjectures" batches don't belong. What does get in still needs a credible author, and a clean formal check or named experts behind it. For a Lean repository, check that it proves the real statement: no `sorry`, no custom or hidden axioms, no weakened definitions. Check that the source says what the AI did and that some person understands the result. Popularity on X is not evidence.
 7. Decide: a daily entry, a breakthrough, or a reject. Note why you rejected it.
 
 ## Writing entries
 
 - Add entries to `data/daily.json`, one per line, by date and within a day earliest announced first (a new entry goes at the end of its day), with keys in this order: `date`, `title`, `org`, `model`, `pilot`, `why`, `field`, `url`, `status`, `explain`. `model` and `pilot` are optional. Don't write `added` (publishing stamps it), `headline` or any image key.
+- `date` is the day the result was first shown until the site launches. If `launched` in `data/meta.json` is today or earlier, `date` is today instead, never an earlier day, for breakthroughs too, and the `why` gives the day it happened when that matters. The two-day limit still counts from when it was first shown. An entry already in the log keeps its `date` whatever you change, even when it becomes a breakthrough.
 - Write each field as `AGENTS.md` says. Readers see only the `title` and `why`, so spend the most care there. An example:
   - `title`: A nuclear test in an Apollo 8 photo (not "A photo from Apollo 8", which hides what is interesting)
   - `why`: For 58 years nobody publicly noticed the flash in a NASA picture of China from December 1968. Claude found it when Nitarshan Rajkumar asked for space photos of nuclear tests. It is likely a Chinese hydrogen bomb, caught three days after the same crew took Earthrise. It may be the only public photo of a nuclear fireball from space.

@@ -177,6 +177,8 @@ export const metaSchema = z.object({
   asOf: isoDate,
   updated: z.iso.datetime({ offset: true }),
   untracked: z.array(z.tuple([isoDate, isoDate])),
+  /** Launch day. From then on `scripts/validate.ts` lets new entries go only under the day they're added. */
+  launched: isoDate.optional(),
 });
 
 export type Dataset = {
