@@ -1,6 +1,6 @@
 /**
  * Each morning, posts the previous US Eastern day to X: its top five entries, ranked in posts/queue.json with
- * breakthroughs first, as a screenshot of those bullets from the day's live page, with the date as the text.
+ * breakthroughs first, as a screenshot of those stories from the live page, without their pictures, with the date as the text.
  * Records the day on the `finder` branch so it posts once. `--day YYYY-MM-DD` picks a day and skips the clock;
  * `--dry`, or missing X secrets, saves the image as post.png instead of posting.
  */
@@ -58,28 +58,30 @@ function topEntries(day: string) {
   return all.sort((a, b) => Number(!!b.breakthrough) - Number(!!a.breakthrough) || rank(a) - rank(b)).slice(0, TOP);
 }
 
-/** Waits up to five minutes for a fresh deploy to show every entry, then screenshots just those bullets. */
+/** Waits up to five minutes for a fresh deploy to show every entry, then screenshots just those stories. */
 async function render(page: Page, day: string, titles: string[]) {
+  const rows = `[id="${day}"] li[data-title]`;
   for (let tries = 0; ; tries++) {
-    await page.goto(`${SITE}day/${day}`, { waitUntil: "networkidle" });
-    const shown = await page.$$eval("#today li[data-title]", (lis) => lis.map((li) => li.getAttribute("data-title")));
+    await page.goto(SITE, { waitUntil: "networkidle" });
+    const shown = await page.$$eval(rows, (lis) => lis.map((li) => li.getAttribute("data-title")));
     const missing = titles.filter((t) => !shown.includes(t));
     if (!missing.length) break;
     if (tries >= 10) return null;
     console.log(`Waiting for the site to show ${missing.join(", ")}`);
     await page.waitForTimeout(30_000);
   }
-  await page.evaluate((titles) => {
-    const lis = [...document.querySelectorAll<HTMLElement>("#today li[data-title]")];
+  await page.evaluate(({ rows, titles }) => {
+    const lis = [...document.querySelectorAll<HTMLElement>(rows)];
     const card = document.createElement("div");
     card.id = "card";
-    card.className = document.querySelector("#today")!.className;
     card.style.cssText = "width:640px;padding:36px 48px 32px;background:#fcfcfa";
     const ul = document.createElement("ul");
     ul.style.cssText = "margin:0;padding:0;list-style:none";
     for (const t of titles) {
       const found = lis.find((l) => l.dataset.title === t)!;
       const li = found.cloneNode(true) as HTMLElement;
+      li.querySelector("figure")?.remove();
+      li.style.display = "block";
       ul.appendChild(li);
     }
     const foot = document.createElement("p");
@@ -87,7 +89,7 @@ async function render(page: Page, day: string, titles: string[]) {
     foot.style.cssText = "margin:20px 0 0;padding-top:12px;border-top:1px solid #e6e5de;color:#8a8982;font-size:13px";
     card.append(ul, foot);
     document.body.replaceChildren(card);
-  }, titles);
+  }, { rows, titles });
   return page.locator("#card").screenshot();
 }
 

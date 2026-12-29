@@ -1,8 +1,8 @@
 export type Track = "breakthroughs" | "releases";
 export const TRACKS: Track[] = ["breakthroughs", "releases"];
 
-export type AiEvent = { date: string; title: string; headline?: string; org: string; model?: string; pilot?: string; why: string; field?: string; icon?: string; url?: string; image?: string; imageCaption?: string; imageLicense?: string; imageSize?: [number, number]; imageFrom?: string; explain?: string; added?: string; hidden?: boolean };
-export type Meta = { asOf: string; updated: string; untracked: [string, string][] };
+export type AiEvent = { date: string; title: string; headline?: string; org: string; model?: string; pilot?: string; why: string; field?: string; icon?: string; url?: string; image?: string; imageAlt?: string; imageCaption?: string; imageCredit?: string; imageLicense?: string; imageSource?: string; imageFocus?: [number, number]; imageWhole?: boolean; explain?: string; added?: string; hidden?: boolean };
+export type Meta = { asOf: string; updated: string; untracked: [string, string][]; launched?: string };
 export type DayEvent = AiEvent & { day: number };
 
 type TrackInfo = {

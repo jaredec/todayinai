@@ -1,0 +1,39 @@
+.title {
+  margin: 28px 0 0;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: -0.005em;
+  color: #161614;
+}
+
+.note {
+  margin: 4px 0 0;
+  font-size: 12.5px;
+  color: #7a7973;
+}
+
+.credits {
+  margin: 18px 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: #5c5b56;
+}
+
+.credits li + li {
+  margin-top: 6px;
+}
+
+.credits a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: #d2d0c7;
+  text-underline-offset: 2.5px;
+  text-decoration-thickness: 1px;
+}
+
+.credits a:hover {
+  color: #161614;
+  text-decoration-color: #161614;
+}

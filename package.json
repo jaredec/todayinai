@@ -10,6 +10,7 @@
     "typecheck": "next typegen && tsc --noEmit",
     "validate-data": "tsx scripts/validate.ts",
     "stamp": "tsx scripts/automation/stamp.ts",
+    "pictures": "tsx scripts/automation/ingest-images.ts",
     "models": "tsx scripts/models.ts",
     "markets": "tsx scripts/markets.ts"
   },

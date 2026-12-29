@@ -15,6 +15,7 @@ type Entry = {
   explain?: string;
   url?: string;
   image?: string;
+  hidden?: boolean;
 };
 
 const FILES = ["data/daily.json", "data/breakthroughs.json"] as const;
@@ -43,7 +44,7 @@ function findNewImageless(baseRef: string, headRef: string): Entry[] {
     const after = readEntriesAt(headRef, file);
     for (const e of after) {
       if (before.has(keyOf(e))) continue;
-      if (e.image) continue;
+      if (e.image || e.hidden) continue;
       added.push(e);
     }
   }
@@ -52,7 +53,7 @@ function findNewImageless(baseRef: string, headRef: string): Entry[] {
 
 function formatBody(entries: Entry[], today: string): string {
   const lines: string[] = [
-    "Newly published entries without an `image` yet:",
+    "New entries without a picture:",
     "",
   ];
   for (const e of entries) {
@@ -64,14 +65,22 @@ function formatBody(entries: Entry[], today: string): string {
   lines.push(
     "",
     "---",
-    `Reply by opening an issue titled \`Images: ${today}\` with only the entries that have a genuinely helpful, clean, non-technical visual (skip entries where none exists):`,
+    `Reply with an issue titled \`Images: ${today}\`, listing only the entries that have a picture worth showing. Most won't, and that's fine.`,
     "",
-    "```markdown",
+    "- It shows the story's own subject: the person, place, animal, object or thing found. No charts, graphs, diagrams, logos, stock photos or AI-made pictures.",
+    "- It works as a small square. At least 600 pixels wide.",
+    "- It's in the public domain or CC0, CC BY or CC BY-SA. Anything with NC or ND is out, and so is a picture whose page doesn't state a license. The site checks and drops the rest.",
+    "",
+    "```",
     "- date: YYYY-MM-DD",
     "  title: Exact entry title from above",
-    "  url: https://direct-image-url.jpg",
-    "  caption: Short plain-language caption crediting the source.",
+    "  source: https://commons.wikimedia.org/wiki/File:Example.jpg",
+    "  shows: What the picture shows, in one plain phrase",
+    "  caption: A few words, only if a reader wouldn't know what it shows",
+    "  focus: 50, 20",
     "```",
+    "",
+    "`source` is the page that states the license. A Wikimedia Commons or iNaturalist page needs nothing more. For any other page add `file` (the picture's own link), `license` (like `CC BY 4.0` or `Public domain`) and `credit` (who made it). `focus` is where the subject sits, in percent from the left and top; leave it out if that's the middle.",
   );
   return `${lines.join("\n")}\n`;
 }

@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import s from "./day.module.css";
 
 const TABS = [
-  { href: "/", label: "Today", match: (p: string) => !p.startsWith("/problems") },
+  { href: "/", label: "Today", match: (p: string) => p === "/" },
   { href: "/problems", label: "Open problems", match: (p: string) => p.startsWith("/problems") },
 ] as const;
 

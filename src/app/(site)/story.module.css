@@ -1,0 +1,96 @@
+.list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* The words keep one width whether or not there's a picture, so every story lines up with the next. */
+.story {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 160px;
+  column-gap: 32px;
+  align-items: start;
+}
+
+.story + .story {
+  margin-top: 30px;
+}
+
+.words {
+  grid-area: 1 / 1;
+}
+
+.words p {
+  margin: 0;
+  font-size: 14.25px;
+  line-height: 1.54;
+  color: #383834;
+}
+
+.words b {
+  font-weight: 600;
+  color: #161614;
+}
+
+.words .by {
+  margin-top: 5px;
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: #7a7973;
+}
+
+.by a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: #d2d0c7;
+  text-underline-offset: 2.5px;
+  text-decoration-thickness: 1px;
+}
+
+.by a:hover {
+  color: #161614;
+  text-decoration-color: #161614;
+}
+
+.picture {
+  grid-area: 1 / 2;
+  margin: 4px 0 0;
+}
+
+.picture img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
+}
+
+.picture figcaption {
+  margin-top: 6px;
+  font-size: 12px;
+  line-height: 1.4;
+  color: #7a7973;
+}
+
+@media (max-width: 560px) {
+  .story {
+    display: block;
+  }
+
+  .story + .story {
+    margin-top: 32px;
+  }
+
+  .picture {
+    margin: 0 0 10px;
+  }
+
+  .picture img {
+    aspect-ratio: 16 / 9;
+  }
+
+  .picture[data-whole] img {
+    object-fit: contain;
+    object-position: 0 0;
+  }
+}

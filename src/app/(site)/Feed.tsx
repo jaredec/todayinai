@@ -3,6 +3,7 @@ import { formatDay, toDay } from "@/lib/metrics";
 import { EntryRow } from "./EntryRow";
 import { Picker } from "./Picker";
 import s from "./day.module.css";
+import story from "./story.module.css";
 
 /** The whole log as one list, newest day first, with each picture small beside its words. */
 export function Feed({ days, entries }: { days: string[]; entries: Entry[] }) {
@@ -23,7 +24,7 @@ export function Feed({ days, entries }: { days: string[]; entries: Entry[] }) {
             </h2>
             {date === days[0] && <Picker days={days} />}
           </div>
-          <ul className={s.list}>
+          <ul className={story.list}>
             {dayEntries(entries, date).map((e) => (
               <EntryRow key={e.title} e={e} eager={date === days[0]} />
             ))}
