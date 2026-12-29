@@ -6,10 +6,10 @@ import s from "./day.module.css";
 
 const WEEKDAYS = ["S", "M", "T", "W", "T", "F", "S"];
 
-/** A month at a time, opening on the shown day's; only days with entries can be picked. */
-export function Calendar({ dates, date, setDate }: { dates: string[]; date: string; setDate: (d: string) => void }) {
+/** A month at a time, opening on the newest; each day with entries links to its place on the page. */
+export function Calendar({ dates, onPick }: { dates: string[]; onPick: () => void }) {
   const months = [...new Set(dates.map((d) => d.slice(0, 7)))].sort();
-  const [month, setMonth] = useState(date.slice(0, 7));
+  const [month, setMonth] = useState(months[months.length - 1]);
   const i = months.indexOf(month);
   const first = toDay(`${month}-01`);
   const [y, m] = month.split("-").map(Number);
@@ -43,9 +43,9 @@ export function Calendar({ dates, date, setDate }: { dates: string[]; date: stri
         {Array.from({ length }, (_, j) => {
           const d = isoDay(first + j);
           return have.has(d) ? (
-            <button key={d} type="button" aria-pressed={d === date} onClick={() => setDate(d)}>
+            <a key={d} href={`#${d}`} onClick={onPick}>
               {j + 1}
-            </button>
+            </a>
           ) : (
             <span key={d}>{j + 1}</span>
           );

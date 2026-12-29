@@ -7,16 +7,20 @@ import discussions from "../../data/discussions.json";
 import problems from "../../data/problems.json";
 import models from "../../data/models.json";
 import rankings from "../../data/rankings.json";
-import { DAILY_FIELDS, FIELDS, SCIENCES } from "./logos";
+import { DAILY_FIELDS, FIELDS } from "./logos";
 import { makeSeries, type AiEvent, type Meta, type Series, type Track } from "./metrics";
 
 const isoDate = z.string().regex(/^\d{4}-\d{2}-\d{2}$/);
 
+/** Licenses that let the site show a picture with its credit. */
+const IMAGE_LICENSES = ["Public domain", "CC0", "CC BY 2.0", "CC BY 3.0", "CC BY 4.0", "CC BY-SA 2.0", "CC BY-SA 3.0", "CC BY-SA 4.0"] as const;
+
 export const eventsSchema = z.array(
   z.object({
     date: isoDate,
+    /** The bold subject. */
     title: z.string().min(1),
-    /** What happened, in a few plain words, for the Today page. */
+    /** Not shown. */
     headline: z.string().min(1).optional(),
     org: z.string().min(1),
     model: z.string().min(1).optional(),
@@ -26,11 +30,18 @@ export const eventsSchema = z.array(
     icon: z.string().regex(/^[a-z0-9-]+$/).optional(),
     url: z.url().optional(),
     image: z.string().regex(/^\/images\//).optional(),
+    /** What it shows, then who made it, ending in a period. */
     imageCaption: z.string().min(1).optional(),
+    /** The picture is shown only with one of these. */
+    imageLicense: z.enum(IMAGE_LICENSES).optional(),
+    /** Its width and height, so the page doesn't jump as it loads. */
+    imageSize: z.tuple([z.int().positive(), z.int().positive()]).optional(),
     /** Source URL for `scripts/automation/images.ts` to download and optimize into `public/images/entries/`. */
     imageFrom: z.url().optional(),
-    /** Optional plain-English intuition + stakes shown when the reader clicks "Explain". */
+    /** Not shown: the technical name and exact statement, so a later run can find the entry. */
     explain: z.string().min(1).optional(),
+    /** Kept in the file but not on the site; remove this to bring it back. */
+    hidden: z.boolean().optional(),
     added: z.iso.datetime({ offset: true }).optional(),
   }),
 );
@@ -40,6 +51,7 @@ export const dailySchema = z.array(
   z.object({
     date: isoDate,
     title: z.string().min(1),
+    /** Not shown. */
     headline: z.string().min(1).optional(),
     org: z.string().min(1),
     model: z.string().min(1).optional(),
@@ -52,13 +64,19 @@ export const dailySchema = z.array(
      * independent confirming it, or a certificate anyone can check. Otherwise `claimed`.
      */
     status: z.enum(["proven", "claimed"]),
-    /** Optional local primary-source visual (clean, non-technical, with clear context). */
     image: z.string().regex(/^\/images\//).optional(),
+    /** What it shows, then who made it, ending in a period. */
     imageCaption: z.string().min(1).optional(),
+    /** The picture is shown only with one of these. */
+    imageLicense: z.enum(IMAGE_LICENSES).optional(),
+    /** Its width and height, so the page doesn't jump as it loads. */
+    imageSize: z.tuple([z.int().positive(), z.int().positive()]).optional(),
     /** Source URL for `scripts/automation/images.ts` to download and optimize into `public/images/entries/`. */
     imageFrom: z.url().optional(),
-    /** Optional plain-English intuition + stakes shown when the reader clicks "Explain". */
+    /** Not shown: the technical name and exact statement, so a later run can find the entry. */
     explain: z.string().min(1).optional(),
+    /** Kept in the file but not on the site; remove this to bring it back. */
+    hidden: z.boolean().optional(),
     /** When it went on the page, set by `npm run stamp`; each day shows its newest first. */
     added: z.iso.datetime({ offset: true }).optional(),
   }),
@@ -107,13 +125,39 @@ export const discussionsSchema = z.array(
 export type Discussion = z.infer<typeof discussionsSchema>[number];
 export const loadDiscussions = () => discussionsSchema.parse(discussions);
 
-/** Our ranking of reachable open problems in each science, most important first, marked when one is solved. */
+const source = z.strictObject({ name: z.string().min(1), url: z.url() });
+
+/** The Open problems page: what AI hasn't done yet, in page order. One field a line, so a curation run can edit just the line it needs. */
 export const problemsSchema = z.array(
-  z.object({
-    field: z.enum(SCIENCES),
-    title: z.string().min(1),
-    status: z.enum(["Solved", "Disproved", "Claimed"]).optional(),
-    by: z.array(z.object({ name: z.string().min(1), with: z.string().min(1).optional(), url: z.url() })).min(1).optional(),
+  z.strictObject({
+    /** Its anchor on the page. */
+    id: z.string().regex(/^[a-z0-9-]+$/),
+    /** The day anything here last changed, set by `npm run stamp`. Not shown. */
+    updated: isoDate,
+    /** Written as something to do, so that crossing it out reads as done. */
+    task: z.string().min(1),
+    /** Why it matters. Stays true whether or not AI solves it, so a mark can be undone. */
+    why: z.string().min(1),
+    whySources: z.array(source).min(1).optional(),
+    /** How far AI has got: "Nowhere." when it hasn't. Kept but not shown once the problem is solved. */
+    soFar: z.string().min(1).max(240).optional(),
+    soFarSources: z.array(source).min(1).optional(),
+    /** Nothing has checked `soFar` yet. */
+    unconfirmed: z.literal(true).optional(),
+    /**
+     * Crosses it out. `date` and `url` are those of its proven entry in the log. A result with no entry there needs a
+     * `check`: whoever confirmed it, outside the people who made it.
+     */
+    solved: source.extend({ date: isoDate, how: z.string().min(1).max(160), check: source.optional() }).optional(),
+    picture: z
+      .strictObject({
+        name: z.string().regex(/^[a-z0-9-]+$/),
+        width: z.int().positive(),
+        height: z.int().positive(),
+        alt: z.string().min(1),
+        caption: z.string().min(1),
+      })
+      .optional(),
   }),
 );
 export type Problem = z.infer<typeof problemsSchema>[number];

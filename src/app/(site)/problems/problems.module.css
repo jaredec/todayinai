@@ -1,0 +1,51 @@
+.title {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.problems {
+  margin-top: 22px;
+}
+
+.problems li {
+  scroll-margin-top: 20px;
+}
+
+.problems li + li {
+  margin-top: 30px;
+}
+
+.problems p a {
+  text-decoration-color: #a5a39a;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2.5px;
+}
+
+.problems p a:hover {
+  text-decoration-color: currentColor;
+}
+
+.problems s {
+  color: #5c5b56;
+  text-decoration-color: #161614;
+  text-decoration-thickness: 1.5px;
+}
+
+.picture {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 480px;
+  margin-bottom: 10px;
+  object-fit: cover;
+}
+
+@media (max-width: 560px) {
+  .problems {
+    margin-top: 16px;
+  }
+}
