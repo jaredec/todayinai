@@ -1,86 +1,64 @@
-"use client";
-
-import { useState } from "react";
-import { Star } from "@/components/Star";
 import { MathText } from "@/components/MathText";
 import { creditsFor, fieldColor, type Entry } from "@/lib/log";
+import { pictureFor } from "@/lib/pictures";
 import s from "./day.module.css";
 
-export function EntryRow({ e }: { e: Entry }) {
-  const [open, setOpen] = useState(false);
+/** Its picture if it has one, a bold subject followed by its story, then a small line crediting who did it, linked to the source. */
+export function EntryRow({ e, eager }: { e: Entry; eager: boolean }) {
   const credits = creditsFor(e);
-  const hasDetails = Boolean(e.explain || e.image);
+  const picture = pictureFor(e);
 
   return (
-    <div className={s.entryBody}>
-      <p>
-        {e.breakthrough && <Star />}
-        <b>
-          <MathText text={e.title} />.
-        </b>{" "}
-        <MathText text={e.why} />
-      </p>
-      <div className={s.meta}>
-        {e.field && (
-          <span className={s.field} style={{ color: fieldColor(e.field) }}>
-            {e.field[0].toUpperCase() + e.field.slice(1)}
-          </span>
-        )}
-        {credits.map((c, j) => (
-          <span key={j}>
-            {(e.field || j > 0) && (
+    <li className={s.story} data-title={e.title} data-status={e.status}>
+      {picture && (
+        <img
+          src={picture.src}
+          width={picture.width}
+          height={picture.height}
+          alt={picture.caption}
+          loading={eager ? "eager" : "lazy"}
+        />
+      )}
+      <div>
+        <p>
+          <b>
+            <MathText text={e.title} />.
+          </b>{" "}
+          <MathText text={e.why} />
+        </p>
+        <div className={s.meta}>
+          {e.field && (
+            <span className={s.field} style={{ color: fieldColor(e.field) }}>
+              {e.field[0].toUpperCase() + e.field.slice(1)}
+            </span>
+          )}
+          {credits.map((c, j) => (
+            <span key={j}>
+              {(e.field || j > 0) && (
+                <span className={s.sep} aria-hidden="true">
+                  ·
+                </span>
+              )}
+              {c.link && e.url ? (
+                <a href={e.url} target="_blank" rel="noopener noreferrer">
+                  {c.text}
+                </a>
+              ) : (
+                c.text
+              )}
+            </span>
+          ))}
+          {e.status === "claimed" && (
+            <span>
               <span className={s.sep} aria-hidden="true">
                 ·
               </span>
-            )}
-            {c.link && e.url ? (
-              <a href={e.url} target="_blank" rel="noopener noreferrer">
-                {c.text}
-              </a>
-            ) : (
-              c.text
-            )}
-          </span>
-        ))}
-        {e.status === "claimed" && (
-          <span>
-            <span className={s.sep} aria-hidden="true">
-              ·
+              <span className={s.claimed}>Unconfirmed</span>
             </span>
-            <span className={s.claimed}>Claimed</span>
-          </span>
-        )}
-        {hasDetails && (
-          <span>
-            <span className={s.sep} aria-hidden="true">
-              ·
-            </span>
-            <button
-              type="button"
-              className={s.explainBtn}
-              aria-expanded={open}
-              onClick={() => setOpen((v) => !v)}
-            >
-              {open ? "Hide" : "Explain"}
-            </button>
-          </span>
-        )}
-      </div>
-      {hasDetails && open && (
-        <div className={s.explainBox}>
-          {e.explain && (
-            <div className={s.explainText}>
-              <MathText text={e.explain} />
-            </div>
           )}
-          {e.image && (
-            <figure className={s.entryFigure}>
-              <img src={e.image} alt={e.imageCaption ?? e.title} loading="lazy" />
-              {e.imageCaption && <figcaption>{e.imageCaption}</figcaption>}
-            </figure>
-          )}
+          {picture && <div>Picture: {picture.caption}</div>}
         </div>
-      )}
-    </div>
+      </div>
+    </li>
   );
 }

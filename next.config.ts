@@ -10,6 +10,8 @@ const nextConfig: NextConfig = {
         destination: "/",
         permanent: false,
       })),
+      { source: "/day/:date(\\d{4}-\\d{2}-\\d{2})", destination: "/#:date", permanent: false },
+      { source: "/day/:path*", destination: "/", permanent: false },
       {
         source: "/:path*",
         has: [{ type: "host", value: "(www\\.)?whataididtoday\\.com" }],

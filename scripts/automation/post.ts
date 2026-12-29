@@ -9,7 +9,7 @@ import { readFileSync, writeFileSync } from "node:fs";
 import { chromium, type Page } from "playwright-core";
 import { etDay, readPosted, writePosted } from "./state";
 
-type Entry = { date: string; title: string; org: string; why: string; breakthrough?: boolean };
+type Entry = { date: string; title: string; org: string; why: string; breakthrough?: boolean; hidden?: boolean };
 
 const { X_API_KEY, X_API_SECRET, X_ACCESS_TOKEN, X_ACCESS_SECRET } = process.env;
 const SITE = process.env.SITE ?? "https://todayinai.org/";
@@ -52,7 +52,7 @@ function topEntries(day: string) {
   const all: Entry[] = [
     ...readJson<Entry[]>("data/breakthroughs.json").map((e) => ({ ...e, breakthrough: true })),
     ...readJson<Entry[]>("data/daily.json"),
-  ].filter((e) => e.date === day);
+  ].filter((e) => e.date === day && !e.hidden);
   const ranking = readJson<Record<string, string[]>>("posts/queue.json")[day] ?? [];
   const rank = (e: Entry) => (ranking.includes(e.title) ? ranking.indexOf(e.title) : ranking.length + all.indexOf(e));
   return all.sort((a, b) => Number(!!b.breakthrough) - Number(!!a.breakthrough) || rank(a) - rank(b)).slice(0, TOP);
