@@ -15,10 +15,6 @@
   color: #161614;
 }
 
-.ideas a:last-child {
-  margin-left: auto;
-}
-
 .ideas a[aria-current] {
   color: #161614;
   font-weight: 600;

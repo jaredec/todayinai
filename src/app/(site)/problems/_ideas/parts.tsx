@@ -29,15 +29,14 @@ export const count = (items: Item[], tone: Tone) => items.filter((i) => i.tone =
 
 export const Heading = () => <h1 className={s.hidden}>Open problems</h1>;
 
-export function Ideas({ current }: { current: "a" | "b" | "c" | "d" }) {
+export function Ideas({ current }: { current: "a" | "b" | "c" | "d" | "e" }) {
   return (
     <nav className={s.ideas} aria-label="Ideas">
-      {(["d", "a", "b", "c"] as const).map((id) => (
+      {(["d", "e"] as const).map((id) => (
         <Link key={id} href={`/problems/${id}`} aria-current={id === current ? "page" : undefined}>
           Idea {id.toUpperCase()}
         </Link>
       ))}
-      <Link href="/problems">The page now</Link>
     </nav>
   );
 }
