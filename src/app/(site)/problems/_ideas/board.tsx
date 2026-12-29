@@ -20,7 +20,7 @@ export function Intro({ items }: { items: Item[] }) {
       <p>
         AI has solved {count(items, "solved")} of these {items.length} hard problems in math, science and medicine.
       </p>
-      <p>Pick any one to see what it is. Solved ones say who did it.</p>
+      <p>Pick one to see what it is. Solved ones say who did it.</p>
     </div>
   );
 }
