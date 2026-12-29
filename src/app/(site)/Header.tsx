@@ -6,7 +6,7 @@ import s from "./day.module.css";
 
 const TABS = [
   { href: "/", label: "Today", match: (p: string) => !p.startsWith("/problems") },
-  { href: "/problems", label: "Open problems", match: (p: string) => p === "/problems" },
+  { href: "/problems", label: "Open problems", match: (p: string) => p.startsWith("/problems") },
 ] as const;
 
 export function Header() {

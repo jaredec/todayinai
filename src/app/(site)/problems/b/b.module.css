@@ -1,0 +1,150 @@
+.head {
+  margin-top: 16px;
+}
+
+.any {
+  margin-left: auto;
+  font-size: 12.5px;
+  color: #383834;
+  text-decoration: underline;
+  text-decoration-color: #c2c0b8;
+  text-underline-offset: 3px;
+}
+
+.any:hover {
+  color: #161614;
+  text-decoration-color: currentColor;
+}
+
+.card {
+  position: absolute;
+  z-index: 30;
+  width: 304px;
+  background: #fff;
+  border: 1px solid #d9d7ce;
+  box-shadow: 0 12px 28px rgb(22 22 20 / 14%), 0 1px 3px rgb(22 22 20 / 6%);
+  text-align: left;
+}
+
+.card::before {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  height: 10px;
+}
+
+.card[data-place="below"] {
+  top: calc(100% + 6px);
+}
+
+.card[data-place="below"]::before {
+  bottom: 100%;
+}
+
+.card[data-place="above"] {
+  bottom: calc(100% + 6px);
+}
+
+.card[data-place="above"]::before {
+  top: 100%;
+}
+
+.card[data-align="left"] {
+  left: 0;
+}
+
+.card[data-align="right"] {
+  right: 0;
+}
+
+.card[data-align="center"] {
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.card img {
+  display: block;
+  width: 100%;
+  height: 184px;
+  object-fit: cover;
+  object-position: 50% 35%;
+}
+
+.text {
+  padding: 11px 13px 13px;
+  font-size: 14px;
+  line-height: 1.48;
+  color: #383834;
+}
+
+.text b {
+  font-weight: 600;
+  color: #161614;
+}
+
+.text p {
+  margin: 0;
+}
+
+.text p + p {
+  margin-top: 6px;
+}
+
+.steps {
+  display: none;
+}
+
+@media (max-width: 560px) {
+  .page[data-pinned] {
+    padding-bottom: 300px;
+  }
+
+  .grid button {
+    scroll-margin-bottom: 390px;
+  }
+
+  .card,
+  .card[data-place],
+  .card[data-align] {
+    position: fixed;
+    inset: auto 0 0;
+    width: auto;
+    transform: none;
+    border-width: 1px 0 0;
+    box-shadow: 0 -10px 28px rgb(22 22 20 / 16%);
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+
+  .card::before {
+    display: none;
+  }
+
+  .card img {
+    height: 196px;
+  }
+
+  .text {
+    padding: 12px 18px 4px;
+    min-height: 112px;
+  }
+
+  .steps {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 4px 18px 10px;
+    font-size: 13px;
+    color: #8a8982;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .steps button {
+    padding: 8px 0;
+    color: #161614;
+    font-weight: 500;
+  }
+
+  .steps button:disabled {
+    color: #c2c0b8;
+  }
+}
