@@ -18,7 +18,7 @@ Today in AI is a log of the feats of AI that a curious person would repeat to a 
 
 - `/` (`Feed.tsx`) is the whole log on one page: every day that has something to show, newest first, with every story in full. Days and entries have no pages of their own, so don't add any or link to them. The calendar jumps down the page to a day (`/#YYYY-MM-DD`), and old `/day/` addresses redirect there.
 - An entry (`EntryRow.tsx`) is its picture if it has one, small beside the words, then its `title` in bold, its `why` running straight on, and a small credit line: the field in its color, the model, the people linked to the source, and "Unconfirmed" when nothing has checked it (`status` is `claimed`). The source is its only link. Keep `data-title` and `data-status` on its `li`, so scripts can find an entry.
-- `/problems` (`src/app/(site)/problems/page.tsx`) is what AI hasn't done yet, in the same look as the log: a picture if there is one, then one paragraph with the `task` in bold, `why` it matters and `soFar`, how far AI has got. `solved` crosses it out and links to its day in the log when the story is there. A `proven` log entry solves one, or a result outside the log with its own source and an outside `check`; `soFar` moves with either, marked "Unconfirmed" while its entry is `claimed`, and both are undone when the entry is withdrawn. `.github/curate.md` says how.
+- `/problems` (`src/app/(site)/problems/Problems.tsx`) ranks 600 open problems, 200 in math and 100 each in physics, chemistry, biology and medicine, as a grid of numbered tiles. A mark is a `status` and who did it (`by`): `Solved` or `Disproved` once a result that settles the whole problem is proven, by a `proven` log entry or an outside `check`, and `Claimed` until then. It's cleared when the result is withdrawn. `.github/curate.md` says how.
 - `"hidden": true` on an entry keeps it in the file and off the site; delete it to bring the entry back. `explain` isn't shown.
 - A picture shows only when its entry has `image` (a JPEG in `public/images/entries/`), `imageCaption` (what it shows, then who made it), `imageLicense` and `imageSize` (`[width, height]`). Set `imageLicense` only after reading at the source that the picture is in the public domain or openly licensed (CC0, CC BY or CC BY-SA). A lab's or author's own picture usually isn't. A story without one runs as its paragraph.
 
@@ -26,7 +26,7 @@ Older routes redirect to `/` (`next.config.ts`); `data/discussions.json` and `da
 
 ## Curating
 
-The log lives in `data/daily.json`, with breakthroughs in `data/breakthroughs.json`. `data/meta.json` sets the last curated day (`asOf`), when the data last changed (`updated`, an ISO time with its offset, shown in the footer in ET) and the ranges not backfilled yet. After any change in `data/`, run `npm run stamp`, which sets `updated` to now and gives each new entry an `added` time and each changed problem its `updated` day (never write either by hand), then `npm run validate-data`.
+The log lives in `data/daily.json`, with breakthroughs in `data/breakthroughs.json`. `data/meta.json` sets the last curated day (`asOf`), when the data last changed (`updated`, an ISO time with its offset, shown in the footer in ET) and the ranges not backfilled yet. After any change in `data/`, run `npm run stamp`, which sets `updated` to now and gives each new entry an `added` time (never write one by hand), then `npm run validate-data`.
 
 What belongs:
 
