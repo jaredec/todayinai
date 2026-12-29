@@ -7,5 +7,14 @@
     "urgent": false,
     "source": "Web search via Grok Bot",
     "foundAt": "2026-12-29T03:17:51.614Z"
+  },
+  {
+    "url": "https://doi.org/10.5281/zenodo.25717587",
+    "title": "Possible Earth-size planet with a 9.4-hour year found in public TESS data (Noam Neeman, Claude Opus 5.6)",
+    "note": "Striking fact: Over the holidays, a hobbyist using Claude found a possible Earth-size planet whose whole year lasts 9.4 hours, hiding in five years of public NASA telescope data. Before: TESS full-frame images of the red dwarf TIC 219899079, about 307 light-years (94 pc) away, had been public since ",
+    "detail": "Striking fact: Over the holidays, a hobbyist using Claude found a possible Earth-size planet whose whole year lasts 9.4 hours, hiding in five years of public NASA telescope data.\nBefore: TESS full-frame images of the red dwarf TIC 219899079, about 307 light-years (94 pc) away, had been public since 2019. An automated search (eumemic/exoplanets on GitHub) had listed the signal on 8 October 2026, unvetted and at twice the true period; nobody had proposed it as a planet.\nNoam Neeman (@Whatevers322) had Claude run the search, analysis, code and write-up under his direction. Stacking 2,142 transits from 39 TESS sectors (2019–2024) revealed a 0.055% (554 ± 60 ppm) dip every 0.3900556 days (9.36 hours), lasting about 28 minutes, signal-to-noise 10.8. If it is a planet around this star, it is 1.05 ± 0.07 Earth radii. In 7,162 searches of scrambled data, none gave a signal this strong; a second pipeline built from the same images shows the same depth. TRICERATOPS puts the false-positive chance at 0.18, mostly a planet around a hidden companion star (which would make it about 1.4 Earth radii). The same method also re-found another Earth-size candidate (TIC 271693722) that Federico Velardo had published a week earlier. Data and code are open; next step is high-resolution imaging to rule out a companion.\n- Original: https://doi.org/10.5281/zenodo.25717587\n- Who: Noam Neeman (@Whatevers322) (independent; location not stated)\n- AI used: Claude Opus 5.6 (Anthropic)\n- First public: December 28, 2026 (Zenodo record published Dec 28) https://doi.org/10.5281/zenodo.25717587\n- Found on X: December 28, 2026 https://x.com/Whatevers322/status/2137600389537276283\n- Checked by: nobody yet (not peer reviewed; author says no one else has checked it; it is a candidate, not a validated planet)",
+    "urgent": false,
+    "source": "X via Grok Bot",
+    "foundAt": "2026-12-29T16:18:14.271Z"
   }
 ]
