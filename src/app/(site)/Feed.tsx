@@ -3,14 +3,13 @@ import { formatDay, toDay } from "@/lib/metrics";
 import { EntryRow } from "./EntryRow";
 import { Picker } from "./Picker";
 import s from "./day.module.css";
-import p from "./pictures.module.css";
 
-/** The whole log as one list, newest day first, with each picture above its words or small beside them. */
-export function Feed({ days, entries, layout }: { days: string[]; entries: Entry[]; layout: "above" | "beside" }) {
+/** The whole log as one list, newest day first, with each picture small beside its words. */
+export function Feed({ days, entries }: { days: string[]; entries: Entry[] }) {
   const thisYear = days[0].slice(0, 4);
 
   return (
-    <main className={`${s.page} ${p[layout]}`}>
+    <main className={s.page}>
       {days.map((date) => (
         <section key={date} id={date} className={s.feedDay}>
           <div className={s.dayBar}>

@@ -1,7 +1,7 @@
 .header,
 .page,
 .footer {
-  width: min(var(--column, 640px), calc(100% - 48px));
+  width: min(640px, calc(100% - 48px));
   margin: 0 auto;
 }
 
@@ -202,6 +202,31 @@
   margin-top: 15px;
 }
 
+.list .story + .story {
+  margin-top: 26px;
+}
+
+.story {
+  display: flex;
+  flex-direction: row-reverse;
+  align-items: flex-start;
+  gap: 24px;
+}
+
+.story > div {
+  flex: 1;
+}
+
+.story img {
+  display: block;
+  width: 208px;
+  height: auto;
+  max-height: 264px;
+  margin-top: 4px;
+  object-fit: cover;
+  object-position: 50% 20%;
+}
+
 .list p {
   margin: 0;
   font-size: 14.25px;
@@ -305,5 +330,15 @@
 
   .feedDay:first-child {
     margin-top: 16px;
+  }
+
+  .story {
+    display: flow-root;
+  }
+
+  .story img {
+    float: right;
+    width: 132px;
+    margin: 4px 0 8px 14px;
   }
 }

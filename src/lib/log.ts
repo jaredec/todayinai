@@ -5,7 +5,6 @@ import { FIELD_COLORS } from "./logos";
 export type Entry = {
   date: string;
   title: string;
-  headline?: string;
   org: string;
   model?: string;
   pilot?: string;

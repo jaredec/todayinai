@@ -1,4 +1,3 @@
-import type { CSSProperties } from "react";
 import { MathText } from "@/components/MathText";
 import { creditsFor, fieldColor, type Entry } from "@/lib/log";
 import { pictureFor } from "@/lib/pictures";
@@ -10,7 +9,7 @@ export function EntryRow({ e, eager }: { e: Entry; eager: boolean }) {
   const picture = pictureFor(e);
 
   return (
-    <li data-title={e.title} data-status={e.status}>
+    <li className={s.story} data-title={e.title} data-status={e.status}>
       {picture && (
         <img
           src={picture.src}
@@ -18,8 +17,6 @@ export function EntryRow({ e, eager }: { e: Entry; eager: boolean }) {
           height={picture.height}
           alt={picture.caption}
           loading={eager ? "eager" : "lazy"}
-          data-tall={picture.height >= picture.width}
-          style={{ "--ratio": picture.width / picture.height } as CSSProperties}
         />
       )}
       <div>

@@ -20,7 +20,7 @@ export const eventsSchema = z.array(
     date: isoDate,
     /** The bold subject. */
     title: z.string().min(1),
-    /** One plain line, shown only on the picture grid at /3; the title stands in when it's missing. */
+    /** Not shown. */
     headline: z.string().min(1).optional(),
     org: z.string().min(1),
     model: z.string().min(1).optional(),
@@ -51,6 +51,7 @@ export const dailySchema = z.array(
   z.object({
     date: isoDate,
     title: z.string().min(1),
+    /** Not shown. */
     headline: z.string().min(1).optional(),
     org: z.string().min(1),
     model: z.string().min(1).optional(),
