@@ -11,6 +11,8 @@ export function Picture({ src, alt, caption, focus, whole, eager }: Shown & { ea
         height={320}
         alt={alt}
         loading={eager ? "eager" : "lazy"}
+        // Safari on iPhone otherwise paints the box empty for a frame or two on a fresh start.
+        decoding={eager ? "sync" : undefined}
         style={focus && { objectPosition: `${focus[0]}% ${focus[1]}%` }}
       />
       {caption && <figcaption>{caption}</figcaption>}

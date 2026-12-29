@@ -4,13 +4,9 @@ const nextConfig: NextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
   async headers() {
-    return [
-      {
-        // A returning reader sees the pictures at once, and a replaced one is picked up on the visit after.
-        source: "/images/entries/:path*",
-        headers: [{ key: "Cache-Control", value: "public, max-age=3600, stale-while-revalidate=604800" }],
-      },
-    ];
+    // A returning reader sees the pictures at once, and a replaced one is picked up on the visit after.
+    const headers = [{ key: "Cache-Control", value: "public, max-age=3600, stale-while-revalidate=604800" }];
+    return ["/logo.png", "/images/entries/:path*"].map((source) => ({ source, headers }));
   },
   async redirects() {
     return [

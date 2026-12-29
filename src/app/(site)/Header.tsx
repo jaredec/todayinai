@@ -15,7 +15,7 @@ export function Header() {
     <header className={s.header}>
       <div className={s.top}>
         <Link href="/" prefetch={true} className={s.name}>
-          <img src="/logo.png" alt="" width={24} height={24} className={s.brandMark} />
+          <img src="/logo.png" alt="" width={24} height={24} decoding="sync" className={s.brandMark} />
           <span>Today in AI</span>
         </Link>
         <nav className={s.tabs} aria-label="Primary">
