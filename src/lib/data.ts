@@ -12,11 +12,15 @@ import { makeSeries, type AiEvent, type Meta, type Series, type Track } from "./
 
 const isoDate = z.string().regex(/^\d{4}-\d{2}-\d{2}$/);
 
+/** Licenses that let the site show a picture with its credit. */
+const IMAGE_LICENSES = ["Public domain", "CC0", "CC BY 2.0", "CC BY 3.0", "CC BY 4.0", "CC BY-SA 2.0", "CC BY-SA 3.0", "CC BY-SA 4.0"] as const;
+
 export const eventsSchema = z.array(
   z.object({
     date: isoDate,
+    /** The bold subject. */
     title: z.string().min(1),
-    /** What happened, in a few plain words, for the Today page. */
+    /** Not shown. */
     headline: z.string().min(1).optional(),
     org: z.string().min(1),
     model: z.string().min(1).optional(),
@@ -26,11 +30,18 @@ export const eventsSchema = z.array(
     icon: z.string().regex(/^[a-z0-9-]+$/).optional(),
     url: z.url().optional(),
     image: z.string().regex(/^\/images\//).optional(),
+    /** What it shows, then who made it, ending in a period. */
     imageCaption: z.string().min(1).optional(),
+    /** The picture is shown only with one of these. */
+    imageLicense: z.enum(IMAGE_LICENSES).optional(),
+    /** Its width and height, so the page doesn't jump as it loads. */
+    imageSize: z.tuple([z.int().positive(), z.int().positive()]).optional(),
     /** Source URL for `scripts/automation/images.ts` to download and optimize into `public/images/entries/`. */
     imageFrom: z.url().optional(),
-    /** Optional plain-English intuition + stakes shown when the reader clicks "Explain". */
+    /** Not shown: the technical name and exact statement, so a later run can find the entry. */
     explain: z.string().min(1).optional(),
+    /** Kept in the file but not on the site; remove this to bring it back. */
+    hidden: z.boolean().optional(),
     added: z.iso.datetime({ offset: true }).optional(),
   }),
 );
@@ -40,6 +51,7 @@ export const dailySchema = z.array(
   z.object({
     date: isoDate,
     title: z.string().min(1),
+    /** Not shown. */
     headline: z.string().min(1).optional(),
     org: z.string().min(1),
     model: z.string().min(1).optional(),
@@ -52,13 +64,19 @@ export const dailySchema = z.array(
      * independent confirming it, or a certificate anyone can check. Otherwise `claimed`.
      */
     status: z.enum(["proven", "claimed"]),
-    /** Optional local primary-source visual (clean, non-technical, with clear context). */
     image: z.string().regex(/^\/images\//).optional(),
+    /** What it shows, then who made it, ending in a period. */
     imageCaption: z.string().min(1).optional(),
+    /** The picture is shown only with one of these. */
+    imageLicense: z.enum(IMAGE_LICENSES).optional(),
+    /** Its width and height, so the page doesn't jump as it loads. */
+    imageSize: z.tuple([z.int().positive(), z.int().positive()]).optional(),
     /** Source URL for `scripts/automation/images.ts` to download and optimize into `public/images/entries/`. */
     imageFrom: z.url().optional(),
-    /** Optional plain-English intuition + stakes shown when the reader clicks "Explain". */
+    /** Not shown: the technical name and exact statement, so a later run can find the entry. */
     explain: z.string().min(1).optional(),
+    /** Kept in the file but not on the site; remove this to bring it back. */
+    hidden: z.boolean().optional(),
     /** When it went on the page, set by `npm run stamp`; each day shows its newest first. */
     added: z.iso.datetime({ offset: true }).optional(),
   }),
@@ -109,11 +127,13 @@ export const loadDiscussions = () => discussionsSchema.parse(discussions);
 
 /** Our ranking of reachable open problems in each science, most important first, marked when one is solved. */
 export const problemsSchema = z.array(
-  z.object({
+  z.strictObject({
     field: z.enum(SCIENCES),
     title: z.string().min(1),
     status: z.enum(["Solved", "Disproved", "Claimed"]).optional(),
-    by: z.array(z.object({ name: z.string().min(1), with: z.string().min(1).optional(), url: z.url() })).min(1).optional(),
+    by: z.array(z.strictObject({ name: z.string().min(1), with: z.string().min(1).optional(), url: z.url() })).min(1).optional(),
+    /** Not shown: who confirmed a result that has no proven entry in the log, outside the people who made it. */
+    check: z.strictObject({ name: z.string().min(1), url: z.url() }).optional(),
   }),
 );
 export type Problem = z.infer<typeof problemsSchema>[number];
@@ -157,6 +177,8 @@ export const metaSchema = z.object({
   asOf: isoDate,
   updated: z.iso.datetime({ offset: true }),
   untracked: z.array(z.tuple([isoDate, isoDate])),
+  /** Launch day. From then on `scripts/validate.ts` lets new entries go only under the day they're added. */
+  launched: isoDate.optional(),
 });
 
 export type Dataset = {

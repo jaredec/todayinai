@@ -1,10 +1,9 @@
 name: Today in AI
 
-# Started hourly by heartbeat.yml: the finder screens new leads; when enough is waiting, Claude checks them and
-# publishes; each morning the previous day goes out to X as one post. Twice a day a sweep has Claude check whatever
-# leads are waiting, past the daily limits. An "Urgent lead:" issue from the owner (filed by his Grok Bot) starts a run
-# at once; an "Images:" issue ingests entry visuals directly without invoking Claude. When new imageless entries land
-# on main, a "Needs images:" issue wakes the Image bot.
+# Started hourly by heartbeat.yml: the finder queues new leads; twice a day a sweep has Claude check whatever is
+# waiting and publish; each morning the previous day goes out to X as one post. An "Urgent lead:" issue from the owner
+# (filed by his Grok Bot) starts a run at once; an "Images:" issue ingests entry visuals directly without invoking
+# Claude. When new imageless entries land on main, a "Needs images:" issue wakes the Image bot.
 on:
   issues:
     types: [opened, edited]
@@ -57,7 +56,7 @@ jobs:
           DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           MAX_RUNS_PER_DAY: ${{ vars.MAX_RUNS_PER_DAY || 5 }}
-          MIN_GAP_HOURS: ${{ vars.MIN_GAP_HOURS || 3 }}
+          MIN_GAP_HOURS: 24
       - name: Save finder state
         working-directory: .finder-state
         run: |
@@ -95,18 +94,26 @@ jobs:
           node -e '
             const c = JSON.parse(require("fs").readFileSync(".finder/candidates.json", "utf8"));
             console.log(`pending=${c.length}`);
-            console.log(`hard=${c.some((l) => l.urgent)}`);
           ' >> "$GITHUB_OUTPUT"
+      # Opus 5.6 needs Claude Code 2.1.354 or later, and the action's v1 release still installs 2.1.345. Drop this step
+      # and path_to_claude_code_executable once v1 installs a new enough version.
+      - name: Install Claude Code
+        if: steps.prep.outputs.pending != '0'
+        run: npm install --no-audit --no-fund --prefix "$RUNNER_TEMP/claude-code" @anthropic-ai/claude-code@2.1.358
       - if: steps.prep.outputs.pending != '0'
         uses: anthropics/claude-code-action@v1
+        env:
+          # Runs last a minute or two, so the default 1-hour cache costs more to write and is never reused.
+          CLAUDE_CODE_PROMPT_CACHE_TTL: 5m
         with:
+          path_to_claude_code_executable: ${{ runner.temp }}/claude-code/node_modules/.bin/claude
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           github_token: ${{ secrets.GITHUB_TOKEN }}
           allowed_bots: github-actions
           prompt: |
             Follow .github/curate.md. Today is ${{ steps.prep.outputs.day }} (US Eastern).
           claude_args: |
-            --model ${{ steps.prep.outputs.hard == 'true' && (vars.CURATE_MODEL || 'claude-opus-5-5') || (vars.LEAD_MODEL || 'claude-sonnet-5-5') }}
+            --model claude-opus-5-6
             --max-turns 150
             --allowedTools "Read,Edit,Write,Glob,Grep,WebSearch,WebFetch,Bash(npm run validate-data)"
             --disallowedTools "Task,CronCreate,CronDelete,CronList,DesignSync,EnterWorktree,ExitWorktree,ListAgents,Monitor,NotebookEdit,PushNotification,RemoteTrigger,ReportFindings,ScheduleWakeup,SendMessage,Skill,TaskStop,ToolSearch,Workflow"

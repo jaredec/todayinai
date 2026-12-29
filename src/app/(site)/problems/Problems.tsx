@@ -3,7 +3,8 @@
 import { Fragment, useEffect, useMemo, useRef, useState } from "react";
 import { MathText } from "@/components/MathText";
 import type { Problem } from "@/lib/data";
-import s from "../day.module.css";
+import site from "../day.module.css";
+import s from "./problems.module.css";
 
 const FIELDS = [
   { id: "math", label: "Math" },
@@ -135,7 +136,7 @@ export function Problems({ problems }: { problems: Problem[] }) {
   };
 
   return (
-    <main className={s.page}>
+    <main className={site.page}>
       <div className={`${s.head} ${s.probHead}`}>
         <h1>Open problems</h1>
         <span className={s.count}>
