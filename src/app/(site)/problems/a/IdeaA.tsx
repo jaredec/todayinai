@@ -2,50 +2,11 @@
 
 import { useState, type CSSProperties } from "react";
 import site from "../../day.module.css";
+import { famous } from "../_ideas/famous";
 import type { Item } from "../_ideas/items";
 import { count, FIELDS, Heading, Ideas, Photo, PhotoCredit, src, Status, TONES, type FieldId } from "../_ideas/parts";
 import old from "../problems.module.css";
 import s from "./a.module.css";
-
-/** The best-known problems that have a picture, in the order the first tab shows them. */
-const FAMOUS = [
-  "math|Riemann hypothesis",
-  "medicine|Alzheimer's drug that halts decline",
-  "biology|Protein folding",
-  "physics|Room-temperature superconductor",
-  "math|P versus NP",
-  "biology|Elephant calf with mammoth traits",
-  "math|Navier–Stokes problem",
-  "physics|Net electricity from fusion",
-  "medicine|HIV cure",
-  "math|Goldbach conjecture",
-  "biology|Fruit fly brain connectome",
-  "physics|Dark matter detection",
-  "medicine|ALS drug that halts progression",
-  "math|Collatz conjecture",
-  "medicine|Universal antivenom",
-  "math|Kakeya conjecture",
-  "biology|Northern white rhino calf",
-  "physics|Planet Nine",
-  "biology|Working virus genome designed from scratch",
-  "math|Moving sofa problem",
-  "medicine|Regrowing teeth",
-  "chemistry|Cement without CO₂ emissions",
-  "math|Sunflower conjecture",
-  "medicine|Malaria vaccine with 90% protection",
-  "biology|Mouse brain connectome",
-  "physics|Useful quantum advantage",
-  "math|Matrix multiplication exponent",
-  "biology|Cultivated meat at price parity",
-  "chemistry|Solid-state lithium-metal battery",
-  "medicine|Universal flu vaccine",
-  "math|Smooth 4D Poincaré conjecture",
-  "biology|Blight-resistant American chestnut",
-  "math|Lonely runner conjecture",
-  "medicine|Artificial womb",
-  "chemistry|Spider silk at industrial scale",
-  "math|Ramsey number R(5,5)",
-];
 
 /** Puts the open detail right after its tile's row, for the column count at each width. */
 const after = (index: number, wide: number, narrow: number) =>
@@ -76,7 +37,7 @@ export function IdeaA({ items }: { items: Item[] }) {
 
   const shown = tab === "famous" ? items : items.filter((i) => i.field === tab);
   const wall =
-    tab === "famous" ? FAMOUS.flatMap((id) => items.find((i) => i.id === id) ?? []) : shown.filter((i) => i.picture);
+    tab === "famous" ? famous(items) : shown.filter((i) => i.picture);
   const rest = tab === "famous" ? [] : shown.filter((i) => !i.picture);
   const openAt = (list: Item[]) => list.findIndex((i) => i.id === open);
 

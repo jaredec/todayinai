@@ -1,0 +1,43 @@
+import type { Item } from "./items";
+
+/** The best-known problems that have a picture, in the order the Famous tabs show them. */
+const FAMOUS = [
+  "math|Riemann hypothesis",
+  "medicine|Alzheimer's drug that halts decline",
+  "biology|Protein folding",
+  "physics|Room-temperature superconductor",
+  "math|P versus NP",
+  "biology|Elephant calf with mammoth traits",
+  "math|Navier–Stokes problem",
+  "physics|Net electricity from fusion",
+  "medicine|HIV cure",
+  "math|Goldbach conjecture",
+  "biology|Fruit fly brain connectome",
+  "physics|Dark matter detection",
+  "medicine|ALS drug that halts progression",
+  "math|Collatz conjecture",
+  "medicine|Universal antivenom",
+  "math|Kakeya conjecture",
+  "biology|Northern white rhino calf",
+  "physics|Planet Nine",
+  "biology|Working virus genome designed from scratch",
+  "math|Moving sofa problem",
+  "medicine|Regrowing teeth",
+  "chemistry|Cement without CO₂ emissions",
+  "math|Sunflower conjecture",
+  "medicine|Malaria vaccine with 90% protection",
+  "biology|Mouse brain connectome",
+  "physics|Useful quantum advantage",
+  "math|Matrix multiplication exponent",
+  "biology|Cultivated meat at price parity",
+  "chemistry|Solid-state lithium-metal battery",
+  "medicine|Universal flu vaccine",
+  "math|Smooth 4D Poincaré conjecture",
+  "biology|Blight-resistant American chestnut",
+  "math|Lonely runner conjecture",
+  "medicine|Artificial womb",
+  "chemistry|Spider silk at industrial scale",
+  "math|Ramsey number R(5,5)",
+];
+
+export const famous = (items: Item[]) => FAMOUS.flatMap((id) => items.find((i) => i.id === id) ?? []);
