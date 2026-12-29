@@ -328,17 +328,53 @@
     gap: 14px;
   }
 
+  /* Room for a thumb, without moving anything. */
+  .tabs a {
+    padding: 13px 0;
+    margin: -13px 0;
+  }
+
+  .picker > button::after {
+    content: "";
+    position: absolute;
+    inset: -8px;
+  }
+
+  .calendar {
+    box-sizing: border-box;
+    width: min(320px, calc(100vw - 36px));
+    font-size: 15px;
+  }
+
+  .month button {
+    width: 40px;
+    height: 40px;
+    font-size: 22px;
+  }
+
+  .grid span,
+  .grid a {
+    height: 40px;
+    line-height: 40px;
+  }
+
   .feedDay:first-child {
     margin-top: 16px;
   }
 
+  .list .story + .story {
+    margin-top: 32px;
+  }
+
   .story {
-    display: flow-root;
+    display: block;
   }
 
   .story img {
-    float: right;
-    width: 132px;
-    margin: 4px 0 8px 14px;
+    width: 100%;
+    max-height: none;
+    aspect-ratio: 3 / 2;
+    object-position: 50% 10%;
+    margin: 0 0 10px;
   }
 }
