@@ -34,7 +34,7 @@ async function render(input: Buffer, tile?: boolean) {
     .jpeg({ quality: 85 });
 }
 
-type EntryWithImage = { image?: string; imageCaption?: string; imageFrom?: string };
+type EntryWithImage = { image?: string; imageAlt?: string; imageFrom?: string };
 
 async function fetchEntryImages(file: string) {
   const rows: EntryWithImage[] = JSON.parse(readFileSync(file, "utf8"));
@@ -62,7 +62,7 @@ async function fetchEntryImages(file: string) {
     } catch (e) {
       console.error(`Dropped ${row.image}, from ${row.imageFrom}: ${e}`);
       delete row.image;
-      delete row.imageCaption;
+      delete row.imageAlt;
       delete row.imageFrom;
       dirty = true;
     }

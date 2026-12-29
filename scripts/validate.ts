@@ -31,8 +31,6 @@ for (const track of TRACKS) {
     if (e.icon && !existsSync(`public/logos/bt-${e.icon}.svg`)) problems.push(`${where}: no public/logos/bt-${e.icon}.svg`);
     if (e.icon && icons.has(e.icon)) problems.push(`${where}: icon "${e.icon}" is already used`);
     if (e.icon) icons.add(e.icon);
-    if (e.image && !existsSync(`public${e.image}`) && !e.imageFrom) problems.push(`${where}: no image at public${e.image}`);
-    if (e.image && !e.imageCaption) problems.push(`${where}: image needs an imageCaption for context`);
     if (!logosFor(e).length) problems.push(`${where}: no logo for "${e.org}"; add one to src/lib/logos.ts`);
     const key = `${e.date}|${e.title}`;
     if (seen.has(key)) problems.push(`${where}: duplicate`);
@@ -40,19 +38,28 @@ for (const track of TRACKS) {
   }
 }
 
-/** A shown picture needs its true size, or it's stretched. */
+/** Every picture is cropped, so it needs enough pixels each way. */
+const MIN_SIDE = 300;
 function jpegSize(file: string) {
   const b = readFileSync(file);
   for (let i = 2; i + 8 < b.length; i += 2 + b.readUInt16BE(i + 2)) {
     const marker = b[i + 1];
     if (marker >= 0xc0 && marker <= 0xcf && ![0xc4, 0xc8, 0xcc].includes(marker))
-      return `${b.readUInt16BE(i + 7)},${b.readUInt16BE(i + 5)}`;
+      return [b.readUInt16BE(i + 7), b.readUInt16BE(i + 5)];
   }
 }
 for (const e of [...tracks.breakthroughs, ...daily]) {
-  if (!e.image || !e.imageLicense || !existsSync(`public${e.image}`)) continue;
-  const size = jpegSize(`public${e.image}`);
-  if (String(e.imageSize) !== size) problems.push(`${e.date} ${e.title}: imageSize should be [${size}]`);
+  if (!e.image) continue;
+  const where = `${e.date} ${e.title}`;
+  const saved = existsSync(`public${e.image}`);
+  if (!saved && !e.imageFrom) problems.push(`${where}: no image at public${e.image}`);
+  if (!e.imageAlt) problems.push(`${where}: "imageAlt" should say what the picture shows`);
+  if (e.imageCaption?.endsWith(".")) problems.push(`${where}: "imageCaption" is a few words with no period`);
+  if (!e.imageLicense) continue;
+  if (!e.imageSource) problems.push(`${where}: "imageLicense" needs an "imageSource", the page that states it`);
+  if (!e.imageCredit && e.imageLicense.startsWith("CC BY")) problems.push(`${where}: ${e.imageLicense} needs an "imageCredit"`);
+  const size = saved && jpegSize(`public${e.image}`);
+  if (saved && (!size || Math.min(...size) < MIN_SIDE)) problems.push(`${where}: the picture should be a JPEG at least ${MIN_SIDE} pixels each way`);
 }
 
 const today = Math.max(toDay(meta.updated.slice(0, 10)), toDay(et.format(new Date(meta.updated))), atLeast);
@@ -64,8 +71,6 @@ for (const e of daily) {
   if (day > today) problems.push(`${where}: after the last update, ${meta.updated}`);
   if (tracks.breakthroughs.some((b) => b.date === e.date && b.title === e.title))
     problems.push(`${where}: already a breakthrough that day, which the page adds on its own`);
-  if (e.image && !existsSync(`public${e.image}`) && !e.imageFrom) problems.push(`${where}: no image at public${e.image}`);
-  if (e.image && !e.imageCaption) problems.push(`${where}: image needs an imageCaption for context`);
   const key = `${e.date}|${e.title}`;
   if (seen.has(key)) problems.push(`${where}: duplicate`);
   seen.add(key);

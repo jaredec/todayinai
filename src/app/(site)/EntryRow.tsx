@@ -1,63 +1,35 @@
 import { MathText } from "@/components/MathText";
-import { creditsFor, fieldColor, type Entry } from "@/lib/log";
-import { pictureFor } from "@/lib/pictures";
-import s from "./day.module.css";
+import { creditFor, type Entry } from "@/lib/log";
+import { entryPicture } from "@/lib/pictures";
+import { Picture } from "./Picture";
+import s from "./story.module.css";
 
-/** Its picture if it has one, a bold subject followed by its story, then a small line crediting who did it, linked to the source. */
+/** A bold subject followed by its story, a line saying who did it, linked to the source, and its picture if it has one. */
 export function EntryRow({ e, eager }: { e: Entry; eager: boolean }) {
-  const credits = creditsFor(e);
-  const picture = pictureFor(e);
+  const { name, model } = creditFor(e);
+  const picture = entryPicture(e);
 
   return (
     <li className={s.story} data-title={e.title} data-status={e.status}>
-      {picture && (
-        <img
-          src={picture.src}
-          width={picture.width}
-          height={picture.height}
-          alt={picture.caption}
-          loading={eager ? "eager" : "lazy"}
-        />
-      )}
-      <div>
+      {picture && <Picture {...picture} eager={eager} />}
+      <div className={s.words}>
         <p>
           <b>
             <MathText text={e.title} />.
           </b>{" "}
           <MathText text={e.why} />
         </p>
-        <div className={s.meta}>
-          {e.field && (
-            <span className={s.field} style={{ color: fieldColor(e.field) }}>
-              {e.field[0].toUpperCase() + e.field.slice(1)}
-            </span>
+        <p className={s.by}>
+          {e.url ? (
+            <a href={e.url} target="_blank" rel="noopener noreferrer">
+              {name}
+            </a>
+          ) : (
+            name
           )}
-          {credits.map((c, j) => (
-            <span key={j}>
-              {(e.field || j > 0) && (
-                <span className={s.sep} aria-hidden="true">
-                  ·
-                </span>
-              )}
-              {c.link && e.url ? (
-                <a href={e.url} target="_blank" rel="noopener noreferrer">
-                  {c.text}
-                </a>
-              ) : (
-                c.text
-              )}
-            </span>
-          ))}
-          {e.status === "claimed" && (
-            <span>
-              <span className={s.sep} aria-hidden="true">
-                ·
-              </span>
-              <span className={s.claimed}>Unconfirmed</span>
-            </span>
-          )}
-          {picture && <div>Picture: {picture.caption}</div>}
-        </div>
+          {model && `, with ${model}`}
+          {e.status === "claimed" && " · Unconfirmed"}
+        </p>
       </div>
     </li>
   );

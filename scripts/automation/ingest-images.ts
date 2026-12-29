@@ -1,6 +1,6 @@
 /**
  * Ingests owner-filed GitHub issues titled "Images: …" (from the Image Grok Bot) and attaches `image`,
- * `imageCaption`, and `imageFrom` to matching entries in data/daily.json or data/breakthroughs.json.
+ * `imageAlt`, and `imageFrom` to matching entries in data/daily.json or data/breakthroughs.json.
  *
  * Rules:
  * - Only accepts open issues opened by the repository owner.
@@ -16,7 +16,7 @@ type Entry = {
   date: string;
   title: string;
   image?: string;
-  imageCaption?: string;
+  imageAlt?: string;
   imageFrom?: string;
   [k: string]: unknown;
 };
@@ -245,7 +245,7 @@ async function main() {
       }
       const path = allocatePath(s.date, hit.entry.title, usedPaths);
       hit.entry.image = path;
-      if (s.caption) hit.entry.imageCaption = s.caption;
+      hit.entry.imageAlt = s.caption || hit.entry.title;
       hit.entry.imageFrom = s.url;
       hit.ds.dirty = true;
       applied++;

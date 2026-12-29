@@ -23,7 +23,7 @@ Every turn costs the whole conversation again, so use as few turns as you can an
 
 ## Writing entries
 
-- Add entries to `data/daily.json`, one per line, by date and within a day earliest announced first (a new entry goes at the end of its day), with keys in this order: `date`, `title`, `org`, `model`, `pilot`, `why`, `field`, `url`, `status`, `explain`. `model` and `pilot` are optional. Don't write `added` (publishing stamps it), `headline` or any image key.
+- Add entries to `data/daily.json`, one per line, by date and within a day earliest announced first (a new entry goes at the end of its day), with keys in this order: `date`, `title`, `org`, `model`, `pilot`, `why`, `field`, `url`, `status`, `explain`. `model` and `pilot` are optional; under the story they read as "`pilot`, with `model`", or "`org`, with `model`" without a `pilot`. Don't write `added` (publishing stamps it), `headline` or any image key.
 - `date` is the day the result was first shown until the site launches. If `launched` in `data/meta.json` is today or earlier, `date` is today instead, never an earlier day, for breakthroughs too, and the `why` gives the day it happened when that matters. The two-day limit still counts from when it was first shown. An entry already in the log keeps its `date` whatever you change, even when it becomes a breakthrough.
 - Write each field as `AGENTS.md` says. Readers see only the `title` and `why`, so spend the most care there. An example:
   - `title`: A nuclear test in an Apollo 8 photo (not "A photo from Apollo 8", which hides what is interesting)

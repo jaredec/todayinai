@@ -13,7 +13,11 @@ import { makeSeries, type AiEvent, type Meta, type Series, type Track } from "./
 const isoDate = z.string().regex(/^\d{4}-\d{2}-\d{2}$/);
 
 /** Licenses that let the site show a picture with its credit. */
-const IMAGE_LICENSES = ["Public domain", "CC0", "CC BY 2.0", "CC BY 3.0", "CC BY 4.0", "CC BY-SA 2.0", "CC BY-SA 3.0", "CC BY-SA 4.0"] as const;
+export const IMAGE_LICENSES = [
+  "Public domain", "CC0", "CC BY 2.0", "CC BY 2.5", "CC BY 3.0", "CC BY 4.0", "CC BY-SA 2.0", "CC BY-SA 2.5", "CC BY-SA 3.0", "CC BY-SA 4.0",
+] as const;
+/** The point every crop keeps in view, as percentages from the left and top. */
+const focus = z.tuple([z.number().min(0).max(100), z.number().min(0).max(100)]);
 
 export const eventsSchema = z.array(
   z.object({
@@ -30,12 +34,18 @@ export const eventsSchema = z.array(
     icon: z.string().regex(/^[a-z0-9-]+$/).optional(),
     url: z.url().optional(),
     image: z.string().regex(/^\/images\//).optional(),
-    /** What it shows, then who made it, ending in a period. */
-    imageCaption: z.string().min(1).optional(),
-    /** The picture is shown only with one of these. */
+    /** What it shows, for the credits page and people who can't see it. */
+    imageAlt: z.string().min(1).optional(),
+    /** A few words under it, only when a reader wouldn't know what it shows. */
+    imageCaption: z.string().min(1).max(60).optional(),
+    imageCredit: z.string().min(1).optional(),
+    /** The picture is shown only with a license and the page that states it. */
     imageLicense: z.enum(IMAGE_LICENSES).optional(),
-    /** Its width and height, so the page doesn't jump as it loads. */
-    imageSize: z.tuple([z.int().positive(), z.int().positive()]).optional(),
+    imageSource: z.url().optional(),
+    /** Where to center the crops, if not the middle. */
+    imageFocus: focus.optional(),
+    /** Its outline matters, as a circle's does, so phones show all of it instead of a wide crop. */
+    imageWhole: z.literal(true).optional(),
     /** Source URL for `scripts/automation/images.ts` to download and optimize into `public/images/entries/`. */
     imageFrom: z.url().optional(),
     /** Not shown: the technical name and exact statement, so a later run can find the entry. */
@@ -65,12 +75,18 @@ export const dailySchema = z.array(
      */
     status: z.enum(["proven", "claimed"]),
     image: z.string().regex(/^\/images\//).optional(),
-    /** What it shows, then who made it, ending in a period. */
-    imageCaption: z.string().min(1).optional(),
-    /** The picture is shown only with one of these. */
+    /** What it shows, for the credits page and people who can't see it. */
+    imageAlt: z.string().min(1).optional(),
+    /** A few words under it, only when a reader wouldn't know what it shows. */
+    imageCaption: z.string().min(1).max(60).optional(),
+    imageCredit: z.string().min(1).optional(),
+    /** The picture is shown only with a license and the page that states it. */
     imageLicense: z.enum(IMAGE_LICENSES).optional(),
-    /** Its width and height, so the page doesn't jump as it loads. */
-    imageSize: z.tuple([z.int().positive(), z.int().positive()]).optional(),
+    imageSource: z.url().optional(),
+    /** Where to center the crops, if not the middle. */
+    imageFocus: focus.optional(),
+    /** Its outline matters, as a circle's does, so phones show all of it instead of a wide crop. */
+    imageWhole: z.literal(true).optional(),
     /** Source URL for `scripts/automation/images.ts` to download and optimize into `public/images/entries/`. */
     imageFrom: z.url().optional(),
     /** Not shown: the technical name and exact statement, so a later run can find the entry. */
