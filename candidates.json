@@ -1,1 +1,20 @@
-[]
+[
+  {
+    "url": "https://zenodo.org/records/25697177",
+    "title": "Lazorec–Tărnăuceanu conjecture on average element orders of finite groups disproved; density exactly for a ≥ 4 (Marouane Lamharzi Alaoui, Astra 6.3)",
+    "note": "- Primary source: https://zenodo.org/records/25697177 (doi:10.5281/zenodo.25697177, \"Power equations and average element orders in finite groups\") - Who did it: Marouane Lamharzi Alaoui (@marouane53) - AI used: Astra 6.3 (OpenAI) — used to explore constructions, develop arguments, run computational ",
+    "detail": "- Primary source: https://zenodo.org/records/25697177 (doi:10.5281/zenodo.25697177, \"Power equations and average element orders in finite groups\")\n- Who did it: Marouane Lamharzi Alaoui (@marouane53)\n- AI used: Astra 6.3 (OpenAI) — used to explore constructions, develop arguments, run computational checks and look for gaps; author says he reviewed the proof himself\n- First shown: 2026-12-27 (Zenodo publication date); X post 2026-12-28 2:12 AM PST\n- Status: Only claimed so far — Zenodo preprint, not peer reviewed, no formal (Lean) verification, no independent expert confirmation found yet.\n- What: Claims the set of average element orders of all finite groups is dense in [a, ∞) if and only if a ≥ 4, disproving Conjecture 2.11 of Lazorec & Tărnăuceanu (J. Pure Appl. Algebra 227 (2023), https://arxiv.org/abs/2210.16666), via direct products of examples from Vladimir Yankovskiy's no-gap theorem for power equations (https://arxiv.org/abs/2612.39889). Also claims every closure point below 4 is rational with denominator divisible only by 2, 3, 5, and answers questions of Khukhro–Moretó–Zarrin and of Lazorec. ~108 likes. Found via https://x.com/marouane53/status/2137491899942592620",
+    "urgent": false,
+    "source": "X via Grok Bot",
+    "foundAt": "2026-12-29T00:25:43.101Z"
+  },
+  {
+    "url": "https://github.com/miroshnichenkoai/fence-patrolling-four",
+    "title": "Fence patrolling with four agents: splitting shown non-optimal (Kawamura–Kobayashi open case k=4) with a 6.6% gain cap, proved in Lean 4 (Artem Miroshnichenko, AI agents)",
+    "note": "- Primary source: https://github.com/miroshnichenkoai/fence-patrolling-four (7-page paper at paper/paper.pdf, Lean 4 proofs, exact-fraction schedule checker verify.py) - Who did it: Artem Miroshnichenko (@mirosh_nichenko) - AI used: \"AI agents\" — specific model not stated - First shown: 2026-12-27 (",
+    "detail": "- Primary source: https://github.com/miroshnichenkoai/fence-patrolling-four (7-page paper at paper/paper.pdf, Lean 4 proofs, exact-fraction schedule checker verify.py)\n- Who did it: Artem Miroshnichenko (@mirosh_nichenko)\n- AI used: \"AI agents\" — specific model not stated\n- First shown: 2026-12-27 (repo CITATION.cff release date; X post 2026-12-27 3:59 PM PST)\n- Status: Only claimed so far. The repo ships Lean 4 + Mathlib proofs (author says only the standard axioms propext/Classical.choice/Quot.sound appear and that two independent kernels, incl. nanoda via lake comparator, accept them) plus an exact-arithmetic Python checker for the schedules. I did not build or run them; not peer reviewed; no independent confirmation found yet. The statements file lean/Challenge.lean (sorry stubs for comparator) uses a reasonable model: Lipschitz positions within [0,L], every point visited in every unit-time window.\n- What: Czyzowicz–Gąsieniec–Kosowski–Kranakis (2011) conjectured that splitting the fence by speed is always optimal; Kawamura & Kobayashi proved it for 3 agents, refuted it for 6 and left 4 and 5 open (https://arxiv.org/abs/1407.8194). This claims speeds 3, 3, 35, 45 guard a fence of length 699/16 = 43.6875 vs 43 by splitting (period 43/10), so splitting is optimal for all speeds exactly when k ≤ 3, and that four agents never beat splitting by more than 81/76 (~6.6%, vs the published 26% bound). Low traction so far (~27 likes). Found via https://x.com/mirosh_nichenko/status/2137337546493284534",
+    "urgent": false,
+    "source": "X via Grok Bot",
+    "foundAt": "2026-12-29T00:25:43.101Z"
+  }
+]
