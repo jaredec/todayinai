@@ -4,7 +4,7 @@ import { useState } from "react";
 import { creditMarks } from "@/lib/logos";
 import site from "../../day.module.css";
 import type { Item, Tone } from "../_ideas/items";
-import { Box, count, day, FIELDS, Ideas, PhotoCredit, src, Status, TONES, type FieldId } from "../_ideas/parts";
+import { count, day, FIELDS, Heading, Ideas, Photo, PhotoCredit, src, Status, TONES, type FieldId } from "../_ideas/parts";
 import old from "../problems.module.css";
 import s from "./c.module.css";
 
@@ -34,14 +34,8 @@ export function IdeaC({ items }: { items: Item[] }) {
 
   return (
     <main className={site.page}>
+      <Heading />
       <Ideas current="c" />
-      <div className={`${old.head} ${old.probHead} ${s.head}`}>
-        <h1>Open problems</h1>
-        <span className={old.count}>
-          {count(items, "solved")} of {items.length} solved
-        </span>
-      </div>
-
       <div className={s.bars} role="tablist" aria-label="Field">
         {FIELDS.map((f) => {
           const of = items.filter((i) => i.field === f.id);
@@ -61,11 +55,15 @@ export function IdeaC({ items }: { items: Item[] }) {
         })}
       </div>
 
-      <h2 className={s.heading}>Just checked off</h2>
+      <div className={s.heading}>
+        <h2>Just solved</h2>
+        <span className={old.count}>
+          {count(items, "solved")} of {items.length} solved
+        </span>
+      </div>
       <ol className={s.latest}>
         {latest.map((item) => (
           <li key={item.id}>
-            <Box tone="solved" />
             <span>
               <a href={item.by[0].url} target="_blank" rel="noopener noreferrer">
                 {item.title}
@@ -118,13 +116,10 @@ export function IdeaC({ items }: { items: Item[] }) {
                 aria-label={item.picture ? `Picture for ${item.title}` : undefined}
                 onClick={() => setOpen(isOpen ? null : item.id)}
               >
-                {item.picture ? <img src={src(item)} alt="" loading="lazy" /> : <span>{item.n}</span>}
+                {item.picture ? <Photo item={item} /> : <span className={s.number}>{item.n}</span>}
               </button>
               <div className={s.text}>
-                <div className={s.title}>
-                  <Box tone={item.tone} />
-                  <b>{item.title}</b>
-                </div>
+                <b>{item.title}</b>
                 <p>{item.what}</p>
                 {item.tone !== "open" && <Status item={item} />}
               </div>

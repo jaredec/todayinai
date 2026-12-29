@@ -1,20 +1,14 @@
-.head {
-  margin-top: 16px;
-}
-
 .legend {
   display: flex;
-  flex-wrap: wrap;
-  gap: 8px 16px;
-  margin: 0 0 16px;
-  font-size: 12px;
-  color: #7c7b74;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 0 0 14px;
+  color: #7a7973;
 }
 
 .legend > span {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
+  font-size: 12.5px;
 }
 
 .wall,
@@ -41,49 +35,14 @@
   text-align: left;
 }
 
-.photo {
-  position: relative;
-  display: block;
-  aspect-ratio: 1;
-  overflow: hidden;
-  background: #f2f1ec;
-}
-
-.photo img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: filter 0.25s ease, opacity 0.25s ease;
-}
-
-.tile[data-tone="open"] img,
-.tile[data-tone="unconfirmed"] img:not(.half) {
-  filter: grayscale(1);
-  opacity: 0.62;
-}
-
-.tile:hover img,
-.tile[aria-expanded="true"] img {
-  filter: none !important;
-  opacity: 1 !important;
-}
-
-.photo .half {
-  position: absolute;
-  inset: 0;
-  clip-path: polygon(0 0, 100% 0, 0 100%);
-}
-
-.photo > span {
-  position: absolute;
-  top: 7px;
-  left: 7px;
-}
-
-.tile[aria-expanded="true"] .photo {
+.tile[aria-expanded="true"] > span:first-child {
   outline: 2px solid #161614;
   outline-offset: 2px;
+}
+
+.tile:hover .name {
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 .name {
@@ -99,7 +58,15 @@
   color: #5c5b56;
 }
 
-.srOnly {
+.state {
+  display: block;
+  margin-top: 1px;
+  font-size: 12.5px;
+  line-height: 1.35;
+  color: #2f6b47;
+}
+
+.tile[data-tone="open"] .state {
   position: absolute;
   width: 1px;
   height: 1px;
@@ -200,20 +167,17 @@
 
 .dots i,
 .cell {
-  background: #f2f1ec;
-  box-shadow: inset 0 0 0 1px #e0ded5;
+  background: #eceae3;
 }
 
 .dots i[data-tone="solved"],
 .cell[data-tone="solved"] {
   background: #214d36;
-  box-shadow: none;
 }
 
 .dots i[data-tone="unconfirmed"],
 .cell[data-tone="unconfirmed"] {
-  background: #cfe1d6;
-  box-shadow: inset 0 0 0 1px #b3cfbf;
+  background: linear-gradient(135deg, #214d36 28%, #eceae3 28.5%);
 }
 
 .cell {
@@ -229,6 +193,10 @@
 
 .cell[data-tone="solved"] {
   color: #f6f6f2;
+}
+
+.dots i[data-tone="unconfirmed"] {
+  background: linear-gradient(135deg, #214d36 50%, #eceae3 50.5%);
 }
 
 .cell[data-tone="unconfirmed"] {
@@ -247,13 +215,9 @@
     gap: 14px 9px;
   }
 
-  .name {
+  .name,
+  .state {
     font-size: 12px;
-  }
-
-  .photo > span {
-    top: 5px;
-    left: 5px;
   }
 
   .detail {

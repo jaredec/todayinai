@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import site from "../../day.module.css";
 import type { Item, Tone } from "../_ideas/items";
-import { count, FIELDS, Ideas, PhotoCredit, src, Status, TONES, type FieldId } from "../_ideas/parts";
+import { count, FIELDS, Heading, Ideas, PhotoCredit, src, Status, TONES, type FieldId } from "../_ideas/parts";
 import old from "../problems.module.css";
 import s from "./b.module.css";
 
@@ -56,14 +56,8 @@ export function IdeaB({ items }: { items: Item[] }) {
 
   return (
     <main className={`${site.page} ${s.page}`} data-pinned={pinned !== null || undefined}>
+      <Heading />
       <Ideas current="b" />
-      <div className={`${old.head} ${old.probHead} ${s.head}`}>
-        <h1>Open problems</h1>
-        <span className={old.count}>
-          {count(list, "solved")} of {list.length} solved
-        </span>
-      </div>
-
       <div className={old.subtabs} role="tablist" aria-label="Field">
         {FIELDS.map((f) => (
           <button
@@ -83,7 +77,7 @@ export function IdeaB({ items }: { items: Item[] }) {
         ))}
       </div>
 
-      <div className={old.probLegend}>
+      <div className={`${old.probLegend} ${s.legend}`}>
         {TONES.map((t) => (
           <button
             key={t.id}
@@ -93,7 +87,9 @@ export function IdeaB({ items }: { items: Item[] }) {
             onClick={() => setFilter((cur) => (cur === t.id ? null : t.id))}
           >
             <span className={old.probSwatch} data-tone={OLD_TONE[t.id]} aria-hidden="true" />
-            <span>{t.label}</span>
+            <span>
+              {count(list, t.id)} {t.label.toLowerCase()}
+            </span>
           </button>
         ))}
         <button

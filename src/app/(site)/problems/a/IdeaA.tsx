@@ -3,7 +3,7 @@
 import { useState, type CSSProperties } from "react";
 import site from "../../day.module.css";
 import type { Item } from "../_ideas/items";
-import { Box, count, FIELDS, Ideas, PhotoCredit, src, Status, TONES, type FieldId } from "../_ideas/parts";
+import { count, FIELDS, Heading, Ideas, Photo, PhotoCredit, src, Status, TONES, type FieldId } from "../_ideas/parts";
 import old from "../problems.module.css";
 import s from "./a.module.css";
 
@@ -88,14 +88,8 @@ export function IdeaA({ items }: { items: Item[] }) {
 
   return (
     <main className={site.page}>
+      <Heading />
       <Ideas current="a" />
-      <div className={`${old.head} ${old.probHead} ${s.head}`}>
-        <h1>Open problems</h1>
-        <span className={old.count}>
-          {count(shown, "solved")} of {shown.length} solved
-        </span>
-      </div>
-
       <div className={old.subtabs} role="tablist" aria-label="Field">
         {[{ id: "famous" as const, label: "Famous" }, ...FIELDS].map((f) => (
           <button
@@ -112,12 +106,10 @@ export function IdeaA({ items }: { items: Item[] }) {
       </div>
 
       <div className={s.legend}>
-        {TONES.map((t) => (
-          <span key={t.id}>
-            <Box tone={t.id} />
-            {t.id === "solved" ? "Solved, in color" : t.label}
-          </span>
-        ))}
+        <span>Solved in color, open in gray</span>
+        <span className={old.count}>
+          {count(shown, "solved")} of {shown.length} solved
+        </span>
       </div>
 
       <ol className={s.wall}>
@@ -130,13 +122,9 @@ export function IdeaA({ items }: { items: Item[] }) {
               aria-expanded={open === item.id}
               onClick={() => toggle(item.id)}
             >
-              <span className={s.photo}>
-                <img src={src(item)} alt="" loading={i < 12 ? "eager" : "lazy"} />
-                {item.tone === "unconfirmed" && <img src={src(item)} alt="" loading="lazy" className={s.half} />}
-                <Box tone={item.tone} />
-              </span>
+              <Photo item={item} eager={i < 12} />
               <span className={s.name}>{item.title}</span>
-              <span className={s.srOnly}>{TONES.find((t) => t.id === item.tone)!.label}</span>
+              <span className={s.state}>{TONES.find((t) => t.id === item.tone)!.label}</span>
             </button>
           </li>
         ))}
@@ -175,7 +163,10 @@ export function IdeaA({ items }: { items: Item[] }) {
         <section className={s.rest}>
           <h2>
             The other {rest.length}
-            <span>{count(rest, "solved")} solved</span>
+            <span>
+              {count(rest, "solved")} solved
+              {count(rest, "unconfirmed") > 0 && `, ${count(rest, "unconfirmed")} unconfirmed (green corner)`}
+            </span>
           </h2>
           <ol className={s.compact}>
             {rest.map((item, i) => (

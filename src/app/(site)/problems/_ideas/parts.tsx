@@ -27,6 +27,8 @@ export const day = (iso: string) =>
 
 export const count = (items: Item[], tone: Tone) => items.filter((i) => i.tone === tone).length;
 
+export const Heading = () => <h1 className={s.hidden}>Open problems</h1>;
+
 export function Ideas({ current }: { current: "a" | "b" | "c" }) {
   return (
     <nav className={s.ideas} aria-label="Ideas">
@@ -40,14 +42,12 @@ export function Ideas({ current }: { current: "a" | "b" | "c" }) {
   );
 }
 
-export function Box({ tone }: { tone: Tone }) {
+/** Color for solved, gray for open, half and half for unconfirmed. */
+export function Photo({ item, eager }: { item: Item; eager?: boolean }) {
   return (
-    <span className={s.box} data-tone={tone} aria-hidden="true">
-      {tone !== "open" && (
-        <svg viewBox="0 0 12 12">
-          <path d="M2.4 6.4 5 8.9l4.7-5.6" />
-        </svg>
-      )}
+    <span className={s.photo} data-tone={item.tone}>
+      <img src={src(item)} alt="" loading={eager ? "eager" : "lazy"} />
+      {item.tone === "unconfirmed" && <img src={src(item)} alt="" loading="lazy" className={s.half} />}
     </span>
   );
 }
