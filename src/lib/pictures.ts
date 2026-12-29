@@ -1,4 +1,4 @@
-import type { Entry } from "./log";
+import { dayEntries, loadLog, type Entry } from "./log";
 
 export type Shown = { src: string; alt: string; caption?: string; focus?: [number, number]; whole?: boolean };
 export type Credit = { src: string; alt: string; credit?: string; license: string; source: string };
@@ -23,4 +23,13 @@ export function entryPicture(e: Entry): (Shown & Credit) | undefined {
     license: e.imageLicense,
     source: e.imageSource,
   };
+}
+
+/** The first `n` pictures on Today, in the order the page shows them. */
+export function topPictures(n: number) {
+  const { days, entries } = loadLog();
+  return days
+    .flatMap((date) => dayEntries(entries, date))
+    .flatMap((e) => entryPicture(e)?.src ?? [])
+    .slice(0, n);
 }
