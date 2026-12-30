@@ -1,11 +1,1 @@
-[
-  {
-    "url": "https://github.com/constantterm/gln",
-    "title": "Anonymous 18M-line Lean proof claims Langlands reciprocity for GL_n and Riemann hypothesis results (constantterm, AI not stated)",
-    "note": "Striking fact: An anonymous GitHub account posted 18 million lines of Lean code claiming to prove Langlands reciprocity for GL_n over every number field, a central piece of the 60-year-old \"grand unified theory\" of math, and an MIT mathematician's independent machine checks have rejected nothing so ",
-    "detail": "Striking fact: An anonymous GitHub account posted 18 million lines of Lean code claiming to prove Langlands reciprocity for GL_n over every number field, a central piece of the 60-year-old \"grand unified theory\" of math, and an MIT mathematician's independent machine checks have rejected nothing so far.\n\nLanglands sketched the program in a January 1967 letter to André Weil; a special case (modularity of elliptic curves) settled Fermat's Last Theorem in 1995. On 29 Dec 2026 the account \"constantterm\" released the repo gln: 129,496 Lean files, 18,164,373 lines. Its challenge file states 29 main theorems, including Ramanujan–Selberg, Riemann hypothesis statements for automorphic L-functions and motives, Grothendieck's section conjecture and the p-curvature conjecture. The author is anonymous and has not said whether or how AI was used.\n\nAndrew V. Sutherland (MIT) is checking it on isolated machines. As of 29 Dec 15:31 UTC: 5 of 8 checks passed, 1 still running (comparator), 2 gave no verdict (export too large for con-ron), none rejected; only the standard axioms propext, Classical.choice and Quot.sound. Whether the author's own 37,779 lines of definitions say what the theorem names suggest has not been checked.\n\n- Original: https://github.com/constantterm/gln\n- Who: anonymous (GitHub: constantterm) (location unknown)\n- AI used: not stated\n- First public: 29 Dec 2026 (repo created 06:10 UTC) https://github.com/constantterm/gln (Sutherland's page dates his build to 28 Dec UTC)\n- Found on X: 29 Dec 2026 https://x.com/LechMazur/status/2137972347328221514\n- Checked by: Andrew V. Sutherland (MIT), partial machine check in progress https://math.mit.edu/~drew/gln/ ; nobody yet has checked that the definitions match the conjectures",
-    "urgent": false,
-    "source": "X via Grok Bot",
-    "foundAt": "2026-12-29T22:18:13.115Z"
-  }
-]
+[]
