@@ -1,8 +1,8 @@
 /**
  * The hourly finder: queues leads the owner's Grok Bots file as issues on the `finder` branch for Claude to check,
- * unscreened. Until a Grok Bot searching the web has filed leads within the last two days, it also pulls what's new
- * from free feeds and a few DeepSeek searches and has DeepSeek Flash keep only items that might clear the Today page's
- * bar. Without DEEPSEEK_API_KEY it only prints what the free feeds returned.
+ * unscreened. When the web search bot has filed nothing for two days, or the X bot nothing for one, it also pulls
+ * what's new from free feeds and a few DeepSeek searches and has DeepSeek Flash keep only items that might clear the
+ * Today page's bar. Without DEEPSEEK_API_KEY it only prints what the free feeds returned.
  */
 import { readFileSync } from "node:fs";
 import {
@@ -26,6 +26,8 @@ const MIN_GAP_HOURS = Number(process.env.MIN_GAP_HOURS ?? 3);
 const MAX_RUNS_PER_DAY = Number(process.env.MAX_RUNS_PER_DAY ?? 5);
 const SEARCHES_PER_RUN = 6;
 const SEARCH_BOT_DAYS = 2;
+/** The X bot runs three times a day but may find nothing worth filing, so one quiet run isn't a sign of trouble. */
+const X_BOT_DAYS = 1;
 const KEY = process.env.DEEPSEEK_API_KEY;
 const now = new Date();
 const since = new Date(now.getTime() - WINDOW_DAYS * 864e5);
@@ -254,7 +256,7 @@ async function judge(items: Item[], recentEntries: string[], pending: Candidate[
   const system = [
     "You screen news for Today in AI, a site that logs what AI itself achieved each day. Here is its bar:",
     bar(),
-    "Keep only items that might clear this bar: a new result, discovery, real-world first or record, or a notable thing an agent did on its own, including small ones known mainly to specialists.",
+    "Keep only items that might clear this bar: a new result, discovery, or real-world first or record that someone outside the field would repeat to a friend.",
     "Drop model launches, products, funding, policy, opinion, tutorials, benchmarks, and anything already on the site or already pending. But keep a launch or product post that reports a new result found with it, such as a drug, material, proof or discovery; the result is what counts.",
     "When unsure, keep it; a careful editor checks every item you keep. Otherwise mark urgent only for something that could be a historic breakthrough.",
     'Reply with JSON: {"candidates":[{"url":"...","title":"short subject","note":"one line on what was shown and by whom","urgent":false}]}. Use an empty list when nothing qualifies.',
@@ -293,8 +295,14 @@ async function main() {
   const status = readStatus();
   const bot = await botLeads().catch((e) => (console.warn(`bot leads: ${(e as Error).message}`), []));
   if (bot.some((b) => b.candidate.source === "Web search via Grok Bot")) status.searchBot = now.toISOString();
-  const botSearches = !!status.searchBot && now.getTime() - Date.parse(status.searchBot) < SEARCH_BOT_DAYS * 864e5;
-  if (botSearches) console.log("The Grok search bot is filing leads, so the feeds and DeepSeek are skipped.");
+  if (bot.some((b) => b.candidate.source === "X via Grok Bot")) status.xBot = now.toISOString();
+  const filedWithin = (at: string | undefined, days: number) => !!at && now.getTime() - Date.parse(at) < days * 864e5;
+  const quiet = [
+    !filedWithin(status.searchBot, SEARCH_BOT_DAYS) && "web search bot",
+    !filedWithin(status.xBot, X_BOT_DAYS) && "X bot",
+  ].filter(Boolean);
+  const botSearches = !quiet.length;
+  console.log(botSearches ? "Both Grok search bots are filing leads, so the feeds and DeepSeek are skipped." : `Quiet: ${quiet.join(", ")}. Searching the feeds and DeepSeek too.`);
 
   const seen = readSeen();
   const results = botSearches ? [] : await Promise.allSettled([arxiv(), rss(), repos(seen), hackerNews(), search()]);
@@ -322,7 +330,16 @@ async function main() {
   const pending = readCandidates();
   const list = [...fresh.values()];
   const found: Candidate[] = [];
-  for (let n = 0; n < list.length; n += 60) found.push(...(await judge(list.slice(n, n + 60), site.recent, pending)));
+  // A failed screening leaves its items unseen for the next hour and must not hold up the bots' own leads.
+  for (let n = 0; n < list.length; n += 60) {
+    const batch = list.slice(n, n + 60);
+    try {
+      found.push(...(await judge(batch, site.recent, pending)));
+    } catch (e) {
+      console.warn(`screening: ${(e as Error).message}`);
+      for (const i of batch) fresh.delete(urlKey(i.url));
+    }
+  }
 
   const pendingKeys = new Set(pending.map((c) => urlKey(c.url)));
   const added: Candidate[] = [];
